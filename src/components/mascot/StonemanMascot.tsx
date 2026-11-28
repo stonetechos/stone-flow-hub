@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
 interface StonemanMascotProps {
@@ -18,8 +17,6 @@ function clamp(val: number, min: number, max: number): number {
 }
 
 export function StonemanMascot({ onClick, className, synced }: StonemanMascotProps) {
-  const { t } = useTranslation();
-  const [hovered, setHovered] = useState(false);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -203,9 +200,7 @@ export function StonemanMascot({ onClick, className, synced }: StonemanMascotPro
     updatePosition(defaultPos, true);
   };
 
-  // Determine if tooltip should show on left or right of mascot based on screen position
   const activePos = pos ?? currentPosRef.current;
-  const tooltipOnRight = activePos ? activePos.x < 180 : false;
 
   return (
     <div
@@ -233,17 +228,6 @@ export function StonemanMascot({ onClick, className, synced }: StonemanMascotPro
         className,
       )}
     >
-      {/* Speech tooltip — absolutely positioned outside the mascot, strictly pointer-events-none */}
-      <div
-        className={cn(
-          "pointer-events-none absolute top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1.5 rounded-full border border-teal-800/40 bg-slate-900/90 px-3 py-1 text-xs font-semibold text-teal-100 shadow-xl backdrop-blur-md transition-all duration-200 whitespace-nowrap",
-          tooltipOnRight ? "left-[calc(100%+10px)]" : "right-[calc(100%+10px)]",
-          hovered && !isDragging ? "opacity-100 scale-100" : "opacity-0 scale-95",
-        )}
-      >
-        <span>{t("Ask Stoneman", "Ask Stoneman")}</span>
-      </div>
-
       {/* Animated Draggable Mascot Button — strictly captures pointer events only on the mascot circle */}
       <button
         type="button"
@@ -252,8 +236,6 @@ export function StonemanMascot({ onClick, className, synced }: StonemanMascotPro
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
         onDoubleClick={handleDoubleClick}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

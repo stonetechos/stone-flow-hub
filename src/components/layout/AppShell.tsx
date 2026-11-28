@@ -163,7 +163,6 @@ function NavLinkRow({
   onOpenCustomizeNav?: () => void;
 }) {
   const isCustomized = defaultLabel ? label !== defaultLabel : false;
-  const navigate = useNavigate();
 
   const [toPath, toQuery] = to.includes("?") ? to.split("?") : [to, ""];
   const searchParams = useMemo(() => {
@@ -172,17 +171,8 @@ function NavLinkRow({
     return Object.fromEntries(sp.entries());
   }, [toQuery]);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // For standard primary left-click without keyboard modifiers (Ctrl, Cmd, Shift):
-    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
-      onNavigate?.();
-      // Guarantees immediate navigation across WebKit/Safari/touch trackpads
-      // even if Radix ContextMenu pointerdown capture suppresses synthetic click.
-      void navigate({
-        to: toPath as never,
-        search: (searchParams || undefined) as never,
-      });
-    }
+  const handleLinkClick = () => {
+    onNavigate?.();
   };
 
   const link = external ? (

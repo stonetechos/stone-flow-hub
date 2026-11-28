@@ -22,7 +22,6 @@
  */
 
 import { useState, useMemo, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
   Layers,
@@ -42,7 +41,6 @@ import {
   Check,
   Share2,
   ExternalLink,
-  Maximize2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -384,56 +382,7 @@ export function MasterProductCatalog({
   };
 
   const [lightboxItem, setLightboxItem] = useState<CatalogItem | null>(null);
-  const [hoveredZoomItem, setHoveredZoomItem] = useState<CatalogItem | null>(null);
-  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  const handleMouseEnter = (item: CatalogItem) => {
-    // Only trigger hover zoom on fine pointer devices (mouse/trackpad), not mobile touchscreens
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ) {
-      return;
-    }
-    if (hoverTimeoutRef.current) {
-      clearTimeout(hoverTimeoutRef.current);
-    }
-    // 2-second (2000ms) deliberate hover dwell delay so user can read card details,
-    // view prices, and use the share or estimate buttons without premature zoom popup
-    hoverTimeoutRef.current = setTimeout(() => {
-      setHoveredZoomItem(item);
-    }, 2000);
-  };
-
-  const handleMouseLeave = () => {
-    if (hoverTimeoutRef.current) {
-      clearTimeout(hoverTimeoutRef.current);
-      hoverTimeoutRef.current = null;
-    }
-    setHoveredZoomItem(null);
-  };
-
-  // Only listen to window scroll/wheel when a zoom overlay is ACTUALLY OPEN so we can close it
-  // This guarantees ZERO window scroll listeners during normal 120fps webpage scrolling!
-  useEffect(() => {
-    if (!hoveredZoomItem) return;
-    const closeOnScroll = () => {
-      setHoveredZoomItem(null);
-    };
-    window.addEventListener("scroll", closeOnScroll, { passive: true, once: true });
-    window.addEventListener("wheel", closeOnScroll, { passive: true, once: true });
-    return () => {
-      window.removeEventListener("scroll", closeOnScroll);
-      window.removeEventListener("wheel", closeOnScroll);
-    };
-  }, [hoveredZoomItem]);
 
   // Normalize data collections
   const currentDataset: CatalogItem[] = useMemo(() => {
@@ -973,18 +922,12 @@ export function MasterProductCatalog({
                   <div
                     key={item.code}
                     onClick={() => {
-                      setHoveredZoomItem(null);
                       setLightboxItem(item);
                     }}
-                    onMouseLeave={handleMouseLeave}
                     className="group relative flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card hover:border-amber-500/60 transition-colors duration-150 cursor-pointer"
                   >
                     {/* Architectural Product Image Frame — Matching PDF photo-box presentation */}
-                    <div
-                      onMouseEnter={() => handleMouseEnter(item)}
-                      onMouseLeave={handleMouseLeave}
-                      className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#f8fafc] dark:bg-stone-900/60 border border-slate-100 dark:border-slate-800 flex items-center justify-center p-2"
-                    >
+                    <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#f8fafc] dark:bg-stone-900/60 border border-slate-100 dark:border-slate-800 flex items-center justify-center p-2">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -999,13 +942,6 @@ export function MasterProductCatalog({
                       <button
                         type="button"
                         onClick={(e) => handleShare(item, e)}
-                        onMouseEnter={(e) => {
-                          e.stopPropagation();
-                          if (hoverTimeoutRef.current) {
-                            clearTimeout(hoverTimeoutRef.current);
-                            hoverTimeoutRef.current = null;
-                          }
-                        }}
                         className="absolute top-2 right-2 rounded-full bg-slate-950/80 p-1 text-slate-300 hover:text-white transition-opacity z-10 cursor-pointer opacity-70 group-hover:opacity-100"
                         title="Share"
                       >
@@ -1225,64 +1161,6 @@ export function MasterProductCatalog({
           )}
         </DialogContent>
       </Dialog>
-
-      {/* FULL SCREEN HOVER ZOOM PREVIEW (DISAPPEARS AUTOMATICALLY ON MOUSE LEAVE) */}
-      {hoveredZoomItem &&
-        isMounted &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 z-[9999] pointer-events-none flex items-center justify-center p-3 sm:p-6 md:p-8 bg-slate-950/92 backdrop-blur-xs transition-opacity duration-300 ease-out animate-in fade-in"
-          >
-            <div className="relative max-w-4xl max-h-[92vh] w-auto h-auto flex flex-col items-center justify-between rounded-2xl border-2 border-amber-500/60 bg-gradient-to-b from-slate-900/95 via-slate-950/98 to-slate-950/95 shadow-[0_25px_70px_rgba(0,0,0,0.9)] p-4 sm:p-6 overflow-hidden transform-gpu transition-all duration-300 ease-out animate-in zoom-in-95 fade-in">
-              {/* Header inside Zoom Box */}
-              <div className="w-full flex items-center justify-end gap-3 pb-3 border-b border-amber-500/20">
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
-                  <Maximize2 className="h-3 w-3 text-amber-400 animate-pulse" />
-                  <span>
-                    {lang === "gu"
-                      ? "પૂર્ણ સ્ક્રીન પ્રીવ્યૂ · માઉસ દૂર કરો બંધ કરવા"
-                      : lang === "hi"
-                        ? "पूर्ण स्क्रीन पूर्वावलोकन · बंद करने हेतु माउस हटाएं"
-                        : "Full Screen Preview · Hover off to close"}
-                  </span>
-                </div>
-              </div>
-
-              {/* Main Full-Scale Image */}
-              <div className="relative flex items-center justify-center my-3 max-h-[68vh] max-w-[80vw] overflow-hidden rounded-xl bg-slate-950/50 p-2 sm:p-4 border border-white/5">
-                <img
-                  src={hoveredZoomItem.image}
-                  alt={hoveredZoomItem.name}
-                  className="max-h-[64vh] max-w-[76vw] w-auto h-auto object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.9)] select-none transition-transform duration-300 animate-in zoom-in-95"
-                />
-              </div>
-
-              {/* Footer inside Zoom Box */}
-              <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-border/40 text-xs">
-                <div className="text-center sm:text-left">
-                  <p className="font-bold text-white text-sm line-clamp-1">
-                    {currentTab === "cladding" ? hoveredZoomItem.code : hoveredZoomItem.name}
-                  </p>
-                  <p className="text-amber-400 font-medium text-xs">
-                    {currentTab === "cladding"
-                      ? hoveredZoomItem.details
-                      : `${hoveredZoomItem.details}${hoveredZoomItem.sizes ? ` · ${hoveredZoomItem.sizes}` : ""}`}
-                  </p>
-                </div>
-                <p className="text-[11px] text-muted-foreground italic">
-                  {lang === "gu"
-                    ? "વિગતવાર સ્પેક્સ માટે કાર્ડ પર ક્લિક કરો"
-                    : lang === "hi"
-                      ? "विस्तृत विनिर्देश हेतु कार्ड पर क्लिक करें"
-                      : "Click card for full specifications & estimate"}
-                </p>
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
     </div>
   );
 }

@@ -5,14 +5,14 @@ import { invalidateQuote } from "./query-invalidation";
 import { qk } from "./query-keys";
 
 describe("Live Cache Revalidation & Immediate Reflections", () => {
-  it("configures QueryClient with staleTime: 0 and refetchOnWindowFocus: true for live instant reflections", () => {
+  it("configures QueryClient with optimized staleTime and refetch settings for instant tab switching", () => {
     const router = getRouter();
     const qc = router.options.context?.queryClient as QueryClient | undefined;
     expect(qc).toBeDefined();
 
     const defaultQueries = qc?.getDefaultOptions().queries;
-    expect(defaultQueries?.staleTime).toBe(0);
-    expect(defaultQueries?.refetchOnWindowFocus).toBe(true);
+    expect(defaultQueries?.staleTime).toBe(60_000);
+    expect(defaultQueries?.refetchOnWindowFocus).toBe(false);
     expect(defaultQueries?.refetchOnReconnect).toBe(true);
   });
 

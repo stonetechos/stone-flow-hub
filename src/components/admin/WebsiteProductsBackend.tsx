@@ -530,13 +530,6 @@ export function WebsiteProductsBackend() {
   const [formPosition, setFormPosition] = useState<number>(1);
   const [formDescription, setFormDescription] = useState("");
 
-  // Floating Hover Image Inspector
-  const [hoveredProduct, setHoveredProduct] = useState<{
-    product: CatalogProduct;
-    top: number;
-    left: number;
-  } | null>(null);
-
   // Filtered products list
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -1145,21 +1138,7 @@ export function WebsiteProductsBackend() {
                       </div>
 
                       {/* Small Icon Photo */}
-                      <div
-                        onMouseEnter={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          setHoveredProduct({
-                            product: p,
-                            top: Math.min(
-                              Math.max(rect.top - 120, 20),
-                              Math.max(window.innerHeight - 360, 20),
-                            ),
-                            left: rect.right + 16,
-                          });
-                        }}
-                        onMouseLeave={() => setHoveredProduct(null)}
-                        className="relative aspect-square w-full rounded-lg overflow-hidden bg-stone-950 border border-border/80 flex items-center justify-center p-0.5 cursor-zoom-in group/thumb"
-                      >
+                      <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-stone-950 border border-border/80 flex items-center justify-center p-0.5 group/thumb">
                         <img
                           src={p.image}
                           alt={p.name}
@@ -1376,21 +1355,7 @@ export function WebsiteProductsBackend() {
                           </td>
                         )}
                         <td className="py-2 px-3">
-                          <div
-                            onMouseEnter={(e) => {
-                              const rect = e.currentTarget.getBoundingClientRect();
-                              setHoveredProduct({
-                                product: p,
-                                top: Math.min(
-                                  Math.max(rect.top - 120, 20),
-                                  Math.max(window.innerHeight - 360, 20),
-                                ),
-                                left: rect.right + 16,
-                              });
-                            }}
-                            onMouseLeave={() => setHoveredProduct(null)}
-                            className="relative group/thumb h-11 w-14 rounded-lg overflow-hidden border border-border bg-stone-900 shrink-0 cursor-zoom-in hover:ring-2 hover:ring-cyan-500 transition-all flex items-center justify-center p-0.5"
-                          >
+                          <div className="relative group/thumb h-11 w-14 rounded-lg overflow-hidden border border-border bg-stone-900 shrink-0 flex items-center justify-center p-0.5">
                             <img
                               src={p.image}
                               alt={p.name}
@@ -1944,38 +1909,6 @@ export function WebsiteProductsBackend() {
           )}
         </DialogContent>
       </Dialog>
-
-      {/* Floating High-Resolution Product Hover Inspection Popover */}
-      {hoveredProduct && (
-        <div
-          style={{ top: hoveredProduct.top, left: hoveredProduct.left }}
-          className="fixed z-[99999] pointer-events-none w-80 h-80 rounded-2xl border-2 border-cyan-500 bg-stone-950 p-3 shadow-2xl flex flex-col justify-between animate-in fade-in-0 zoom-in-95 duration-150"
-        >
-          <div className="relative flex-1 w-full rounded-xl overflow-hidden bg-black flex items-center justify-center">
-            <img
-              src={hoveredProduct.product.image}
-              alt={hoveredProduct.product.name}
-              style={
-                hoveredProduct.product.rotation
-                  ? { transform: `rotate(${hoveredProduct.product.rotation}deg)` }
-                  : undefined
-              }
-              className="max-h-full max-w-full object-contain transition-transform duration-200"
-            />
-          </div>
-          <div className="mt-2.5 text-white">
-            <div className="font-bold text-xs truncate text-cyan-300">
-              {hoveredProduct.product.name}
-            </div>
-            <div className="text-[10px] text-stone-300 font-mono flex items-center justify-between mt-1">
-              <span>{hoveredProduct.product.code || hoveredProduct.product.id}</span>
-              <span className="bg-stone-800 px-1.5 py-0.5 rounded text-cyan-400 font-sans">
-                {hoveredProduct.product.category}
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
