@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as QuotationsRouteImport } from './routes/quotations'
 import { Route as InquiryRouteImport } from './routes/inquiry'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as VendorRouteRouteImport } from './routes/vendor/route'
@@ -212,6 +213,11 @@ const QuotationsRoute = QuotationsRouteImport.update({
 const InquiryRoute = InquiryRouteImport.update({
   id: '/inquiry',
   path: '/inquiry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -1327,6 +1333,7 @@ export interface FileRoutesByFullPath {
   '/vendor': typeof VendorRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/demo': typeof DemoRoute
   '/inquiry': typeof InquiryRoute
   '/quotations': typeof QuotationsRoute
   '/activity': typeof AuthenticatedActivityRoute
@@ -1521,6 +1528,7 @@ export interface FileRoutesByTo {
   '/vendor': typeof VendorRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/demo': typeof DemoRoute
   '/inquiry': typeof InquiryRoute
   '/quotations': typeof QuotationsRoute
   '/activity': typeof AuthenticatedActivityRoute
@@ -1718,6 +1726,7 @@ export interface FileRoutesById {
   '/vendor': typeof VendorRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/demo': typeof DemoRoute
   '/inquiry': typeof InquiryRoute
   '/quotations': typeof QuotationsRoute
   '/_authenticated/activity': typeof AuthenticatedActivityRoute
@@ -1915,6 +1924,7 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/auth'
     | '/careers'
+    | '/demo'
     | '/inquiry'
     | '/quotations'
     | '/activity'
@@ -2109,6 +2119,7 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/auth'
     | '/careers'
+    | '/demo'
     | '/inquiry'
     | '/quotations'
     | '/activity'
@@ -2305,6 +2316,7 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/auth'
     | '/careers'
+    | '/demo'
     | '/inquiry'
     | '/quotations'
     | '/_authenticated/activity'
@@ -2502,6 +2514,7 @@ export interface RootRouteChildren {
   VendorRouteRoute: typeof VendorRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
+  DemoRoute: typeof DemoRoute
   InquiryRoute: typeof InquiryRoute
   QuotationsRoute: typeof QuotationsRoute
   PayLinkIdRoute: typeof PayLinkIdRoute
@@ -2536,6 +2549,13 @@ declare module '@tanstack/react-router' {
       path: '/inquiry'
       fullPath: '/inquiry'
       preLoaderRoute: typeof InquiryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -4414,6 +4434,7 @@ const rootRouteChildren: RootRouteChildren = {
   VendorRouteRoute: VendorRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
+  DemoRoute: DemoRoute,
   InquiryRoute: InquiryRoute,
   QuotationsRoute: QuotationsRoute,
   PayLinkIdRoute: PayLinkIdRoute,

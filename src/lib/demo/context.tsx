@@ -15,6 +15,9 @@ const DemoCtx = createContext<DemoState | undefined>(undefined);
 async function fetchMode(): Promise<boolean> {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return false;
+  if (auth.user.email?.toLowerCase() === "demo@stonetech.in") {
+    return true;
+  }
   const { data } = await supabase
     .from("profiles")
     .select("is_demo_mode")

@@ -1,0 +1,45 @@
+import { supabase } from "@/integrations/supabase/client";
+import { provisionDemoUserServerFn, DEMO_USER_EMAIL, DEMO_USER_PASSWORD } from "./demo.functions";
+import { saveBiometricSession } from "./biometrics";
+
+export async function loginAsDemo(): Promise<{ success: boolean; error?: string }> {
+  try {
+    // 1. Fast path: try signing in directly with known credentials
+    let { data, error } = await supabase.auth.signInWithPassword({
+      email: DEMO_USER_EMAIL,
+      password: DEMO_USER_PASSWORD,
+    });
+
+    // 2. If user doesn't exist yet or password was reset, call provisioning server function
+    if (error) {
+      const prov = await provisionDemoUserServerFn();
+      const retry = await supabase.auth.signInWithPassword({
+        email: prov.email,
+        password: prov.password,
+      });
+      data = retry.data;
+      error = retry.error;
+    }
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    if (data?.session) {
+      saveBiometricSession(DEMO_USER_EMAIL, {
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token,
+      });
+      if (typeof window !== "undefined") {
+        localStorage.setItem("stos_last_auth_email", DEMO_USER_EMAIL);
+      }
+    }
+
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
+}

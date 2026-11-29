@@ -20,9 +20,11 @@ import {
   Mail,
   ShieldAlert,
   ShieldOff,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { loginAsDemo } from "@/lib/auth/demo-client";
 import {
   authenticateWithBiometrics,
   checkBiometricSupport,
@@ -63,6 +65,7 @@ const flowSchema = z.object({
   flow: z
     .enum([
       "signin",
+      "demo",
       "reset",
       "update",
       "invite",
@@ -81,6 +84,7 @@ const flowSchema = z.object({
   token: z.string().optional().catch(undefined),
   type: z.string().optional().catch(undefined),
   email: z.string().optional().catch(undefined),
+  demo: z.union([z.boolean(), z.string()]).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/auth")({
@@ -100,6 +104,7 @@ export const Route = createFileRoute("/auth")({
     if (search.token_hash || search.token) return;
     // Only bounce authenticated users away from the sign-in surface.
     if (search.flow && search.flow !== "signin") return;
+    if (search.demo) return;
 
     // Fast synchronous check against localStorage (0ms):
     // Avoids waiting on `supabase.auth.getSession()` which acquires navigator.locks
@@ -351,6 +356,8 @@ function FormArea({ flow }: { flow: string }) {
       );
     case "loading":
       return <AuthLoadingCard />;
+    case "demo":
+      return <AuthDemoCard />;
     case "signin":
     default:
       return <SignInCard />;
@@ -433,6 +440,66 @@ function AuthCard({
 }
 
 /* ============================================================
+ * Demo Redirect Card
+ * ============================================================ */
+function AuthDemoCard() {
+  const navigate = useNavigate();
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    async function enter() {
+      const res = await loginAsDemo();
+      if (!mounted) return;
+      if (res.success) {
+        toast.success("Welcome! You are exploring the STOS Demo Profile.");
+        await navigate({ to: "/dashboard" });
+      } else {
+        setErrorMsg(res.error || "Failed to initialize demo session");
+      }
+    }
+    void enter();
+    return () => {
+      mounted = false;
+    };
+  }, [navigate]);
+
+  return (
+    <AuthCard
+      eyebrow="Interactive Showcase"
+      title="Accessing STOS Demo"
+      description="Signing in to the verified Demo Profile with full operational access..."
+    >
+      <div className="py-8 flex flex-col items-center justify-center text-center space-y-4">
+        {errorMsg ? (
+          <>
+            <p className="text-sm font-semibold text-destructive">{errorMsg}</p>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => (window.location.href = "/auth?flow=signin")}
+              className="mt-2"
+            >
+              Back to Sign In
+            </Button>
+          </>
+        ) : (
+          <>
+            <div className="relative">
+              <Sparkles className="h-10 w-10 text-amber-500 animate-pulse" />
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Configuring live dashboard, quoting engines, and dispatch modules...
+            </p>
+            <LoadingBlock />
+          </>
+        )}
+      </div>
+    </AuthCard>
+  );
+}
+
+/* ============================================================
  * Sign In
  * ============================================================ */
 function SignInCard() {
@@ -442,9 +509,31 @@ function SignInCard() {
   const [showPw, setShowPw] = useState(false);
   const [capsOn, setCapsOn] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
   const [bioSupported, setBioSupported] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+
+  async function onDemoSignIn() {
+    setFormError(null);
+    setDemoBusy(true);
+    try {
+      const res = await loginAsDemo();
+      if (res.success) {
+        toast.success("Welcome! You are exploring the STOS Demo Profile.");
+        await navigate({ to: "/dashboard" });
+      } else {
+        setFormError(res.error || "Failed to enter demo profile");
+        toast.error(res.error || "Failed to enter demo profile");
+      }
+    } catch (e: unknown) {
+      const msg = toUserMessage(e);
+      setFormError(msg);
+      toast.error(msg);
+    } finally {
+      setDemoBusy(false);
+    }
+  }
 
   useEffect(() => {
     emailRef.current?.focus();
@@ -741,6 +830,36 @@ function SignInCard() {
             <>
               Sign in
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
+        </Button>
+
+        {/* 1-Click Demo / Recruiter Exploration */}
+        <div className="relative flex items-center py-1">
+          <div className="flex-grow border-t border-border" />
+          <span className="mx-3 shrink-0 text-[11px] font-bold uppercase tracking-wider text-amber-500 dark:text-amber-400">
+            Guest &amp; Recruiter Demo
+          </span>
+          <div className="flex-grow border-t border-border" />
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          onClick={onDemoSignIn}
+          disabled={busy || demoBusy}
+          className="w-full h-11 gap-2 border-2 border-amber-500/60 bg-amber-500/10 hover:bg-amber-500/20 text-foreground font-bold shadow-xs hover:border-amber-500 transition-all cursor-pointer"
+        >
+          {demoBusy ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
+              <span>Entering Demo Profile…</span>
+            </>
+          ) : (
+            <>
+              <Sparkles className="h-4 w-4 text-amber-500 shrink-0" />
+              <span>Explore Demo Profile (1-Click Access)</span>
             </>
           )}
         </Button>
