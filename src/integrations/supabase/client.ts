@@ -7,8 +7,69 @@ function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
 }
 
+const DEMO_ISOLATED_TABLES = new Set([
+  "customers",
+  "projects",
+  "products",
+  "vendors",
+  "enquiries",
+  "enquiry_items",
+  "followups",
+  "site_visits",
+  "project_notes",
+  "rfqs",
+  "rfq_items",
+  "vendor_requests",
+  "vendor_quotes",
+  "vendor_quote_items",
+  "quotes",
+  "quote_items",
+  "sales_orders",
+  "sales_order_items",
+  "purchase_orders",
+  "purchase_order_items",
+  "production_orders",
+  "production_pieces",
+  "production_stages",
+  "qc_results",
+  "inventory_items",
+  "dispatches",
+  "dispatch_items",
+  "invoices",
+  "invoice_items",
+  "payments",
+  "payment_links",
+  "tasks",
+  "activity_log",
+  "artwork_approvals",
+  "file_objects",
+  "favorites",
+  "comments",
+  "receipts",
+]);
+
+function isClientDemoMode(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const email = localStorage.getItem("stos_last_auth_email")?.toLowerCase() || "";
+    if (email === "demo@stonetech.in") return true;
+    if (localStorage.getItem("stos_demo_mode") === "true") return true;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.includes("-auth-token")) {
+        const val = localStorage.getItem(k);
+        if (val && val.includes("demo@stonetech.in")) return true;
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return false;
+}
+
 function createSupabaseFetch(supabaseKey: string): typeof fetch {
   return (input, init) => {
+    let finalInput: RequestInfo | URL = input;
     const headers = new Headers(
       typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
     );
@@ -26,7 +87,68 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
     }
 
     headers.set("apikey", supabaseKey);
-    return fetch(input, { ...init, headers });
+
+    // Automatic Demo vs. Live Data Isolation for PostgREST queries
+    if (typeof window !== "undefined") {
+      let rawUrl = "";
+      if (typeof input === "string") {
+        rawUrl = input;
+      } else if (input instanceof URL) {
+        rawUrl = input.toString();
+      } else if (typeof Request !== "undefined" && input instanceof Request) {
+        rawUrl = input.url;
+      }
+
+      if (rawUrl && rawUrl.includes("/rest/v1/")) {
+        try {
+          const parsedUrl = new URL(rawUrl);
+          const pathParts = parsedUrl.pathname.replace(/^\/rest\/v1\//, "").split("/");
+          const tableName = pathParts[0];
+
+          if (DEMO_ISOLATED_TABLES.has(tableName)) {
+            const isDemo = isClientDemoMode();
+            const method = (
+              init?.method ||
+              (typeof Request !== "undefined" && input instanceof Request ? input.method : "GET")
+            ).toUpperCase();
+
+            if (method === "GET" || method === "HEAD") {
+              if (!parsedUrl.searchParams.has("is_demo")) {
+                parsedUrl.searchParams.set("is_demo", isDemo ? "eq.true" : "eq.false");
+                if (typeof input === "string") {
+                  finalInput = parsedUrl.toString();
+                } else if (input instanceof URL) {
+                  finalInput = parsedUrl;
+                } else if (typeof Request !== "undefined" && input instanceof Request) {
+                  finalInput = new Request(parsedUrl.toString(), input);
+                }
+              }
+            } else if (isDemo && (method === "POST" || method === "PUT" || method === "PATCH")) {
+              if (init?.body && typeof init.body === "string") {
+                try {
+                  const bodyJson = JSON.parse(init.body);
+                  if (Array.isArray(bodyJson)) {
+                    bodyJson.forEach((item: Record<string, unknown>) => {
+                      if (item && typeof item === "object") item.is_demo = true;
+                    });
+                    init.body = JSON.stringify(bodyJson);
+                  } else if (bodyJson && typeof bodyJson === "object") {
+                    bodyJson.is_demo = true;
+                    init.body = JSON.stringify(bodyJson);
+                  }
+                } catch {
+                  // Ignore JSON parse errors
+                }
+              }
+            }
+          }
+        } catch {
+          // Ignore URL parse errors
+        }
+      }
+    }
+
+    return fetch(finalInput, { ...init, headers });
   };
 }
 

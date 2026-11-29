@@ -8,6 +8,7 @@ import { AlertCircle, ArrowRight, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useExecutiveInsights } from "@/hooks/useExecutiveInsights";
 import { useRoles } from "@/hooks/use-roles";
+import { useDemoMode } from "@/lib/demo/context";
 import { useInsightLifecycle, type InsightWithLifecycle } from "@/lib/insights/state/hooks";
 import { resolveTone } from "@/lib/ui/tones";
 import { playNotificationSound, triggerNotificationVibration } from "@/lib/notifications/sound";
@@ -353,6 +354,12 @@ export function DangerNotifications() {
   const isDashboard =
     pathname === "/" || pathname === "/dashboard" || pathname.startsWith("/dashboards");
   const { isAdmin, isSuperAdmin } = useRoles();
+  const { isDemo } = useDemoMode();
+  const isDemoActive =
+    isDemo ||
+    (typeof window !== "undefined" &&
+      (localStorage.getItem("stos_demo_mode") === "true" ||
+        localStorage.getItem("stos_last_auth_email")?.toLowerCase() === "demo@stonetech.in"));
   const { processedInsights } = useExecutiveInsights({ enabled: isDashboard });
   const { withLifecycle, setStatus } = useInsightLifecycle(processedInsights);
   const [dismissedKeys, setDismissedKeys] = useState<Set<string>>(() => getDismissedSet());
@@ -363,6 +370,22 @@ export function DangerNotifications() {
     return withLifecycle.filter((insight) => {
       if (resolveTone(insight.tone) !== "danger") return false;
       if (insight.confidence < HIGH_CONFIDENCE_MIN) return false;
+
+      // Demo Mode Data Isolation: strictly separate hoax companies from live customers
+      const isHoaxInsight =
+        insight.entity?.label?.includes("DEMO") ||
+        insight.id.includes("DEMO") ||
+        insight.title.includes("DEMO") ||
+        /AuraStone|Zenith|Obsidian|Celestial|Elysian/i.test(
+          insight.title + (insight.why || "") + (insight.action?.label || ""),
+        );
+
+      if (isDemoActive && !isHoaxInsight) {
+        return false;
+      }
+      if (!isDemoActive && isHoaxInsight) {
+        return false;
+      }
 
       // Restrict executive financial/administrative alerts from regular staff to prevent navigation errors
       if (!isAdmin && !isSuperAdmin) {
@@ -401,7 +424,7 @@ export function DangerNotifications() {
 
       return true;
     });
-  }, [withLifecycle, dismissedKeys, isAdmin, isSuperAdmin]);
+  }, [withLifecycle, dismissedKeys, isAdmin, isSuperAdmin, isDemoActive]);
 
   const alertedIdsRef = useRef<Set<string>>(new Set());
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useDemoMode } from "@/lib/demo/context";
 import {
   ShieldAlert,
   ShieldCheck,
@@ -871,10 +872,14 @@ export function SftInflowSimulator({
 }) {
   const activeThemeId = useActiveTheme();
   const palette = THEME_GAUGE_PALETTES[activeThemeId] || THEME_GAUGE_PALETTES["st-og"];
+  const { isDemo } = useDemoMode();
+  const nameRaman = isDemo ? "Director 1" : "Raman";
+  const nameRishi = isDemo ? "Director 2" : "Rishi";
 
   const [targetAccount, setTargetAccount] = useState<"raman" | "rishi">("raman");
   const [simDepositAmount, setSimDepositAmount] = useState<number>(50000);
 
+  const activeName = targetAccount === "raman" ? nameRaman : nameRishi;
   const baseCurrent = targetAccount === "raman" ? ramanCurrent : rishiCurrent;
   const projectedTotal = baseCurrent + simDepositAmount;
   const limit = 1000000;
@@ -926,7 +931,7 @@ export function SftInflowSimulator({
           </div>
         </div>
 
-        {/* 3D Rocker Switch for Raman / Rishi */}
+        {/* 3D Rocker Switch */}
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-card border-t-2 border-l border-r border-b-2 border-t-white/90 dark:border-t-white/10 border-b-black/15 shadow-inner">
           <button
             type="button"
@@ -947,7 +952,7 @@ export function SftInflowSimulator({
                 : "text-muted-foreground hover:text-foreground border-transparent",
             )}
           >
-            Raman
+            {nameRaman}
           </button>
           <button
             type="button"
@@ -968,7 +973,7 @@ export function SftInflowSimulator({
                 : "text-muted-foreground hover:text-foreground border-transparent",
             )}
           >
-            Rishi
+            {nameRishi}
           </button>
         </div>
       </div>
@@ -979,7 +984,7 @@ export function SftInflowSimulator({
           <SpeedometerGauge
             value={projectedTotal}
             max={limit}
-            label={`${targetAccount === "raman" ? "Raman" : "Rishi"}'s Projected SFT Exposure`}
+            label={`${activeName}'s Projected SFT Exposure`}
             sublabel={`Projected ₹${formatInr(projectedTotal)} of ₹10,00,000 threshold`}
             unit="%"
             size="lg"
@@ -1001,7 +1006,7 @@ export function SftInflowSimulator({
           <div className="space-y-2 rounded-2xl border-t-2 border-l border-r border-b-3 border-t-white/90 dark:border-t-white/10 border-b-black/15 dark:border-b-black/40 bg-card p-4 shadow-[0_6px_14px_-2px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)]">
             <div className="flex items-center justify-between text-xs">
               <span className="font-extrabold text-foreground">
-                Simulate Customer UPI Deposit to {targetAccount === "raman" ? "Raman" : "Rishi"}
+                Simulate Customer UPI Deposit to {activeName}
               </span>
               <span className="font-mono font-black text-amber-600 dark:text-amber-400 text-sm">
                 + {formatInr(simDepositAmount)}
@@ -1093,7 +1098,7 @@ export function SftInflowSimulator({
                 : isHighRisk
                   ? `Only ₹${formatInr(projectedHeadroom)} remaining before automatic bank scrutiny trigger. Suggest asking customer to pay quarry directly or switch to partner.`
                   : isCaution
-                    ? `Remaining headroom is ₹${formatInr(projectedHeadroom)}. Start balancing collections between Raman and Rishi.`
+                    ? `Remaining headroom is ₹${formatInr(projectedHeadroom)}. Start balancing collections between ${nameRaman} and ${nameRishi}.`
                     : "Personal UPI deposits are within safe statutory limits. No reporting risk."}
             </p>
           </div>

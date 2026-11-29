@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useDemoMode } from "@/lib/demo/context";
 import {
   Scale,
   AlertTriangle,
@@ -401,8 +402,21 @@ export function SuperAdminFinancialCockpitBoxes({
   className,
 }: SuperAdminFinancialCockpitBoxesProps) {
   const { i18n } = useTranslation();
+  const { isDemo } = useDemoMode();
   const lang = (i18n.language?.substring(0, 2) || "en") as "en" | "hi" | "gu";
-  const t = COCKPIT_TEXTS[lang] || COCKPIT_TEXTS.en;
+  const rawT = COCKPIT_TEXTS[lang] || COCKPIT_TEXTS.en;
+  const t = useMemo(() => {
+    if (isDemo) {
+      return {
+        ...rawT,
+        ramanUpi: "Executive Account 1 (UPI)",
+        rishiUpi: "Executive Account 2 (UPI)",
+        ramanSavings: "Executive Savings 1",
+        rishiSavings: "Executive Savings 2",
+      };
+    }
+    return rawT;
+  }, [rawT, isDemo]);
 
   const activeThemeId = useActiveTheme();
   const palette = THEME_GAUGE_PALETTES[activeThemeId] || THEME_GAUGE_PALETTES["st-og"];

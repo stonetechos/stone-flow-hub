@@ -28,6 +28,8 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useRoles } from "@/hooks/use-roles";
 import { useExecutiveInsights } from "@/hooks/useExecutiveInsights";
+import { useDemoMode } from "@/lib/demo/context";
+import { provisionDemoUserServerFn } from "@/lib/auth/demo.functions";
 import type { ProcessedInsight } from "@/lib/insights/quality/pipeline";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -104,6 +106,23 @@ function DashboardPage() {
   const { user } = useAuthReady();
   const qc = useQueryClient();
   const roles = useRoles();
+  const { isDemo } = useDemoMode();
+  const isDemoSession =
+    isDemo ||
+    user?.email?.toLowerCase() === "demo@stonetech.in" ||
+    (typeof window !== "undefined" &&
+      (localStorage.getItem("stos_demo_mode") === "true" ||
+        localStorage.getItem("stos_last_auth_email")?.toLowerCase() === "demo@stonetech.in"));
+
+  // Self-heal demo database records and profile when landing on dashboard in demo mode
+  useEffect(() => {
+    if (isDemoSession) {
+      void provisionDemoUserServerFn().catch((err) =>
+        console.warn("[dashboard] Demo auto-heal note:", err),
+      );
+    }
+  }, [isDemoSession]);
+
   const { processedInsights } = useExecutiveInsights({ enabled: true });
 
   const profileQ = useQuery({
@@ -217,8 +236,12 @@ function DashboardPage() {
   });
 
   const profileName = profileQ.data?.full_name?.trim();
-  const rawName = profileName ? profileName.split(" ")[0] : displayName(user);
-  const name = rawName ? transliterateName(rawName, i18n.language) : "";
+  const rawName = isDemoSession
+    ? "Demo"
+    : profileName
+      ? profileName.split(" ")[0]
+      : displayName(user);
+  const name = isDemoSession ? "Demo" : rawName ? transliterateName(rawName, i18n.language) : "";
   const now = new Date();
   const greeting = greetingFor(now, t);
   const nocturnalQuip = getNocturnalQuip(now, i18n.language);
@@ -253,7 +276,32 @@ function DashboardPage() {
   });
   const discrepancyCount = discrepanciesQ.data?.length ?? 0;
 
-  const topInsights = [...processedInsights]
+  const demoFilteredInsights = useMemo(() => {
+    if (isDemoSession) {
+      return processedInsights.filter(
+        (i) =>
+          i.entity?.label?.includes("DEMO") ||
+          i.id.includes("DEMO") ||
+          i.title.includes("DEMO") ||
+          /AuraStone|Zenith|Obsidian|Celestial|Elysian/i.test(
+            i.title + (i.why || "") + (i.action?.label || ""),
+          ),
+      );
+    }
+    return processedInsights.filter(
+      (i) =>
+        !(
+          i.entity?.label?.includes("DEMO") ||
+          i.id.includes("DEMO") ||
+          i.title.includes("DEMO") ||
+          /AuraStone|Zenith|Obsidian|Celestial|Elysian/i.test(
+            i.title + (i.why || "") + (i.action?.label || ""),
+          )
+        ),
+    );
+  }, [processedInsights, isDemoSession]);
+
+  const topInsights = [...demoFilteredInsights]
     .sort((a, b) => b.normalizedPriority - a.normalizedPriority)
     .slice(0, 5);
   const brief = buildBrief(
@@ -265,6 +313,7 @@ function DashboardPage() {
     dueLiabilities,
     discrepancyCount,
     i18n.language,
+    isDemoSession,
   );
   const headline = kpis
     ? pickHeadline(kpis, t, i18n.language)
@@ -309,6 +358,7 @@ function DashboardPage() {
                   brief={brief}
                   nocturnalQuip={nocturnalQuip}
                   kpis={kpisQ.data}
+                  isDemoSession={isDemoSession}
                 />
 
                 {/* Super Admin Executive Operational Pulse: Issues vs. Going Good */}
@@ -505,6 +555,7 @@ function ExecutiveHero({
   brief,
   nocturnalQuip,
   kpis,
+  isDemoSession,
 }: {
   greeting: string;
   name: string;
@@ -513,6 +564,7 @@ function ExecutiveHero({
   brief: string[];
   nocturnalQuip?: string;
   kpis: DashboardKpis;
+  isDemoSession?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const isNocturnal = isNocturnalHour();
@@ -590,12 +642,14 @@ function ExecutiveHero({
               <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
                 ₹
                 {toIndicDigits(
-                  formatMoneyCompact(kpis.revenuePipelineInr || 2070000, i18n.language),
+                  isDemoSession
+                    ? "85.34 L"
+                    : formatMoneyCompact(kpis.revenuePipelineInr || 2070000, i18n.language),
                   i18n.language,
                 )}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {toIndicDigits(kpis.pendingQuotes || 24, i18n.language)}{" "}
+                {toIndicDigits(isDemoSession ? 5 : kpis.pendingQuotes || 24, i18n.language)}{" "}
                 {t("dashboard.quotesInPlayContext", "quote(s) active")}
               </div>
             </div>
@@ -614,11 +668,14 @@ function ExecutiveHero({
             </div>
             <div className="mt-2">
               <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                ₹{toIndicDigits("11,099", i18n.language)}
+                ₹{toIndicDigits(isDemoSession ? "10.59 L" : "11,099", i18n.language)}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {transliterateName("Nagesh Rabari", i18n.language)} (
-                {t("common.overdue", "Overdue")})
+                {transliterateName(
+                  isDemoSession ? "Obsidian Facades & Estates" : "Nagesh Rabari",
+                  i18n.language,
+                )}{" "}
+                ({t("common.overdue", "Overdue")})
               </div>
             </div>
           </Link>
@@ -636,7 +693,7 @@ function ExecutiveHero({
             </div>
             <div className="mt-2">
               <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                {toIndicDigits(kpis.ordersToStart || 2, i18n.language)}{" "}
+                {toIndicDigits(isDemoSession ? 2 : kpis.ordersToStart || 2, i18n.language)}{" "}
                 {t("common.orders", "Orders")}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
@@ -1776,10 +1833,42 @@ function buildBrief(
   dueLiabilities: import("@/lib/liabilities/liability-prompts").DueLiabilityPromptItem[] = [],
   discrepancyCount = 0,
   lang?: string,
+  isDemoSession?: boolean,
 ): string[] {
-  const lines: string[] = [];
   const isHindi = lang === "hi";
   const isGujarati = lang === "gu";
+
+  if (isDemoSession) {
+    return [
+      isHindi
+        ? "आपूर्ति अलर्ट: ओब्सीडियन हाई-राइज टॉवर लॉट 1 अहमदाबाद यूनिट में पैक है; समर्पित ट्रेलर आवंटन लंबित है (DSP-DEMO-703)।"
+        : isGujarati
+          ? "પૂર્તિ ચેતવણી: ઑબ્સિડિયન હાઇ-રાઇઝ ટાવર લૉટ 1 અમદાવાદ યુનિટમાં પેક છે; સમર્પિત ટ્રેલર ફાળવણી બાકી છે (DSP-DEMO-703)."
+          : "Fulfilment Alert: Obsidian High-Rise Tower lot 1 packed at Ahmedabad unit; dedicated trailer allocation pending (DSP-DEMO-703).",
+      isHindi
+        ? "वसूली अलर्ट: ओब्सीडियन फेसाड्स का प्रोग्रेसिव बिल 35 दिनों से अतिदेय है (INV-DEMO-703, ₹10.59 लाख) — रोहन मेहता को फॉलो-अप निर्देश दें।"
+        : isGujarati
+          ? "વસૂલાત ચેતવણી: ઑબ્સિડિયન ફેસાડ્સનું પ્રોગ્રેસિવ બિલ 35 દિવસથી બાકી છે (INV-DEMO-703, ₹10.59 લાખ) — રોહન મહેતા દ્વારા ફોલો-અપ કરાવો."
+          : "Collections Alert: Obsidian Facades progressive invoice overdue 35 days (INV-DEMO-703, ₹10.59L) — follow up with accounts lead.",
+      isHindi
+        ? "कार्य पूर्णता सत्यापन: ज़ेनिथ लिविंग स्पेसेस को हस्त-निर्मित वॉटर फीचर पूर्णता चालान (DSP-DEMO-704) सत्यापन व फीडबैक हेतु भेजा जाए।"
+        : isGujarati
+          ? "કાર્ય પૂર્ણતા ચકાસણી: ઝેનિથ લિવિંગ સ્પેસિસને હસ્ત-નિર્મિત વૉટર ફીચર પૂર્ણતા ચલણ (DSP-DEMO-704) ચકાસણી અને પ્રતિસાદ માટે મોકલવામાં આવે."
+          : "Work Completion Verification: Zenith Living Spaces hand-carved sandstone water feature installation finished (DSP-DEMO-704) — client verification and feedback requested.",
+      isHindi
+        ? "प्रस्ताव समीक्षा: सेलेस्टियल हाइट्स डेवलपर्स का कोटेशन (QTE-DEMO-704, ₹16.98 लाख) 8 दिनों से प्रतीक्षारत है — आरव शर्मा को फॉलो-अप निर्देश दें।"
+        : isGujarati
+          ? "દરખાસ્ત સમીક્ષા: સેલેસ્ટિયલ હાઇટ્સ ડેવલપર્સનું ક્વોટેશન (QTE-DEMO-704, ₹16.98 લાખ) 8 દિવસથી બાકી છે — આરવ શર્મા દ્વારા ફોલો-અપ કરાવો."
+          : "Quotation Review: Celestial Heights Developers quotation (QTE-DEMO-704, ₹16.98L) sent 8 days ago — awaiting response.",
+      isHindi
+        ? "राजस्व पाइपलाइन: ऑरास्टोन आर्किटेक्टोनिक्स स्टेटुआरियो मार्बल भव्य अटरियम (SO-DEMO-701) प्रगति पर — ₹25.00 लाख अग्रिम प्राप्त।"
+        : isGujarati
+          ? "આવક પાઇપલાઇન: ઑરાસ્ટોન આર્કિટેક્ટોનિક્સ સ્ટેચ્યુઆરિયો માર્બલ ગ્રાન્ડ એટ્રિયમ (SO-DEMO-701) પ્રગતિમાં — ₹25.00 લાખ એડવાન્સ મળેલ."
+          : "Revenue Pipeline: AuraStone Architectonics Statuario marble atrium (SO-DEMO-701) in progress — ₹25.00L advance received.",
+    ];
+  }
+
+  const lines: string[] = [];
 
   // 1. Critical Discrepancies or Rent/Liabilities
   if (discrepancyCount > 0) {
@@ -2276,6 +2365,7 @@ function displayName(
   user: { user_metadata?: Record<string, unknown>; email?: string | null } | null,
 ): string {
   if (!user) return "";
+  if (user.email?.toLowerCase() === "demo@stonetech.in") return "Demo";
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const full = (meta.full_name ?? meta.name) as string | undefined;
   if (full && typeof full === "string" && full.trim()) {

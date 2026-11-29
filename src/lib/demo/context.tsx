@@ -14,8 +14,18 @@ const DemoCtx = createContext<DemoState | undefined>(undefined);
 
 async function fetchMode(): Promise<boolean> {
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return false;
-  if (auth.user.email?.toLowerCase() === "demo@stonetech.in") {
+  if (!auth.user) {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("stos_demo_mode");
+    }
+    return false;
+  }
+  const isDemoEmail = auth.user.email?.toLowerCase() === "demo@stonetech.in";
+  if (isDemoEmail) {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("stos_last_auth_email", "demo@stonetech.in");
+      localStorage.setItem("stos_demo_mode", "true");
+    }
     return true;
   }
   const { data } = await supabase
@@ -23,7 +33,15 @@ async function fetchMode(): Promise<boolean> {
     .select("is_demo_mode")
     .eq("id", auth.user.id)
     .maybeSingle();
-  return Boolean((data as { is_demo_mode?: boolean } | null)?.is_demo_mode);
+  const active = Boolean((data as { is_demo_mode?: boolean } | null)?.is_demo_mode);
+  if (typeof window !== "undefined") {
+    if (active) {
+      localStorage.setItem("stos_demo_mode", "true");
+    } else {
+      localStorage.removeItem("stos_demo_mode");
+    }
+  }
+  return active;
 }
 
 export function DemoProvider({ children }: { children: ReactNode }) {
@@ -31,6 +49,17 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const { data: isDemo = false, isLoading } = useQuery({
     queryKey: ["demo-mode"],
     queryFn: fetchMode,
+    initialData: () => {
+      if (typeof window === "undefined") return false;
+      try {
+        return (
+          localStorage.getItem("stos_demo_mode") === "true" ||
+          localStorage.getItem("stos_last_auth_email")?.toLowerCase() === "demo@stonetech.in"
+        );
+      } catch {
+        return false;
+      }
+    },
     staleTime: 60_000,
   });
 
@@ -45,6 +74,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
     },
     onSuccess: async (_d, demo) => {
+      if (typeof window !== "undefined") {
+        if (demo) {
+          localStorage.setItem("stos_demo_mode", "true");
+        } else {
+          localStorage.removeItem("stos_demo_mode");
+        }
+      }
       await qc.invalidateQueries();
       toast.success(demo ? "Switched to Demo Mode" : "Switched to Live Mode");
     },

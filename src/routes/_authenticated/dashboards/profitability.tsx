@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useDemoMode } from "@/lib/demo/context";
 import {
   Wallet,
   TrendingUp,
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/_authenticated/dashboards/profitability")
 });
 
 function ProfitabilityDashboard() {
+  const { isDemo } = useDemoMode();
   const [salespersonFilter, setSalespersonFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "leakage" | "loss">("all");
 
@@ -50,6 +52,9 @@ function ProfitabilityDashboard() {
   if (!q.data) return null;
 
   const data: CompanyProfitabilityOverview = q.data;
+  const aarav = data.salespeople.find((s) => s.key === "aarav");
+  const kavita = data.salespeople.find((s) => s.key === "kavita");
+  const rohan = data.salespeople.find((s) => s.key === "rohan");
   const vijay = data.salespeople.find((s) => s.key === "vijay");
   const rishi = data.salespeople.find((s) => s.key === "rishi");
   const raman = data.salespeople.find((s) => s.key === "raman");
@@ -116,8 +121,8 @@ function ProfitabilityDashboard() {
           <div className="space-y-2">
             <div className="flex justify-between text-xs text-slate-300">
               <span>
-                Target Split: <strong>Rishi Rai (₹25L)</strong> &{" "}
-                <strong>Raman Pupneja (₹25L)</strong>
+                Target Split: <strong>{isDemo ? "Aarav Sharma (₹25L)" : "Rishi Rai (₹25L)"}</strong>{" "}
+                & <strong>{isDemo ? "Kavita Singhania (₹25L)" : "Raman Pupneja (₹25L)"}</strong>
               </span>
               <span>
                 {data.overallTargetGap > 0
@@ -169,9 +174,16 @@ function ProfitabilityDashboard() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          {vijay && <SalespersonCard scorecard={vijay} />}
-          {rishi && <SalespersonCard scorecard={rishi} />}
-          {raman && <SalespersonCard scorecard={raman} />}
+          {aarav && <SalespersonCard scorecard={aarav} />}
+          {kavita && <SalespersonCard scorecard={kavita} />}
+          {rohan && <SalespersonCard scorecard={rohan} />}
+          {!isDemo && (
+            <>
+              {vijay && <SalespersonCard scorecard={vijay} />}
+              {rishi && <SalespersonCard scorecard={rishi} />}
+              {raman && <SalespersonCard scorecard={raman} />}
+            </>
+          )}
         </div>
       </div>
 
@@ -204,42 +216,85 @@ function ProfitabilityDashboard() {
               >
                 All People
               </button>
-              <button
-                type="button"
-                onClick={() => setSalespersonFilter("vijay")}
-                className={cn(
-                  "px-2.5 py-1 rounded-md font-medium transition-all",
-                  salespersonFilter === "vijay"
-                    ? "bg-teal-700 text-white shadow-2xs font-bold"
-                    : "text-slate-600",
-                )}
-              >
-                Vijay
-              </button>
-              <button
-                type="button"
-                onClick={() => setSalespersonFilter("rishi")}
-                className={cn(
-                  "px-2.5 py-1 rounded-md font-medium transition-all",
-                  salespersonFilter === "rishi"
-                    ? "bg-teal-700 text-white shadow-2xs font-bold"
-                    : "text-slate-600",
-                )}
-              >
-                Rishi
-              </button>
-              <button
-                type="button"
-                onClick={() => setSalespersonFilter("raman")}
-                className={cn(
-                  "px-2.5 py-1 rounded-md font-medium transition-all",
-                  salespersonFilter === "raman"
-                    ? "bg-indigo-700 text-white shadow-2xs font-bold"
-                    : "text-slate-600",
-                )}
-              >
-                Raman
-              </button>
+              {isDemo ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSalespersonFilter("aarav")}
+                    className={cn(
+                      "px-2.5 py-1 rounded-md font-medium transition-all",
+                      salespersonFilter === "aarav"
+                        ? "bg-teal-700 text-white shadow-2xs font-bold"
+                        : "text-slate-600",
+                    )}
+                  >
+                    Aarav
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSalespersonFilter("kavita")}
+                    className={cn(
+                      "px-2.5 py-1 rounded-md font-medium transition-all",
+                      salespersonFilter === "kavita"
+                        ? "bg-teal-700 text-white shadow-2xs font-bold"
+                        : "text-slate-600",
+                    )}
+                  >
+                    Kavita
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSalespersonFilter("rohan")}
+                    className={cn(
+                      "px-2.5 py-1 rounded-md font-medium transition-all",
+                      salespersonFilter === "rohan"
+                        ? "bg-indigo-700 text-white shadow-2xs font-bold"
+                        : "text-slate-600",
+                    )}
+                  >
+                    Rohan
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSalespersonFilter("vijay")}
+                    className={cn(
+                      "px-2.5 py-1 rounded-md font-medium transition-all",
+                      salespersonFilter === "vijay"
+                        ? "bg-teal-700 text-white shadow-2xs font-bold"
+                        : "text-slate-600",
+                    )}
+                  >
+                    Vijay
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSalespersonFilter("rishi")}
+                    className={cn(
+                      "px-2.5 py-1 rounded-md font-medium transition-all",
+                      salespersonFilter === "rishi"
+                        ? "bg-teal-700 text-white shadow-2xs font-bold"
+                        : "text-slate-600",
+                    )}
+                  >
+                    Rishi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSalespersonFilter("raman")}
+                    className={cn(
+                      "px-2.5 py-1 rounded-md font-medium transition-all",
+                      salespersonFilter === "raman"
+                        ? "bg-indigo-700 text-white shadow-2xs font-bold"
+                        : "text-slate-600",
+                    )}
+                  >
+                    Raman
+                  </button>
+                </>
+              )}
             </div>
 
             <div className="inline-flex items-center rounded-lg bg-slate-100 p-1 text-xs">

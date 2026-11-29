@@ -25,8 +25,8 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
         password: DEMO_USER_PASSWORD,
         email_confirm: true,
         user_metadata: {
-          full_name: "Rishi Rai (Super Admin)",
-          name: "Rishi Rai",
+          full_name: "Demo",
+          name: "Demo",
           role: "super_admin",
           is_demo_profile: true,
         },
@@ -37,8 +37,8 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
         password: DEMO_USER_PASSWORD,
         email_confirm: true,
         user_metadata: {
-          full_name: "Rishi Rai (Super Admin)",
-          name: "Rishi Rai",
+          full_name: "Demo",
+          name: "Demo",
           role: "super_admin",
           is_demo_profile: true,
         },
@@ -50,14 +50,14 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
     }
 
     if (userId) {
-      // 1. Ensure profile is active, non-restricted, and carries executive identity
+      // 1. Ensure profile is active, demo mode enabled, and carries Demo Super Admin identity
       await supabaseAdmin.from("profiles").upsert(
         {
           id: userId,
           email: DEMO_USER_EMAIL,
-          full_name: "Rishi Rai (Super Admin)",
+          full_name: "Demo",
           is_active: true,
-          is_demo_mode: false,
+          is_demo_mode: true,
           force_password_change: false,
         },
         { onConflict: "id" },
@@ -72,7 +72,7 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
         { onConflict: "user_id,role" },
       );
 
-      // 3. Ensure full entries exist across all modules (Customers, Quotes, Orders, Dispatches, Invoices, Tasks, Liabilities)
+      // 3. Ensure full entries exist across all modules with explicit is_demo: true
       try {
         await seedDemoOperationalEntries(supabaseAdmin, userId);
       } catch (seedErr) {
@@ -120,6 +120,48 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   const eightDaysAgo = new Date(Date.now() - 8 * 86400000).toISOString().slice(0, 10);
   const thirtyFiveDaysAgo = new Date(Date.now() - 35 * 86400000).toISOString().slice(0, 10);
 
+  // 0. Retroactively heal any previously created demo records to have is_demo = true
+  try {
+    await supabaseAdmin
+      .from("customers")
+      .update({ is_demo: true } as never)
+      .like("customer_code", "CUST-DEMO-%");
+    await supabaseAdmin
+      .from("quotes")
+      .update({ is_demo: true } as never)
+      .like("quote_no", "QTE-DEMO-%");
+    await supabaseAdmin
+      .from("sales_orders")
+      .update({ is_demo: true } as never)
+      .like("order_no", "SO-DEMO-%");
+    await supabaseAdmin
+      .from("dispatches")
+      .update({ is_demo: true } as never)
+      .like("dispatch_no", "DSP-DEMO-%");
+    await supabaseAdmin
+      .from("invoices")
+      .update({ is_demo: true } as never)
+      .like("invoice_no", "INV-DEMO-%");
+    await supabaseAdmin
+      .from("receipts")
+      .update({ is_demo: true } as never)
+      .like("receipt_no", "RCT-DEMO-%");
+    await supabaseAdmin
+      .from("projects")
+      .update({ is_demo: true } as never)
+      .or(
+        "name.ilike.%AuraStone%,name.ilike.%Zenith%,name.ilike.%Obsidian%,name.ilike.%Celestial%,name.ilike.%Elysian%",
+      );
+    await supabaseAdmin
+      .from("tasks")
+      .update({ is_demo: true } as never)
+      .or(
+        "title.ilike.%DSP-DEMO%,title.ilike.%INV-DEMO%,title.ilike.%QTE-DEMO%,title.ilike.%SO-DEMO%",
+      );
+  } catch (healErr) {
+    console.warn("[seedDemoOperationalEntries] Retroactive is_demo heal note:", healErr);
+  }
+
   // 1. Seed Core Hoax Companies & Architectural Clients
   const hoaxCustomers = [
     {
@@ -135,6 +177,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       site_address: "AuraStone Prestige Sanctuary, Plot 14, Whitefield, Bengaluru 560066",
       customer_type: "architect",
       is_active: true,
+      is_demo: true,
       currency_code: "INR",
       workflow_state: {
         assigned_to: "aarav",
@@ -155,6 +198,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       site_address: "Zenith Seaface Penthouse, Tower B, Worli Seaface, Mumbai 400018",
       customer_type: "interior_designer",
       is_active: true,
+      is_demo: true,
       currency_code: "INR",
       workflow_state: {
         assigned_to: "kavita",
@@ -175,6 +219,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       site_address: "Obsidian High-Rise Tower, Corporate Road, Prahlad Nagar, Ahmedabad 380015",
       customer_type: "builder",
       is_active: true,
+      is_demo: true,
       currency_code: "INR",
       workflow_state: {
         assigned_to: "rohan",
@@ -196,6 +241,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       site_address: "Celestial Central Atrium, Financial District, Gachibowli, Hyderabad 500032",
       customer_type: "builder",
       is_active: true,
+      is_demo: true,
       currency_code: "INR",
       workflow_state: {
         assigned_to: "aarav",
@@ -216,6 +262,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       site_address: "Elysian Heritage Residence, Block 7, Chanakyapuri, New Delhi 110021",
       customer_type: "interior_designer",
       is_active: true,
+      is_demo: true,
       currency_code: "INR",
       workflow_state: {
         assigned_to: "kavita",
@@ -302,6 +349,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       city: "Bengaluru",
       status: "in_progress",
       area_sqft: 450,
+      is_demo: true,
       workflow_state: {
         assigned_to: "aarav",
         assigned_salesperson: "Aarav Sharma",
@@ -322,6 +370,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             city: "Mumbai",
             status: "completed",
             area_sqft: 280,
+            is_demo: true,
             workflow_state: {
               assigned_to: "kavita",
               assigned_salesperson: "Kavita Singhania",
@@ -345,6 +394,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             city: "Ahmedabad",
             status: "in_progress",
             area_sqft: 720,
+            is_demo: true,
             workflow_state: {
               assigned_to: "rohan",
               assigned_salesperson: "Rohan Mehta",
@@ -367,6 +417,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             city: "Hyderabad",
             status: "in_progress",
             area_sqft: 780,
+            is_demo: true,
             workflow_state: {
               assigned_to: "aarav",
               assigned_salesperson: "Aarav Sharma",
@@ -382,6 +433,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             city: "New Delhi",
             status: "in_progress",
             area_sqft: 420,
+            is_demo: true,
             workflow_state: {
               assigned_to: "kavita",
               assigned_salesperson: "Kavita Singhania",
@@ -417,6 +469,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       total: 4550375,
       currency_code: "INR",
       status: "accepted",
+      is_demo: true,
       terms:
         "50% advance with PO, 40% before dispatch, 10% on completion. Statuario bookmatched slabs.",
     },
@@ -432,6 +485,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             total: 493594,
             currency_code: "INR",
             status: "converted",
+            is_demo: true,
             terms:
               "100% advance full settlement prior to bespoke dispatch and on-site hand-carved assembly.",
           },
@@ -449,6 +503,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             total: 1059640,
             currency_code: "INR",
             status: "accepted",
+            is_demo: true,
             terms: "Progressive milestone payment. Lot 1 dispatch on 50% mobilization advance.",
           },
         ]
@@ -465,6 +520,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             total: 1698905,
             currency_code: "INR",
             status: "sent",
+            is_demo: true,
             terms: "Valid for 15 days from issue date. Khag Statestone interlocking panels.",
           },
         ]
@@ -481,6 +537,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             total: 731600,
             currency_code: "INR",
             status: "draft",
+            is_demo: true,
             terms: "Standard architectural stone atelier craft & supply terms.",
           },
         ]
@@ -512,6 +569,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             tax_amount: 694125,
             currency_code: "INR",
             status: "confirmed",
+            is_demo: true,
           },
         ]
       : []),
@@ -527,6 +585,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             tax_amount: 75294,
             currency_code: "INR",
             status: "completed",
+            is_demo: true,
           },
         ]
       : []),
@@ -542,6 +601,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             tax_amount: 161640,
             currency_code: "INR",
             status: "confirmed",
+            is_demo: true,
           },
         ]
       : []),
@@ -567,6 +627,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       project_id: pAuraStone.id,
       dispatch_date: todayStr,
       status: "dispatched",
+      is_demo: true,
       carrier: "Interstate Dedicated Trailer",
       vehicle_no: "KA-01-MJ-8821",
       driver_name: "Mohan Lal",
@@ -584,6 +645,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             project_id: pZenith.id,
             dispatch_date: todayStr,
             status: "delivered",
+            is_demo: true,
             carrier: "Air-Suspension Freight",
             vehicle_no: "MH-02-EE-3109",
             driver_name: "Gurpreet Singh",
@@ -600,6 +662,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             project_id: pZenith.id,
             dispatch_date: todayStr,
             status: "draft",
+            is_demo: true,
             site_address: "Zenith Seaface Penthouse, Tower B, Worli Seaface, Mumbai",
             notes:
               "Work completion challan: Installation finished from our end, verification and feedback requested.",
@@ -616,6 +679,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             project_id: pObsidian.id,
             dispatch_date: todayStr,
             status: "draft",
+            is_demo: true,
             site_address: "Obsidian High-Rise Tower, Corporate Road, Prahlad Nagar, Ahmedabad",
             notes:
               "718.4 sqft Rain Forest Green Natural Marble Panels packed at unit; vehicle allocation pending.",
@@ -631,6 +695,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             project_id: pElysian.id,
             dispatch_date: todayStr,
             status: "draft",
+            is_demo: true,
             site_address: "Elysian Heritage Residence, Block 7, Chanakyapuri, New Delhi",
             notes:
               "Lot 1 dispatch: 420 sqft dispatched against 450 sqft quoted. Balance 30 sqft held for Lot 2.",
@@ -658,6 +723,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       balance_due: 2050375,
       currency_code: "INR",
       status: "partially_paid",
+      is_demo: true,
       notes:
         "Tax Invoice against Delivery Challan DSP-DEMO-701. ₹25,00,000 received via NEFT advance.",
     },
@@ -676,6 +742,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             balance_due: 0,
             currency_code: "INR",
             status: "paid",
+            is_demo: true,
             notes:
               "100% full settlement received via RTGS. Work completion handover sign-off on DSP-DEMO-704.",
           },
@@ -696,6 +763,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             balance_due: 1059640,
             currency_code: "INR",
             status: "sent",
+            is_demo: true,
             notes:
               "Progressive milestone invoice overdue >30 days. Material held at workshop pending clearance.",
           },
@@ -720,6 +788,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         allocated_amount: 2500000,
         unallocated_amount: 0,
         status: "confirmed",
+        is_demo: true,
         remarks:
           "50%+ advance payment received from AuraStone Architectonics for Statuario marble atrium.",
       },
@@ -735,6 +804,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
               allocated_amount: 493594,
               unallocated_amount: 0,
               status: "confirmed",
+              is_demo: true,
               remarks: "100% full settlement payment received from Zenith Living Spaces LLP.",
             },
           ]
@@ -767,6 +837,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
+          is_demo: true,
         },
         {
           title:
@@ -777,6 +848,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
+          is_demo: true,
         },
         {
           title: "Send work completion verification challan DSP-DEMO-704 to Zenith Living Spaces",
@@ -786,6 +858,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
+          is_demo: true,
         },
         {
           title:
@@ -796,6 +869,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
+          is_demo: true,
         },
         {
           title:
@@ -806,6 +880,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
+          is_demo: true,
         },
       ];
 

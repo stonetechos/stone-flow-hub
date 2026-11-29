@@ -850,13 +850,21 @@ function UserMenu({
     };
   }, []);
 
-  const initials =
-    (email || "?")
-      .split("@")[0]
-      .split(/[._\-\s]+/)
-      .slice(0, 2)
-      .map((p) => p[0]?.toUpperCase() ?? "")
-      .join("") || "?";
+  const isDemoActive =
+    isDemo ||
+    email.toLowerCase() === "demo@stonetech.in" ||
+    (typeof window !== "undefined" &&
+      (localStorage.getItem("stos_demo_mode") === "true" ||
+        localStorage.getItem("stos_last_auth_email")?.toLowerCase() === "demo@stonetech.in"));
+
+  const initials = isDemoActive
+    ? "D"
+    : (email || "?")
+        .split("@")[0]
+        .split(/[._\-\s]+/)
+        .slice(0, 2)
+        .map((p) => p[0]?.toUpperCase() ?? "")
+        .join("") || "?";
 
   const lastLoginLabel = lastLogin
     ? new Date(lastLogin).toLocaleDateString("en-IN", {
@@ -897,7 +905,7 @@ function UserMenu({
             </Avatar>
             <div className="min-w-0 flex-1">
               <div className="truncate font-display text-[13px] font-bold text-white">
-                {email || "Account"}
+                {isDemoActive ? "Demo Super Admin" : email || "Account"}
               </div>
               <div className="mt-0.5 flex items-center gap-1.5">
                 <span

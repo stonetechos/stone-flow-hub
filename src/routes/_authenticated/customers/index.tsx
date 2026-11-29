@@ -2055,7 +2055,7 @@ function CustomerFormDialog({
                     <span>Assigned Salesperson</span>
                   </label>
                   <p className="text-[11px] text-muted-foreground">
-                    Assign this customer account to Rishi or Raman
+                    Assign this customer account to a dedicated salesperson
                   </p>
                 </div>
                 <CustomerAssigneeSelect
@@ -2075,7 +2075,7 @@ function CustomerFormDialog({
                     <span>Assigned Salesperson</span>
                   </label>
                   <p className="text-[11px] text-muted-foreground">
-                    Assign this customer account to Rishi or Raman
+                    Assign this customer account to a dedicated salesperson
                   </p>
                 </div>
                 <Select
@@ -2091,6 +2091,15 @@ function CustomerFormDialog({
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="unassigned">Unassigned</SelectItem>
+                    <SelectItem value="aarav">
+                      👤 {transliterateName("Aarav Sharma", i18n.language)}
+                    </SelectItem>
+                    <SelectItem value="kavita">
+                      👤 {transliterateName("Kavita Singhania", i18n.language)}
+                    </SelectItem>
+                    <SelectItem value="rohan">
+                      👤 {transliterateName("Rohan Mehta", i18n.language)}
+                    </SelectItem>
                     <SelectItem value="rishi">
                       👤 {transliterateName("Rishi Rai", i18n.language)}
                     </SelectItem>
