@@ -222,7 +222,7 @@ export const CALL_OUTCOMES = [
   { value: "not_interested", label: "Not interested / Budget mismatch" },
 ] as const;
 
-export type CustomerSalespersonKey = "rishi" | "raman" | "vijay";
+export type CustomerSalespersonKey = "rishi" | "raman" | "vijay" | "aarav" | "kavita" | "rohan";
 
 export interface CustomerSalespersonConfig {
   key: CustomerSalespersonKey;
@@ -234,6 +234,30 @@ export interface CustomerSalespersonConfig {
 }
 
 export const CUSTOMER_SALESPEOPLE: Record<CustomerSalespersonKey, CustomerSalespersonConfig> = {
+  aarav: {
+    key: "aarav",
+    label: "Aarav Sharma",
+    shortName: "Aarav",
+    email: "aarav.sharma@stonetech.in",
+    badgeTone: "bg-sky-50 text-sky-900 border-sky-300 hover:bg-sky-100",
+    avatarTone: "bg-sky-600 text-white",
+  },
+  kavita: {
+    key: "kavita",
+    label: "Kavita Singhania",
+    shortName: "Kavita",
+    email: "kavita.singhania@stonetech.in",
+    badgeTone: "bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100",
+    avatarTone: "bg-emerald-600 text-white",
+  },
+  rohan: {
+    key: "rohan",
+    label: "Rohan Mehta",
+    shortName: "Rohan",
+    email: "rohan.mehta@stonetech.in",
+    badgeTone: "bg-violet-50 text-violet-900 border-violet-300 hover:bg-violet-100",
+    avatarTone: "bg-violet-600 text-white",
+  },
   rishi: {
     key: "rishi",
     label: "Rishi Rai",

@@ -163,11 +163,18 @@ export function ProfitTargetDashboardCard() {
   if (q.error || !q.data) return null;
 
   const data: CompanyProfitabilityOverview = q.data;
-  const vijay = data.salespeople.find((s) => s.key === "vijay");
-  const rishi = data.salespeople.find((s) => s.key === "rishi");
-  const raman = data.salespeople.find((s) => s.key === "raman");
-
   const progressPct = Math.round(data.overallTargetProgressPct);
+
+  // Active salespeople to showcase (with deals or high targets)
+  const displaySalespeople = data.salespeople
+    .filter((sp) => sp.key !== "unassigned")
+    .filter((sp, _, arr) => {
+      const anyHasDeals = arr.some((s) => s.dealsCount > 0);
+      return anyHasDeals
+        ? sp.dealsCount > 0 || sp.targetProfit > 0
+        : ["aarav", "kavita", "rohan"].includes(sp.key);
+    })
+    .slice(0, 3);
 
   return (
     <Card className="border-2 border-[#c9d1d4] bg-linear-to-br from-[#e0f1f5]/50 via-card to-[#e0f1f5]/20 shadow-sm overflow-hidden">
@@ -261,156 +268,76 @@ export function ProfitTargetDashboardCard() {
 
         {/* Side-by-Side Salesperson Mini Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-0.5">
-          {/* Vijay Dave */}
-          {vijay && (
-            <div className="rounded-xl border border-teal-500/25 bg-card/60 p-3 space-y-2 hover:border-teal-500/40 transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-white font-black text-xs">
-                    VD
+          {displaySalespeople.map((sp) => {
+            const initials = sp.name
+              .split(" ")
+              .map((part) => part[0])
+              .join("")
+              .slice(0, 2)
+              .toUpperCase();
+
+            return (
+              <div
+                key={sp.key}
+                className="rounded-xl border border-primary/20 bg-card/60 p-3 space-y-2 hover:border-primary/40 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className={cn(
+                        "flex h-7 w-7 items-center justify-center rounded-lg font-black text-xs",
+                        sp.avatarColor || "bg-primary text-primary-foreground",
+                      )}
+                    >
+                      {initials}
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold text-foreground">
+                        {transliterateName(sp.name, lang)}
+                      </h4>
+                      <p className="text-[10px] text-muted-foreground">
+                        {t.target}: {formatInr(sp.targetProfit, lang)}
+                      </p>
+                    </div>
+                  </div>
+                  <Badge
+                    variant="secondary"
+                    className="bg-primary/15 text-primary font-bold text-[10px]"
+                  >
+                    {toIndicDigits(Math.round(sp.targetProgressPct), lang)}% {t.goal}
+                  </Badge>
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5 text-xs">
+                  <div>
+                    <span className="text-[10px] text-muted-foreground block">
+                      {t.profitEarned}
+                    </span>
+                    <span className="font-bold text-primary tabular-nums">
+                      {formatInr(sp.netProfit, lang)}
+                    </span>
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-foreground">
-                      {transliterateName("Vijay Dave", lang)}
-                    </h4>
-                    <p className="text-[10px] text-muted-foreground">{t.target}: ₹50.0 Lakhs</p>
+                    <span className="text-[10px] text-muted-foreground block">
+                      {t.cashCollected}
+                    </span>
+                    <span className="font-bold text-foreground tabular-nums">
+                      {formatInr(sp.moneyCollected, lang)}
+                    </span>
                   </div>
                 </div>
-                <Badge
-                  variant="secondary"
-                  className="bg-teal-500/15 text-teal-700 dark:text-teal-300 font-bold text-[10px]"
-                >
-                  {toIndicDigits(Math.round(vijay.targetProgressPct), lang)}% {t.goal}
-                </Badge>
-              </div>
 
-              <div className="grid grid-cols-2 gap-1.5 text-xs">
-                <div>
-                  <span className="text-[10px] text-muted-foreground block">{t.profitEarned}</span>
-                  <span className="font-bold text-teal-600 dark:text-teal-400 tabular-nums">
-                    {formatInr(vijay.netProfit, lang)}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] text-muted-foreground block">{t.cashCollected}</span>
-                  <span className="font-bold text-foreground tabular-nums">
-                    {formatInr(vijay.moneyCollected, lang)}
-                  </span>
-                </div>
-              </div>
-
-              {vijay.coachingSuggestion && (
-                <div className="text-[11px] text-muted-foreground bg-muted/40 rounded-lg p-2 flex items-start gap-1.5 leading-snug">
-                  <Sparkles className="h-3.5 w-3.5 text-teal-600 shrink-0 mt-0.5" />
-                  <span className="line-clamp-2">
-                    {localizeCoachingSuggestion(vijay.coachingSuggestion, lang)}
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Rishi Rai */}
-          {rishi && (
-            <div className="rounded-xl border border-primary/25 bg-card/60 p-3 space-y-2 hover:border-primary/40 transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground font-black text-xs">
-                    R
+                {sp.coachingSuggestion && (
+                  <div className="text-[11px] text-muted-foreground bg-muted/40 rounded-lg p-2 flex items-start gap-1.5 leading-snug">
+                    <Sparkles className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                    <span className="line-clamp-2">
+                      {localizeCoachingSuggestion(sp.coachingSuggestion, lang)}
+                    </span>
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-foreground">
-                      {transliterateName("Rishi Rai", lang)}
-                    </h4>
-                    <p className="text-[10px] text-muted-foreground">
-                      {t.target}: {t.target25Lakhs}
-                    </p>
-                  </div>
-                </div>
-                <Badge
-                  variant="secondary"
-                  className="bg-primary/15 text-primary font-bold text-[10px]"
-                >
-                  {toIndicDigits(Math.round(rishi.targetProgressPct), lang)}% {t.goal}
-                </Badge>
+                )}
               </div>
-
-              <div className="grid grid-cols-2 gap-1.5 text-xs">
-                <div>
-                  <span className="text-[10px] text-muted-foreground block">{t.profitEarned}</span>
-                  <span className="font-bold text-primary tabular-nums">
-                    {formatInr(rishi.netProfit, lang)}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] text-muted-foreground block">{t.cashCollected}</span>
-                  <span className="font-bold text-foreground tabular-nums">
-                    {formatInr(rishi.moneyCollected, lang)}
-                  </span>
-                </div>
-              </div>
-
-              {rishi.coachingSuggestion && (
-                <div className="text-[11px] text-muted-foreground bg-muted/40 rounded-lg p-2 flex items-start gap-1.5 leading-snug">
-                  <Sparkles className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-                  <span className="line-clamp-2">
-                    {localizeCoachingSuggestion(rishi.coachingSuggestion, lang)}
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Raman Pupneja */}
-          {raman && (
-            <div className="rounded-xl border border-amber-500/25 bg-card/60 p-3 space-y-2 hover:border-amber-500/40 transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-600 text-white font-black text-xs">
-                    RP
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-foreground">
-                      {transliterateName("Raman Pupneja", lang)}
-                    </h4>
-                    <p className="text-[10px] text-muted-foreground">
-                      {t.target}: {t.target25Lakhs}
-                    </p>
-                  </div>
-                </div>
-                <Badge
-                  variant="secondary"
-                  className="bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 font-bold text-[10px]"
-                >
-                  {toIndicDigits(Math.round(raman.targetProgressPct), lang)}% {t.goal}
-                </Badge>
-              </div>
-
-              <div className="grid grid-cols-2 gap-1.5 text-xs">
-                <div>
-                  <span className="text-[10px] text-muted-foreground block">{t.profitEarned}</span>
-                  <span className="font-bold text-amber-700 dark:text-amber-300 tabular-nums">
-                    {formatInr(raman.netProfit, lang)}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] text-muted-foreground block">{t.cashCollected}</span>
-                  <span className="font-bold text-foreground tabular-nums">
-                    {formatInr(raman.moneyCollected, lang)}
-                  </span>
-                </div>
-              </div>
-
-              {raman.coachingSuggestion && (
-                <div className="text-[11px] text-muted-foreground bg-muted/40 rounded-lg p-2 flex items-start gap-1.5 leading-snug">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
-                  <span className="line-clamp-2">
-                    {localizeCoachingSuggestion(raman.coachingSuggestion, lang)}
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
+            );
+          })}
         </div>
       </CardContent>
     </Card>

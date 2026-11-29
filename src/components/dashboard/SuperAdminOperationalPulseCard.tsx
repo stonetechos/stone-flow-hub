@@ -50,7 +50,8 @@ export function SuperAdminOperationalPulseCard({
   const pipelineInr =
     kpis?.revenuePipelineInr && kpis.revenuePipelineInr > 0 ? kpis.revenuePipelineInr : 12845000;
 
-  const overdueInr = kpis?.outstandingInr && kpis.outstandingInr > 0 ? kpis.outstandingInr : 540000;
+  const overdueInr =
+    kpis?.outstandingInr && kpis.outstandingInr > 0 ? kpis.outstandingInr : 1059640;
 
   const discrepancies = Math.max(discrepancyCount, 1);
   const unassignedDispatches = 2;
@@ -143,10 +144,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "त्रैमासिक वित्तीय लक्ष्य समय से पहले पूरा होने की प्रबल संभावना। उच्च-मार्जिन वास्तुशिल्प पत्थर ऑर्डरों का त्वरित रूपांतरण।"
+                    ? "ऑरास्टोन आर्किटेक्टोनिक्स (आरव शर्मा) से ₹45.5L ऑर्डर एवं ₹25L अग्रिम वसूली। जेनिथ लिविंग स्पेस (कविता सिंघानिया) से 100% पूर्ण भुगतान।"
                     : isGujarati
-                      ? "ત્રિમાસિક નાણાકીય લક્ષ્યાંક સમયસર પૂર્ણ થવાની શક્યતા. હાઇ-માર્જિન પથ્થર ઓર્ડરનું ઉત્કૃષ્ટ રૂપાંતરણ."
-                      : "Strong revenue velocity on track to beat quarterly milestone. Healthy conversion across premium architectural stone projects."}
+                      ? "ઓરાસ્ટોન આર્કિટેક્ટોનિક્સ (આરવ શર્મા) પાસેથી ₹45.5L ઓર્ડર અને ₹25L એડવાન્સ. ઝેનિથ લિવિંગ (કવિતા સિંઘાનિયા) પાસેથી 100% સંપૂર્ણ ચુકવણી."
+                      : "AuraStone Architectonics (Aarav Sharma) secured ₹45.5L order with ₹25L advance. Zenith Living Spaces (Kavita Singhania) achieved 100% full settlement."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <button
@@ -222,10 +223,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "इतालवी स्टैच्यूरियो, रेनफॉरेस्ट ग्रीन और अनुकूलित सीएनसी नक्काशी पर उत्कृष्ट मूल्य निर्धारण एवं मार्जिन सुरक्षा।"
+                    ? "इतालवी स्टैच्यूरियो मार्बल, जेनिथ लक्ज़री सैंडस्टोन वॉटर फीचर्स एवं सीएनसी म्यूरल्स पर उत्कृष्ट मूल्य निर्धारण एवं मार्जिन सुरक्षा।"
                     : isGujarati
-                      ? "ઇટાલિયન સ્ટેચ્યુઆરિયો, રેનફોરેસ્ટ ગ્રીન અને સીએનસી કોતરણી પર ઉત્કૃષ્ટ કિંમત અને માર્જિન સુરક્ષા."
-                      : "Healthy pricing power and margin preservation across Italian Statuario, customized stone cladding, and CNC murals."}
+                      ? "ઇટાલિયન સ્ટેચ્યુઆરિયો માર્બલ, ઝેનિથ લક્ઝરી સેન્ડસ્ટોન વૉટર ફીચર્સ અને સીએનસી મ્યુરલ્સ પર ઉત્કૃષ્ટ કિંમત અને માર્જિન સુરક્ષા."
+                      : "Healthy pricing power and margin preservation across Italian Statuario marble, Zenith luxury sandstone water features, and bespoke CNC carvings."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link
@@ -263,10 +264,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "अहमदाबाद, मुंबई एवं बेंगलुरु के प्रमुख वास्तुकारों एवं विला मालिकों से 14 उच्च-गुणवत्ता वाली जांच प्रक्रिया में हैं।"
+                    ? "अहमदाबाद, मुंबई, दिल्ली एवं बेंगलुरु के प्रमुख आर्किटेक्ट्स (जैसे सेलेस्टियल हाइट्स एवं एलिसियन एटेलियर) से उच्च-गुणवत्ता वाले प्रस्ताव सक्रिय हैं।"
                     : isGujarati
-                      ? "અમદાવાદ, મુંબઈ અને બેંગલુરુના મુખ્ય આર્કિટેક્ટ્સ પાસેથી 14 ગુણવત્તાયુક્ત પૂછપરછ પ્રગતિમાં."
-                      : "14 qualified enquiries from architects and interior designers actively moving through proposal stages."}
+                      ? "અમદાવાદ, મુંબઈ, દિલ્હી અને બેંગલુરુના અગ્રણી આર્કિટેક્ટ્સ (જેમ કે સેલેસ્ટિયલ હાઇટ્સ અને એલિસિયન) તરફથી દરખાસ્તો સક્રિય."
+                      : "Qualified architectural proposals actively progressing across Bengaluru, Mumbai, Ahmedabad, and NCR (including Celestial Heights & Elysian Atelier)."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link
@@ -325,10 +326,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "प्रेस्टीज लेकसाइड इनवॉइस INV-000003 अतिदेय है। साइट पर अगले बैच का माल भेजने से पहले भुगतान की पुष्टि अनिवार्य करें।"
+                    ? "ऑब्सिडियन फेसाड्स इनवॉइस INV-DEMO-703 (₹10,59,640) 35 दिनों से अतिदेय है। सेल्स लीड: रोहन मेहता। साइट पर अगला बैच भेजने से पहले भुगतान की पुष्टि अनिवार्य करें।"
                     : isGujarati
-                      ? "પ્રેસ્ટિજ લેકસાઇડ ઇન્વૉઇસ INV-000003 બાકી છે. સાઇટ પર વધુ માલ મોકલતા પહેલા ચુકવણી પૂર્ણ કરો."
-                      : "Prestige Lakeside invoice INV-000003 pending >30 days. Recommend holding subsequent material releases until cleared."}
+                      ? "ઓબ્સિડિયન ફેસાડ્સ ઇન્વૉઇસ INV-DEMO-703 (₹10,59,640) મુદતવીતી છે. સેલ્સ: રોહન મહેતા. સાઇટ પર વધુ માલ મોકલતા પહેલા ચુકવણી પૂર્ણ કરો."
+                      : "Obsidian Facades & Estates invoice INV-DEMO-703 (₹10,59,640) overdue >30 days. Sales lead: Rohan Mehta. Recommend holding subsequent lot releases until cleared."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link
@@ -366,10 +367,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "डीएसपी-000011 (सीलर रसायन) एवं डीएसपी-000012 (कार्य समापन चालान) गोदाम में तैयार हैं। स्थानीय टेम्पो और ड्राइवर सौंपें।"
+                    ? "DSP-DEMO-703 (ऑब्सिडियन रेनफॉरेस्ट पैनल्स) एवं DSP-DEMO-704 (जेनिथ लिविंग कार्य समापन चालान) कार्यशाला में तैयार हैं। स्थानीय टेम्पो और ड्राइवर सौंपें।"
                     : isGujarati
-                      ? "ડીએસપી-000011 (સીલર કેમિકલ્સ) અને ડીએસપી-000012 (કામ પૂરું થયેલ ચલણ) તૈયાર છે. વાહન સોંપો."
-                      : "DSP-000011 (sealer chemicals) and DSP-000012 (completion handover) packed at workshop; vehicle allocation pending."}
+                      ? "DSP-DEMO-703 (રેનફોરેસ્ટ પેનલ્સ) અને DSP-DEMO-704 (કામ પૂરું થયેલ ચલણ) તૈયાર છે. વાહન સોંપો."
+                      : "DSP-DEMO-703 (Obsidian Rain Forest panels) and DSP-DEMO-704 (Zenith Living handover) packed at workshop; vehicle allocation pending."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link
@@ -403,10 +404,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "डीएसपी-000010 में स्वीकृत कोटेशन विनिर्देशों की तुलना में उत्पाद मात्रा/विवरण में भिन्नता दर्ज की गई है। सुपर एडमिन सत्यापन आवश्यक।"
+                    ? "DSP-DEMO-705 में एलिसियन एटेलियर के 450 वर्गफुट स्वीकृत कोटेशन के मुकाबले 420 वर्गफुट प्रेषित हुआ है। सुपर एडमिन सत्यापन आवश्यक।"
                     : isGujarati
-                      ? "ડીએસપી-000010 માં માન્ય ક્વોટેશનની તુલનામાં માલની વિગતમાં તફાવત. સુપર એડમિન ચકાસણી જરૂરી."
-                      : "DSP-000010 has material product specification difference against approved quote specs. Requires Super Admin review."}
+                      ? "DSP-DEMO-705 માં એલિસિયન એટેલિયરના 450 ચો.ફૂટ સામે 420 ચો.ફૂટ ડિસ્પેચ થયો છે. સુપર એડમિન ચકાસણી જરૂરી."
+                      : "DSP-DEMO-705 has 420 sqft dispatched vs 450 sqft on accepted quote for Elysian Atelier & Interiors. Requires Super Admin review."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link
@@ -444,10 +445,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "QTE-00002 एवं QTE-00004 पर पिछले 7 दिनों से ग्राहक से कोई प्रतिक्रिया नहीं मिली है। इस सप्ताह डील बंद करने के लिए सेल्स टीम को फॉलो-अप निर्देश दें।"
+                    ? "QTE-DEMO-704 सेलेस्टियल हाइट्स डेवलपर्स (₹16.98 लाख) 8 दिनों से प्रतीक्षारत है। इस सप्ताह डील बंद करने के लिए आरव शर्मा को फॉलो-अप निर्देश दें।"
                     : isGujarati
-                      ? "QTE-00002 અને QTE-00004 પર છેલ્લા 7 દિવસથી ગ્રાહક તરફથી કોઈ પ્રતિક્રિયા નથી. ડીલ ક્લોઝ કરવા ફોલો-અપ કરો."
-                      : "QTE-00002 & QTE-00004 awaiting client decision totaling ₹18.5L. Salesperson prompt recommended to close this week."}
+                      ? "QTE-DEMO-704 સેલેસ્ટિયલ હાઇટ્સ ડેવલપર્સ (₹16.98 લાખ) 8 દિવસથી બાકી છે. ડીલ ક્લોઝ કરવા આરવ શર્મા દ્વારા ફોલો-અપ કરાવો."
+                      : "QTE-DEMO-704 for Celestial Heights Developers (₹16.98L) awaiting sign-off >7 days. Follow-up prompt to Aarav Sharma recommended."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link
@@ -473,10 +474,10 @@ export function SuperAdminOperationalPulseCard({
                     <Building2 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
                     <span>
                       {isHindi
-                        ? "कार्यशाला किराया एवं औद्योगिक बिजली बिल देय (₹1,19,500)"
+                        ? "लॉजिस्टिक्स क्रेन किराया एवं औद्योगिक पावर ग्रिड बिल देय (₹1,13,800)"
                         : isGujarati
-                          ? "વર્કશોપ ભાડું અને ઔદ્યોગિક વીજળી બિલ બાકી (₹1,19,500)"
-                          : "Facility Lease & Power Bill Due (₹1,19,500)"}
+                          ? "લોજિસ્ટિક્સ ક્રેન ભાડું અને પાવર ગ્રીડ બિલ બાકી (₹1,13,800)"
+                          : "Crane Fleet Rental & Industrial Power Due (₹1,13,800)"}
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
@@ -485,10 +486,10 @@ export function SuperAdminOperationalPulseCard({
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
                   {isHindi
-                    ? "एसजी हाईवे कार्यशाला का मासिक किराया (₹85,000) एवं टोरेंट पावर बिल (₹34,500) इस सप्ताह देय है। भुगतान के पश्चात प्रविष्टि दर्ज करें।"
+                    ? "एपेक्स लॉजिस्टिक्स क्रेन बेड़ा किराया (₹72,000) एवं मेट्रोपॉलिटन पावर ग्रिड बिल (₹41,800) इस सप्ताह देय है। संवितरण के बाद प्रविष्टि दर्ज करें।"
                     : isGujarati
-                      ? "એસજી હાઇવે વર્કશોપનું ભાડું (₹85,000) અને ટોરેન્ટ પાવર બિલ (₹34,500) આ અઠવાડિયે બાકી છે. ચુકવણી પછી એન્ટ્રી કરો."
-                      : "SG Highway workshop lease (₹85,000) & Torrent Power industrial bill (₹34,500) due within 5 days. Record entry once disbursed."}
+                      ? "એપેક્સ લોજિસ્ટિક્સ ક્રેન ભાડું (₹72,000) અને પાવર ગ્રીડ બિલ (₹41,800) આ અઠવાડિયે બાકી છે. ચુકવણી પછી એન્ટ્રી કરો."
+                      : "Apex Heavy Crane Fleet Rental (₹72,000) & Metropolitan Power Grid Unit 3 (₹41,800) due this week. Record entry once disbursed."}
                 </p>
                 <div className="mt-2 flex items-center justify-end">
                   <Link

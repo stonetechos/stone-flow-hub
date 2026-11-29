@@ -715,7 +715,13 @@ export async function updateCustomerSalesperson(input: {
           ? "Raman Pupneja"
           : input.salesperson === "vijay"
             ? "Vijay Dave"
-            : null;
+            : input.salesperson === "aarav"
+              ? "Aarav Sharma"
+              : input.salesperson === "kavita"
+                ? "Kavita Singhania"
+                : input.salesperson === "rohan"
+                  ? "Rohan Mehta"
+                  : null;
 
     const updatedWf = {
       ...currentWf,

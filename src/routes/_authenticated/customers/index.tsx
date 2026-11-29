@@ -113,7 +113,7 @@ import {
   logCustomerContact,
   type CustomerRow,
 } from "@/lib/customers/api";
-import { type CustomerSalespersonKey } from "@/lib/customers/crm-status";
+import { CUSTOMER_SALESPEOPLE, type CustomerSalespersonKey } from "@/lib/customers/crm-status";
 import {
   CUSTOMER_TYPES,
   SPACE_TYPES,
@@ -836,15 +836,11 @@ function CustomersPage() {
                     <SelectItem value="all">
                       {t("customers.filter.allAssignees", "All assignees")}
                     </SelectItem>
-                    <SelectItem value="vijay">
-                      👤 {transliterateName("Vijay Dave", i18n.language)}
-                    </SelectItem>
-                    <SelectItem value="rishi">
-                      👤 {transliterateName("Rishi Rai", i18n.language)}
-                    </SelectItem>
-                    <SelectItem value="raman">
-                      👤 {transliterateName("Raman Pupneja", i18n.language)}
-                    </SelectItem>
+                    {Object.values(CUSTOMER_SALESPEOPLE).map((sp) => (
+                      <SelectItem key={sp.key} value={sp.key}>
+                        👤 {transliterateName(sp.label, i18n.language)}
+                      </SelectItem>
+                    ))}
                     <SelectItem value="unassigned">
                       {t("customers.filter.unassigned", "Unassigned")}
                     </SelectItem>

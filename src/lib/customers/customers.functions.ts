@@ -847,7 +847,7 @@ export const logCustomerContactServerFn = createServerFn({ method: "POST" })
 
 const updateCustomerSalespersonInput = z.object({
   customerId: z.string().uuid(),
-  salesperson: z.enum(["rishi", "raman", "vijay"]).nullable(),
+  salesperson: z.enum(["rishi", "raman", "vijay", "aarav", "kavita", "rohan"]).nullable(),
 });
 
 export const updateCustomerSalespersonServerFn = createServerFn({ method: "POST" })
@@ -874,7 +874,13 @@ export const updateCustomerSalespersonServerFn = createServerFn({ method: "POST"
           ? "Raman Pupneja"
           : data.salesperson === "vijay"
             ? "Vijay Dave"
-            : null;
+            : data.salesperson === "aarav"
+              ? "Aarav Sharma"
+              : data.salesperson === "kavita"
+                ? "Kavita Singhania"
+                : data.salesperson === "rohan"
+                  ? "Rohan Mehta"
+                  : null;
 
     const updatedWf: Record<string, unknown> = {
       ...currentWf,

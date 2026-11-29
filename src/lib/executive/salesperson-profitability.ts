@@ -12,8 +12,17 @@ import { getDb } from "@/integrations/supabase/server-context";
 import { AppError, mapDbError } from "@/lib/errors";
 import { type ProjectCostingDiary } from "@/lib/projects/costing-diary";
 
+export type SalespersonKey =
+  | "aarav"
+  | "kavita"
+  | "rohan"
+  | "vijay"
+  | "rishi"
+  | "raman"
+  | "unassigned";
+
 export interface SalespersonScorecard {
-  key: "vijay" | "rishi" | "raman" | "unassigned";
+  key: SalespersonKey;
   name: string;
   avatarColor: string;
   dealsCount: number;
@@ -47,7 +56,7 @@ export interface CompanyProfitabilityOverview {
     projectId: string;
     projectName: string;
     customerName: string;
-    salesperson: "vijay" | "rishi" | "raman" | "unassigned";
+    salesperson: SalespersonKey;
     quotedValue: number;
     invoicedValue: number;
     moneyCollected: number;
@@ -59,7 +68,25 @@ export interface CompanyProfitabilityOverview {
   }>;
 }
 
-export const SALESPEOPLE_CONFIG = {
+export const SALESPEOPLE_CONFIG: Record<
+  SalespersonKey,
+  { name: string; avatarColor: string; defaultTarget: number }
+> = {
+  aarav: {
+    name: "Aarav Sharma",
+    avatarColor: "bg-sky-600 text-white",
+    defaultTarget: 25_00_000,
+  },
+  kavita: {
+    name: "Kavita Singhania",
+    avatarColor: "bg-emerald-600 text-white",
+    defaultTarget: 25_00_000,
+  },
+  rohan: {
+    name: "Rohan Mehta",
+    avatarColor: "bg-violet-600 text-white",
+    defaultTarget: 25_00_000,
+  },
   vijay: {
     name: "Vijay Dave",
     avatarColor: "bg-teal-600 text-white",
@@ -67,12 +94,12 @@ export const SALESPEOPLE_CONFIG = {
   },
   rishi: {
     name: "Rishi Rai",
-    avatarColor: "bg-emerald-600 text-white",
+    avatarColor: "bg-indigo-600 text-white",
     defaultTarget: 25_00_000, // ₹25 Lakhs
   },
   raman: {
     name: "Raman Pupneja",
-    avatarColor: "bg-indigo-600 text-white",
+    avatarColor: "bg-amber-600 text-white",
     defaultTarget: 25_00_000, // ₹25 Lakhs
   },
   unassigned: {
@@ -82,11 +109,9 @@ export const SALESPEOPLE_CONFIG = {
   },
 };
 
-export async function getCompanyProfitabilityAndTargets(customTargets?: {
-  rishi?: number;
-  raman?: number;
-  vijay?: number;
-}): Promise<CompanyProfitabilityOverview> {
+export async function getCompanyProfitabilityAndTargets(
+  customTargets?: Partial<Record<SalespersonKey, number>>,
+): Promise<CompanyProfitabilityOverview> {
   const db = getDb();
 
   const [projRes, quotesRes, invsRes, dispatchesRes] = await Promise.all([
@@ -127,14 +152,35 @@ export async function getCompanyProfitabilityAndTargets(customTargets?: {
     }
   }
 
-  const rishiTarget = customTargets?.rishi ?? SALESPEOPLE_CONFIG.rishi.defaultTarget;
-  const ramanTarget = customTargets?.raman ?? SALESPEOPLE_CONFIG.raman.defaultTarget;
-  const vijayTarget = customTargets?.vijay ?? SALESPEOPLE_CONFIG.vijay.defaultTarget;
-  const companyTargetProfit = rishiTarget + ramanTarget;
+  const companyTargetProfit = 50_00_000;
+
+  const ALL_KEYS: readonly SalespersonKey[] = [
+    "aarav",
+    "kavita",
+    "rohan",
+    "vijay",
+    "rishi",
+    "raman",
+    "unassigned",
+  ] as const;
 
   // Initialize aggregators
-  const scorecardMap: Record<
-    "vijay" | "rishi" | "raman" | "unassigned",
+  const scorecardMap = Object.fromEntries(
+    ALL_KEYS.map((k) => [
+      k,
+      {
+        dealsCount: 0,
+        invoicedRevenue: 0,
+        moneyCollected: 0,
+        totalCosts: 0,
+        netProfit: 0,
+        totalSqft: 0,
+        activeQuotesCount: 0,
+        potentialProfit: 0,
+      },
+    ]),
+  ) as Record<
+    SalespersonKey,
     {
       dealsCount: number;
       invoicedRevenue: number;
@@ -145,48 +191,7 @@ export async function getCompanyProfitabilityAndTargets(customTargets?: {
       activeQuotesCount: number;
       potentialProfit: number;
     }
-  > = {
-    vijay: {
-      dealsCount: 0,
-      invoicedRevenue: 0,
-      moneyCollected: 0,
-      totalCosts: 0,
-      netProfit: 0,
-      totalSqft: 0,
-      activeQuotesCount: 0,
-      potentialProfit: 0,
-    },
-    rishi: {
-      dealsCount: 0,
-      invoicedRevenue: 0,
-      moneyCollected: 0,
-      totalCosts: 0,
-      netProfit: 0,
-      totalSqft: 0,
-      activeQuotesCount: 0,
-      potentialProfit: 0,
-    },
-    raman: {
-      dealsCount: 0,
-      invoicedRevenue: 0,
-      moneyCollected: 0,
-      totalCosts: 0,
-      netProfit: 0,
-      totalSqft: 0,
-      activeQuotesCount: 0,
-      potentialProfit: 0,
-    },
-    unassigned: {
-      dealsCount: 0,
-      invoicedRevenue: 0,
-      moneyCollected: 0,
-      totalCosts: 0,
-      netProfit: 0,
-      totalSqft: 0,
-      activeQuotesCount: 0,
-      potentialProfit: 0,
-    },
-  };
+  >;
 
   const projectBreakdowns: CompanyProfitabilityOverview["projectBreakdowns"] = [];
 
@@ -211,8 +216,11 @@ export async function getCompanyProfitabilityAndTargets(customTargets?: {
         "",
     ).toLowerCase();
 
-    let spKey: "vijay" | "rishi" | "raman" | "unassigned" = "unassigned";
-    if (rawSp.includes("vijay")) spKey = "vijay";
+    let spKey: SalespersonKey = "unassigned";
+    if (rawSp.includes("aarav")) spKey = "aarav";
+    else if (rawSp.includes("kavita")) spKey = "kavita";
+    else if (rawSp.includes("rohan")) spKey = "rohan";
+    else if (rawSp.includes("vijay")) spKey = "vijay";
     else if (rawSp.includes("rishi")) spKey = "rishi";
     else if (rawSp.includes("raman")) spKey = "raman";
 
@@ -299,18 +307,9 @@ export async function getCompanyProfitabilityAndTargets(customTargets?: {
   }
 
   // Compile final scorecards
-  const salespeople: SalespersonScorecard[] = (
-    ["vijay", "rishi", "raman", "unassigned"] as const
-  ).map((key) => {
+  const salespeople: SalespersonScorecard[] = ALL_KEYS.map((key) => {
     const data = scorecardMap[key];
-    const target =
-      key === "vijay"
-        ? vijayTarget
-        : key === "rishi"
-          ? rishiTarget
-          : key === "raman"
-            ? ramanTarget
-            : 0;
+    const target = customTargets?.[key] ?? SALESPEOPLE_CONFIG[key].defaultTarget;
 
     const marginPct =
       data.moneyCollected > 0
