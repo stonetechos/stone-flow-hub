@@ -4,13 +4,20 @@ import { saveBiometricSession } from "./biometrics";
 
 export async function loginAsDemo(): Promise<{ success: boolean; error?: string }> {
   try {
-    // 1. Fast path: try signing in directly with known credentials
+    // 1. Always ensure the Demo profile is provisioned as Super Admin and has complete entries
+    try {
+      await provisionDemoUserServerFn();
+    } catch (provisionErr) {
+      console.warn("[loginAsDemo] Provisioning server pre-check note:", provisionErr);
+    }
+
+    // 2. Sign in with known credentials
     let { data, error } = await supabase.auth.signInWithPassword({
       email: DEMO_USER_EMAIL,
       password: DEMO_USER_PASSWORD,
     });
 
-    // 2. If user doesn't exist yet or password was reset, call provisioning server function
+    // 3. Fallback retry if needed
     if (error) {
       const prov = await provisionDemoUserServerFn();
       const retry = await supabase.auth.signInWithPassword({

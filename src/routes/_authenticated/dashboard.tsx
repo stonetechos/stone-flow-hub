@@ -80,6 +80,7 @@ import { useDueLiabilityPrompts } from "@/lib/liabilities/liability-prompts";
 import { DailyMoneyFlowCard } from "@/components/dashboard/DailyMoneyFlowCard";
 import { SuperAdminWriteOffsCard } from "@/components/dashboard/SuperAdminWriteOffsCard";
 import { SuperAdminFinancialCockpitBoxes } from "@/components/dashboard/SuperAdminFinancialCockpitBoxes";
+import { SuperAdminOperationalPulseCard } from "@/components/dashboard/SuperAdminOperationalPulseCard";
 import { SuperAdminQuoteChallanDiscrepancyCard } from "@/components/dashboard/SuperAdminQuoteChallanDiscrepancyCard";
 import { listQuoteChallanDiscrepancies } from "@/lib/dispatch/api";
 import { ProfitTargetDashboardCard } from "@/components/dashboard/ProfitTargetDashboardCard";
@@ -309,6 +310,16 @@ function DashboardPage() {
                   nocturnalQuip={nocturnalQuip}
                   kpis={kpisQ.data}
                 />
+
+                {/* Super Admin Executive Operational Pulse: Issues vs. Going Good */}
+                {isSuperAdminOrDirector && (
+                  <SuperAdminOperationalPulseCard
+                    kpis={kpisQ.data}
+                    discrepancyCount={discrepancyCount}
+                    vendorPromptCount={vendorPromptCount}
+                    dueLiabilities={dueLiabilities}
+                  />
+                )}
 
                 {/* Super Admin Executive Statutory & Financial Cockpit Boxes: Mismatch & UPI SFT Headroom (AI Engine) */}
                 {isSuperAdminOrDirector && <SuperAdminFinancialCockpitBoxes />}
