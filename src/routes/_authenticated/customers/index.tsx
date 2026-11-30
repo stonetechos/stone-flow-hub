@@ -91,6 +91,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { QuickForm } from "@/components/forms/QuickForm";
 import { Field } from "@/components/forms/Field";
 import { RowActions } from "@/components/data/RowActions";
+import { ShareCustomerDialog } from "@/components/customers/ShareCustomerDialog";
 import { SafeDeleteDialog } from "@/components/mdm/SafeDeleteDialog";
 import { LifecycleMenuItems } from "@/components/mdm/LifecycleMenu";
 import { DataToolbar } from "@/components/data/DataToolbar";
@@ -153,6 +154,7 @@ function CustomersPage() {
   const dq = useDebouncedValue(q, 250);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CustomerRow | null>(null);
+  const [sharingCustomer, setSharingCustomer] = useState<CustomerRow | null>(null);
   const [voiceData, setVoiceData] = useState<ParsedVoiceCustomer | null>(null);
   const [toDelete, setToDelete] = useState<CustomerRow | null>(null);
   const [page, setPage] = useState(1);
@@ -986,6 +988,7 @@ function CustomersPage() {
                               setEditing(c);
                               setFormOpen(true);
                             }}
+                            onShare={() => setSharingCustomer(c)}
                             onDelete={() => setToDelete(c)}
                           />
                         </div>
@@ -1535,6 +1538,7 @@ function CustomersPage() {
                                 setEditing(c);
                                 setFormOpen(true);
                               }}
+                              onShare={() => setSharingCustomer(c)}
                               onDelete={() => setToDelete(c)}
                             />
                           </TableCell>
@@ -1567,6 +1571,13 @@ function CustomersPage() {
         entityLabel={toDelete ? toDelete.name : ""}
         busy={delMut.isPending}
         onConfirmDelete={() => toDelete && delMut.mutate(toDelete.id)}
+      />
+      <ShareCustomerDialog
+        customer={sharingCustomer}
+        open={Boolean(sharingCustomer)}
+        onOpenChange={(open) => {
+          if (!open) setSharingCustomer(null);
+        }}
       />
     </div>
   );

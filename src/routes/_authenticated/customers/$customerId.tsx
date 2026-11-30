@@ -23,7 +23,9 @@ import {
   Receipt,
   ExternalLink,
   Trash2,
+  Share2,
 } from "lucide-react";
+import { ShareCustomerDialog } from "@/components/customers/ShareCustomerDialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -712,6 +714,7 @@ function CustomerHub() {
   const roles = useRoles();
   const canTransfer = roles.isAdmin || roles.isSalesManager;
   const [transferOpen, setTransferOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [newProjectOpen, setNewProjectOpen] = useState(false);
   const [addContactOpen, setAddContactOpen] = useState(false);
   const qc = useQueryClient();
@@ -881,6 +884,11 @@ function CustomerHub() {
                 ? [{ label: "Email", icon: <Mail className="h-4 w-4" />, href: `mailto:${email}` }]
                 : []),
               {
+                label: "Share via WhatsApp",
+                icon: <Share2 className="h-4 w-4 text-emerald-600" />,
+                onSelect: () => setShareOpen(true),
+              },
+              {
                 label: "Documents",
                 icon: <FolderOpen className="h-4 w-4" />,
                 onSelect: () => setTab("documents"),
@@ -929,6 +937,8 @@ function CustomerHub() {
         defaultCity={c.city}
         defaultAddress={c.site_address}
       />
+
+      <ShareCustomerDialog customer={c} open={shareOpen} onOpenChange={setShareOpen} />
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
         <TabsList className="w-full overflow-x-auto scrollbar-none touch-pan-x flex-nowrap justify-start h-11 border-b border-border">
