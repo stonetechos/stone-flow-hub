@@ -24,6 +24,8 @@ export const STANDARD_UNITS = [
   { value: "set", label: "set (Set)" },
   { value: "ltr", label: "ltr (Litres)" },
   { value: "trip", label: "trip (Trips)" },
+  { value: "lump sum", label: "lump sum (Lump Sum)" },
+  { value: "job", label: "job (Job / Work)" },
 ] as const;
 
 export type StandardUnit = (typeof STANDARD_UNITS)[number]["value"];

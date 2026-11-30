@@ -342,6 +342,16 @@ export const SEALERS_CATALOG: CatalogItem[] = [
 
 export const SERVICES_CATALOG: CatalogItem[] = [
   {
+    id: "srv_installation_labour_lumpsum",
+    name: "Installation Labour (Lump Sum < 50 sq ft)",
+    category: "labour",
+    defaultUnit: "lump sum",
+    defaultPrice: 4000,
+    hsnCode: "9954",
+    defaultTaxPct: 18,
+    description: "Minimum lumpsum labour charge for stone cladding areas under 50 sq ft",
+  },
+  {
     id: "srv_installation_labour",
     name: "Installation Labour",
     category: "labour",

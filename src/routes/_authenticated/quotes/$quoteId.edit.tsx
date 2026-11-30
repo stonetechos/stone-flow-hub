@@ -18,6 +18,9 @@ import {
   ShieldCheck,
   ChevronDown,
   Tag,
+  AlertTriangle,
+  Hammer,
+  Check,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -36,6 +39,11 @@ import {
   QUOTE_ITEM_CATEGORY_LABELS,
   QUOTE_ITEM_CATEGORY_BADGE_CLASSES,
 } from "@/lib/quotes/quoteCategories";
+import {
+  DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT,
+  MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT,
+  MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM,
+} from "@/lib/quotes/estimateCatalog";
 import {
   type DealScope,
   detectClientProvidedSlabFromItems,
@@ -976,6 +984,17 @@ function LineItemsEditor({
     return map;
   }, [itemsQuery.data]);
 
+  const totalStoneSqft = useMemo(() => {
+    return rows
+      .filter((r) => categorizeQuoteItem(r) === "product")
+      .reduce((sum, r) => {
+        const qty = Number(r.quantity) || 0;
+        const u = (r.unit || "").toLowerCase().trim();
+        if (u === "sqm") return sum + qty * 10.7639;
+        return sum + qty;
+      }, 0);
+  }, [rows]);
+
   return (
     <Card className="mb-4 shadow-1">
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
@@ -1022,6 +1041,115 @@ function LineItemsEditor({
             )}
             + Add Stone Cladding Line
           </Button>
+
+          {/* Add Installation Labour (Major Category) */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={addMut.isPending}
+                className="h-8 border-blue-300 bg-blue-50 text-blue-900 hover:bg-blue-100 hover:text-blue-950 text-xs font-semibold cursor-pointer shadow-2xs"
+                title="Add installation labour line (placed under stone products)"
+              >
+                <Hammer className="mr-1.5 h-3.5 w-3.5 text-blue-700" />
+                + Add Labour
+                <ChevronDown className="ml-1 h-3 w-3 opacity-60" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel className="text-xs font-semibold text-slate-700">
+                Installation &amp; Application Labour
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {totalStoneSqft > 0 && totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT ? (
+                <DropdownMenuItem
+                  className="cursor-pointer flex flex-col items-start gap-0.5 py-1.5 bg-amber-50/70 focus:bg-amber-100/80 border-b border-amber-200"
+                  onClick={() =>
+                    addMut.mutate({
+                      description: "Installation Labour (Lump Sum < 50 sq ft)",
+                      unit: "lump sum",
+                      unitPrice: MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM,
+                      hsn: "9954",
+                      quantity: 1,
+                    })
+                  }
+                >
+                  <div className="flex items-center justify-between w-full font-medium text-xs text-amber-950">
+                    <span className="font-bold flex items-center gap-1">
+                      <AlertTriangle className="h-3 w-3 text-amber-600" />
+                      Min. Lumpsum Labour (&lt; 50 sq.ft)
+                    </span>
+                    <span className="text-emerald-700 font-bold">₹4,000</span>
+                  </div>
+                  <span className="text-[10px] text-amber-800">
+                    Small area ({totalStoneSqft} sq.ft) requires ₹4,000 minimum lumpsum
+                  </span>
+                </DropdownMenuItem>
+              ) : null}
+              <DropdownMenuItem
+                className="cursor-pointer flex flex-col items-start gap-0.5 py-1.5"
+                onClick={() =>
+                  addMut.mutate({
+                    description: "Installation Labour",
+                    unit: "sqft",
+                    unitPrice: DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT,
+                    hsn: "9954",
+                    quantity: totalStoneSqft > 0 ? totalStoneSqft : 1,
+                  })
+                }
+              >
+                <div className="flex items-center justify-between w-full font-medium text-xs">
+                  <span>Standard Installation Labour</span>
+                  <span className="text-emerald-700 font-semibold">₹80/sq.ft</span>
+                </div>
+                <span className="text-[10px] text-muted-foreground">
+                  Full wall/surface fixing (
+                  {totalStoneSqft > 0 ? `${totalStoneSqft} sq.ft` : "per sq.ft"})
+                </span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="cursor-pointer flex flex-col items-start gap-0.5 py-1.5"
+                onClick={() =>
+                  addMut.mutate({
+                    description: "Installation Labour (Lump Sum < 50 sq ft)",
+                    unit: "lump sum",
+                    unitPrice: MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM,
+                    hsn: "9954",
+                    quantity: 1,
+                  })
+                }
+              >
+                <div className="flex items-center justify-between w-full font-medium text-xs">
+                  <span>Minimum Lumpsum Labour (Fixed)</span>
+                  <span className="text-emerald-700 font-semibold">₹4,000</span>
+                </div>
+                <span className="text-[10px] text-muted-foreground">
+                  Lump sum fixed charge for small surface areas &lt; 50 sq.ft
+                </span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="cursor-pointer flex flex-col items-start gap-0.5 py-1.5"
+                onClick={() =>
+                  addMut.mutate({
+                    description: "Sealer Application Labour",
+                    unit: "sqft",
+                    unitPrice: 10,
+                    hsn: "9954",
+                    quantity: totalStoneSqft > 0 ? totalStoneSqft : 1,
+                  })
+                }
+              >
+                <div className="flex items-center justify-between w-full font-medium text-xs">
+                  <span>Sealer Application Labour</span>
+                  <span className="text-emerald-700 font-semibold">₹10/sq.ft</span>
+                </div>
+                <span className="text-[10px] text-muted-foreground">
+                  Dual-coat sealer wiping and surface treatment
+                </span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Add Adhesive / Chemical Line (Major Category) */}
           <DropdownMenu>
@@ -1311,6 +1439,116 @@ function LineItemsEditor({
               return (
                 <div key={r.id} className="rounded-md border border-border p-3">
                   <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-12">
+                    {(() => {
+                      const cat = categorizeQuoteItem(r);
+                      if (cat !== "installation_labour") return null;
+                      const isSmallArea =
+                        totalStoneSqft > 0 &&
+                        totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT;
+                      const isLumpSumApplied =
+                        Number(r.unit_price) === MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM &&
+                        ((r.unit || "").toLowerCase().includes("lump") ||
+                          (r.unit || "").toLowerCase().includes("job") ||
+                          Number(r.quantity) === 1);
+
+                      if (isSmallArea && !isLumpSumApplied) {
+                        return (
+                          <div className="col-span-2 md:col-span-12 mb-1 p-2.5 rounded-md border border-amber-300 bg-amber-50/90 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shadow-2xs">
+                            <div className="flex items-center gap-2">
+                              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+                              <div>
+                                <span className="font-semibold text-amber-900">
+                                  Small Area Lumpsum Required:
+                                </span>{" "}
+                                Total stone area is{" "}
+                                <span className="font-bold underline">{totalStoneSqft} sq.ft</span>{" "}
+                                (&lt; 50 sq.ft threshold). Standard installation labour charges{" "}
+                                <span className="font-bold">₹4,000</span> minimum lumpsum instead of
+                                per sq.ft rate.
+                              </div>
+                            </div>
+                            <Button
+                              type="button"
+                              size="sm"
+                              onClick={() => {
+                                updateRow(r.id, "quantity", "1");
+                                updateRow(r.id, "unit", "lump sum");
+                                updateRow(
+                                  r.id,
+                                  "unit_price",
+                                  String(MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM),
+                                );
+                                updateRow(
+                                  r.id,
+                                  "description",
+                                  "Installation Labour (Lump Sum < 50 sq ft)",
+                                );
+                                patchMut.mutate({
+                                  id: r.id,
+                                  patch: {
+                                    quantity: 1,
+                                    unit: "lump sum",
+                                    unit_price: MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM,
+                                    description: "Installation Labour (Lump Sum < 50 sq ft)",
+                                  },
+                                });
+                                toast.success("Applied ₹4,000 Minimum Lumpsum Labour (< 50 sq ft)");
+                              }}
+                              className="h-7 px-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs cursor-pointer shrink-0 shadow-2xs"
+                            >
+                              ⚡ Apply ₹4,000 Lumpsum (&lt; 50 sq ft)
+                            </Button>
+                          </div>
+                        );
+                      }
+
+                      if (isLumpSumApplied) {
+                        return (
+                          <div className="col-span-2 md:col-span-12 mb-1 p-2 rounded-md border border-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                            <div className="flex items-center gap-2">
+                              <Check className="h-4 w-4 text-emerald-600 shrink-0" />
+                              <div>
+                                <span className="font-semibold text-emerald-900">
+                                  ✓ Minimum Lumpsum Labour Active:
+                                </span>{" "}
+                                ₹4,000 fixed lump sum applied (stone area: {totalStoneSqft} sq.ft).
+                              </div>
+                            </div>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                const perSqftQty = totalStoneSqft > 0 ? totalStoneSqft : 1;
+                                updateRow(r.id, "quantity", String(perSqftQty));
+                                updateRow(r.id, "unit", "sqft");
+                                updateRow(
+                                  r.id,
+                                  "unit_price",
+                                  String(DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT),
+                                );
+                                updateRow(r.id, "description", "Installation Labour");
+                                patchMut.mutate({
+                                  id: r.id,
+                                  patch: {
+                                    quantity: perSqftQty,
+                                    unit: "sqft",
+                                    unit_price: DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT,
+                                    description: "Installation Labour",
+                                  },
+                                });
+                                toast.success("Switched to Standard ₹80/sq.ft Labour Rate");
+                              }}
+                              className="h-6 px-2 text-[11px] border-emerald-300 text-emerald-800 hover:bg-emerald-100/60 cursor-pointer shrink-0"
+                            >
+                              Switch to ₹80/sq.ft
+                            </Button>
+                          </div>
+                        );
+                      }
+
+                      return null;
+                    })()}
                     <div
                       className={cn(
                         "col-span-2",
@@ -1318,19 +1556,111 @@ function LineItemsEditor({
                       )}
                     >
                       <div className="mb-1 flex items-center justify-between gap-1 flex-wrap">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           {(() => {
                             const cat = categorizeQuoteItem(r);
+                            const isInstallationLabour = cat === "installation_labour";
+                            const isSmallArea =
+                              totalStoneSqft > 0 &&
+                              totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT;
+                            const isLumpSumApplied =
+                              Number(r.unit_price) ===
+                                MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM &&
+                              ((r.unit || "").toLowerCase().includes("lump") ||
+                                (r.unit || "").toLowerCase().includes("job") ||
+                                Number(r.quantity) === 1);
+
                             return (
-                              <Badge
-                                variant="outline"
-                                className={cn(
-                                  "text-[10px] font-semibold px-1.5 py-0 border",
-                                  QUOTE_ITEM_CATEGORY_BADGE_CLASSES[cat],
+                              <>
+                                <Badge
+                                  variant="outline"
+                                  className={cn(
+                                    "text-[10px] font-semibold px-1.5 py-0 border",
+                                    QUOTE_ITEM_CATEGORY_BADGE_CLASSES[cat],
+                                  )}
+                                >
+                                  #{i + 1} · {QUOTE_ITEM_CATEGORY_LABELS[cat]}
+                                </Badge>
+                                {isInstallationLabour && (
+                                  <>
+                                    {isLumpSumApplied ? (
+                                      <Badge className="bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-semibold px-1.5 py-0">
+                                        ✓ Lumpsum ₹4,000 Active
+                                      </Badge>
+                                    ) : isSmallArea ? (
+                                      <Badge className="bg-amber-100 text-amber-900 border-amber-300 text-[10px] font-semibold px-1.5 py-0">
+                                        ⚠️ Small Area (&lt; 50 sq.ft)
+                                      </Badge>
+                                    ) : null}
+                                    <Button
+                                      type="button"
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => {
+                                        if (isLumpSumApplied) {
+                                          const perSqftQty =
+                                            totalStoneSqft > 0 ? totalStoneSqft : 1;
+                                          updateRow(r.id, "quantity", String(perSqftQty));
+                                          updateRow(r.id, "unit", "sqft");
+                                          updateRow(
+                                            r.id,
+                                            "unit_price",
+                                            String(DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT),
+                                          );
+                                          updateRow(r.id, "description", "Installation Labour");
+                                          patchMut.mutate({
+                                            id: r.id,
+                                            patch: {
+                                              quantity: perSqftQty,
+                                              unit: "sqft",
+                                              unit_price: DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT,
+                                              description: "Installation Labour",
+                                            },
+                                          });
+                                          toast.success(
+                                            "Switched to Standard ₹80/sq.ft Labour Rate",
+                                          );
+                                        } else {
+                                          updateRow(r.id, "quantity", "1");
+                                          updateRow(r.id, "unit", "lump sum");
+                                          updateRow(
+                                            r.id,
+                                            "unit_price",
+                                            String(MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM),
+                                          );
+                                          updateRow(
+                                            r.id,
+                                            "description",
+                                            "Installation Labour (Lump Sum < 50 sq ft)",
+                                          );
+                                          patchMut.mutate({
+                                            id: r.id,
+                                            patch: {
+                                              quantity: 1,
+                                              unit: "lump sum",
+                                              unit_price:
+                                                MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM,
+                                              description:
+                                                "Installation Labour (Lump Sum < 50 sq ft)",
+                                            },
+                                          });
+                                          toast.success("Applied ₹4,000 Minimum Lumpsum Labour");
+                                        }
+                                      }}
+                                      className="h-5 px-1.5 text-[10px] font-medium border border-dashed rounded text-blue-800 bg-blue-50/70 hover:bg-blue-100 cursor-pointer"
+                                      title={
+                                        isLumpSumApplied
+                                          ? "Switch to standard per sq.ft rate (₹80/sq.ft)"
+                                          : "Switch to fixed lumpsum (₹4,000)"
+                                      }
+                                    >
+                                      {isLumpSumApplied
+                                        ? "Switch to ₹80/sq.ft"
+                                        : "Switch to ₹4,000 Lumpsum"}
+                                    </Button>
+                                  </>
                                 )}
-                              >
-                                #{i + 1} · {QUOTE_ITEM_CATEGORY_LABELS[cat]}
-                              </Badge>
+                              </>
                             );
                           })()}
                         </div>
@@ -1450,6 +1780,25 @@ function LineItemsEditor({
                                   updateRow(r.id, "quantity", "1");
                                   patchObj.quantity = 1;
                                 }
+                              }
+                              if (
+                                prod.id === "srv_installation_labour_lumpsum" ||
+                                prod.defaultUnit === "lump sum" ||
+                                prod.name.toLowerCase().includes("lump sum")
+                              ) {
+                                updateRow(r.id, "quantity", "1");
+                                patchObj.quantity = 1;
+                              } else if (prod.id === "srv_installation_labour") {
+                                const isSmallArea =
+                                  totalStoneSqft > 0 &&
+                                  totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT;
+                                const labourQty = isSmallArea
+                                  ? 1
+                                  : totalStoneSqft > 0
+                                    ? totalStoneSqft
+                                    : 1;
+                                updateRow(r.id, "quantity", String(labourQty));
+                                patchObj.quantity = labourQty;
                               }
                               if (saleMode === "cash") {
                                 updateRow(r.id, "tax_pct", "0");
@@ -1635,12 +1984,23 @@ function LineItemsEditor({
                           buttonLabel = `+ Insert Sealer line below (Place at #${i + 2})`;
                           buttonBorder = "border-[#c9d1d4] text-[#015474] hover:bg-[#e0f1f5]";
                         } else if (cat === "installation_labour" || cat === "sealer_labour") {
-                          nextDesc = "Installation Labour";
-                          nextUnit = "sq.ft";
-                          nextPrice = 80;
+                          const isSmallArea =
+                            totalStoneSqft > 0 &&
+                            totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT;
+                          nextDesc = isSmallArea
+                            ? "Installation Labour (Lump Sum < 50 sq ft)"
+                            : "Installation Labour";
+                          nextUnit = isSmallArea ? "lump sum" : "sqft";
+                          nextPrice = isSmallArea
+                            ? MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM
+                            : DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT;
                           nextHsn = "9954";
-                          buttonLabel = `+ Insert Labour line below (Place at #${i + 2})`;
-                          buttonBorder = "border-[#c9d1d4] text-[#015474] hover:bg-[#e0f1f5]";
+                          buttonLabel = isSmallArea
+                            ? `+ Insert Lumpsum Labour below (Place at #${i + 2})`
+                            : `+ Insert Labour line below (Place at #${i + 2})`;
+                          buttonBorder = isSmallArea
+                            ? "border-amber-300 text-amber-900 hover:bg-amber-50"
+                            : "border-blue-300 text-blue-900 hover:bg-blue-50";
                         } else if (cat === "carting") {
                           nextDesc = "Local Carting & Transportation";
                           nextUnit = "trip";
@@ -1692,6 +2052,57 @@ function LineItemsEditor({
                 </div>
               );
             })}
+
+            {!rows.some((it) => categorizeQuoteItem(it) === "installation_labour") &&
+              rows.some((it) => categorizeQuoteItem(it) === "product") && (
+                <div className="flex items-center justify-between rounded-md border border-dashed border-blue-300 bg-blue-50/60 p-2.5 text-xs">
+                  <div className="flex items-center gap-2">
+                    <Hammer className="h-4 w-4 text-blue-700 shrink-0" />
+                    <div>
+                      <span className="font-semibold text-blue-950">Installation Labour</span>
+                      <span className="ml-1.5 text-[11px] text-blue-800">
+                        {totalStoneSqft > 0 &&
+                        totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT
+                          ? `(Small area ${totalStoneSqft} sq.ft requires ₹4,000 minimum lumpsum)`
+                          : `(Standard rate: ₹80/sq.ft for ${totalStoneSqft > 0 ? `${totalStoneSqft} sq.ft` : "stone area"})`}
+                      </span>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      const isSmallArea =
+                        totalStoneSqft > 0 &&
+                        totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT;
+                      addMut.mutate({
+                        description: isSmallArea
+                          ? "Installation Labour (Lump Sum < 50 sq ft)"
+                          : "Installation Labour",
+                        unit: isSmallArea ? "lump sum" : "sqft",
+                        unitPrice: isSmallArea
+                          ? MIN_WALL_CLADDING_INSTALLATION_LABOUR_LUMPSUM
+                          : DEFAULT_INSTALLATION_LABOUR_RATE_PER_SQFT,
+                        hsn: "9954",
+                        quantity: isSmallArea ? 1 : totalStoneSqft > 0 ? totalStoneSqft : 1,
+                      });
+                    }}
+                    disabled={addMut.isPending}
+                    className="h-7 border-blue-300 bg-white text-blue-900 hover:bg-blue-100 text-xs font-medium cursor-pointer"
+                  >
+                    {addMut.isPending ? (
+                      <Loader2 className="mr-1.5 h-3 w-3 animate-spin" />
+                    ) : (
+                      <Plus className="mr-1 h-3 w-3" />
+                    )}
+                    {totalStoneSqft > 0 &&
+                    totalStoneSqft < MIN_WALL_CLADDING_INSTALLATION_LABOUR_SQFT
+                      ? "Add ₹4,000 Lumpsum Labour"
+                      : "Add Installation Labour"}
+                  </Button>
+                </div>
+              )}
 
             {!rows.some(
               (it) =>
