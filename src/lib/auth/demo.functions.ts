@@ -125,6 +125,21 @@ async function seedDemoOperationalEntries(
       seedWarnings.push(`${step}: ${err.message}`);
     }
   };
+  const safeUpsertByKey = async (table: string, keyCol: string, row: Record<string, unknown>) => {
+    const keyVal = row[keyCol];
+    const { data: existingRow } = await supabaseAdmin
+      .from(table)
+      .select("id")
+      .eq(keyCol, keyVal)
+      .maybeSingle();
+    if (existingRow?.id) {
+      const { error } = await supabaseAdmin.from(table).update(row).eq("id", existingRow.id);
+      trackErr(`${table}(${String(keyVal)})`, error);
+    } else {
+      const { error } = await supabaseAdmin.from(table).insert(row);
+      trackErr(`${table}(${String(keyVal)})`, error);
+    }
+  };
   const daysAgoDate = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   const daysAgoIso = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
   const todayStr = daysAgoDate(0);
@@ -138,12 +153,10 @@ async function seedDemoOperationalEntries(
     {
       customer_code: "CUST-DEMO-01",
       name: "AuraStone Architectonics Pvt Ltd",
-      company_name: "AuraStone Architectonics Pvt Ltd",
-      contact_person: "Ar. Siddharth Varma",
       primary_email: "procurement@aurastone.example",
       primary_phone: "+91-9845012345",
       whatsapp: "+919845012345",
-      gstin: "29AABCA4412K1Z1",
+      gst_number: "29AABCA4412K1Z1",
       city: "Bengaluru",
       state: "Karnataka",
       country: "India",
@@ -153,6 +166,11 @@ async function seedDemoOperationalEntries(
       is_active: true,
       is_demo: true,
       currency_code: "INR",
+      external_ref: {
+        company_name: "AuraStone Architectonics Pvt Ltd",
+        contact_person: "Ar. Siddharth Varma",
+        gstin: "29AABCA4412K1Z1",
+      },
       workflow_state: {
         assigned_to: "aarav",
         assigned_salesperson: "Aarav Sharma",
@@ -162,12 +180,10 @@ async function seedDemoOperationalEntries(
     {
       customer_code: "CUST-DEMO-02",
       name: "Zenith Living Spaces LLP",
-      company_name: "Zenith Living Spaces LLP",
-      contact_person: "Ar. Tanya Singhal",
       primary_email: "studio@zenithspaces.example",
       primary_phone: "+91-9820012345",
       whatsapp: "+919820012345",
-      gstin: "27AAFCZ9102D1Z4",
+      gst_number: "27AAFCZ9102D1Z4",
       city: "Mumbai",
       state: "Maharashtra",
       country: "India",
@@ -177,6 +193,11 @@ async function seedDemoOperationalEntries(
       is_active: true,
       is_demo: true,
       currency_code: "INR",
+      external_ref: {
+        company_name: "Zenith Living Spaces LLP",
+        contact_person: "Ar. Tanya Singhal",
+        gstin: "27AAFCZ9102D1Z4",
+      },
       workflow_state: {
         assigned_to: "kavita",
         assigned_salesperson: "Kavita Singhania",
@@ -186,12 +207,10 @@ async function seedDemoOperationalEntries(
     {
       customer_code: "CUST-DEMO-03",
       name: "Obsidian Facades & Estates",
-      company_name: "Obsidian Facades & Estates",
-      contact_person: "Vikramaditya Shah",
       primary_email: "contracts@obsidianfacades.example",
       primary_phone: "+91-9879012345",
       whatsapp: "+919879012345",
-      gstin: "24AABCO6721M1Z8",
+      gst_number: "24AABCO6721M1Z8",
       city: "Ahmedabad",
       state: "Gujarat",
       country: "India",
@@ -201,6 +220,11 @@ async function seedDemoOperationalEntries(
       is_active: true,
       is_demo: true,
       currency_code: "INR",
+      external_ref: {
+        company_name: "Obsidian Facades & Estates",
+        contact_person: "Vikramaditya Shah",
+        gstin: "24AABCO6721M1Z8",
+      },
       workflow_state: {
         assigned_to: "rohan",
         assigned_salesperson: "Rohan Mehta",
@@ -211,12 +235,10 @@ async function seedDemoOperationalEntries(
     {
       customer_code: "CUST-DEMO-04",
       name: "Celestial Heights Developers",
-      company_name: "Celestial Heights Developers",
-      contact_person: "Harshavardhan Rao",
       primary_email: "planning@celestialheights.example",
       primary_phone: "+91-9849012345",
       whatsapp: "+919849012345",
-      gstin: "36AABCC5541B1Z2",
+      gst_number: "36AABCC5541B1Z2",
       city: "Hyderabad",
       state: "Telangana",
       country: "India",
@@ -226,6 +248,11 @@ async function seedDemoOperationalEntries(
       is_active: true,
       is_demo: true,
       currency_code: "INR",
+      external_ref: {
+        company_name: "Celestial Heights Developers",
+        contact_person: "Harshavardhan Rao",
+        gstin: "36AABCC5541B1Z2",
+      },
       workflow_state: {
         assigned_to: "aarav",
         assigned_salesperson: "Aarav Sharma",
@@ -235,12 +262,10 @@ async function seedDemoOperationalEntries(
     {
       customer_code: "CUST-DEMO-05",
       name: "Elysian Atelier & Interiors",
-      company_name: "Elysian Atelier & Interiors",
-      contact_person: "Meera Kapoor",
       primary_email: "projects@elysianatelier.example",
       primary_phone: "+91-9811012345",
       whatsapp: "+919811012345",
-      gstin: "07AABCE3390R1Z9",
+      gst_number: "07AABCE3390R1Z9",
       city: "New Delhi",
       state: "Delhi",
       country: "India",
@@ -250,6 +275,11 @@ async function seedDemoOperationalEntries(
       is_active: true,
       is_demo: true,
       currency_code: "INR",
+      external_ref: {
+        company_name: "Elysian Atelier & Interiors",
+        contact_person: "Meera Kapoor",
+        gstin: "07AABCE3390R1Z9",
+      },
       workflow_state: {
         assigned_to: "kavita",
         assigned_salesperson: "Kavita Singhania",
@@ -259,12 +289,10 @@ async function seedDemoOperationalEntries(
     {
       customer_code: "CUST-DEMO-06",
       name: "Veridian Resorts & Villas",
-      company_name: "Veridian Resorts & Villas",
-      contact_person: "Devraj Singhania",
       primary_email: "projects@veridianvillas.example",
       primary_phone: "+91-9829012345",
       whatsapp: "+919829012345",
-      gstin: "08AABCV8812N1Z3",
+      gst_number: "08AABCV8812N1Z3",
       city: "Udaipur",
       state: "Rajasthan",
       country: "India",
@@ -274,6 +302,11 @@ async function seedDemoOperationalEntries(
       is_active: true,
       is_demo: true,
       currency_code: "INR",
+      external_ref: {
+        company_name: "Veridian Resorts & Villas",
+        contact_person: "Devraj Singhania",
+        gstin: "08AABCV8812N1Z3",
+      },
       workflow_state: {
         assigned_to: "rohan",
         assigned_salesperson: "Rohan Mehta",
@@ -612,7 +645,7 @@ async function seedDemoOperationalEntries(
             customer_id: veridian.id,
             city: "Udaipur",
             state: "Rajasthan",
-            stage: "qualified",
+            stage: "site_visit_completed",
             expected_value_inr: 1280000,
             area_sqft: 640,
             is_demo: true,
@@ -626,7 +659,10 @@ async function seedDemoOperationalEntries(
   ];
 
   for (const pr of demoProjects) {
-    await supabaseAdmin.from("projects").upsert(pr, { onConflict: "project_code" });
+    const { error } = await supabaseAdmin
+      .from("projects")
+      .upsert(pr, { onConflict: "project_code" });
+    trackErr(`projects(${pr.project_code})`, error);
   }
 
   const { data: dbProjects } = await supabaseAdmin
@@ -1428,7 +1464,6 @@ async function seedDemoOperationalEntries(
   const dispatchesData = [
     {
       dispatch_no: "DSP-DEMO-701",
-      quote_id: q701?.id ?? null,
       sales_order_id: so701?.id ?? null,
       customer_id: auraStone.id,
       project_id: pAuraStone.id,
@@ -1446,7 +1481,6 @@ async function seedDemoOperationalEntries(
       ? [
           {
             dispatch_no: "DSP-DEMO-702",
-            quote_id: q702?.id ?? null,
             sales_order_id: so702?.id ?? null,
             customer_id: zenith.id,
             project_id: pZenith.id,
@@ -1463,7 +1497,6 @@ async function seedDemoOperationalEntries(
           },
           {
             dispatch_no: "DSP-DEMO-704",
-            quote_id: q702?.id ?? null,
             sales_order_id: so702?.id ?? null,
             customer_id: zenith.id,
             project_id: pZenith.id,
@@ -1480,7 +1513,6 @@ async function seedDemoOperationalEntries(
       ? [
           {
             dispatch_no: "DSP-DEMO-703",
-            quote_id: q703?.id ?? null,
             sales_order_id: so703?.id ?? null,
             customer_id: obsidian.id,
             project_id: pObsidian.id,
@@ -1497,21 +1529,23 @@ async function seedDemoOperationalEntries(
       ? [
           {
             dispatch_no: "DSP-DEMO-705",
-            quote_id: q705?.id ?? null,
             customer_id: elysian.id,
             project_id: pElysian.id,
             dispatch_date: todayStr,
             status: "planned",
             is_demo: true,
             site_address: "Elysian Heritage Residence, Block 7, Chanakyapuri, New Delhi",
-            notes: "Lot 1 dispatch: 420 sqft scheduled against quoted area.",
+            notes: "Lot 1 dispatch: 36 sqft accent panels scheduled against QTE-DEMO-705.",
           },
         ]
       : []),
   ];
 
   for (const d of dispatchesData) {
-    await supabaseAdmin.from("dispatches").upsert(d, { onConflict: "dispatch_no" });
+    const { error } = await supabaseAdmin
+      .from("dispatches")
+      .upsert(d, { onConflict: "dispatch_no" });
+    trackErr(`dispatches(${d.dispatch_no})`, error);
   }
 
   // 11. Seed Installation Teams & Active Site Installations
@@ -1668,7 +1702,10 @@ async function seedDemoOperationalEntries(
   ];
 
   for (const inv of invoicesData) {
-    await supabaseAdmin.from("invoices").upsert(inv, { onConflict: "invoice_no" });
+    const { error } = await supabaseAdmin
+      .from("invoices")
+      .upsert(inv, { onConflict: "invoice_no" });
+    trackErr(`invoices(${inv.invoice_no})`, error);
   }
 
   const { data: dbInvoices } = await supabaseAdmin
@@ -1709,7 +1746,6 @@ async function seedDemoOperationalEntries(
           quantity: it.quantity,
           unit: it.unit,
           unit_price: it.unit_price,
-          discount_pct: 0,
           tax_pct: it.tax_pct,
           cgst_amount: Math.round((it.line_total * it.tax_pct) / 200),
           sgst_amount: Math.round((it.line_total * it.tax_pct) / 200),
@@ -1848,10 +1884,7 @@ async function seedDemoOperationalEntries(
     ];
 
     for (const r of receiptsData) {
-      const { error } = await supabaseAdmin
-        .from("receipts")
-        .upsert(r, { onConflict: "receipt_no" });
-      trackErr(`receipts(${r.receipt_no})`, error);
+      await safeUpsertByKey("receipts", "receipt_no", r as Record<string, unknown>);
     }
 
     const { data: dbReceipts } = await supabaseAdmin
@@ -1862,33 +1895,41 @@ async function seedDemoOperationalEntries(
     const r701 = rList.find((r) => r.receipt_no === "RCT-DEMO-701");
     const r702 = rList.find((r) => r.receipt_no === "RCT-DEMO-702");
 
+    const insertAllocation = async (receiptId: string, invoiceId: string, amount: number) => {
+      const { error } = await supabaseAdmin.from("receipt_allocations").insert({
+        receipt_id: receiptId,
+        invoice_id: invoiceId,
+        amount,
+        is_demo: true,
+      });
+      if (error && (error.code === "42703" || error.message?.includes("is_demo"))) {
+        await supabaseAdmin.from("receipt_allocations").insert({
+          receipt_id: receiptId,
+          invoice_id: invoiceId,
+          amount,
+        });
+      }
+    };
+
     if (r701?.id && inv701?.id) {
       const { count } = await supabaseAdmin
         .from("receipt_allocations")
         .select("id", { count: "exact", head: true })
         .eq("receipt_id", r701.id);
       if ((count ?? 0) === 0) {
-        await supabaseAdmin.from("receipt_allocations").insert({
-          receipt_id: r701.id,
-          invoice_id: inv701.id,
-          amount: 2000000,
-          is_demo: true,
-        });
+        await insertAllocation(r701.id, inv701.id, 2000000);
       }
-      await supabaseAdmin.from("payments").upsert(
-        {
-          payment_no: "PAY-DEMO-701",
-          invoice_id: inv701.id,
-          amount: 500000,
-          method: "bank_transfer",
-          reference_no: "NEFT-AURASTONE-02",
-          paid_at: todayStr,
-          currency_code: "INR",
-          notes: "Tranche 2 dispatch release payment for INV-DEMO-701 (Monolith Corporate A/c)",
-          is_demo: true,
-        },
-        { onConflict: "payment_no" },
-      );
+      await safeUpsertByKey("payments", "payment_no", {
+        payment_no: "PAY-DEMO-701",
+        invoice_id: inv701.id,
+        amount: 500000,
+        method: "bank_transfer",
+        reference_no: "NEFT-AURASTONE-02",
+        paid_at: todayStr,
+        currency_code: "INR",
+        notes: "Tranche 2 dispatch release payment for INV-DEMO-701 (Monolith Corporate A/c)",
+        is_demo: true,
+      });
     }
 
     if (r702?.id && inv702?.id) {
@@ -1897,12 +1938,7 @@ async function seedDemoOperationalEntries(
         .select("id", { count: "exact", head: true })
         .eq("receipt_id", r702.id);
       if ((count ?? 0) === 0) {
-        await supabaseAdmin.from("receipt_allocations").insert({
-          receipt_id: r702.id,
-          invoice_id: inv702.id,
-          amount: 493594,
-          is_demo: true,
-        });
+        await insertAllocation(r702.id, inv702.id, 493594);
       }
       // Clean up legacy PAY-DEMO-702 if previously seeded to prevent double-counting INV-DEMO-702
       await supabaseAdmin.from("payments").delete().eq("payment_no", "PAY-DEMO-702");
@@ -2492,9 +2528,9 @@ async function seedDemoOperationalEntries(
         entity_type: "quote",
         entity_id: q704?.id ?? auraStone.id,
         project_id: pCelestial?.id ?? null,
-        action: "quote_sent",
+        action: "status_changed",
         summary:
-          "Sent ₹16.98L Khag Statestone quotation QTE-DEMO-704 to Celestial Heights Developers",
+          "Sent ₹17.96L Khag Statestone quotation QTE-DEMO-704 to Celestial Heights Developers",
         created_at: daysAgoIso(2),
         is_demo: true,
       },
@@ -2503,14 +2539,14 @@ async function seedDemoOperationalEntries(
         entity_type: "invoice",
         entity_id: inv702?.id ?? auraStone.id,
         project_id: pZenith?.id ?? null,
-        action: "invoice_issued",
+        action: "created",
         summary: "Full ₹4,93,594 settlement closed on INV-DEMO-702 for Zenith Living Spaces LLP",
         created_at: daysAgoIso(3),
         is_demo: true,
       },
     ];
     for (const act of activities) {
-      await supabaseAdmin.from("activity_log").upsert(act, { onConflict: "dedupe_key" });
+      await safeUpsertByKey("activity_log", "dedupe_key", act as Record<string, unknown>);
     }
   } catch (actErr) {
     console.warn("[seedDemoOperationalEntries] Activity log seed note:", actErr);
