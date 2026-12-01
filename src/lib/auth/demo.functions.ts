@@ -314,7 +314,7 @@ async function seedDemoOperationalEntries(
       workflow_state: {
         assigned_to: "rohan",
         assigned_salesperson: "Rohan Mehta",
-        response_status: "new_inquiry",
+        response_status: "awaiting_reply",
       },
     },
   ];

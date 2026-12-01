@@ -53,7 +53,8 @@ export function CustomerPaymentStatusSelect({
     ledgerSummary,
   );
 
-  const config = CUSTOMER_PAYMENT_STATUS_CONFIG[currentStatus];
+  const config =
+    CUSTOMER_PAYMENT_STATUS_CONFIG[currentStatus] ?? CUSTOMER_PAYMENT_STATUS_CONFIG.no_dues;
 
   const mutation = useMutation({
     mutationFn: (newStatus: CustomerPaymentStatus) =>

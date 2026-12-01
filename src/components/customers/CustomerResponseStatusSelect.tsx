@@ -79,7 +79,9 @@ export function CustomerResponseStatusSelect({
 
   const [pendingStatus, setPendingStatus] = useState<CustomerResponseStatus>(currentStatus);
 
-  const config = CUSTOMER_RESPONSE_STATUS_CONFIG[currentStatus];
+  const config =
+    CUSTOMER_RESPONSE_STATUS_CONFIG[currentStatus] ??
+    CUSTOMER_RESPONSE_STATUS_CONFIG.active_responsive;
 
   const notifInfo = getCustomerStatusNotificationInfo({
     is_active: isActive,

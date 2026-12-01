@@ -338,7 +338,7 @@ export function getCustomerResponseStatus(customer: {
   external_ref?: unknown;
 }): CustomerResponseStatus {
   const crm = getCustomerCrmState(customer);
-  if (crm.response_status) {
+  if (crm.response_status && crm.response_status in CUSTOMER_RESPONSE_STATUS_CONFIG) {
     return crm.response_status;
   }
   // Default based on is_active
