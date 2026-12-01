@@ -376,7 +376,7 @@ export function DangerNotifications() {
         insight.entity?.label?.includes("DEMO") ||
         insight.id.includes("DEMO") ||
         insight.title.includes("DEMO") ||
-        /AuraStone|Zenith|Obsidian|Celestial|Elysian/i.test(
+        /AuraStone|Zenith|Obsidian|Celestial|Elysian|Veridian|Monolith|Rajputana|Vindhya|EMP-DEMO|PO-DEMO|RFQ-DEMO|PINV-DEMO|INST-DEMO/i.test(
           insight.title + (insight.why || "") + (insight.action?.label || ""),
         );
 

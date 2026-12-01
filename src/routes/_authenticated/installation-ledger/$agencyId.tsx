@@ -13,6 +13,7 @@ import {
 import { toast } from "sonner";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorBlock, SkeletonTable, EmptyState } from "@/components/layout/States";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -519,7 +520,11 @@ function InstallationLedgerDetail() {
                       <Building2 className="h-4 w-4 shrink-0" />
                       <div className="text-left">
                         <div className="font-semibold text-foreground">Company Direct</div>
-                        <div className="text-[10px] text-muted-foreground">Stone Tech Account</div>
+                        <div className="text-[10px] text-muted-foreground">
+                          {isDemoModeClient()
+                            ? `${DEMO_COMPANY_NAME} Account`
+                            : "Stone Tech Account"}
+                        </div>
                       </div>
                     </button>
 

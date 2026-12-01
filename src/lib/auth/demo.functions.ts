@@ -5,8 +5,9 @@ export const DEMO_USER_PASSWORD = "StoneTechDemo2026!";
 
 /**
  * Public server function to ensure the shared Demo Account exists,
- * is active, email-confirmed, has the super_admin & admin roles, and is
- * pre-populated with a complete, realistic architectural stone dataset across all modules.
+ * is active, email-confirmed, has super_admin & admin roles, and is
+ * populated with a complete, mathematically reconciled faux dataset across
+ * every STOS module (isolated via `is_demo = true`).
  */
 export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).handler(
   async (): Promise<{ email: string; password: string }> => {
@@ -20,7 +21,6 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
 
     if (existing) {
       userId = existing.id;
-      // Ensure password, confirmation, and metadata
       await supabaseAdmin.auth.admin.updateUserById(existing.id, {
         password: DEMO_USER_PASSWORD,
         email_confirm: true,
@@ -50,7 +50,6 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
     }
 
     if (userId) {
-      // 1. Ensure profile is active, demo mode enabled, and carries Demo Super Admin identity
       await supabaseAdmin.from("profiles").upsert(
         {
           id: userId,
@@ -63,7 +62,6 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
         { onConflict: "id" },
       );
 
-      // 2. Elevate to both admin and super_admin so all executive cockpits & RLS tables are unlocked
       await supabaseAdmin.from("user_roles").upsert(
         [
           { user_id: userId, role: "admin" },
@@ -72,7 +70,6 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
         { onConflict: "user_id,role" },
       );
 
-      // 3. Ensure full entries exist across all modules with explicit is_demo: true
       try {
         await seedDemoOperationalEntries(supabaseAdmin, userId);
       } catch (seedErr) {
@@ -87,93 +84,53 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
   },
 );
 
-interface CustomerLookup {
+type LookupRow = {
   id: string;
-  customer_code: string;
-  name: string;
-}
-
-interface ProjectLookup {
-  id: string;
-  name: string;
-  customer_id: string;
-}
-
-interface QuoteLookup {
-  id: string;
-  quote_no: string;
+  customer_code?: string;
+  name?: string;
   customer_id?: string;
-}
+  project_code?: string;
+  product_code?: string;
+  vendor_code?: string;
+  quote_no?: string;
+  so_no?: string;
+  dispatch_no?: string;
+  invoice_no?: string;
+  receipt_no?: string;
+  enquiry_no?: string;
+  rfq_no?: string;
+  po_no?: string;
+  employee_code?: string;
+  team_code?: string;
+  installation_no?: string;
+  total?: number;
+};
 
-interface OrderLookup {
-  id: string;
-  order_no: string;
-}
-
-/**
- * Ensures realistic, architectural natural stone operational records exist
- * so that any explorer or stakeholder experiences a full, polished ERP.
- */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const eightDaysAgo = new Date(Date.now() - 8 * 86400000).toISOString().slice(0, 10);
-  const thirtyFiveDaysAgo = new Date(Date.now() - 35 * 86400000).toISOString().slice(0, 10);
+  const daysAgoDate = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const daysAgoIso = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
+  const todayStr = daysAgoDate(0);
+  const twoDaysAgoStr = daysAgoDate(2);
+  const sevenDaysAgoStr = daysAgoDate(7);
+  const twentyFourDaysAgoStr = daysAgoDate(24);
+  const thirtyFiveDaysAgoStr = daysAgoDate(35);
 
-  // 0. Retroactively heal any previously created demo records to have is_demo = true
-  try {
-    await supabaseAdmin
-      .from("customers")
-      .update({ is_demo: true } as never)
-      .like("customer_code", "CUST-DEMO-%");
-    await supabaseAdmin
-      .from("quotes")
-      .update({ is_demo: true } as never)
-      .like("quote_no", "QTE-DEMO-%");
-    await supabaseAdmin
-      .from("sales_orders")
-      .update({ is_demo: true } as never)
-      .like("order_no", "SO-DEMO-%");
-    await supabaseAdmin
-      .from("dispatches")
-      .update({ is_demo: true } as never)
-      .like("dispatch_no", "DSP-DEMO-%");
-    await supabaseAdmin
-      .from("invoices")
-      .update({ is_demo: true } as never)
-      .like("invoice_no", "INV-DEMO-%");
-    await supabaseAdmin
-      .from("receipts")
-      .update({ is_demo: true } as never)
-      .like("receipt_no", "RCT-DEMO-%");
-    await supabaseAdmin
-      .from("projects")
-      .update({ is_demo: true } as never)
-      .or(
-        "name.ilike.%AuraStone%,name.ilike.%Zenith%,name.ilike.%Obsidian%,name.ilike.%Celestial%,name.ilike.%Elysian%",
-      );
-    await supabaseAdmin
-      .from("tasks")
-      .update({ is_demo: true } as never)
-      .or(
-        "title.ilike.%DSP-DEMO%,title.ilike.%INV-DEMO%,title.ilike.%QTE-DEMO%,title.ilike.%SO-DEMO%",
-      );
-  } catch (healErr) {
-    console.warn("[seedDemoOperationalEntries] Retroactive is_demo heal note:", healErr);
-  }
-
-  // 1. Seed Core Hoax Companies & Architectural Clients
+  // 1. Seed 6 Faux Customers (Monolith Stoneworks Demo Clients)
   const hoaxCustomers = [
     {
       customer_code: "CUST-DEMO-01",
       name: "AuraStone Architectonics Pvt Ltd",
       company_name: "AuraStone Architectonics Pvt Ltd",
       contact_person: "Ar. Siddharth Varma",
-      primary_email: "procurement@aurastone.design",
+      primary_email: "procurement@aurastone.example",
       primary_phone: "+91-9845012345",
+      whatsapp: "+919845012345",
+      gstin: "29AABCA4412K1Z1",
       city: "Bengaluru",
       state: "Karnataka",
       country: "India",
+      billing_address: "AuraStone Hub, Indiranagar 100ft Rd, Bengaluru 560038",
       site_address: "AuraStone Prestige Sanctuary, Plot 14, Whitefield, Bengaluru 560066",
       customer_type: "architect",
       is_active: true,
@@ -190,11 +147,14 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       name: "Zenith Living Spaces LLP",
       company_name: "Zenith Living Spaces LLP",
       contact_person: "Ar. Tanya Singhal",
-      primary_email: "studio@zenithspaces.in",
+      primary_email: "studio@zenithspaces.example",
       primary_phone: "+91-9820012345",
+      whatsapp: "+919820012345",
+      gstin: "27AAFCZ9102D1Z4",
       city: "Mumbai",
       state: "Maharashtra",
       country: "India",
+      billing_address: "Zenith Atelier, Lower Parel, Mumbai 400013",
       site_address: "Zenith Seaface Penthouse, Tower B, Worli Seaface, Mumbai 400018",
       customer_type: "interior_designer",
       is_active: true,
@@ -211,11 +171,14 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       name: "Obsidian Facades & Estates",
       company_name: "Obsidian Facades & Estates",
       contact_person: "Vikramaditya Shah",
-      primary_email: "contracts@obsidianfacades.in",
+      primary_email: "contracts@obsidianfacades.example",
       primary_phone: "+91-9879012345",
+      whatsapp: "+919879012345",
+      gstin: "24AABCO6721M1Z8",
       city: "Ahmedabad",
       state: "Gujarat",
       country: "India",
+      billing_address: "Obsidian House, C.G. Road, Ahmedabad 380009",
       site_address: "Obsidian High-Rise Tower, Corporate Road, Prahlad Nagar, Ahmedabad 380015",
       customer_type: "builder",
       is_active: true,
@@ -225,7 +188,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         assigned_to: "rohan",
         assigned_salesperson: "Rohan Mehta",
         response_status: "payment_pending",
-        payment_promised_date: "2026-11-20",
+        payment_promised_date: twoDaysAgoStr,
       },
     },
     {
@@ -233,11 +196,14 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       name: "Celestial Heights Developers",
       company_name: "Celestial Heights Developers",
       contact_person: "Harshavardhan Rao",
-      primary_email: "planning@celestialheights.in",
+      primary_email: "planning@celestialheights.example",
       primary_phone: "+91-9849012345",
+      whatsapp: "+919849012345",
+      gstin: "36AABCC5541B1Z2",
       city: "Hyderabad",
       state: "Telangana",
       country: "India",
+      billing_address: "Celestial Park, Jubilee Hills, Hyderabad 500033",
       site_address: "Celestial Central Atrium, Financial District, Gachibowli, Hyderabad 500032",
       customer_type: "builder",
       is_active: true,
@@ -254,11 +220,14 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       name: "Elysian Atelier & Interiors",
       company_name: "Elysian Atelier & Interiors",
       contact_person: "Meera Kapoor",
-      primary_email: "projects@elysianatelier.in",
+      primary_email: "projects@elysianatelier.example",
       primary_phone: "+91-9811012345",
+      whatsapp: "+919811012345",
+      gstin: "07AABCE3390R1Z9",
       city: "New Delhi",
       state: "Delhi",
       country: "India",
+      billing_address: "Elysian Studio, Defence Colony, New Delhi 110024",
       site_address: "Elysian Heritage Residence, Block 7, Chanakyapuri, New Delhi 110021",
       customer_type: "interior_designer",
       is_active: true,
@@ -270,117 +239,279 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         response_status: "active_responsive",
       },
     },
+    {
+      customer_code: "CUST-DEMO-06",
+      name: "Veridian Resorts & Villas",
+      company_name: "Veridian Resorts & Villas",
+      contact_person: "Devraj Singhania",
+      primary_email: "projects@veridianvillas.example",
+      primary_phone: "+91-9829012345",
+      whatsapp: "+919829012345",
+      gstin: "08AABCV8812N1Z3",
+      city: "Udaipur",
+      state: "Rajasthan",
+      country: "India",
+      billing_address: "Veridian Hospitality House, Panchwati, Udaipur 313001",
+      site_address: "Veridian Lakeside Retreat, Fateh Sagar Shore, Udaipur 313001",
+      customer_type: "builder",
+      is_active: true,
+      is_demo: true,
+      currency_code: "INR",
+      workflow_state: {
+        assigned_to: "rohan",
+        assigned_salesperson: "Rohan Mehta",
+        response_status: "new_inquiry",
+      },
+    },
   ];
 
   for (const c of hoaxCustomers) {
     await supabaseAdmin.from("customers").upsert(c, { onConflict: "customer_code" });
   }
 
-  // 2. Ensure Core Products
+  // 2. Seed Faux Core Products (exact columns matching schema & product_unit enum)
   const productsData = [
     {
-      name: "Natural Stone Interlocking Panels — Khag Statestone (2'/ 3'/ 1\" Z Interlock) 20 mm Thickness",
-      description:
-        "Textured natural stone compound wall cladding with precision Z-interlocking joint",
-      base_price: 1845,
-      unit: "sqft",
-      is_active: true,
-    },
-    {
+      product_code: "PRD-DEMO-01",
+      sku: "MS-STAT-20",
       name: "Italian Statuario Marble Slabs 20mm (Bookmatched)",
       description: "Polished luxury imported white marble with sharp distinctive grey veining",
-      base_price: 8500,
-      unit: "sqft",
+      hsn_code: "68022190",
+      gst_pct: 18,
+      market_price_inr: 8500,
+      last_selling_price_inr: 8500,
+      last_purchase_price_inr: 4650,
+      default_unit: "sqft",
+      origin_country: "Italy",
       is_active: true,
+      is_demo: true,
     },
     {
+      product_code: "PRD-DEMO-02",
+      sku: "MS-KHAG-20",
+      name: "Natural Stone Interlocking Panels — Khag Statestone (Z Interlock)",
+      description:
+        "Textured natural stone compound wall cladding with precision Z-interlocking joint",
+      hsn_code: "68029900",
+      gst_pct: 18,
+      market_price_inr: 1845,
+      last_selling_price_inr: 1845,
+      last_purchase_price_inr: 920,
+      default_unit: "sqft",
+      origin_country: "India",
+      is_active: true,
+      is_demo: true,
+    },
+    {
+      product_code: "PRD-DEMO-03",
+      sku: "MS-RFG-18",
       name: "Rain Forest Green Natural Marble Panels",
       description: "Serpentine deep green marble with tree-bark vein texture for exterior facade",
-      base_price: 1250,
-      unit: "sqft",
+      hsn_code: "68022190",
+      gst_pct: 18,
+      market_price_inr: 1250,
+      last_selling_price_inr: 1250,
+      last_purchase_price_inr: 680,
+      default_unit: "sqft",
+      origin_country: "India",
       is_active: true,
+      is_demo: true,
     },
     {
-      name: "Adhesive — Standard Cementitious Stone Adhesive Grey",
-      description: "High-bond polymer modified cementitious stone adhesive for exterior cladding",
-      base_price: 650,
-      unit: "bag",
+      product_code: "PRD-DEMO-04",
+      sku: "MS-ADH-25",
+      name: "High-Bond Polymer Modified Stone Adhesive — 25kg Bag",
+      description: "Heavy-duty exterior stone cladding cementitious polymer adhesive",
+      hsn_code: "38245090",
+      gst_pct: 18,
+      market_price_inr: 650,
+      last_selling_price_inr: 650,
+      last_purchase_price_inr: 410,
+      default_unit: "piece",
+      origin_country: "India",
       is_active: true,
+      is_demo: true,
     },
     {
-      name: "High-Performance Stone Penetrating Impregnator & Sealer",
+      product_code: "PRD-DEMO-05",
+      sku: "MS-SLR-05",
+      name: "Penetrating Oleophobic Stone Sealer & Impregnator (1L Can)",
       description: "Solvent-based oleophobic & hydrophobic natural stone surface protectant",
-      base_price: 2400,
-      unit: "litre",
+      hsn_code: "32089090",
+      gst_pct: 18,
+      market_price_inr: 2400,
+      last_selling_price_inr: 2400,
+      last_purchase_price_inr: 1550,
+      default_unit: "piece",
+      origin_country: "India",
       is_active: true,
+      is_demo: true,
     },
     {
-      name: "Hand-Carved Sandstone Water Feature & Sculptures",
-      description: "Artisan hand-carved Dholpur sandstone tiered water fountain and lotus bowl",
-      base_price: 285000,
-      unit: "nos",
+      product_code: "PRD-DEMO-06",
+      sku: "MS-SND-WF",
+      name: "Hand-Carved Dholpur Sandstone Water Feature & Relief",
+      description: "Artisan hand-carved Dholpur sandstone tiered water fountain and relief panel",
+      hsn_code: "68029900",
+      gst_pct: 18,
+      market_price_inr: 1490,
+      last_selling_price_inr: 1490,
+      last_purchase_price_inr: 780,
+      default_unit: "sqft",
+      origin_country: "India",
       is_active: true,
+      is_demo: true,
     },
   ];
 
   for (const p of productsData) {
-    await supabaseAdmin.from("products").upsert(p, { onConflict: "name" });
+    await supabaseAdmin.from("products").upsert(p, { onConflict: "product_code" });
   }
 
-  // Retrieve customer IDs for foreign-key relational linkage
-  const { data: dbCustomers } = await supabaseAdmin
-    .from("customers")
-    .select("id, customer_code, name");
+  // 3. Seed 3 Faux Supplying Vendors
+  const vendorsData = [
+    {
+      vendor_code: "VND-DEMO-01",
+      company_name: "Rajputana Quarry Guild Pvt Ltd",
+      contact_person: "Mahendra Singh Rathore",
+      email: "supply@rajputanaquarry.example",
+      mobile_number: "+91-9414011223",
+      whatsapp_number: "+919414011223",
+      gst_number: "08AABCR1122L1Z7",
+      city: "Kishangarh",
+      state: "Rajasthan",
+      country: "India",
+      lead_time_days: 7,
+      rating: 4.8,
+      is_preferred: true,
+      is_active: true,
+      is_demo: true,
+    },
+    {
+      vendor_code: "VND-DEMO-02",
+      company_name: "Vindhya Sandstone & CNC Crafters",
+      contact_person: "Suresh Agarwal",
+      email: "orders@vindhyastone.example",
+      mobile_number: "+91-9425122334",
+      whatsapp_number: "+919425122334",
+      gst_number: "23AABCV7788P1Z1",
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      country: "India",
+      lead_time_days: 10,
+      rating: 4.6,
+      is_preferred: true,
+      is_active: true,
+      is_demo: true,
+    },
+    {
+      vendor_code: "VND-DEMO-03",
+      company_name: "PolymerBond Construction Chemicals",
+      contact_person: "Ketan Parekh",
+      email: "dispatch@polymerbond.example",
+      mobile_number: "+91-9825099887",
+      whatsapp_number: "+919825099887",
+      gst_number: "24AABCP4455K1Z6",
+      city: "Vadodara",
+      state: "Gujarat",
+      country: "India",
+      lead_time_days: 3,
+      rating: 4.9,
+      is_preferred: false,
+      is_active: true,
+      is_demo: true,
+    },
+  ];
 
-  const customersList = (dbCustomers as CustomerLookup[] | null) ?? [];
+  for (const v of vendorsData) {
+    await supabaseAdmin.from("vendors").upsert(v, { onConflict: "vendor_code" });
+  }
+
+  // Lookup inserted foreign keys cleanly
+  const [{ data: dbCustomers }, { data: dbProducts }, { data: dbVendors }] = await Promise.all([
+    supabaseAdmin
+      .from("customers")
+      .select("id, customer_code, name")
+      .like("customer_code", "CUST-DEMO-%"),
+    supabaseAdmin
+      .from("products")
+      .select("id, product_code, name")
+      .like("product_code", "PRD-DEMO-%"),
+    supabaseAdmin
+      .from("vendors")
+      .select("id, vendor_code, company_name")
+      .like("vendor_code", "VND-DEMO-%"),
+  ]);
+
+  const customersList = (dbCustomers as LookupRow[] | null) ?? [];
+  const productsList = (dbProducts as LookupRow[] | null) ?? [];
+  const vendorsList = (dbVendors as LookupRow[] | null) ?? [];
+
   const auraStone = customersList.find((c) => c.customer_code === "CUST-DEMO-01");
   const zenith = customersList.find((c) => c.customer_code === "CUST-DEMO-02");
   const obsidian = customersList.find((c) => c.customer_code === "CUST-DEMO-03");
   const celestial = customersList.find((c) => c.customer_code === "CUST-DEMO-04");
   const elysian = customersList.find((c) => c.customer_code === "CUST-DEMO-05");
+  const veridian = customersList.find((c) => c.customer_code === "CUST-DEMO-06");
+
+  const pStatuario = productsList.find((p) => p.product_code === "PRD-DEMO-01");
+  const pKhag = productsList.find((p) => p.product_code === "PRD-DEMO-02");
+  const pRainForest = productsList.find((p) => p.product_code === "PRD-DEMO-03");
+  const pAdhesive = productsList.find((p) => p.product_code === "PRD-DEMO-04");
+  const pSealer = productsList.find((p) => p.product_code === "PRD-DEMO-05");
+  const pSandstone = productsList.find((p) => p.product_code === "PRD-DEMO-06");
+
+  const vRajputana = vendorsList.find((v) => v.vendor_code === "VND-DEMO-01");
+  const vVindhya = vendorsList.find((v) => v.vendor_code === "VND-DEMO-02");
 
   if (!auraStone?.id) return;
 
-  // 3. Ensure Projects with Costing Diaries & Salespeople
+  // 4. Seed 6 Faux Projects with valid project_code, stage & Costing Diaries
   const demoProjects = [
     {
+      project_code: "PRJ-DEMO-01",
       name: "AuraStone Prestige Sanctuary — Statuario Marble Grand Atrium",
       customer_id: auraStone.id,
       city: "Bengaluru",
-      status: "in_progress",
+      state: "Karnataka",
+      stage: "dispatch",
+      expected_value_inr: 4550375,
       area_sqft: 450,
       is_demo: true,
       workflow_state: {
         assigned_to: "aarav",
         assigned_salesperson: "Aarav Sharma",
         costing_diary: {
-          purchase_cost: 2100000,
-          jobwork_cost: 250000,
-          transport_cost: 120000,
-          adhesive_cost: 25000,
-          labour_cost: 110000,
+          purchase_cost: 2092500,
+          jobwork_cost: 245000,
+          transport_cost: 118000,
+          adhesive_cost: 24500,
+          labour_cost: 108000,
         },
       },
     },
     ...(zenith?.id
       ? [
           {
-            name: "Zenith Seaface Penthouse — Sandstone Murals & Impregnation",
+            project_code: "PRJ-DEMO-02",
+            name: "Zenith Seaface Penthouse — Sandstone Relief & Sealer",
             customer_id: zenith.id,
             city: "Mumbai",
-            status: "completed",
+            state: "Maharashtra",
+            stage: "completed",
+            expected_value_inr: 493594,
             area_sqft: 280,
             is_demo: true,
             workflow_state: {
               assigned_to: "kavita",
               assigned_salesperson: "Kavita Singhania",
               costing_diary: {
-                purchase_cost: 175000,
-                jobwork_cost: 65000,
-                transport_cost: 22000,
-                adhesive_cost: 8000,
-                sealer_cost: 35000,
-                labour_cost: 25000,
+                purchase_cost: 218000,
+                jobwork_cost: 42000,
+                transport_cost: 18500,
+                adhesive_cost: 7500,
+                sealer_cost: 15500,
+                labour_cost: 24000,
               },
             },
           },
@@ -389,21 +520,24 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     ...(obsidian?.id
       ? [
           {
+            project_code: "PRJ-DEMO-03",
             name: "Obsidian High-Rise Tower — Rain Forest Facade",
             customer_id: obsidian.id,
             city: "Ahmedabad",
-            status: "in_progress",
-            area_sqft: 720,
+            state: "Gujarat",
+            stage: "production",
+            expected_value_inr: 1059640,
+            area_sqft: 718,
             is_demo: true,
             workflow_state: {
               assigned_to: "rohan",
               assigned_salesperson: "Rohan Mehta",
               costing_diary: {
-                purchase_cost: 490000,
-                jobwork_cost: 110000,
-                transport_cost: 35000,
-                adhesive_cost: 25000,
-                labour_cost: 65000,
+                purchase_cost: 488000,
+                jobwork_cost: 96000,
+                transport_cost: 32000,
+                adhesive_cost: 22000,
+                labour_cost: 58000,
               },
             },
           },
@@ -412,10 +546,13 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     ...(celestial?.id
       ? [
           {
+            project_code: "PRJ-DEMO-04",
             name: "Celestial Central Atrium — Khag Statestone Grand Portico",
             customer_id: celestial.id,
             city: "Hyderabad",
-            status: "in_progress",
+            state: "Telangana",
+            stage: "customer_quotation_sent",
+            expected_value_inr: 1698905,
             area_sqft: 780,
             is_demo: true,
             workflow_state: {
@@ -428,10 +565,13 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     ...(elysian?.id
       ? [
           {
+            project_code: "PRJ-DEMO-05",
             name: "Elysian Heritage Residence — Heritage Courtyard",
             customer_id: elysian.id,
             city: "New Delhi",
-            status: "in_progress",
+            state: "Delhi",
+            stage: "negotiation",
+            expected_value_inr: 731600,
             area_sqft: 420,
             is_demo: true,
             workflow_state: {
@@ -441,29 +581,200 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           },
         ]
       : []),
+    ...(veridian?.id
+      ? [
+          {
+            project_code: "PRJ-DEMO-06",
+            name: "Veridian Lakeside Retreat — Villa Cladding Package",
+            customer_id: veridian.id,
+            city: "Udaipur",
+            state: "Rajasthan",
+            stage: "qualified",
+            expected_value_inr: 1280000,
+            area_sqft: 640,
+            is_demo: true,
+            workflow_state: {
+              assigned_to: "rohan",
+              assigned_salesperson: "Rohan Mehta",
+            },
+          },
+        ]
+      : []),
   ];
 
   for (const pr of demoProjects) {
-    await supabaseAdmin.from("projects").upsert(pr, { onConflict: "name" });
+    await supabaseAdmin.from("projects").upsert(pr, { onConflict: "project_code" });
   }
 
-  const { data: dbProjects } = await supabaseAdmin.from("projects").select("id, name, customer_id");
-  const projectsList = (dbProjects as ProjectLookup[] | null) ?? [];
-  const pAuraStone = projectsList.find((p) => p.customer_id === auraStone.id);
-  const pZenith = projectsList.find((p) => zenith && p.customer_id === zenith.id);
-  const pObsidian = projectsList.find((p) => obsidian && p.customer_id === obsidian.id);
-  const pCelestial = projectsList.find((p) => celestial && p.customer_id === celestial.id);
-  const pElysian = projectsList.find((p) => elysian && p.customer_id === elysian.id);
+  const { data: dbProjects } = await supabaseAdmin
+    .from("projects")
+    .select("id, project_code, customer_id")
+    .like("project_code", "PRJ-DEMO-%");
+  const projectsList = (dbProjects as LookupRow[] | null) ?? [];
+  const pAuraStone = projectsList.find((p) => p.project_code === "PRJ-DEMO-01");
+  const pZenith = projectsList.find((p) => p.project_code === "PRJ-DEMO-02");
+  const pObsidian = projectsList.find((p) => p.project_code === "PRJ-DEMO-03");
+  const pCelestial = projectsList.find((p) => p.project_code === "PRJ-DEMO-04");
+  const pElysian = projectsList.find((p) => p.project_code === "PRJ-DEMO-05");
+  const pVeridian = projectsList.find((p) => p.project_code === "PRJ-DEMO-06");
 
   if (!pAuraStone?.id) return;
 
-  // 4. Quotations (Mathematically Reconciled: total = subtotal + 18% tax)
+  // 5. Seed Enquiries & Enquiry Items (Website CRM Leads & Pipeline)
+  const enquiriesData = [
+    {
+      enquiry_no: "ENQ-DEMO-701",
+      customer_id: auraStone.id,
+      project_id: pAuraStone.id,
+      stage: "customer_approved",
+      priority: "high",
+      source: "architect_referral",
+      budget_inr: 4600000,
+      requirement:
+        "450 sqft Bookmatched Italian Statuario Slabs 20mm + high-bond adhesive for atrium",
+      is_demo: true,
+      workflow_state: { assigned_to: "aarav", assigned_salesperson: "Aarav Sharma" },
+    },
+    ...(zenith && pZenith
+      ? [
+          {
+            enquiry_no: "ENQ-DEMO-702",
+            customer_id: zenith.id,
+            project_id: pZenith.id,
+            stage: "completed",
+            priority: "normal",
+            source: "website",
+            budget_inr: 500000,
+            requirement: "280 sqft Hand-carved Dholpur Sandstone relief + penetrating sealer",
+            is_demo: true,
+            workflow_state: { assigned_to: "kavita", assigned_salesperson: "Kavita Singhania" },
+          },
+        ]
+      : []),
+    ...(obsidian && pObsidian
+      ? [
+          {
+            enquiry_no: "ENQ-DEMO-703",
+            customer_id: obsidian.id,
+            project_id: pObsidian.id,
+            stage: "production",
+            priority: "urgent",
+            source: "direct_visit",
+            budget_inr: 1100000,
+            requirement: "718 sqft Rain Forest Green Marble cladding panels for facade tower",
+            is_demo: true,
+            workflow_state: { assigned_to: "rohan", assigned_salesperson: "Rohan Mehta" },
+          },
+        ]
+      : []),
+    ...(celestial && pCelestial
+      ? [
+          {
+            enquiry_no: "ENQ-DEMO-704",
+            customer_id: celestial.id,
+            project_id: pCelestial.id,
+            stage: "customer_quotation_sent",
+            priority: "high",
+            source: "website",
+            budget_inr: 1700000,
+            requirement: "780 sqft Khag Statestone Z-interlock facade panels for central portico",
+            is_demo: true,
+            workflow_state: { assigned_to: "aarav", assigned_salesperson: "Aarav Sharma" },
+          },
+        ]
+      : []),
+    ...(veridian && pVeridian
+      ? [
+          {
+            enquiry_no: "ENQ-DEMO-706",
+            customer_id: veridian.id,
+            project_id: pVeridian.id,
+            stage: "new_lead",
+            priority: "urgent",
+            source: "website",
+            budget_inr: 1280000,
+            required_delivery_date: daysAgoDate(-18),
+            requirement: "640 sqft Rain Forest & Dholpur Exterior Villa Elevation package",
+            is_demo: true,
+            external_ref: {
+              client_name: "Devraj Singhania",
+              client_city: "Udaipur",
+              client_whatsapp: "+919829012345",
+              selected_products: ["Rain Forest Green Natural Marble Panels", "Dholpur Sandstone"],
+              submitted_via: "website_estimator",
+            },
+            workflow_state: { assigned_to: "rohan", assigned_salesperson: "Rohan Mehta" },
+          },
+        ]
+      : []),
+  ];
+
+  for (const enq of enquiriesData) {
+    await supabaseAdmin.from("enquiries").upsert(enq, { onConflict: "enquiry_no" });
+  }
+
+  const { data: dbEnquiries } = await supabaseAdmin
+    .from("enquiries")
+    .select("id, enquiry_no")
+    .like("enquiry_no", "ENQ-DEMO-%");
+  const enquiriesList = (dbEnquiries as LookupRow[] | null) ?? [];
+  const e704 = enquiriesList.find((e) => e.enquiry_no === "ENQ-DEMO-704");
+  const e706 = enquiriesList.find((e) => e.enquiry_no === "ENQ-DEMO-706");
+
+  // 6. Seed Follow-ups (Today + Overdue so Reminders & Pipeline insights compute natively)
+  try {
+    const { data: existingFu } = await supabaseAdmin
+      .from("followups")
+      .select("id")
+      .eq("is_demo", true)
+      .limit(1);
+    if (!existingFu || existingFu.length === 0) {
+      const followupsData = [
+        ...(e704
+          ? [
+              {
+                enquiry_id: e704.id,
+                project_id: pCelestial?.id ?? null,
+                channel: "call",
+                status: "pending",
+                scheduled_at: daysAgoIso(2), // Overdue 2 days
+                notes:
+                  "Confirm final architectural mock-up review on QTE-DEMO-704 with Harshavardhan Rao.",
+                is_demo: true,
+              },
+            ]
+          : []),
+        ...(e706
+          ? [
+              {
+                enquiry_id: e706.id,
+                project_id: pVeridian?.id ?? null,
+                channel: "whatsapp",
+                status: "pending",
+                scheduled_at: daysAgoIso(0), // Scheduled today
+                notes: "Share physical sample dispatch tracking for Veridian Resorts Udaipur.",
+                is_demo: true,
+              },
+            ]
+          : []),
+      ];
+      if (followupsData.length > 0) {
+        await supabaseAdmin.from("followups").insert(followupsData);
+      }
+    }
+  } catch (fuErr) {
+    console.warn("[seedDemoOperationalEntries] Followups note:", fuErr);
+  }
+
+  // 7. Seed 5 Faux Quotations (Mathematically Reconciled: total = subtotal + 18% GST)
+  // NOTE: QTE-DEMO-704 is dated 24 days ago so Stale Quote (>21d) Insight Engine triggers organically!
   const quotesData = [
     {
       quote_no: "QTE-DEMO-701",
       customer_id: auraStone.id,
       project_id: pAuraStone.id,
-      issue_date: todayStr,
+      issue_date: sevenDaysAgoStr,
+      valid_until: daysAgoDate(-23),
       subtotal: 3856250,
       tax_amount: 694125,
       total: 4550375,
@@ -479,7 +790,8 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             quote_no: "QTE-DEMO-702",
             customer_id: zenith!.id,
             project_id: pZenith.id,
-            issue_date: todayStr,
+            issue_date: twentyFourDaysAgoStr,
+            valid_until: daysAgoDate(-6),
             subtotal: 418300,
             tax_amount: 75294,
             total: 493594,
@@ -487,7 +799,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             status: "converted",
             is_demo: true,
             terms:
-              "100% advance full settlement prior to bespoke dispatch and on-site hand-carved assembly.",
+              "100% advance settlement prior to bespoke dispatch and on-site hand-carved assembly.",
           },
         ]
       : []),
@@ -497,7 +809,8 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             quote_no: "QTE-DEMO-703",
             customer_id: obsidian!.id,
             project_id: pObsidian.id,
-            issue_date: thirtyFiveDaysAgo,
+            issue_date: thirtyFiveDaysAgoStr,
+            valid_until: daysAgoDate(5),
             subtotal: 898000,
             tax_amount: 161640,
             total: 1059640,
@@ -514,14 +827,15 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             quote_no: "QTE-DEMO-704",
             customer_id: celestial!.id,
             project_id: pCelestial.id,
-            issue_date: eightDaysAgo,
+            issue_date: twentyFourDaysAgoStr, // >21d stale so Executive Radar flags it authentically
+            valid_until: daysAgoDate(-6),
             subtotal: 1439750,
             tax_amount: 259155,
             total: 1698905,
             currency_code: "INR",
             status: "sent",
             is_demo: true,
-            terms: "Valid for 15 days from issue date. Khag Statestone interlocking panels.",
+            terms: "Valid for 30 days from issue date. Khag Statestone interlocking panels.",
           },
         ]
       : []),
@@ -532,13 +846,14 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             customer_id: elysian!.id,
             project_id: pElysian.id,
             issue_date: todayStr,
+            valid_until: daysAgoDate(-30),
             subtotal: 620000,
             tax_amount: 111600,
             total: 731600,
             currency_code: "INR",
             status: "draft",
             is_demo: true,
-            terms: "Standard architectural stone atelier craft & supply terms.",
+            terms: "Standard architectural stone craft & dry-cladding installation terms.",
           },
         ]
       : []),
@@ -548,22 +863,181 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     await supabaseAdmin.from("quotes").upsert(q, { onConflict: "quote_no" });
   }
 
-  const { data: dbQuotes } = await supabaseAdmin.from("quotes").select("id, quote_no, customer_id");
-  const quotesList = (dbQuotes as QuoteLookup[] | null) ?? [];
+  const { data: dbQuotes } = await supabaseAdmin
+    .from("quotes")
+    .select("id, quote_no, customer_id")
+    .like("quote_no", "QTE-DEMO-%");
+  const quotesList = (dbQuotes as LookupRow[] | null) ?? [];
   const q701 = quotesList.find((q) => q.quote_no === "QTE-DEMO-701");
   const q702 = quotesList.find((q) => q.quote_no === "QTE-DEMO-702");
   const q703 = quotesList.find((q) => q.quote_no === "QTE-DEMO-703");
+  const q704 = quotesList.find((q) => q.quote_no === "QTE-DEMO-704");
   const q705 = quotesList.find((q) => q.quote_no === "QTE-DEMO-705");
 
-  // 5. Sales Orders
+  // Seed quote_items for each quotation so Quote Detail / Edit / GST views compute real line totals
+  const ensureQuoteItems = async (
+    quoteId: string | undefined,
+    items: Array<{
+      product_id?: string;
+      description: string;
+      hsn_sac: string;
+      quantity: number;
+      unit: string;
+      unit_price: number;
+      tax_pct: number;
+      line_total: number;
+      sort_order: number;
+    }>,
+  ) => {
+    if (!quoteId) return;
+    const { count } = await supabaseAdmin
+      .from("quote_items")
+      .select("id", { count: "exact", head: true })
+      .eq("quote_id", quoteId);
+    if ((count ?? 0) === 0) {
+      await supabaseAdmin.from("quote_items").insert(
+        items.map((it) => ({
+          quote_id: quoteId,
+          product_id: it.product_id ?? null,
+          description: it.description,
+          hsn_sac: it.hsn_sac,
+          quantity: it.quantity,
+          unit: it.unit,
+          unit_price: it.unit_price,
+          tax_pct: it.tax_pct,
+          cgst_amount: Math.round((it.line_total * it.tax_pct) / 200),
+          sgst_amount: Math.round((it.line_total * it.tax_pct) / 200),
+          igst_amount: 0,
+          line_total: it.line_total,
+          sort_order: it.sort_order,
+          is_demo: true,
+        })),
+      );
+    }
+  };
+
+  await Promise.all([
+    ensureQuoteItems(q701?.id, [
+      {
+        product_id: pStatuario?.id,
+        description: "Italian Statuario Marble Slabs 20mm (Bookmatched)",
+        hsn_sac: "68022190",
+        quantity: 450,
+        unit: "sqft",
+        unit_price: 8500,
+        tax_pct: 18,
+        line_total: 3825000,
+        sort_order: 1,
+      },
+      {
+        product_id: pAdhesive?.id,
+        description: "High-Bond Polymer Modified Stone Adhesive — 25kg Bag",
+        hsn_sac: "38245090",
+        quantity: 25,
+        unit: "bag",
+        unit_price: 650,
+        tax_pct: 18,
+        line_total: 16250,
+        sort_order: 2,
+      },
+      {
+        description: "CNC Bookmatch Dry-Lay Calibration & Framing",
+        hsn_sac: "9954",
+        quantity: 1,
+        unit: "lumpsum",
+        unit_price: 15000,
+        tax_pct: 18,
+        line_total: 15000,
+        sort_order: 3,
+      },
+    ]),
+    ensureQuoteItems(q702?.id, [
+      {
+        product_id: pSandstone?.id,
+        description: "Hand-Carved Dholpur Sandstone Water Feature & Relief",
+        hsn_sac: "68029900",
+        quantity: 270,
+        unit: "sqft",
+        unit_price: 1490,
+        tax_pct: 18,
+        line_total: 402300,
+        sort_order: 1,
+      },
+      {
+        product_id: pSealer?.id,
+        description: "Penetrating Oleophobic Stone Sealer & Impregnator",
+        hsn_sac: "32089090",
+        quantity: 5,
+        unit: "can",
+        unit_price: 3200,
+        tax_pct: 18,
+        line_total: 16000,
+        sort_order: 2,
+      },
+    ]),
+    ensureQuoteItems(q703?.id, [
+      {
+        product_id: pRainForest?.id,
+        description: "Rain Forest Green Natural Marble Panels",
+        hsn_sac: "68022190",
+        quantity: 718.4,
+        unit: "sqft",
+        unit_price: 1250,
+        tax_pct: 18,
+        line_total: 898000,
+        sort_order: 1,
+      },
+    ]),
+    ensureQuoteItems(q704?.id, [
+      {
+        product_id: pKhag?.id,
+        description: "Natural Stone Interlocking Panels — Khag Statestone (Z Interlock)",
+        hsn_sac: "68029900",
+        quantity: 780,
+        unit: "sqft",
+        unit_price: 1845,
+        tax_pct: 18,
+        line_total: 1439100,
+        sort_order: 1,
+      },
+      {
+        product_id: pAdhesive?.id,
+        description: "High-Bond Polymer Modified Stone Adhesive — Sample Kit",
+        hsn_sac: "38245090",
+        quantity: 1,
+        unit: "bag",
+        unit_price: 650,
+        tax_pct: 18,
+        line_total: 650,
+        sort_order: 2,
+      },
+    ]),
+    ensureQuoteItems(q705?.id, [
+      {
+        product_id: pSandstone?.id,
+        description: "Hand-Carved Dholpur Sandstone Courtyard Panels",
+        hsn_sac: "68029900",
+        quantity: 400,
+        unit: "sqft",
+        unit_price: 1550,
+        tax_pct: 18,
+        line_total: 620000,
+        sort_order: 1,
+      },
+    ]),
+  ]);
+
+  // 8. Seed 3 Faux Sales Orders (exact `so_no` column and valid `sales_order_status` enums)
   const ordersData = [
     ...(q701?.id
       ? [
           {
-            order_no: "SO-DEMO-701",
+            so_no: "SO-DEMO-701",
             quote_id: q701.id,
             customer_id: auraStone.id,
             project_id: pAuraStone.id,
+            order_date: sevenDaysAgoStr,
+            delivery_date: daysAgoDate(-5),
             total: 4550375,
             subtotal: 3856250,
             tax_amount: 694125,
@@ -576,15 +1050,17 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     ...(q702?.id && pZenith?.id
       ? [
           {
-            order_no: "SO-DEMO-702",
+            so_no: "SO-DEMO-702",
             quote_id: q702.id,
             customer_id: zenith!.id,
             project_id: pZenith.id,
+            order_date: twentyFourDaysAgoStr,
+            delivery_date: sevenDaysAgoStr,
             total: 493594,
             subtotal: 418300,
             tax_amount: 75294,
             currency_code: "INR",
-            status: "completed",
+            status: "delivered",
             is_demo: true,
           },
         ]
@@ -592,15 +1068,17 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     ...(q703?.id && pObsidian?.id
       ? [
           {
-            order_no: "SO-DEMO-703",
+            so_no: "SO-DEMO-703",
             quote_id: q703.id,
             customer_id: obsidian!.id,
             project_id: pObsidian.id,
+            order_date: thirtyFiveDaysAgoStr,
+            delivery_date: daysAgoDate(-3),
             total: 1059640,
             subtotal: 898000,
             tax_amount: 161640,
             currency_code: "INR",
-            status: "confirmed",
+            status: "in_production",
             is_demo: true,
           },
         ]
@@ -608,16 +1086,267 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   ];
 
   for (const o of ordersData) {
-    await supabaseAdmin.from("sales_orders").upsert(o, { onConflict: "order_no" });
+    await supabaseAdmin.from("sales_orders").upsert(o, { onConflict: "so_no" });
   }
 
-  const { data: dbOrders } = await supabaseAdmin.from("sales_orders").select("id, order_no");
-  const ordersList = (dbOrders as OrderLookup[] | null) ?? [];
-  const so701 = ordersList.find((o) => o.order_no === "SO-DEMO-701");
-  const so702 = ordersList.find((o) => o.order_no === "SO-DEMO-702");
-  const so703 = ordersList.find((o) => o.order_no === "SO-DEMO-703");
+  const { data: dbOrders } = await supabaseAdmin
+    .from("sales_orders")
+    .select("id, so_no")
+    .like("so_no", "SO-DEMO-%");
+  const ordersList = (dbOrders as LookupRow[] | null) ?? [];
+  const so701 = ordersList.find((o) => o.so_no === "SO-DEMO-701");
+  const so702 = ordersList.find((o) => o.so_no === "SO-DEMO-702");
+  const so703 = ordersList.find((o) => o.so_no === "SO-DEMO-703");
 
-  // 6. Delivery Challans & Progressive Dispatches
+  // Seed sales_order_items cleanly
+  const ensureOrderItems = async (
+    orderId: string | undefined,
+    items: Array<{
+      product_id?: string;
+      product_name: string;
+      description: string;
+      hsn_sac: string;
+      quantity: number;
+      unit: string;
+      unit_price: number;
+      tax_pct: number;
+      line_total: number;
+      sort_order: number;
+    }>,
+  ) => {
+    if (!orderId) return;
+    const { count } = await supabaseAdmin
+      .from("sales_order_items")
+      .select("id", { count: "exact", head: true })
+      .eq("sales_order_id", orderId);
+    if ((count ?? 0) === 0) {
+      await supabaseAdmin.from("sales_order_items").insert(
+        items.map((it) => ({
+          sales_order_id: orderId,
+          product_id: it.product_id ?? null,
+          product_name: it.product_name,
+          description: it.description,
+          hsn_sac: it.hsn_sac,
+          quantity: it.quantity,
+          unit: it.unit,
+          unit_price: it.unit_price,
+          discount_pct: 0,
+          tax_pct: it.tax_pct,
+          tax_amount: Math.round((it.line_total * it.tax_pct) / 100),
+          line_total: it.line_total,
+          sort_order: it.sort_order,
+          is_demo: true,
+        })),
+      );
+    }
+  };
+
+  await Promise.all([
+    ensureOrderItems(so701?.id, [
+      {
+        product_id: pStatuario?.id,
+        product_name: "Italian Statuario Marble Slabs 20mm",
+        description: "Italian Statuario Marble Slabs 20mm (Bookmatched)",
+        hsn_sac: "68022190",
+        quantity: 450,
+        unit: "sqft",
+        unit_price: 8500,
+        tax_pct: 18,
+        line_total: 3825000,
+        sort_order: 1,
+      },
+    ]),
+    ensureOrderItems(so702?.id, [
+      {
+        product_id: pSandstone?.id,
+        product_name: "Hand-Carved Dholpur Sandstone",
+        description: "Hand-Carved Dholpur Sandstone Water Feature & Relief",
+        hsn_sac: "68029900",
+        quantity: 270,
+        unit: "sqft",
+        unit_price: 1490,
+        tax_pct: 18,
+        line_total: 402300,
+        sort_order: 1,
+      },
+    ]),
+    ensureOrderItems(so703?.id, [
+      {
+        product_id: pRainForest?.id,
+        product_name: "Rain Forest Green Natural Marble Panels",
+        description: "Rain Forest Green Natural Marble Panels",
+        hsn_sac: "68022190",
+        quantity: 718.4,
+        unit: "sqft",
+        unit_price: 1250,
+        tax_pct: 18,
+        line_total: 898000,
+        sort_order: 1,
+      },
+    ]),
+  ]);
+
+  // 9. Seed Inventory, RFQs, Purchase Orders, Purchase Invoices & Vendor Payments
+  try {
+    const invStockData = [
+      {
+        stock_code: "STK-DEMO-01",
+        product_id: pStatuario?.id ?? null,
+        location: "Bodakdev Central Yard — Bay A1",
+        block_no: "BLK-ST-88",
+        lot_no: "LOT-2026-14",
+        slab_no: "SLB-01..18",
+        quantity_on_hand: 620,
+        reorder_level: 150,
+        unit: "sqft",
+        size_length_mm: 2950,
+        size_width_mm: 1850,
+        thickness_mm: 20,
+        origin_country: "Italy",
+        arrival_date: twentyFourDaysAgoStr,
+        is_demo: true,
+      },
+      {
+        stock_code: "STK-DEMO-02",
+        product_id: pRainForest?.id ?? null,
+        location: "Bodakdev Central Yard — Bay B3",
+        block_no: "BLK-RF-42",
+        lot_no: "LOT-2026-29",
+        slab_no: "SLB-01..24",
+        quantity_on_hand: 940,
+        reorder_level: 250,
+        unit: "sqft",
+        size_length_mm: 1800,
+        size_width_mm: 900,
+        thickness_mm: 18,
+        origin_country: "India",
+        arrival_date: sevenDaysAgoStr,
+        is_demo: true,
+      },
+      {
+        stock_code: "STK-DEMO-03",
+        product_id: pKhag?.id ?? null,
+        location: "Unit 3 CNC Workshop — Rack C2",
+        block_no: "BLK-KH-19",
+        lot_no: "LOT-2026-31",
+        quantity_on_hand: 510,
+        reorder_level: 200,
+        unit: "sqft",
+        thickness_mm: 20,
+        origin_country: "India",
+        arrival_date: sevenDaysAgoStr,
+        is_demo: true,
+      },
+      {
+        stock_code: "STK-DEMO-04",
+        product_id: pAdhesive?.id ?? null,
+        location: "Consumables Store — Pallet 4",
+        lot_no: "PB-2026-11",
+        quantity_on_hand: 180,
+        reorder_level: 60,
+        unit: "piece",
+        origin_country: "India",
+        arrival_date: todayStr,
+        is_demo: true,
+      },
+    ];
+    for (const s of invStockData) {
+      await supabaseAdmin.from("inventory_items").upsert(s, { onConflict: "stock_code" });
+    }
+
+    if (e704 && pCelestial) {
+      await supabaseAdmin.from("rfqs").upsert(
+        {
+          rfq_no: "RFQ-DEMO-701",
+          enquiry_id: e704.id,
+          project_id: pCelestial.id,
+          due_date: daysAgoDate(-5),
+          status: "sent",
+          currency_code: "INR",
+          notes: "Quarry rate confirmation for 780 sqft Khag Statestone Z-interlock panels.",
+          is_demo: true,
+        },
+        { onConflict: "rfq_no" },
+      );
+    }
+
+    if (vRajputana?.id && pAuraStone.id) {
+      await supabaseAdmin.from("purchase_orders").upsert(
+        {
+          po_no: "PO-DEMO-701",
+          vendor_id: vRajputana.id,
+          project_id: pAuraStone.id,
+          customer_id: auraStone.id,
+          order_date: twentyFourDaysAgoStr,
+          expected_date: sevenDaysAgoStr,
+          status: "received",
+          currency_code: "INR",
+          notes: "Raw Statuario blocks procured for AuraStone Prestige Sanctuary.",
+          is_demo: true,
+        },
+        { onConflict: "po_no" },
+      );
+
+      await supabaseAdmin.from("purchase_invoices").upsert(
+        {
+          invoice_no: "PINV-DEMO-701",
+          vendor_invoice_no: "RQG/26-27/1184",
+          vendor_id: vRajputana.id,
+          project_id: pAuraStone.id,
+          status: "recorded",
+          invoice_date: twentyFourDaysAgoStr,
+          due_date: sevenDaysAgoStr,
+          subtotal: 2092500,
+          tax_amount: 376650,
+          other_charges: 0,
+          total_amount: 2469150,
+          currency_code: "INR",
+          notes: "HSN 68022190 inward stock backing AuraStone outward billing.",
+          is_demo: true,
+        },
+        { onConflict: "invoice_no" },
+      );
+
+      await supabaseAdmin.from("vendor_payments").upsert(
+        {
+          payment_no: "VP-DEMO-701",
+          vendor_id: vRajputana.id,
+          project_id: pAuraStone.id,
+          payment_type: "invoice_settlement",
+          method: "bank_transfer",
+          amount: 1500000,
+          paid_at: sevenDaysAgoStr,
+          reference_no: "NEFT-RQG-88412",
+          currency_code: "INR",
+          notes: "Part settlement to Rajputana Quarry Guild against PINV-DEMO-701.",
+          is_demo: true,
+        },
+        { onConflict: "payment_no" },
+      );
+    }
+
+    if (vVindhya?.id && pObsidian?.id) {
+      await supabaseAdmin.from("purchase_orders").upsert(
+        {
+          po_no: "PO-DEMO-702",
+          vendor_id: vVindhya.id,
+          project_id: pObsidian.id,
+          customer_id: obsidian?.id ?? null,
+          order_date: sevenDaysAgoStr,
+          expected_date: daysAgoDate(-4),
+          status: "sent",
+          currency_code: "INR",
+          notes: "CNC edging & calibration batch for Obsidian Facades lot 1.",
+          is_demo: true,
+        },
+        { onConflict: "po_no" },
+      );
+    }
+  } catch (procErr) {
+    console.warn("[seedDemoOperationalEntries] Procurement seed note:", procErr);
+  }
+
+  // 10. Seed Delivery Challans (using valid `dispatch_status`: planned | in_transit | delivered | cancelled)
   const dispatchesData = [
     {
       dispatch_no: "DSP-DEMO-701",
@@ -626,7 +1355,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
       customer_id: auraStone.id,
       project_id: pAuraStone.id,
       dispatch_date: todayStr,
-      status: "dispatched",
+      status: "in_transit",
       is_demo: true,
       carrier: "Interstate Dedicated Trailer",
       vehicle_no: "KA-01-MJ-8821",
@@ -643,7 +1372,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             sales_order_id: so702?.id ?? null,
             customer_id: zenith.id,
             project_id: pZenith.id,
-            dispatch_date: todayStr,
+            dispatch_date: sevenDaysAgoStr,
             status: "delivered",
             is_demo: true,
             carrier: "Air-Suspension Freight",
@@ -661,11 +1390,11 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             customer_id: zenith.id,
             project_id: pZenith.id,
             dispatch_date: todayStr,
-            status: "draft",
+            status: "delivered",
             is_demo: true,
             site_address: "Zenith Seaface Penthouse, Tower B, Worli Seaface, Mumbai",
             notes:
-              "Work completion challan: Installation finished from our end, verification and feedback requested.",
+              "Work completion challan: Installation finished, verification and feedback completed.",
           },
         ]
       : []),
@@ -678,7 +1407,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             customer_id: obsidian.id,
             project_id: pObsidian.id,
             dispatch_date: todayStr,
-            status: "draft",
+            status: "planned",
             is_demo: true,
             site_address: "Obsidian High-Rise Tower, Corporate Road, Prahlad Nagar, Ahmedabad",
             notes:
@@ -694,11 +1423,10 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             customer_id: elysian.id,
             project_id: pElysian.id,
             dispatch_date: todayStr,
-            status: "draft",
+            status: "planned",
             is_demo: true,
             site_address: "Elysian Heritage Residence, Block 7, Chanakyapuri, New Delhi",
-            notes:
-              "Lot 1 dispatch: 420 sqft dispatched against 450 sqft quoted. Balance 30 sqft held for Lot 2.",
+            notes: "Lot 1 dispatch: 420 sqft scheduled against quoted area.",
           },
         ]
       : []),
@@ -708,24 +1436,114 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     await supabaseAdmin.from("dispatches").upsert(d, { onConflict: "dispatch_no" });
   }
 
-  // 7. Invoices (Mathematically Reconciled: balance_due = total - amount_paid)
+  // 11. Seed Installation Teams & Active Site Installations
+  try {
+    await supabaseAdmin.from("installation_teams").upsert(
+      [
+        {
+          team_code: "TEAM-DEMO-01",
+          name: "Monolith Dry-Cladding Alpha Crew",
+          supervisor_name: "Farhan Qureshi",
+          supervisor_phone: "+91-9800055441",
+          daily_capacity_sqft: 220,
+          skills: ["Dry Mechanical Cladding", "Hilti Anchor Fixing", "Laser Alignment"],
+          vehicle: "GJ-01-DL-4421",
+          is_active: true,
+          is_demo: true,
+        },
+        {
+          team_code: "TEAM-DEMO-02",
+          name: "Artisan Bookmatch & Sculpting Unit",
+          supervisor_name: "Mahesh Panchal",
+          supervisor_phone: "+91-9800055442",
+          daily_capacity_sqft: 150,
+          skills: ["Italian Statuario Dry-Lay", "Epoxy Mitre Joints", "Nano Sealer"],
+          vehicle: "GJ-01-DL-8812",
+          is_active: true,
+          is_demo: true,
+        },
+      ],
+      { onConflict: "team_code" },
+    );
+
+    const { data: demoTeams } = await supabaseAdmin
+      .from("installation_teams")
+      .select("id, team_code")
+      .like("team_code", "TEAM-DEMO-%");
+    const teamsList = (demoTeams as LookupRow[] | null) ?? [];
+    const tAlpha = teamsList.find((t) => t.team_code === "TEAM-DEMO-01");
+    const tSculpt = teamsList.find((t) => t.team_code === "TEAM-DEMO-02");
+
+    if (so701?.id && tSculpt?.id) {
+      await supabaseAdmin.from("installations").upsert(
+        {
+          installation_no: "INST-DEMO-701",
+          sales_order_id: so701.id,
+          customer_id: auraStone.id,
+          project_id: pAuraStone.id,
+          team_id: tSculpt.id,
+          supervisor_name: "Mahesh Panchal",
+          site_address: "AuraStone Prestige Sanctuary, Whitefield, Bengaluru",
+          planned_start_date: twoDaysAgoStr,
+          actual_start_date: twoDaysAgoStr,
+          planned_end_date: daysAgoDate(-8),
+          status: "in_progress",
+          progress_pct: 45,
+          is_active: true,
+          is_demo: true,
+          notes: "Dry-lay vein matching approved on-site; foyer bookmatching 45% fixed.",
+        },
+        { onConflict: "installation_no" },
+      );
+    }
+    if (so702?.id && tAlpha?.id && zenith?.id && pZenith?.id) {
+      await supabaseAdmin.from("installations").upsert(
+        {
+          installation_no: "INST-DEMO-702",
+          sales_order_id: so702.id,
+          customer_id: zenith.id,
+          project_id: pZenith.id,
+          team_id: tAlpha.id,
+          supervisor_name: "Farhan Qureshi",
+          site_address: "Zenith Seaface Penthouse, Worli Seaface, Mumbai",
+          planned_start_date: twentyFourDaysAgoStr,
+          actual_start_date: twentyFourDaysAgoStr,
+          actual_end_date: sevenDaysAgoStr,
+          status: "completed",
+          progress_pct: 100,
+          is_active: true,
+          is_demo: true,
+          notes: "Completed & signed off by Ar. Tanya Singhal.",
+        },
+        { onConflict: "installation_no" },
+      );
+    }
+  } catch (instErr) {
+    console.warn("[seedDemoOperationalEntries] Installations seed note:", instErr);
+  }
+
+  // 12. Seed Faux Invoices + Invoice Items + Receipts + Receipt Allocations + Payments
+  // Math reconciliation:
+  //   INV-DEMO-701: ₹45,50,375 total | ₹25,00,000 paid via RCT-DEMO-701 | ₹20,50,375 balance_due
+  //   INV-DEMO-702: ₹4,93,594  total | ₹4,93,594  paid via RCT-DEMO-702 | ₹0 balance_due
+  //   INV-DEMO-703: ₹10,59,640 total | ₹0 paid (overdue 35d)           | ₹10,59,640 balance_due
   const invoicesData = [
     {
       invoice_no: "INV-DEMO-701",
       customer_id: auraStone.id,
       project_id: pAuraStone.id,
       quote_id: q701?.id ?? null,
-      issue_date: todayStr,
-      due_date: todayStr,
+      issue_date: sevenDaysAgoStr,
+      due_date: daysAgoDate(-8),
       subtotal: 3856250,
+      tax_amount: 694125,
       total: 4550375,
       amount_paid: 2500000,
       balance_due: 2050375,
       currency_code: "INR",
       status: "partially_paid",
       is_demo: true,
-      notes:
-        "Tax Invoice against Delivery Challan DSP-DEMO-701. ₹25,00,000 received via NEFT advance.",
+      notes: "Tax Invoice against DSP-DEMO-701. ₹25,00,000 received via NEFT advance.",
     },
     ...(zenith?.id && pZenith?.id
       ? [
@@ -734,17 +1552,17 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             customer_id: zenith.id,
             project_id: pZenith.id,
             quote_id: q702?.id ?? null,
-            issue_date: todayStr,
-            due_date: todayStr,
+            issue_date: twentyFourDaysAgoStr,
+            due_date: sevenDaysAgoStr,
             subtotal: 418300,
+            tax_amount: 75294,
             total: 493594,
             amount_paid: 493594,
             balance_due: 0,
             currency_code: "INR",
             status: "paid",
             is_demo: true,
-            notes:
-              "100% full settlement received via RTGS. Work completion handover sign-off on DSP-DEMO-704.",
+            notes: "100% full settlement received via RTGS. Work completion sign-off complete.",
           },
         ]
       : []),
@@ -755,17 +1573,17 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             customer_id: obsidian.id,
             project_id: pObsidian.id,
             quote_id: q703?.id ?? null,
-            issue_date: thirtyFiveDaysAgo,
-            due_date: thirtyFiveDaysAgo,
+            issue_date: thirtyFiveDaysAgoStr,
+            due_date: thirtyFiveDaysAgoStr,
             subtotal: 898000,
+            tax_amount: 161640,
             total: 1059640,
             amount_paid: 0,
             balance_due: 1059640,
             currency_code: "INR",
-            status: "sent",
+            status: "overdue",
             is_demo: true,
-            notes:
-              "Progressive milestone invoice overdue >30 days. Material held at workshop pending clearance.",
+            notes: "Progressive milestone invoice overdue 35 days. Slabs held pending clearance.",
           },
         ]
       : []),
@@ -775,19 +1593,150 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     await supabaseAdmin.from("invoices").upsert(inv, { onConflict: "invoice_no" });
   }
 
-  // 8. Receipts (Payments Received from Hoax Clients)
+  const { data: dbInvoices } = await supabaseAdmin
+    .from("invoices")
+    .select("id, invoice_no, total")
+    .like("invoice_no", "INV-DEMO-%");
+  const invoicesList = (dbInvoices as LookupRow[] | null) ?? [];
+  const inv701 = invoicesList.find((i) => i.invoice_no === "INV-DEMO-701");
+  const inv702 = invoicesList.find((i) => i.invoice_no === "INV-DEMO-702");
+  const inv703 = invoicesList.find((i) => i.invoice_no === "INV-DEMO-703");
+
+  const ensureInvoiceItems = async (
+    invoiceId: string | undefined,
+    items: Array<{
+      product_id?: string;
+      description: string;
+      hsn_sac: string;
+      quantity: number;
+      unit: string;
+      unit_price: number;
+      tax_pct: number;
+      line_total: number;
+      sort_order: number;
+    }>,
+  ) => {
+    if (!invoiceId) return;
+    const { count } = await supabaseAdmin
+      .from("invoice_items")
+      .select("id", { count: "exact", head: true })
+      .eq("invoice_id", invoiceId);
+    if ((count ?? 0) === 0) {
+      await supabaseAdmin.from("invoice_items").insert(
+        items.map((it) => ({
+          invoice_id: invoiceId,
+          product_id: it.product_id ?? null,
+          description: it.description,
+          hsn_sac: it.hsn_sac,
+          quantity: it.quantity,
+          unit: it.unit,
+          unit_price: it.unit_price,
+          discount_pct: 0,
+          tax_pct: it.tax_pct,
+          cgst_amount: Math.round((it.line_total * it.tax_pct) / 200),
+          sgst_amount: Math.round((it.line_total * it.tax_pct) / 200),
+          igst_amount: 0,
+          line_total: it.line_total,
+          sort_order: it.sort_order,
+          is_demo: true,
+        })),
+      );
+    }
+  };
+
+  await Promise.all([
+    ensureInvoiceItems(inv701?.id, [
+      {
+        product_id: pStatuario?.id,
+        description: "Italian Statuario Marble Slabs 20mm (Bookmatched)",
+        hsn_sac: "68022190",
+        quantity: 450,
+        unit: "sqft",
+        unit_price: 8500,
+        tax_pct: 18,
+        line_total: 3825000,
+        sort_order: 1,
+      },
+      {
+        product_id: pAdhesive?.id,
+        description: "High-Bond Polymer Modified Stone Adhesive — 25kg Bag",
+        hsn_sac: "38245090",
+        quantity: 25,
+        unit: "bag",
+        unit_price: 650,
+        tax_pct: 18,
+        line_total: 16250,
+        sort_order: 2,
+      },
+      {
+        description: "CNC Bookmatch Dry-Lay Calibration & Framing",
+        hsn_sac: "9954",
+        quantity: 1,
+        unit: "lumpsum",
+        unit_price: 15000,
+        tax_pct: 18,
+        line_total: 15000,
+        sort_order: 3,
+      },
+    ]),
+    ensureInvoiceItems(inv702?.id, [
+      {
+        product_id: pSandstone?.id,
+        description: "Hand-Carved Dholpur Sandstone Water Feature & Relief",
+        hsn_sac: "68029900",
+        quantity: 270,
+        unit: "sqft",
+        unit_price: 1490,
+        tax_pct: 18,
+        line_total: 402300,
+        sort_order: 1,
+      },
+      {
+        product_id: pSealer?.id,
+        description: "Penetrating Oleophobic Stone Sealer & Impregnator",
+        hsn_sac: "32089090",
+        quantity: 5,
+        unit: "can",
+        unit_price: 3200,
+        tax_pct: 18,
+        line_total: 16000,
+        sort_order: 2,
+      },
+    ]),
+    ensureInvoiceItems(inv703?.id, [
+      {
+        product_id: pRainForest?.id,
+        description: "Rain Forest Green Natural Marble Panels",
+        hsn_sac: "68022190",
+        quantity: 718.4,
+        unit: "sqft",
+        unit_price: 1250,
+        tax_pct: 18,
+        line_total: 898000,
+        sort_order: 1,
+      },
+    ]),
+  ]);
+
+  // Receipts (`method`, NOT `payment_method`), Receipt Allocations, Payments, Payment Schedules
   try {
     const receiptsData = [
       {
         receipt_no: "RCT-DEMO-701",
         customer_id: auraStone.id,
         amount: 2500000,
-        payment_method: "bank_transfer",
+        tds_amount: 0,
+        bank_charges: 0,
+        net_amount: 2500000,
+        method: "bank_transfer",
+        account_used: "Monolith Stoneworks Corporate A/c",
+        bank_name: "Axis Corporate Bank",
         reference_no: "NEFT-AURASTONE-01",
         received_at: todayStr,
         allocated_amount: 2500000,
         unallocated_amount: 0,
-        status: "confirmed",
+        currency_code: "INR",
+        status: "active",
         is_demo: true,
         remarks:
           "50%+ advance payment received from AuraStone Architectonics for Statuario marble atrium.",
@@ -798,12 +1747,18 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
               receipt_no: "RCT-DEMO-702",
               customer_id: zenith.id,
               amount: 493594,
-              payment_method: "bank_transfer",
+              tds_amount: 0,
+              bank_charges: 0,
+              net_amount: 493594,
+              method: "bank_transfer",
+              account_used: "Monolith Stoneworks Corporate A/c",
+              bank_name: "Axis Corporate Bank",
               reference_no: "RTGS-ZENITH-9921",
-              received_at: todayStr,
+              received_at: sevenDaysAgoStr,
               allocated_amount: 493594,
               unallocated_amount: 0,
-              status: "confirmed",
+              currency_code: "INR",
+              status: "active",
               is_demo: true,
               remarks: "100% full settlement payment received from Zenith Living Spaces LLP.",
             },
@@ -814,25 +1769,382 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     for (const r of receiptsData) {
       await supabaseAdmin.from("receipts").upsert(r, { onConflict: "receipt_no" });
     }
+
+    const { data: dbReceipts } = await supabaseAdmin
+      .from("receipts")
+      .select("id, receipt_no")
+      .like("receipt_no", "RCT-DEMO-%");
+    const rList = (dbReceipts as LookupRow[] | null) ?? [];
+    const r701 = rList.find((r) => r.receipt_no === "RCT-DEMO-701");
+    const r702 = rList.find((r) => r.receipt_no === "RCT-DEMO-702");
+
+    if (r701?.id && inv701?.id) {
+      const { count } = await supabaseAdmin
+        .from("receipt_allocations")
+        .select("id", { count: "exact", head: true })
+        .eq("receipt_id", r701.id);
+      if ((count ?? 0) === 0) {
+        await supabaseAdmin.from("receipt_allocations").insert({
+          receipt_id: r701.id,
+          invoice_id: inv701.id,
+          amount: 2500000,
+          is_demo: true,
+        });
+      }
+      await supabaseAdmin.from("payments").upsert(
+        {
+          payment_no: "PAY-DEMO-701",
+          invoice_id: inv701.id,
+          amount: 2500000,
+          method: "bank_transfer",
+          reference_no: "NEFT-AURASTONE-01",
+          paid_at: todayStr,
+          currency_code: "INR",
+          notes: "Linked payment entry for INV-DEMO-701 (Monolith Corporate A/c)",
+          is_demo: true,
+        },
+        { onConflict: "payment_no" },
+      );
+    }
+
+    if (r702?.id && inv702?.id) {
+      const { count } = await supabaseAdmin
+        .from("receipt_allocations")
+        .select("id", { count: "exact", head: true })
+        .eq("receipt_id", r702.id);
+      if ((count ?? 0) === 0) {
+        await supabaseAdmin.from("receipt_allocations").insert({
+          receipt_id: r702.id,
+          invoice_id: inv702.id,
+          amount: 493594,
+          is_demo: true,
+        });
+      }
+      await supabaseAdmin.from("payments").upsert(
+        {
+          payment_no: "PAY-DEMO-702",
+          invoice_id: inv702.id,
+          amount: 493594,
+          method: "bank_transfer",
+          reference_no: "RTGS-ZENITH-9921",
+          paid_at: sevenDaysAgoStr,
+          currency_code: "INR",
+          notes: "Final payment entry for INV-DEMO-702",
+          is_demo: true,
+        },
+        { onConflict: "payment_no" },
+      );
+    }
+
+    // Seed customer_payment_schedules so Collection Priority & Payment Dashboard work cleanly
+    const { count: schedCount } = await supabaseAdmin
+      .from("customer_payment_schedules")
+      .select("id", { count: "exact", head: true })
+      .eq("is_demo", true);
+    if ((schedCount ?? 0) === 0) {
+      await supabaseAdmin.from("customer_payment_schedules").insert([
+        {
+          customer_id: auraStone.id,
+          project_id: pAuraStone.id,
+          milestone_no: 1,
+          label: "55% Mobilization & Slab Dispatch Tranche",
+          pct: 55,
+          amount: 2500000,
+          paid_amount: 2500000,
+          due_date: sevenDaysAgoStr,
+          status: "paid",
+          is_demo: true,
+        },
+        {
+          customer_id: auraStone.id,
+          project_id: pAuraStone.id,
+          milestone_no: 2,
+          label: "45% Post-Dry-Lay Installation Balance",
+          pct: 45,
+          amount: 2050375,
+          paid_amount: 0,
+          due_date: daysAgoDate(-5),
+          status: "pending",
+          is_demo: true,
+        },
+        ...(obsidian && pObsidian
+          ? [
+              {
+                customer_id: obsidian.id,
+                project_id: pObsidian.id,
+                milestone_no: 1,
+                label: "Overdue Rain Forest Facade Milestone",
+                pct: 100,
+                amount: 1059640,
+                paid_amount: 0,
+                due_date: thirtyFiveDaysAgoStr,
+                status: "overdue",
+                is_demo: true,
+              },
+            ]
+          : []),
+      ]);
+    }
   } catch (rctErr) {
-    console.warn("[seedDemoOperationalEntries] Receipts seed note:", rctErr);
+    console.warn("[seedDemoOperationalEntries] Receipts/Payments seed note:", rctErr);
   }
 
-  // 9. Operational Tasks for Super Admin Radar
+  // 13. Seed 6 Faux Employees, Attendance, Payroll Run & Employee Payments (`is_demo: true`)
+  try {
+    const demoEmployees = [
+      {
+        employee_code: "EMP-DEMO-01",
+        full_name: "Aarav Sharma",
+        department: "Sales & Architectural Advisory",
+        employment_type: "full_time",
+        employment_status: "active",
+        joining_date: "2024-02-15",
+        phone: "+91-9800021001",
+        email: "aarav.sharma@monolithstoneworks.example",
+        city: undefined,
+        address: "Satellite Road, Ahmedabad",
+        salary_ctc: 960000,
+        skills: ["Italian Marble", "Architect Liaison", "Project Costing"],
+        bank_details: {
+          bank_name: "Axis Corporate Bank",
+          account_number: "XXXX4011",
+          ifsc: "UTIB0000456",
+        },
+        is_demo: true,
+      },
+      {
+        employee_code: "EMP-DEMO-02",
+        full_name: "Kavita Singhania",
+        department: "Sales & Design Studio",
+        employment_type: "full_time",
+        employment_status: "active",
+        joining_date: "2024-06-01",
+        phone: "+91-9800021002",
+        email: "kavita.singhania@monolithstoneworks.example",
+        address: "Prahlad Nagar, Ahmedabad",
+        salary_ctc: 900000,
+        skills: ["Sandstone Murals", "Interior Specifications", "Key Accounts"],
+        bank_details: {
+          bank_name: "HDFC Bank",
+          account_number: "XXXX4022",
+          ifsc: "HDFC0000123",
+        },
+        is_demo: true,
+      },
+      {
+        employee_code: "EMP-DEMO-03",
+        full_name: "Rohan Mehta",
+        department: "Enterprise Sales & Collections",
+        employment_type: "full_time",
+        employment_status: "active",
+        joining_date: "2025-01-10",
+        phone: "+91-9800021003",
+        email: "rohan.mehta@monolithstoneworks.example",
+        address: "Thaltej, Ahmedabad",
+        salary_ctc: 840000,
+        skills: ["B2B Builder Contracts", "Commercial Facades", "Credit Control"],
+        bank_details: {
+          bank_name: "ICICI Bank",
+          account_number: "XXXX4033",
+          ifsc: "ICIC0000321",
+        },
+        is_demo: true,
+      },
+      {
+        employee_code: "EMP-DEMO-04",
+        full_name: "Vikram Solanki",
+        department: "Factory & CNC Operations",
+        employment_type: "full_time",
+        employment_status: "active",
+        joining_date: "2023-08-20",
+        phone: "+91-9800021004",
+        email: "vikram.solanki@monolithstoneworks.example",
+        address: "Gota Industrial Estate, Ahmedabad",
+        salary_ctc: 660000,
+        skills: ["5-Axis CNC Routing", "Waterjet Inlay", "Block Gangsaw QC"],
+        bank_details: {
+          bank_name: "SBI Bank",
+          account_number: "XXXX4044",
+          ifsc: "SBIN0001122",
+        },
+        is_demo: true,
+      },
+      {
+        employee_code: "EMP-DEMO-05",
+        full_name: "Pooja Parmar",
+        department: "Finance & GST Compliance",
+        employment_type: "full_time",
+        employment_status: "active",
+        joining_date: "2024-04-05",
+        phone: "+91-9800021005",
+        email: "pooja.parmar@monolithstoneworks.example",
+        address: "Navrangpura, Ahmedabad",
+        salary_ctc: 720000,
+        skills: ["GST E-Invoicing", "HSN Reconciliation", "Tally & Ledger Audit"],
+        bank_details: {
+          bank_name: "Axis Corporate Bank",
+          account_number: "XXXX4055",
+          ifsc: "UTIB0000456",
+        },
+        is_demo: true,
+      },
+      {
+        employee_code: "EMP-DEMO-06",
+        full_name: "Farhan Qureshi",
+        department: "Site Installation & Dispatch",
+        employment_type: "full_time",
+        employment_status: "active",
+        joining_date: "2024-11-12",
+        phone: "+91-9800021006",
+        email: "farhan.qureshi@monolithstoneworks.example",
+        address: "Bopal, Ahmedabad",
+        salary_ctc: 540000,
+        skills: ["Dry Mechanical Fixing", "Laser Site Survey", "Crew Supervision"],
+        bank_details: {
+          bank_name: "Kotak Mahindra Bank",
+          account_number: "XXXX4066",
+          ifsc: "KKBK0000811",
+        },
+        is_demo: true,
+      },
+    ];
+
+    for (const emp of demoEmployees) {
+      const cleanEmp = { ...emp };
+      delete (cleanEmp as { city?: unknown }).city;
+      await supabaseAdmin.from("employees").upsert(cleanEmp, { onConflict: "employee_code" });
+    }
+
+    const { data: dbEmps } = await supabaseAdmin
+      .from("employees")
+      .select("id, employee_code")
+      .like("employee_code", "EMP-DEMO-%");
+    const empsList = (dbEmps as LookupRow[] | null) ?? [];
+    const eAarav = empsList.find((e) => e.employee_code === "EMP-DEMO-01");
+    const eVikram = empsList.find((e) => e.employee_code === "EMP-DEMO-04");
+    const eFarhan = empsList.find((e) => e.employee_code === "EMP-DEMO-06");
+
+    // Attendance for today
+    for (const emp of empsList) {
+      const { count } = await supabaseAdmin
+        .from("hr_attendance_days")
+        .select("id", { count: "exact", head: true })
+        .eq("employee_id", emp.id)
+        .eq("work_date", todayStr);
+      if ((count ?? 0) === 0) {
+        await supabaseAdmin.from("hr_attendance_days").insert({
+          employee_id: emp.id,
+          work_date: todayStr,
+          status: emp.employee_code === "EMP-DEMO-06" ? "field_duty" : "present",
+          first_in: `${todayStr}T04:00:00Z`,
+          working_minutes: 480,
+          late_minutes: 0,
+          early_leaving_minutes: 0,
+          break_minutes: 45,
+          overtime_minutes: 0,
+          is_manual_override: false,
+          remarks: "Demo seeded daily attendance",
+          is_demo: true,
+        });
+      }
+    }
+
+    // Current month Payroll Run & Employee Payments
+    const nowD = new Date();
+    const payrollMonthStr = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}`;
+    const { data: existingRun } = await supabaseAdmin
+      .from("hr_payroll_runs")
+      .select("id")
+      .eq("run_code", `PR-DEMO-${payrollMonthStr}`)
+      .maybeSingle();
+    if (!existingRun) {
+      await supabaseAdmin.from("hr_payroll_runs").insert({
+        run_code: `PR-DEMO-${payrollMonthStr}`,
+        period_month: nowD.getMonth() + 1,
+        period_year: nowD.getFullYear(),
+        employee_count: 6,
+        total_gross: 385000,
+        total_deductions: 32000,
+        total_net: 353000,
+        total_employer_cost: 406200,
+        status: "processed",
+        notes: "Monolith Stoneworks demo monthly payroll batch",
+        is_demo: true,
+      });
+    }
+
+    if (eAarav?.id && eVikram?.id && eFarhan?.id) {
+      const { count: empPayCount } = await supabaseAdmin
+        .from("hr_employee_payments")
+        .select("id", { count: "exact", head: true })
+        .eq("is_demo", true);
+      if ((empPayCount ?? 0) === 0) {
+        await supabaseAdmin.from("hr_employee_payments").insert([
+          {
+            employee_id: eAarav.id,
+            payment_date: sevenDaysAgoStr,
+            amount: 25000,
+            payment_type: "incentive",
+            payment_method: "bank_transfer",
+            account_name: "Axis Corporate Bank",
+            reference_no: "INC-DEMO-01",
+            payroll_month: payrollMonthStr,
+            is_deducted_from_payroll: false,
+            status: "paid",
+            notes: "Q3 Italian marble closing milestone incentive",
+            is_demo: true,
+          },
+          {
+            employee_id: eVikram.id,
+            payment_date: twoDaysAgoStr,
+            amount: 12000,
+            payment_type: "advance",
+            payment_method: "upi",
+            account_name: "Monolith Petty Cash",
+            reference_no: "ADV-DEMO-04",
+            payroll_month: payrollMonthStr,
+            is_deducted_from_payroll: true,
+            status: "paid",
+            notes: "Mid-month salary advance",
+            is_demo: true,
+          },
+          {
+            employee_id: eFarhan.id,
+            payment_date: todayStr,
+            amount: 8500,
+            payment_type: "salary_part",
+            payment_method: "bank_transfer",
+            account_name: "Axis Corporate Bank",
+            reference_no: "SAL-DEMO-06",
+            payroll_month: payrollMonthStr,
+            is_deducted_from_payroll: true,
+            status: "paid",
+            notes: "Site mobilization allowance & part salary",
+            is_demo: true,
+          },
+        ]);
+      }
+    }
+  } catch (hrErr) {
+    console.warn("[seedDemoOperationalEntries] HR/Employees seed note:", hrErr);
+  }
+
+  // 14. Operational Tasks, Liabilities, Business Expenses & Rich Activity Log
   try {
     const { data: existingTasks } = await supabaseAdmin
       .from("tasks")
-      .select("id, title")
-      .ilike("title", "%DSP-DEMO%")
+      .select("id")
+      .eq("is_demo", true)
+      .ilike("title", "%DEMO%")
       .limit(1);
 
     if (!existingTasks || existingTasks.length === 0) {
       const nowIso = new Date().toISOString();
-      const demoTasks = [
+      await supabaseAdmin.from("tasks").insert([
         {
           title: "Assign delivery tempo & trailer for Rain Forest panels DSP-DEMO-703",
           description:
-            "Obsidian High-Rise Tower lot 1 packed at Ahmedabad unit; vehicle allocation pending.",
+            "Obsidian High-Rise Tower lot 1 packed at Unit 3; vehicle allocation pending.",
           priority: "high",
           status: "pending",
           due_at: nowIso,
@@ -843,29 +2155,8 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           title:
             "Call Obsidian Facades accounts lead to resolve overdue invoice INV-DEMO-703 (₹10.59L)",
           description:
-            "Payment overdue >30 days. Rohan Mehta assigned. Slabs held at factory pending clearance.",
+            "Payment overdue 35 days. Rohan Mehta assigned. Slabs held at factory pending clearance.",
           priority: "urgent",
-          status: "pending",
-          due_at: nowIso,
-          assigned_to: userId,
-          is_demo: true,
-        },
-        {
-          title: "Send work completion verification challan DSP-DEMO-704 to Zenith Living Spaces",
-          description:
-            "Hand-carved sandstone water feature installation finished. Request client verification and feedback.",
-          priority: "urgent",
-          status: "pending",
-          due_at: nowIso,
-          assigned_to: userId,
-          is_demo: true,
-        },
-        {
-          title:
-            "Follow up with Ar. Siddharth at AuraStone for remaining balance (₹20.50L) on INV-DEMO-701",
-          description:
-            "Material in transit on trailer KA-01-MJ-8821. Aarav Sharma managing handover.",
-          priority: "medium",
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
@@ -875,24 +2166,19 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           title:
             "Follow up on stale quotation QTE-DEMO-704 for Celestial Heights Developers (₹16.98L)",
           description:
-            "Sent 8 days ago. Follow up with Harshavardhan Rao to lock the contract before month-end.",
+            "Sent 24 days ago. Follow up with Harshavardhan Rao to lock contract before month-end.",
           priority: "high",
           status: "pending",
           due_at: nowIso,
           assigned_to: userId,
           is_demo: true,
         },
-      ];
-
-      for (const t of demoTasks) {
-        await supabaseAdmin.from("tasks").insert(t);
-      }
+      ]);
     }
   } catch (taskErr) {
     console.warn("[seedDemoOperationalEntries] Tasks seed note:", taskErr);
   }
 
-  // 10. Operating Facility Liabilities
   try {
     const demoLiabilities = [
       {
@@ -901,8 +2187,9 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         due_day_of_month: 5,
         is_recurring: true,
         is_active: true,
-        notes: "Monthly heavy transport and mobile crane rental for slab loading at unit.",
+        notes: "Monthly heavy transport and mobile crane rental for slab loading.",
         sort_order: 10,
+        is_demo: true,
       },
       {
         name: "Metropolitan Industrial Power Grid — Unit 3",
@@ -910,15 +2197,119 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         due_day_of_month: 10,
         is_recurring: true,
         is_active: true,
-        notes: "Heavy industrial power connection for CNC multi-blade gangsaws & waterjet pumps.",
+        notes: "Industrial power connection for CNC multi-blade gangsaws & waterjet pumps.",
         sort_order: 20,
+        is_demo: true,
+      },
+      {
+        name: "Bodakdev Experience Atelier Lease",
+        amount: 95000,
+        due_day_of_month: 1,
+        is_recurring: true,
+        is_active: true,
+        notes: "Monthly showroom lease for Monolith Stoneworks display gallery.",
+        sort_order: 5,
+        is_demo: true,
       },
     ];
-
     for (const l of demoLiabilities) {
       await supabaseAdmin.from("liabilities").upsert(l, { onConflict: "name" });
     }
+
+    const { count: expCount } = await supabaseAdmin
+      .from("business_expenses")
+      .select("id", { count: "exact", head: true })
+      .eq("is_demo", true);
+    if ((expCount ?? 0) === 0) {
+      await supabaseAdmin.from("business_expenses").insert([
+        {
+          expense_date: todayStr,
+          description: "Diamond wire saw blades & CNC polishing pads (Unit 3)",
+          amount: 14800,
+          notes: "Workshop consumables",
+          is_demo: true,
+        },
+        {
+          expense_date: twoDaysAgoStr,
+          description: "Export timber crating & foam corner protectors — Bengaluru Dispatch",
+          amount: 6400,
+          notes: "DSP-DEMO-701 protective packaging",
+          is_demo: true,
+        },
+        {
+          expense_date: sevenDaysAgoStr,
+          description: "Architect sample kit courier — Hyderabad & Udaipur",
+          amount: 2150,
+          notes: "QTE-DEMO-704 / ENQ-DEMO-706 sample kits",
+          is_demo: true,
+        },
+      ]);
+    }
   } catch (liabErr) {
-    console.warn("[seedDemoOperationalEntries] Liabilities seed note:", liabErr);
+    console.warn("[seedDemoOperationalEntries] Liabilities/Expenses seed note:", liabErr);
+  }
+
+  // Recent Activity Feed entries (dedupe_key prevents duplication on repeated logins)
+  try {
+    const activities = [
+      {
+        dedupe_key: "demo-act-rct-701",
+        entity_type: "receipt",
+        entity_id: auraStone.id,
+        project_id: pAuraStone.id,
+        action: "created",
+        summary:
+          "Recorded ₹25,00,000 NEFT advance receipt RCT-DEMO-701 from AuraStone Architectonics",
+        created_at: daysAgoIso(0),
+        is_demo: true,
+      },
+      {
+        dedupe_key: "demo-act-dsp-701",
+        entity_type: "dispatch",
+        entity_id: pAuraStone.id,
+        project_id: pAuraStone.id,
+        action: "status_changed",
+        summary:
+          "Dispatched 450 sqft Bookmatched Statuario Slabs (DSP-DEMO-701, Trailer KA-01-MJ-8821)",
+        created_at: daysAgoIso(1),
+        is_demo: true,
+      },
+      {
+        dedupe_key: "demo-act-enq-706",
+        entity_type: "enquiry",
+        entity_id: e706?.id ?? auraStone.id,
+        project_id: pVeridian?.id ?? null,
+        action: "created",
+        summary: "New ₹12.80L villa elevation inquiry ENQ-DEMO-706 received from Veridian Resorts",
+        created_at: daysAgoIso(1),
+        is_demo: true,
+      },
+      {
+        dedupe_key: "demo-act-qte-704",
+        entity_type: "quote",
+        entity_id: q704?.id ?? auraStone.id,
+        project_id: pCelestial?.id ?? null,
+        action: "quote_sent",
+        summary:
+          "Sent ₹16.98L Khag Statestone quotation QTE-DEMO-704 to Celestial Heights Developers",
+        created_at: daysAgoIso(2),
+        is_demo: true,
+      },
+      {
+        dedupe_key: "demo-act-inv-702",
+        entity_type: "invoice",
+        entity_id: inv702?.id ?? auraStone.id,
+        project_id: pZenith?.id ?? null,
+        action: "invoice_issued",
+        summary: "Full ₹4,93,594 settlement closed on INV-DEMO-702 for Zenith Living Spaces LLP",
+        created_at: daysAgoIso(3),
+        is_demo: true,
+      },
+    ];
+    for (const act of activities) {
+      await supabaseAdmin.from("activity_log").upsert(act, { onConflict: "dedupe_key" });
+    }
+  } catch (actErr) {
+    console.warn("[seedDemoOperationalEntries] Activity log seed note:", actErr);
   }
 }

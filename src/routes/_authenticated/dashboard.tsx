@@ -86,6 +86,7 @@ import { SuperAdminOperationalPulseCard } from "@/components/dashboard/SuperAdmi
 import { SuperAdminQuoteChallanDiscrepancyCard } from "@/components/dashboard/SuperAdminQuoteChallanDiscrepancyCard";
 import { listQuoteChallanDiscrepancies } from "@/lib/dispatch/api";
 import { ProfitTargetDashboardCard } from "@/components/dashboard/ProfitTargetDashboardCard";
+import { getCompanyProfitabilityAndTargets } from "@/lib/executive/salesperson-profitability";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   ssr: false,
@@ -116,12 +117,33 @@ function DashboardPage() {
 
   // Self-heal demo database records and profile when landing on dashboard in demo mode
   useEffect(() => {
-    if (isDemoSession) {
-      void provisionDemoUserServerFn().catch((err) =>
-        console.warn("[dashboard] Demo auto-heal note:", err),
-      );
-    }
-  }, [isDemoSession]);
+    if (!isDemoSession) return;
+    let cancelled = false;
+    void provisionDemoUserServerFn()
+      .then(() => {
+        if (cancelled) return;
+        void qc.invalidateQueries({
+          predicate: (query) => {
+            const k = String(query.queryKey[0] ?? "");
+            return [
+              "dashboard",
+              "executive",
+              "insights",
+              "tasks",
+              "activity",
+              "followups",
+              "dispatch",
+              "vendors",
+              "liabilities",
+            ].includes(k);
+          },
+        });
+      })
+      .catch((err) => console.warn("[dashboard] Demo auto-heal note:", err));
+    return () => {
+      cancelled = true;
+    };
+  }, [isDemoSession, qc]);
 
   const { processedInsights } = useExecutiveInsights({ enabled: true });
 
@@ -277,15 +299,15 @@ function DashboardPage() {
   const discrepancyCount = discrepanciesQ.data?.length ?? 0;
 
   const demoFilteredInsights = useMemo(() => {
+    const demoInsightPattern =
+      /AuraStone|Zenith|Obsidian|Celestial|Elysian|Veridian|Monolith|Rajputana|Vindhya|EMP-DEMO|PO-DEMO|RFQ-DEMO|PINV-DEMO|INST-DEMO/i;
     if (isDemoSession) {
       return processedInsights.filter(
         (i) =>
           i.entity?.label?.includes("DEMO") ||
           i.id.includes("DEMO") ||
           i.title.includes("DEMO") ||
-          /AuraStone|Zenith|Obsidian|Celestial|Elysian/i.test(
-            i.title + (i.why || "") + (i.action?.label || ""),
-          ),
+          demoInsightPattern.test(i.title + (i.why || "") + (i.action?.label || "")),
       );
     }
     return processedInsights.filter(
@@ -294,9 +316,7 @@ function DashboardPage() {
           i.entity?.label?.includes("DEMO") ||
           i.id.includes("DEMO") ||
           i.title.includes("DEMO") ||
-          /AuraStone|Zenith|Obsidian|Celestial|Elysian/i.test(
-            i.title + (i.why || "") + (i.action?.label || ""),
-          )
+          demoInsightPattern.test(i.title + (i.why || "") + (i.action?.label || ""))
         ),
     );
   }, [processedInsights, isDemoSession]);
@@ -313,7 +333,6 @@ function DashboardPage() {
     dueLiabilities,
     discrepancyCount,
     i18n.language,
-    isDemoSession,
   );
   const headline = kpis
     ? pickHeadline(kpis, t, i18n.language)
@@ -359,6 +378,7 @@ function DashboardPage() {
                   nocturnalQuip={nocturnalQuip}
                   kpis={kpisQ.data}
                   isDemoSession={isDemoSession}
+                  topInsights={demoFilteredInsights}
                 />
 
                 {/* Super Admin Executive Operational Pulse: Issues vs. Going Good */}
@@ -551,11 +571,12 @@ function ExecutiveHero({
   greeting,
   name,
   today,
-  headline,
+  headline: _headline,
   brief,
   nocturnalQuip,
   kpis,
   isDemoSession,
+  topInsights = [],
 }: {
   greeting: string;
   name: string;
@@ -565,6 +586,7 @@ function ExecutiveHero({
   nocturnalQuip?: string;
   kpis: DashboardKpis;
   isDemoSession?: boolean;
+  topInsights?: ProcessedInsight[];
 }) {
   const { t, i18n } = useTranslation();
   const isNocturnal = isNocturnalHour();
@@ -573,6 +595,46 @@ function ExecutiveHero({
     : i18n.language.startsWith("gu")
       ? " લાખ"
       : " L";
+
+  const profitabilityQ = useQuery({
+    queryKey: ["executive", "company-profitability"],
+    queryFn: () => getCompanyProfitabilityAndTargets(),
+    enabled: !!isDemoSession,
+    staleTime: 60_000,
+  });
+
+  const profitData = profitabilityQ.data;
+  const profitLakhs =
+    isDemoSession && profitData
+      ? (profitData.totalNetProfit / 1_00_000).toFixed(2)
+      : isDemoSession
+        ? "0.00"
+        : "21.95";
+  const profitPct =
+    isDemoSession && profitData
+      ? String(Math.round(profitData.overallTargetProgressPct))
+      : isDemoSession
+        ? "0"
+        : "44";
+  const profitGapLakhs =
+    isDemoSession && profitData
+      ? (profitData.overallTargetGap / 1_00_000).toFixed(2)
+      : isDemoSession
+        ? "50.00"
+        : "28.05";
+
+  const overdueInsight = topInsights.find((i) =>
+    /overdue|outstanding|receivable/i.test(i.title + " " + (i.why || "")),
+  );
+  const demoOverdueContext =
+    overdueInsight?.entity?.label ||
+    t("dashboard.collectedThisMonth", {
+      amount: formatMoneyCompact(kpis.paymentsThisMonthInr, i18n.language),
+      defaultValue: `₹${formatMoneyCompact(kpis.paymentsThisMonthInr, i18n.language)} collected this month`,
+    });
+  const demoFulfilmentCount = topInsights.filter((i) =>
+    /assign live stock|fulfilment/i.test(i.action?.label || i.title),
+  ).length;
 
   return (
     <section
@@ -616,12 +678,12 @@ function ExecutiveHero({
             </div>
             <div className="mt-2">
               <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                ₹{toIndicDigits("21.95", i18n.language)}
+                ₹{toIndicDigits(profitLakhs, i18n.language)}
                 {lakhUnit}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {toIndicDigits("44", i18n.language)}% {t("dashboard.achieved", "Achieved")} ·{" "}
-                {t("dashboard.gap", "Gap")}: ₹{toIndicDigits("28.05", i18n.language)}
+                {toIndicDigits(profitPct, i18n.language)}% {t("dashboard.achieved", "Achieved")} ·{" "}
+                {t("dashboard.gap", "Gap")}: ₹{toIndicDigits(profitGapLakhs, i18n.language)}
                 {lakhUnit}
               </div>
             </div>
@@ -643,13 +705,16 @@ function ExecutiveHero({
                 ₹
                 {toIndicDigits(
                   isDemoSession
-                    ? "85.34 L"
+                    ? formatMoneyCompact(kpis.revenuePipelineInr, i18n.language)
                     : formatMoneyCompact(kpis.revenuePipelineInr || 2070000, i18n.language),
                   i18n.language,
                 )}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {toIndicDigits(isDemoSession ? 5 : kpis.pendingQuotes || 24, i18n.language)}{" "}
+                {toIndicDigits(
+                  isDemoSession ? kpis.pendingQuotes : kpis.pendingQuotes || 24,
+                  i18n.language,
+                )}{" "}
                 {t("dashboard.quotesInPlayContext", "quote(s) active")}
               </div>
             </div>
@@ -668,14 +733,16 @@ function ExecutiveHero({
             </div>
             <div className="mt-2">
               <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                ₹{toIndicDigits(isDemoSession ? "10.59 L" : "11,099", i18n.language)}
+                ₹
+                {toIndicDigits(
+                  isDemoSession ? formatMoneyCompact(kpis.outstandingInr, i18n.language) : "11,099",
+                  i18n.language,
+                )}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {transliterateName(
-                  isDemoSession ? "Obsidian Facades & Estates" : "Nagesh Rabari",
-                  i18n.language,
-                )}{" "}
-                ({t("common.overdue", "Overdue")})
+                {isDemoSession
+                  ? demoOverdueContext
+                  : `${transliterateName("Nagesh Rabari", i18n.language)} (${t("common.overdue", "Overdue")})`}
               </div>
             </div>
           </Link>
@@ -693,12 +760,18 @@ function ExecutiveHero({
             </div>
             <div className="mt-2">
               <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                {toIndicDigits(isDemoSession ? 2 : kpis.ordersToStart || 2, i18n.language)}{" "}
+                {toIndicDigits(
+                  isDemoSession ? kpis.ordersToStart : kpis.ordersToStart || 2,
+                  i18n.language,
+                )}{" "}
                 {t("common.orders", "Orders")}
               </div>
               <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {toIndicDigits("2", i18n.language)}{" "}
-                {t("dashboard.needSlabsAssigned", "Need Stock Slabs")}
+                {isDemoSession
+                  ? demoFulfilmentCount > 0
+                    ? `${toIndicDigits(demoFulfilmentCount, i18n.language)} ${t("dashboard.needSlabsAssigned", "Need Stock Slabs")}`
+                    : `${toIndicDigits(kpis.deliveriesToday, i18n.language)} ${t("dashboard.dispatchesToday", { count: toIndicDigits(kpis.deliveriesToday, i18n.language), defaultValue: "scheduled today" })}`
+                  : `${toIndicDigits("2", i18n.language)} ${t("dashboard.needSlabsAssigned", "Need Stock Slabs")}`}
               </div>
             </div>
           </Link>
@@ -1833,40 +1906,9 @@ function buildBrief(
   dueLiabilities: import("@/lib/liabilities/liability-prompts").DueLiabilityPromptItem[] = [],
   discrepancyCount = 0,
   lang?: string,
-  isDemoSession?: boolean,
 ): string[] {
   const isHindi = lang === "hi";
   const isGujarati = lang === "gu";
-
-  if (isDemoSession) {
-    return [
-      isHindi
-        ? "आपूर्ति अलर्ट: ओब्सीडियन हाई-राइज टॉवर लॉट 1 अहमदाबाद यूनिट में पैक है; समर्पित ट्रेलर आवंटन लंबित है (DSP-DEMO-703)।"
-        : isGujarati
-          ? "પૂર્તિ ચેતવણી: ઑબ્સિડિયન હાઇ-રાઇઝ ટાવર લૉટ 1 અમદાવાદ યુનિટમાં પેક છે; સમર્પિત ટ્રેલર ફાળવણી બાકી છે (DSP-DEMO-703)."
-          : "Fulfilment Alert: Obsidian High-Rise Tower lot 1 packed at Ahmedabad unit; dedicated trailer allocation pending (DSP-DEMO-703).",
-      isHindi
-        ? "वसूली अलर्ट: ओब्सीडियन फेसाड्स का प्रोग्रेसिव बिल 35 दिनों से अतिदेय है (INV-DEMO-703, ₹10.59 लाख) — रोहन मेहता को फॉलो-अप निर्देश दें।"
-        : isGujarati
-          ? "વસૂલાત ચેતવણી: ઑબ્સિડિયન ફેસાડ્સનું પ્રોગ્રેસિવ બિલ 35 દિવસથી બાકી છે (INV-DEMO-703, ₹10.59 લાખ) — રોહન મહેતા દ્વારા ફોલો-અપ કરાવો."
-          : "Collections Alert: Obsidian Facades progressive invoice overdue 35 days (INV-DEMO-703, ₹10.59L) — follow up with accounts lead.",
-      isHindi
-        ? "कार्य पूर्णता सत्यापन: ज़ेनिथ लिविंग स्पेसेस को हस्त-निर्मित वॉटर फीचर पूर्णता चालान (DSP-DEMO-704) सत्यापन व फीडबैक हेतु भेजा जाए।"
-        : isGujarati
-          ? "કાર્ય પૂર્ણતા ચકાસણી: ઝેનિથ લિવિંગ સ્પેસિસને હસ્ત-નિર્મિત વૉટર ફીચર પૂર્ણતા ચલણ (DSP-DEMO-704) ચકાસણી અને પ્રતિસાદ માટે મોકલવામાં આવે."
-          : "Work Completion Verification: Zenith Living Spaces hand-carved sandstone water feature installation finished (DSP-DEMO-704) — client verification and feedback requested.",
-      isHindi
-        ? "प्रस्ताव समीक्षा: सेलेस्टियल हाइट्स डेवलपर्स का कोटेशन (QTE-DEMO-704, ₹16.98 लाख) 8 दिनों से प्रतीक्षारत है — आरव शर्मा को फॉलो-अप निर्देश दें।"
-        : isGujarati
-          ? "દરખાસ્ત સમીક્ષા: સેલેસ્ટિયલ હાઇટ્સ ડેવલપર્સનું ક્વોટેશન (QTE-DEMO-704, ₹16.98 લાખ) 8 દિવસથી બાકી છે — આરવ શર્મા દ્વારા ફોલો-અપ કરાવો."
-          : "Quotation Review: Celestial Heights Developers quotation (QTE-DEMO-704, ₹16.98L) sent 8 days ago — awaiting response.",
-      isHindi
-        ? "राजस्व पाइपलाइन: ऑरास्टोन आर्किटेक्टोनिक्स स्टेटुआरियो मार्बल भव्य अटरियम (SO-DEMO-701) प्रगति पर — ₹25.00 लाख अग्रिम प्राप्त।"
-        : isGujarati
-          ? "આવક પાઇપલાઇન: ઑરાસ્ટોન આર્કિટેક્ટોનિક્સ સ્ટેચ્યુઆરિયો માર્બલ ગ્રાન્ડ એટ્રિયમ (SO-DEMO-701) પ્રગતિમાં — ₹25.00 લાખ એડવાન્સ મળેલ."
-          : "Revenue Pipeline: AuraStone Architectonics Statuario marble atrium (SO-DEMO-701) in progress — ₹25.00L advance received.",
-    ];
-  }
 
   const lines: string[] = [];
 

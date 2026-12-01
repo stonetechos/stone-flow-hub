@@ -23,6 +23,7 @@ import {
   Filter,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -138,7 +139,7 @@ function JobApplicationsPage() {
     const rawDigits = app.phone.replace(/\D/g, "");
     const phoneNo = rawDigits.startsWith("91") ? rawDigits : `91${rawDigits}`;
     const text = encodeURIComponent(
-      `Hi ${app.full_name}, this is the HR team from Stone Tech (Gota, Ahmedabad). We received your application for the "${app.job_title}" role (Ref: ${app.application_no}). We would like to schedule a brief interaction. Are you available for a quick discussion today?`,
+      `Hi ${app.full_name}, this is the HR team from ${isDemoModeClient() ? `${DEMO_COMPANY_NAME} (Prahlad Nagar, Ahmedabad)` : "Stone Tech (Gota, Ahmedabad)"}. We received your application for the "${app.job_title}" role (Ref: ${app.application_no}). We would like to schedule a brief interaction. Are you available for a quick discussion today?`,
     );
     window.open(`https://api.whatsapp.com/send?phone=${phoneNo}&text=${text}`, "_blank");
   };

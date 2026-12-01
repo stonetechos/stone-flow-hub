@@ -46,6 +46,7 @@ import { formatInr, formatDate, toIndicDigits } from "@/lib/format";
 import { transliterateName } from "@/lib/i18n/transliterate";
 import { openWhatsappToContact } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 interface MySalesPerformanceCardProps {
   userId?: string;
@@ -390,11 +391,13 @@ export function MySalesPerformanceCard({
   const completedTaskCount = DEFAULT_DAILY_TASKS.filter((t) => checkedTasks[t.id]).length;
   const checklistScorePct = Math.round((completedTaskCount / DEFAULT_DAILY_TASKS.length) * 100);
 
+  const companyTitle = isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech";
+
   const handleWhatsappLead = (lead: SalesLead) => {
     const phone = lead.customer?.whatsapp || lead.customer?.primary_phone;
     if (!phone) return;
     const custName = lead.customer?.name || "Sir/Madam";
-    const msg = `Namaste ${custName} ji, greeting from Stone Tech! Following up on your stone enquiry (${lead.enquiry_no}). How may I assist you with the material selection and samples? Warm regards, ${userName} (Stone Tech)`;
+    const msg = `Namaste ${custName} ji, greeting from ${companyTitle}! Following up on your stone enquiry (${lead.enquiry_no}). How may I assist you with the material selection and samples? Warm regards, ${userName} (${companyTitle})`;
     openWhatsappToContact(phone, msg);
   };
 
@@ -402,7 +405,7 @@ export function MySalesPerformanceCard({
     const phone = quote.customer?.whatsapp || quote.customer?.primary_phone;
     if (!phone) return;
     const custName = quote.customer?.name || "Sir/Madam";
-    const msg = `Namaste ${custName} ji, greeting from Stone Tech! Following up on your quotation (${quote.quote_no}) of ${formatInr(quote.total)}. Would you like us to arrange physical samples or schedule site measurements? Warm regards, ${userName} (Stone Tech)`;
+    const msg = `Namaste ${custName} ji, greeting from ${companyTitle}! Following up on your quotation (${quote.quote_no}) of ${formatInr(quote.total)}. Would you like us to arrange physical samples or schedule site measurements? Warm regards, ${userName} (${companyTitle})`;
     openWhatsappToContact(phone, msg);
   };
 
@@ -410,7 +413,7 @@ export function MySalesPerformanceCard({
     const phone = order.customer?.whatsapp || order.customer?.primary_phone;
     if (!phone) return;
     const custName = order.customer?.name || "Sir/Madam";
-    const msg = `Namaste ${custName} ji, greeting from Stone Tech! Regarding your Sales Order ${order.so_no} for ${order.project?.name || "your site"}, material processing and dispatch are being scheduled. Kindly assist with the pending payment balance so we can ensure timely delivery. Warm regards, ${userName} (Stone Tech)`;
+    const msg = `Namaste ${custName} ji, greeting from ${companyTitle}! Regarding your Sales Order ${order.so_no} for ${order.project?.name || "your site"}, material processing and dispatch are being scheduled. Kindly assist with the pending payment balance so we can ensure timely delivery. Warm regards, ${userName} (${companyTitle})`;
     openWhatsappToContact(phone, msg);
   };
 

@@ -16,6 +16,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { AppError, mapDbError } from "@/lib/errors";
 import { normalizeExperienceCenterAddress } from "@/lib/branding/address";
+import { DEMO_COMPANY_PROFILE, isDemoModeClient } from "@/lib/demo/brand";
 
 export interface CompanyProfileRow {
   id: string;
@@ -73,6 +74,9 @@ const BUCKET = "company-assets";
  *  somehow deactivated). Every consumer — the settings page and every
  *  document/print/email surface via lib/branding — reads through here. */
 export async function getActiveCompanyProfile(): Promise<CompanyProfileRow | null> {
+  if (isDemoModeClient()) {
+    return DEMO_COMPANY_PROFILE;
+  }
   const { data, error } = await supabase
     .from(TABLE)
     .select("*")

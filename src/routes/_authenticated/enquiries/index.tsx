@@ -6,6 +6,7 @@ import { Plus, Loader2, ClipboardList, ExternalLink, Phone, MessageSquare } from
 import { toast } from "sonner";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState, ErrorBlock, SkeletonTable } from "@/components/layout/States";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -439,7 +440,7 @@ function EnquiriesPage() {
               const cleanDigits = rawPhone ? rawPhone.replace(/\D/g, "") : "";
               const waUrl = cleanDigits
                 ? `https://wa.me/${cleanDigits}?text=${encodeURIComponent(
-                    `Hello ${e.customer?.name || "there"}! Regarding your Stone Tech inquiry ${e.enquiry_no}:`,
+                    `Hello ${e.customer?.name || "there"}! Regarding your ${isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech"} inquiry ${e.enquiry_no}:`,
                   )}`
                 : null;
 
@@ -670,7 +671,7 @@ function EnquiriesPage() {
                               return (
                                 <a
                                   href={`https://wa.me/${cleanDigits}?text=${encodeURIComponent(
-                                    `Hello ${e.customer?.name || "there"}! Regarding your Stone Tech inquiry ${e.enquiry_no}:`,
+                                    `Hello ${e.customer?.name || "there"}! Regarding your ${isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech"} inquiry ${e.enquiry_no}:`,
                                   )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"

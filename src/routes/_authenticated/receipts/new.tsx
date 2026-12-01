@@ -475,7 +475,14 @@ function NewReceiptPage() {
                         setAccountUsed("Current Account BOB");
                         if (!bankName) setBankName("Bank of Baroda");
                       } else if (m === "upi_bob_current" || m === "upi_stone_tech") {
-                        setAccountUsed("Stone Tech BOB Current A/c");
+                        setAccountUsed(
+                          typeof window !== "undefined" &&
+                            (window.localStorage.getItem("stos_demo_mode") === "true" ||
+                              window.localStorage.getItem("stos_last_auth_email")?.toLowerCase() ===
+                                "demo@stonetech.in")
+                            ? "Monolith Stoneworks Corporate A/c"
+                            : "Stone Tech BOB Current A/c",
+                        );
                         if (!bankName) setBankName("Bank of Baroda");
                       } else if (m === "cash") {
                         setAccountUsed("Cash");

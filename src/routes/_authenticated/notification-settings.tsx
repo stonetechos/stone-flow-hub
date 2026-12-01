@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRoles } from "@/hooks/use-roles";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 import { qk } from "@/lib/query-keys";
 import { toUserMessage } from "@/lib/errors";
 import { getAppSetting, upsertAppSetting } from "@/lib/app-settings/api";
@@ -407,7 +408,7 @@ function EmailProviderCard() {
           <Input
             value={cfg.from_name ?? ""}
             onChange={(e) => setCfg({ ...cfg, from_name: e.target.value })}
-            placeholder="Stone Tech"
+            placeholder={isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech"}
           />
         </div>
         <div className="space-y-1.5">

@@ -2,6 +2,8 @@ import { RefreshCw, HelpCircle, Megaphone, Gauge } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useDemoMode } from "@/lib/demo/context";
+import { DEMO_COMPANY_UPPER } from "@/lib/demo/brand";
 import { useAnnouncements } from "./announcements-state";
 
 export type DashboardViewTab = "operations" | "announcements" | "help";
@@ -18,24 +20,30 @@ export function ZohoDashboardHeader({
   isRefreshing?: boolean;
 }) {
   const { t } = useTranslation();
+  const { isDemo } = useDemoMode();
   const { hasUnread } = useAnnouncements();
   return (
     <div className="card-3d-milky mb-4 sm:mb-6 p-3 sm:px-6 sm:py-5 w-full max-w-full overflow-hidden">
       {/* Top row: Company name + actions */}
       <div className="flex items-center justify-between gap-3 pb-3 sm:pb-4 flex-wrap sm:flex-nowrap">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          {/* Stone Tech Official Logo */}
-          <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-md shadow-primary/10 border border-border/80 ring-1 ring-primary/20">
-            <img
-              src="/branding/stone-tech-logo.png"
-              alt="Stone Tech"
-              className="h-full w-full object-contain"
-            />
-          </div>
+          {isDemo ? (
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white font-display font-black text-sm sm:text-base shadow-md shadow-primary/15 border border-cyan-300/40 select-none">
+              MS
+            </div>
+          ) : (
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-md shadow-primary/10 border border-border/80 ring-1 ring-primary/20">
+              <img
+                src="/branding/stone-tech-logo.png"
+                alt="Stone Tech"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          )}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
               <span className="font-display text-base sm:text-xl font-black tracking-tight text-engraved-title">
-                {t("brand.companyName", "STONE TECH")}
+                {isDemo ? DEMO_COMPANY_UPPER : t("brand.companyName", "STONE TECH")}
               </span>
             </div>
           </div>

@@ -409,6 +409,14 @@ export function SuperAdminFinancialCockpitBoxes({
     if (isDemo) {
       return {
         ...rawT,
+        offsetDesc: rawT.offsetDesc
+          .replace(/Stone Tech/g, "Monolith Stoneworks")
+          .replace(/स्टोन टेक/g, "मोनोलिथ स्टोनवर्क्स")
+          .replace(/સ્ટોન ટેક/g, "મોનોલિથ સ્ટોનવર્ક્સ"),
+        strategicAiRecs: rawT.strategicAiRecs
+          .replace(/Stone Tech/g, "Monolith Stoneworks")
+          .replace(/स्टोन टेक/g, "मोनोलिथ स्टोनवर्क्स")
+          .replace(/સ્ટોન ટેક/g, "મોનોલિથ સ્ટોનવર્ક્સ"),
         ramanUpi: "Executive Account 1 (UPI)",
         rishiUpi: "Executive Account 2 (UPI)",
         ramanSavings: "Executive Savings 1",

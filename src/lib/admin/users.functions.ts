@@ -1387,17 +1387,6 @@ export const syncOrganizationDataServerFn = createServerFn({ method: "POST" })
       console.warn("[syncOrganizationDataServerFn] all-users auto-heal note:", usersErr);
     }
 
-    // 3. Promote any is_demo = true records across all business tables to false
-    for (const table of OPERATIONAL_BUSINESS_TABLES) {
-      try {
-        await supabaseAdmin
-          .from(table as never)
-          .update({ is_demo: false } as never)
-          .eq("is_demo", true);
-      } catch {
-        // non-fatal
-      }
-    }
-
+    // 3. Preserve is_demo isolation: never promote seeded demo@stonetech.in rows into live data.
     return { ok: true };
   });

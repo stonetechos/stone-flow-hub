@@ -18,6 +18,7 @@
  *    the same signature without touching call sites.
  */
 import { loadBranding, DEFAULT_BRANDING, type BrandingConfig } from "@/lib/branding";
+import { DEMO_COMPANY_NAME } from "@/lib/demo/brand";
 import {
   STONE_TECH_CIRCULAR_LOGO_DATA_URL,
   STONE_TECH_SIGNATURE_DATA_URL,
@@ -199,11 +200,14 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
   const numberLabel = isQuote ? "# :" : isInvoice ? "Invoice#" : "# :";
   const dateLabel = isQuote ? "Quote Date" : "Date";
 
-  const logoUrl =
-    !brand.logo_url ||
-    brand.logo_url === "/branding/stone-tech-logo.jpg" ||
-    brand.logo_url === "/branding/stone-tech-logo.png" ||
-    brand.logo_url.includes("stone-tech-logo")
+  const isDemoBrand = brand.company_name === DEMO_COMPANY_NAME;
+
+  const logoUrl = isDemoBrand
+    ? brand.logo_url || ""
+    : !brand.logo_url ||
+        brand.logo_url === "/branding/stone-tech-logo.jpg" ||
+        brand.logo_url === "/branding/stone-tech-logo.png" ||
+        brand.logo_url.includes("stone-tech-logo")
       ? STONE_TECH_CIRCULAR_LOGO_DATA_URL
       : brand.logo_url;
 
@@ -366,20 +370,27 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
     })
     .join("");
 
-  // Payment Details box with Bank of Baroda & UPI QR
-  const upiId = brand.upi_id || STONE_TECH_UPI_ID;
-  const qrImgSrc = brand.upi_qr_url || STONE_TECH_UPI_QR_DATA_URL;
-  const bankName = brand.bank_name || "Bank of Baroda";
-  const branchName = brand.bank_branch || "Chandlodiya, Ahmedabad";
-  const acNumber = brand.bank_account_number || "53130200000136";
-  const ifscCode = brand.bank_ifsc || "BARB0CHAAHM";
+  // Payment Details box
+  const upiId = isDemoBrand
+    ? brand.upi_id || "monolith.demo@okaxis"
+    : brand.upi_id || STONE_TECH_UPI_ID;
+  const qrImgSrc = isDemoBrand
+    ? brand.upi_qr_url || ""
+    : brand.upi_qr_url || STONE_TECH_UPI_QR_DATA_URL;
+  const bankName = brand.bank_name || (isDemoBrand ? "Axis Corporate Bank" : "Bank of Baroda");
+  const branchName =
+    brand.bank_branch || (isDemoBrand ? "SG Highway, Ahmedabad" : "Chandlodiya, Ahmedabad");
+  const acNumber =
+    brand.bank_account_number || (isDemoBrand ? "918020044112233" : "53130200000136");
+  const ifscCode = brand.bank_ifsc || (isDemoBrand ? "UTIB0000456" : "BARB0CHAAHM");
 
   // Authorized Signatory
-  const signatureUrl =
-    !brand.signature_url ||
-    brand.signature_url === "/signature.jpg" ||
-    brand.signature_url === "/signature.png" ||
-    brand.signature_url.includes("signature")
+  const signatureUrl = isDemoBrand
+    ? brand.signature_url || ""
+    : !brand.signature_url ||
+        brand.signature_url === "/signature.jpg" ||
+        brand.signature_url === "/signature.png" ||
+        brand.signature_url.includes("signature")
       ? STONE_TECH_SIGNATURE_DATA_URL
       : brand.signature_url;
 
@@ -417,10 +428,14 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
         </div>
 
         <!-- Center: UPI QR Code -->
-        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 10px;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;">
+        ${
+          qrImgSrc
+            ? `<div style="text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 10px;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;">
           <img src="${qrImgSrc}" alt="UPI QR Code" crossorigin="anonymous" style="width:48px;height:48px;object-fit:contain;border:1px solid #cbd5e1;border-radius:3px;padding:1.5px;background:#fff;display:block;" />
           <div style="font-size:7px;color:${muted};font-weight:600;margin-top:2px;white-space:nowrap;">Scan to pay via UPI / GPay</div>
-        </div>
+        </div>`
+            : ""
+        }
 
         <!-- Right: Authorized Signatory -->
         <div style="text-align:right;min-width:180px;line-height:1.2;">
@@ -1252,28 +1267,32 @@ async function generateVectorPdfFallback(doc: PdfDoc): Promise<Blob> {
         pdf.setTextColor(15, 23, 42);
       }
 
-      try {
-        pdf.addImage(STONE_TECH_UPI_QR_DATA_URL, "PNG", 92, y + 4, 23, 23);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(5);
-        pdf.setTextColor(100, 116, 139);
-        pdf.text("SCAN TO PAY (UPI)", 103.5, y + 30, { align: "center" });
-      } catch {
-        /* image add fallback */
+      if (brand.company_name !== DEMO_COMPANY_NAME) {
+        try {
+          pdf.addImage(STONE_TECH_UPI_QR_DATA_URL, "PNG", 92, y + 4, 23, 23);
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(5);
+          pdf.setTextColor(100, 116, 139);
+          pdf.text("SCAN TO PAY (UPI)", 103.5, y + 30, { align: "center" });
+        } catch {
+          /* image add fallback */
+        }
       }
     }
 
     // Authorized Signatory
     let sigAdded = false;
-    try {
-      pdf.addImage(STONE_TECH_SIGNATURE_DATA_URL, "PNG", 145, y + 1, 50, 26);
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(7.5);
-      pdf.setTextColor(100, 116, 139);
-      pdf.text("Authorized Signatory", 195, y + 28, { align: "right" });
-      sigAdded = true;
-    } catch {
-      /* fallback to text */
+    if (brand.company_name !== DEMO_COMPANY_NAME) {
+      try {
+        pdf.addImage(STONE_TECH_SIGNATURE_DATA_URL, "PNG", 145, y + 1, 50, 26);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(7.5);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text("Authorized Signatory", 195, y + 28, { align: "right" });
+        sigAdded = true;
+      } catch {
+        /* fallback to text */
+      }
     }
 
     if (!sigAdded) {

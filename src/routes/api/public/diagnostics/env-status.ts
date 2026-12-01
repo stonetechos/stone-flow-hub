@@ -260,8 +260,8 @@ export const Route = createFileRoute("/api/public/diagnostics/env-status")({
               }
             }
 
-            if (action === "promote" || targetTable || shouldUnify) {
-              const tablesToPromote = targetTable ? [targetTable] : OPERATIONAL_TABLES.slice(0, 10);
+            if (action === "promote" && targetTable) {
+              const tablesToPromote = [targetTable];
               const tablePromotions: Record<string, { promoted: number; total: number }> = {};
 
               for (const tbl of tablesToPromote) {

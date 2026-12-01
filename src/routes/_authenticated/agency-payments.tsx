@@ -255,7 +255,14 @@ function AgencyPaymentsPage() {
             tds_amount: 0,
             bank_charges: 0,
             reference_no: finalRef || `Paid to agency: ${agencyName}`,
-            remarks: `Direct payment made to agency/contractor (${agencyName}) on Stone Tech's behalf.`,
+            remarks: `Direct payment made to agency/contractor (${agencyName}) on ${
+              typeof window !== "undefined" &&
+              (window.localStorage.getItem("stos_demo_mode") === "true" ||
+                window.localStorage.getItem("stos_last_auth_email")?.toLowerCase() ===
+                  "demo@stonetech.in")
+                ? "Monolith Stoneworks"
+                : "Stone Tech"
+            }'s behalf.`,
             allocations: [],
           });
           invalidateCustomer(qc, form.customer_id);
@@ -779,7 +786,12 @@ function AgencyPaymentsPage() {
                       <div className="text-left">
                         <div className="font-semibold text-foreground">Company Direct</div>
                         <div className="text-[10px] text-muted-foreground">
-                          Stone Tech Account / Cash
+                          {typeof window !== "undefined" &&
+                          (window.localStorage.getItem("stos_demo_mode") === "true" ||
+                            window.localStorage.getItem("stos_last_auth_email")?.toLowerCase() ===
+                              "demo@stonetech.in")
+                            ? "Monolith Stoneworks A/c / Cash"
+                            : "Stone Tech Account / Cash"}
                         </div>
                       </div>
                     </button>
@@ -1084,7 +1096,12 @@ function AgencyPaymentsPage() {
                       <div className="text-left">
                         <div className="font-semibold text-foreground">Company Direct</div>
                         <div className="text-[10px] text-muted-foreground">
-                          Stone Tech Account / Cash
+                          {typeof window !== "undefined" &&
+                          (window.localStorage.getItem("stos_demo_mode") === "true" ||
+                            window.localStorage.getItem("stos_last_auth_email")?.toLowerCase() ===
+                              "demo@stonetech.in")
+                            ? "Monolith Stoneworks A/c / Cash"
+                            : "Stone Tech Account / Cash"}
                         </div>
                       </div>
                     </button>

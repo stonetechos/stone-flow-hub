@@ -16,7 +16,7 @@ const AUX_TEXTS = {
     markedAllSuccess: "All announcements marked as read",
     markedOneSuccess: "Marked announcement as read",
     markAsRead: "Mark as read",
-    helpHeading: "Stone Tech OS Support & Help Centre",
+    helpHeading: "STOS Support & Help Centre",
     helpSubheading: "Guides, documentation, and technical support for STOS enterprise operations.",
     manualTitle: "User Manual",
     manualDesc:
@@ -36,7 +36,7 @@ const AUX_TEXTS = {
     markedAllSuccess: "सभी घोषणाएं पढ़ी हुई चिह्नित की गईं",
     markedOneSuccess: "घोषणा को पढ़ा हुआ चिह्नित किया गया",
     markAsRead: "पढ़ा हुआ चिह्नित करें",
-    helpHeading: "स्टोन टेक स्टॉस सहायता एवं समर्थन केंद्र",
+    helpHeading: "स्टॉस सहायता एवं समर्थन केंद्र",
     helpSubheading: "स्टॉस उद्यम संचालन के लिए मार्गदर्शिकाएं, दस्तावेज़ीकरण और तकनीकी सहायता।",
     manualTitle: "उपयोगकर्ता नियमावली",
     manualDesc:
@@ -56,7 +56,7 @@ const AUX_TEXTS = {
     markedAllSuccess: "બધી જાહેરાતો વંચાયેલી તરીકે ચિહ્નિત કરવામાં આવી",
     markedOneSuccess: "જાહેરાત વંચાયેલ તરીકે ચિહ્નિત કરી",
     markAsRead: "વંચાયેલ તરીકે ચિહ્નિત કરો",
-    helpHeading: "સ્ટોન ટેક ઓએસ સહાય અને સપોર્ટ કેન્દ્ર",
+    helpHeading: "સ્ટૉસ સહાય અને સપોર્ટ કેન્દ્ર",
     helpSubheading: "સ્ટૉસ એન્ટરપ્રાઇઝ કામગીરી માટે માર્ગદર્શિકાઓ, દસ્તાવેજીકરણ અને તકનીકી સપોર્ટ.",
     manualTitle: "વપરાશકર્તા માર્ગદર્શિકા",
     manualDesc:

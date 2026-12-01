@@ -894,7 +894,7 @@ function GstFilingHubInner() {
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                    How Stone Tech 1-Click Filing Works:
+                    How STOS 1-Click Filing Works:
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground space-y-2 leading-relaxed">

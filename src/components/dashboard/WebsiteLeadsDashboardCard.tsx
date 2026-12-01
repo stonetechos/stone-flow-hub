@@ -31,6 +31,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getProductNameInLang } from "@/lib/i18n/landing-i18n";
 import { transliterateName } from "@/lib/i18n/transliterate";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 interface WebLead {
   id: string;
@@ -446,9 +447,10 @@ export function WebsiteLeadsDashboardCard() {
                   lead.customer?.primary_phone ||
                   "";
                 const cleanDigits = rawPhone.replace(/\D/g, "");
+                const companyTitle = isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech";
                 const waLink = cleanDigits
                   ? `https://wa.me/${cleanDigits}?text=${encodeURIComponent(
-                      `Hello ${rawCustomerName || "Client"}! Thank you for your inquiry ${lead.enquiry_no} at Stone Tech. We are reviewing your stone requirements.`,
+                      `Hello ${rawCustomerName || "Client"}! Thank you for your inquiry ${lead.enquiry_no} at ${companyTitle}. We are reviewing your stone requirements.`,
                     )}`
                   : null;
 

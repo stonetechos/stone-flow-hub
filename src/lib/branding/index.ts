@@ -12,6 +12,7 @@
  * ...) keeps working unchanged; only this loader function changed.
  */
 import { getActiveCompanyProfile } from "@/lib/company/api";
+import { DEMO_BRANDING, isDemoModeClient } from "@/lib/demo/brand";
 
 export const STONE_TECH_UPI_ID = "stonetech.ahmedabad@okicici";
 const STONE_TECH_UPI_QR_PATH = "/branding/stonetech-upi-qr.png";
@@ -71,6 +72,7 @@ function joinAddress(parts: Array<string | null | undefined>): string {
 }
 
 export async function loadBranding(): Promise<BrandingConfig> {
+  if (isDemoModeClient()) return DEMO_BRANDING;
   const c = await getActiveCompanyProfile().catch(() => null);
   if (!c) return DEFAULT_BRANDING;
 
