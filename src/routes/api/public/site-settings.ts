@@ -15,6 +15,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { SiteSettings, SiteReview } from "@/lib/site-settings/types";
 import { SITE_SETTINGS_DEFAULTS } from "@/lib/site-settings/types";
+import { normalizeLandingContentAddresses } from "@/lib/branding/address";
 
 interface RawRow {
   key: string;
@@ -33,7 +34,11 @@ function parseSetting<K extends keyof SiteSettings>(
         (r.key === "website.landing_content" || r.key === "website_landing_content")),
   );
   if (!row) return fallback;
-  return (row.value as SiteSettings[K]) ?? fallback;
+  const val = (row.value as SiteSettings[K]) ?? fallback;
+  if (key === "website_landing_content") {
+    return normalizeLandingContentAddresses(val);
+  }
+  return val;
 }
 
 export const Route = createFileRoute("/api/public/site-settings")({

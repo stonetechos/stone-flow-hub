@@ -15,6 +15,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { AppError, mapDbError } from "@/lib/errors";
+import { normalizeExperienceCenterAddress } from "@/lib/branding/address";
 
 export interface CompanyProfileRow {
   id: string;
@@ -78,7 +79,13 @@ export async function getActiveCompanyProfile(): Promise<CompanyProfileRow | nul
     .eq("is_active", true)
     .maybeSingle();
   if (error) throw new AppError(mapDbError(error));
-  return (data as unknown as CompanyProfileRow | null) ?? null;
+  const profile = (data as unknown as CompanyProfileRow | null) ?? null;
+  if (!profile) return null;
+  return {
+    ...profile,
+    address_line1: normalizeExperienceCenterAddress(profile.address_line1),
+    address_line2: normalizeExperienceCenterAddress(profile.address_line2),
+  };
 }
 
 /** Updates the active company profile in place (Requirement 6 — "save

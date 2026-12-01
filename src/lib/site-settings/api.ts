@@ -9,6 +9,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { SiteSettings, SiteReview } from "./types";
 import { SITE_SETTINGS_DEFAULTS } from "./types";
+import { normalizeLandingContentAddresses } from "@/lib/branding/address";
 import {
   fetchPublicSiteSettingsServerFn,
   upsertSiteSettingServerFn,
@@ -31,7 +32,11 @@ function parseSetting<K extends keyof SiteSettings>(
         (r.key === "website.landing_content" || r.key === "website_landing_content")),
   );
   if (!row) return fallback;
-  return (row.value as SiteSettings[K]) ?? fallback;
+  const val = (row.value as SiteSettings[K]) ?? fallback;
+  if (key === "website_landing_content") {
+    return normalizeLandingContentAddresses(val);
+  }
+  return val;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

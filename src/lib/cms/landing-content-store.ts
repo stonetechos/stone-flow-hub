@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSiteSettings, SITE_SETTINGS_QUERY_KEY } from "@/lib/site-settings/use-site-settings";
 import { upsertSiteSetting } from "@/lib/site-settings/api";
+import { normalizeLandingContentAddresses } from "@/lib/branding/address";
 
 export interface WebsiteLandingContent {
   // Brand & Nav
@@ -144,18 +145,18 @@ export function useWebsiteContent() {
 
     const remote = settings?.website_landing_content;
     if (remote && typeof remote === "object" && Object.keys(remote).length > 0) {
-      return {
+      return normalizeLandingContentAddresses({
         ...DEFAULT_LANDING_CONTENT,
         ...(remote as unknown as Partial<WebsiteLandingContent>),
-      };
+      });
     }
 
     const local = loadSavedContent();
     if (local && typeof local === "object" && Object.keys(local).length > 0) {
-      return {
+      return normalizeLandingContentAddresses({
         ...DEFAULT_LANDING_CONTENT,
         ...local,
-      };
+      });
     }
 
     return DEFAULT_LANDING_CONTENT;
