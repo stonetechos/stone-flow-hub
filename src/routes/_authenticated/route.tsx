@@ -239,7 +239,11 @@ function AuthenticatedLayout() {
       if (typeof window !== "undefined") {
         window.location.replace("/auth?flow=signin");
       }
-    } else if (activeUser && !hasSyncedOrgData) {
+    } else if (
+      activeUser &&
+      !hasSyncedOrgData &&
+      activeUser.email?.toLowerCase() !== "demo@stonetech.in"
+    ) {
       hasSyncedOrgData = true;
       import("@/lib/admin/users.functions")
         .then(({ syncOrganizationDataServerFn }) => {

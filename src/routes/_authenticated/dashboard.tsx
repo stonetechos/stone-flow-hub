@@ -126,6 +126,7 @@ function DashboardPage() {
           predicate: (query) => {
             const k = String(query.queryKey[0] ?? "");
             return [
+              "demo-mode",
               "dashboard",
               "executive",
               "insights",
@@ -135,6 +136,14 @@ function DashboardPage() {
               "dispatch",
               "vendors",
               "liabilities",
+              "customers",
+              "customer-ledger-summaries",
+              "customer-order-pipeline",
+              "quotes",
+              "invoices",
+              "sales_orders",
+              "receipts",
+              "payments",
             ].includes(k);
           },
         });

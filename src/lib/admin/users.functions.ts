@@ -1017,20 +1017,27 @@ export const ensureUserRoleServerFn = createServerFn({ method: "POST" })
       return [defaultRole];
     }
 
-    // 3. Ensure profile exists
+    // 3. Ensure profile exists without clobbering active demo mode toggle
     try {
       const { data: userData } = await supabaseAdmin.auth.admin.getUserById(userId);
       const email = userData?.user?.email;
       if (email) {
-        await supabaseAdmin.from("profiles").upsert(
-          {
+        const isDemoAccount = email.toLowerCase() === "demo@stonetech.in";
+        const { data: existingProf } = await supabaseAdmin
+          .from("profiles")
+          .select("id, is_demo_mode")
+          .eq("id", userId)
+          .maybeSingle();
+        if (!existingProf?.id) {
+          await supabaseAdmin.from("profiles").insert({
             id: userId,
             email,
             full_name: (userData?.user?.user_metadata?.full_name as string) || email.split("@")[0],
-            is_demo_mode: false,
-          },
-          { onConflict: "id" },
-        );
+            is_demo_mode: isDemoAccount,
+          });
+        } else if (isDemoAccount && !existingProf.is_demo_mode) {
+          await supabaseAdmin.from("profiles").update({ is_demo_mode: true }).eq("id", userId);
+        }
       }
     } catch (profErr) {
       console.warn("[ensureUserRoleServerFn] profile upsert skipped:", profErr);
@@ -1241,6 +1248,16 @@ export const syncOrganizationDataServerFn = createServerFn({ method: "POST" })
     const { data: userAuth } = await supabaseAdmin.auth.admin.getUserById(userId);
     const email = userAuth?.user?.email?.toLowerCase() || "";
 
+    const isDemoAccount = email === "demo@stonetech.in";
+    if (isDemoAccount) {
+      // Demo evaluator account must ALWAYS stay in Demo Mode (`is_demo_mode = true`)
+      await supabaseAdmin
+        .from("profiles")
+        .update({ is_demo_mode: true, is_active: true, force_password_change: false })
+        .eq("id", userId);
+      return { ok: true };
+    }
+
     const isDirector =
       email.includes("raman") ||
       email.includes("rishi") ||
@@ -1248,10 +1265,10 @@ export const syncOrganizationDataServerFn = createServerFn({ method: "POST" })
       email === "stonetechrajasthan@gmail.com" ||
       email === "rishirai@gmail.com";
 
-    // Ensure caller profile has is_demo_mode = false and active status
+    // Ensure caller profile is active without clobbering an explicit Demo Mode toggle
     await supabaseAdmin
       .from("profiles")
-      .update({ is_demo_mode: false, is_active: true, force_password_change: false })
+      .update({ is_active: true, force_password_change: false })
       .eq("id", userId);
 
     if (isDirector) {
@@ -1347,17 +1364,23 @@ export const syncOrganizationDataServerFn = createServerFn({ method: "POST" })
           continue;
         }
 
+        const uIsDemoAccount = uEmail === "demo@stonetech.in";
         const uIsDirector =
-          uEmail.includes("raman") ||
-          uEmail.includes("rishi") ||
-          uEmail === "raman.pupneja@gmail.com" ||
-          uEmail === "stonetechrajasthan@gmail.com" ||
-          uEmail === "rishirai@gmail.com";
+          !uIsDemoAccount &&
+          (uEmail.includes("raman") ||
+            uEmail.includes("rishi") ||
+            uEmail === "raman.pupneja@gmail.com" ||
+            uEmail === "stonetechrajasthan@gmail.com" ||
+            uEmail === "rishirai@gmail.com");
 
-        // Ensure profile is active and non-demo
+        // Ensure profile is active; preserve explicit Demo Mode toggle on real users and force true on Demo user
         await supabaseAdmin
           .from("profiles")
-          .update({ is_demo_mode: false, is_active: true, force_password_change: false })
+          .update(
+            uIsDemoAccount
+              ? { is_demo_mode: true, is_active: true, force_password_change: false }
+              : { is_active: true, force_password_change: false },
+          )
           .eq("id", u.id);
 
         if (uIsDirector) {

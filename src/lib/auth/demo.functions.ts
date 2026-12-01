@@ -27,8 +27,14 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
       .eq("email", DEMO_USER_EMAIL)
       .maybeSingle();
 
-    if (existingProfile?.id && existingProfile.is_demo_mode && existingProfile.is_active) {
+    if (existingProfile?.id) {
       userId = existingProfile.id;
+      if (!existingProfile.is_demo_mode || !existingProfile.is_active) {
+        await supabaseAdmin
+          .from("profiles")
+          .update({ is_demo_mode: true, is_active: true, force_password_change: false })
+          .eq("id", existingProfile.id);
+      }
     } else {
       const { data: usersData } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
       const existing = usersData?.users?.find(

@@ -67,22 +67,25 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     mutationFn: async (demo: boolean) => {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Not signed in");
+      const isDemoAccount = auth.user.email?.toLowerCase() === "demo@stonetech.in";
+      const nextDemo = isDemoAccount ? true : demo;
       const { error } = await supabase
         .from("profiles")
-        .update({ is_demo_mode: demo })
+        .update({ is_demo_mode: nextDemo })
         .eq("id", auth.user.id);
       if (error) throw error;
+      return nextDemo;
     },
-    onSuccess: async (_d, demo) => {
+    onSuccess: async (nextDemo) => {
       if (typeof window !== "undefined") {
-        if (demo) {
+        if (nextDemo) {
           localStorage.setItem("stos_demo_mode", "true");
         } else {
           localStorage.removeItem("stos_demo_mode");
         }
       }
       await qc.invalidateQueries();
-      toast.success(demo ? "Switched to Demo Mode" : "Switched to Live Mode");
+      toast.success(nextDemo ? "Demo Mode active" : "Switched to Live Mode");
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -91,6 +94,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     mutationFn: async () => {
       const { error } = await supabase.rpc("reset_demo_data" as never);
       if (error) throw error;
+      const { provisionDemoUserServerFn } = await import("@/lib/auth/demo.functions");
+      await provisionDemoUserServerFn();
     },
     onSuccess: async () => {
       await qc.invalidateQueries();

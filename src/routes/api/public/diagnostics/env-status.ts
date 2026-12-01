@@ -136,8 +136,9 @@ export const Route = createFileRoute("/api/public/diagnostics/env-status")({
                 email: u.email ? u.email.replace(/(.{2})(.*)(@.*)/, "$1***$3") : null,
               }));
 
-              // 2. Ensure users have active profiles with is_demo_mode = false and existing roles preserved
+              // 2. Ensure users have active profiles (preserving Demo account as is_demo_mode = true) and existing roles preserved
               for (const u of allUsers) {
+                const isDemoAcc = u.email?.toLowerCase() === "demo@stonetech.in";
                 await supabaseAdmin.from("profiles").upsert(
                   {
                     id: u.id,
@@ -148,7 +149,7 @@ export const Route = createFileRoute("/api/public/diagnostics/env-status")({
                       u.email?.split("@")[0] ||
                       "User",
                     is_active: true,
-                    is_demo_mode: false,
+                    is_demo_mode: isDemoAcc,
                     force_password_change: false,
                   },
                   { onConflict: "id" },
