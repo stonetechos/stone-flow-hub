@@ -213,7 +213,7 @@ export const LANDING_UI_TRANSLATIONS = {
       showroomTitle: "Experience Center's Location",
       experienceCenter: "Ahmedabad Experience Center",
       experienceCenterAddress:
-        "E-02, Ground Floor, in front of The Festival Residency, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat, Pin Code: 380060",
+        "D-003, Ground Floor, in front of The Festival Residency, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat, Pin Code: 380060",
       getDirections: "Get Directions on Google Maps",
       emailCorrespondence: "Email Correspondence",
       emailInquiries: "Architectural inquiries & tenders",
@@ -451,7 +451,7 @@ export const LANDING_UI_TRANSLATIONS = {
       showroomTitle: "एक्सपीरियंस सेंटर का पता",
       experienceCenter: "अहमदाबाद एक्सपीरियंस सेंटर",
       experienceCenterAddress:
-        "E-02, ग्राउंड फ्लोर, द फेस्टिवल रेसिडेंसी के सामने, एसजी बिजनेस हब, वसंत नगर, गोता, अहमदाबाद, गुजरात, पिन कोड: 380060",
+        "D-003, ग्राउंड फ्लोर, द फेस्टिवल रेसिडेंसी के सामने, एसजी बिजनेस हब, वसंत नगर, गोता, अहमदाबाद, गुजरात, पिन कोड: 380060",
       getDirections: "गूगल मैप्स पर रास्ता देखें",
       emailCorrespondence: "ईमेल पत्राचार",
       emailInquiries: "वास्तुशिल्प पूछताछ व निविदाएं",
@@ -689,7 +689,7 @@ export const LANDING_UI_TRANSLATIONS = {
       showroomTitle: "એક્સપિરિયન્સ સેન્ટરનું સરનામું",
       experienceCenter: "અમદાવાદ એક્સપિરિયન્સ સેન્ટર",
       experienceCenterAddress:
-        "E-02, ગ્રાઉન્ડ ફ્લોર, ધ ફેસ્ટિવલ રેસિડેન્સી સામે, એસજી બિઝનેસ હબ, વસંત નગર, ગોતા, અમદાવાદ, ગુજરાત, પિન કોડ: 380060",
+        "D-003, ગ્રાઉન્ડ ફ્લોર, ધ ફેસ્ટિવલ રેસિડેન્સી સામે, એસજી બિઝનેસ હબ, વસંત નગર, ગોતા, અમદાવાદ, ગુજરાત, પિન કોડ: 380060",
       getDirections: "ગૂગલ મેપ્સ પર દિશા મેળવો",
       emailCorrespondence: "ઇમેઇલ પત્રવ્યવહાર",
       emailInquiries: "સ્થાપત્ય પૂછપરછ અને ટેન્ડરો",

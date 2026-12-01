@@ -59,7 +59,7 @@ export const DEFAULT_BRANDING: BrandingConfig = {
   primary: "#006788", // signature deep turquoise
   accent: "#334155", // granite slate-700
   logo_url: "/branding/stone-tech-logo.png",
-  address: "E-02, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat, 380060",
+  address: "D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat, 380060",
   phone: "+91 7742090866",
   email: "hello@stonetech.in",
   gstin: "24BJEPR8383P1ZB",

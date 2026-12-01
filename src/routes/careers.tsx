@@ -502,7 +502,7 @@ function CareersPage() {
               <Building2 className="h-4 w-4 text-primary" /> Stone Tech Studio / Headquarters
             </div>
             <p>
-              E-02, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060
+              D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060
             </p>
             <p>Working Hours: Monday to Saturday (10:00 AM – 7:30 PM)</p>
           </div>

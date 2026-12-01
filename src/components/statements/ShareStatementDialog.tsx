@@ -112,7 +112,7 @@ export function ShareStatementDialog({ open, onOpenChange, data }: ShareStatemen
             <img src="/branding/stone-tech-logo.png" alt="Stone Tech" style="width:76px;height:76px;object-fit:contain;aspect-ratio:1/1;border-radius:50%;display:block;margin-bottom:8px;" onerror="this.style.display='none'" />
             <div class="company-name">STONE TECH</div>
             <div class="company-sub">
-              E-02, Ground Floor, SG Business Hub, Opp to Festival Residency, Vasant Nagar,<br/>
+              D-003, Ground Floor, SG Business Hub, Opp to Festival Residency, Vasant Nagar,<br/>
               Gota, Ahmedabad Gujarat 380060, India<br/>
               <strong>GSTIN 24BJEPR8383P1ZB</strong>
             </div>

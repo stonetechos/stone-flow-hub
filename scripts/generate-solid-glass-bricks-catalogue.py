@@ -1323,7 +1323,7 @@ def generate_html():
     
     <div class="prod-footer" style="border-top:1px solid #334155;color:#94a3b8;">
       <div class="prod-footer-brand"><strong style="color:#ffffff;">STONE TECH ATELIER</strong> · ARCHITECTURAL SPECIFICATIONS 2026-27</div>
-      <div class="prod-footer-addr">EXPERIENCE CENTER: E-02, SG BUSINESS HUB, GOTA, AHMEDABAD · WHATSAPP: +91 77420 90866</div>
+      <div class="prod-footer-addr">EXPERIENCE CENTER: D-003, SG BUSINESS HUB, GOTA, AHMEDABAD · WHATSAPP: +91 77420 90866</div>
       <div class="prod-footer-page" style="color:#fbbf24;">Page 2 / {total_pages}</div>
     </div>
   </div>
@@ -1887,7 +1887,7 @@ def generate_html():
       <div style="background:#1e293b;border:1px solid #334155;border-radius:2mm;padding:2.5mm 3.5mm;">
         <div style="color:#fbbf24;font-size:7.5pt;font-weight:700;">VISIT OUR ATELIER & EXPERIENCE CENTER</div>
         <div style="font-size:6.3pt;color:#cbd5e1;line-height:1.4;margin-top:1mm;">
-          <strong>Ahmedabad Experience Center:</strong> E-02, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060.<br>
+          <strong>Ahmedabad Experience Center:</strong> D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060.<br>
           <strong>Direct WhatsApp & Helpline:</strong> +91 77420 90866 / +91 97844 52998<br>
           <strong>Port of Dispatch:</strong> Mundra Port / JNPT Port, India · Fully Insured Door-to-Door Worldwide Logistics.
         </div>

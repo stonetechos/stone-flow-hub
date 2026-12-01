@@ -1464,7 +1464,7 @@ def generate_html():
       <div class="studio-card">
         <div class="studio-card-title">ATELIER EXPERIENCE CENTER &amp; HEADQUARTERS</div>
         <strong>STONE TECH PRIVATE LIMITED</strong><br>
-        E-02, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060<br><br>
+        D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060<br><br>
         <strong>Direct WhatsApp &amp; Sales Hotline:</strong> +91 77420 90866 / +91 97844 52998<br>
         <strong>Email:</strong> info@stonetech.in · sales@stonetech.in<br>
         <strong>Official Website:</strong> www.stonetech.in<br>

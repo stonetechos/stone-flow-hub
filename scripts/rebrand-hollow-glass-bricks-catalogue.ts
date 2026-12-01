@@ -169,7 +169,7 @@ async function run() {
 
     // 2. Footer details
     const ftr =
-      "STONE TECH ATELIER · HOLLOW GLASS BRICK DIVISION · EXPERIENCE CENTER: E-02, SG BUSINESS HUB, GOTA, AHMEDABAD · WHATSAPP: +91 77420 90866 · WWW.STONETECH.IN";
+      "STONE TECH ATELIER · HOLLOW GLASS BRICK DIVISION · EXPERIENCE CENTER: D-003, SG BUSINESS HUB, GOTA, AHMEDABAD · WHATSAPP: +91 77420 90866 · WWW.STONETECH.IN";
     const ftrW = fontHelvetica.widthOfTextAtSize(ftr, 7.2);
     page.drawText(ftr, {
       x: (768 - ftrW) / 2,
@@ -768,7 +768,7 @@ async function run() {
         "Direct Factory WhatsApp & Orders:  +91 77420 90866  /  +91 97844 52998",
         "Technical Architectural Consultation:  info@stonetech.in  ·  sales@stonetech.in",
         "Official Web Portal:  www.stonetech.in  ·  Instagram:  @stonetech.in",
-        "Experience Center:  E-02, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad 380060",
+        "Experience Center:  D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad 380060",
         "Manufacturing Facility:  Ahmedabad, Gujarat  ·  Port of Dispatch:  Mundra / JNPT",
       ];
 
