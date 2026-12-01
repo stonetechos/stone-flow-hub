@@ -121,8 +121,7 @@ export function CreateLeadFromWhatsappDialog({
             <DialogTitle>1-Click Create Lead from WhatsApp</DialogTitle>
           </div>
           <DialogDescription>
-            Instantly enroll this WhatsApp contact into Stone Tech OS CRM and create their initial
-            enquiry.
+            Instantly enroll this WhatsApp contact into STOS CRM and create their initial enquiry.
           </DialogDescription>
         </DialogHeader>
 
@@ -130,7 +129,7 @@ export function CreateLeadFromWhatsappDialog({
           <div className="grid gap-1.5">
             <Label className="text-xs">Full Name *</Label>
             <Input
-              placeholder="e.g. Ar. Mehul Panchal"
+              placeholder="e.g. Ar. Siddharth Varma"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="h-8 text-xs"

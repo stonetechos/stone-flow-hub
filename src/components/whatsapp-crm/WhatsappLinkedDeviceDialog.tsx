@@ -26,9 +26,10 @@ import { Badge } from "@/components/ui/badge";
 import {
   getStoredDeviceSession,
   saveStoredDeviceSession,
-  OFFICIAL_STONE_TECH_WHATSAPP,
+  getOfficialWhatsappNumber,
   type WhatsappDeviceSession,
 } from "./device-session";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 interface Props {
   open: boolean;
@@ -71,10 +72,11 @@ export function WhatsappLinkedDeviceDialog({
   }, [open, session.isLinked]);
 
   const handleSimulateScanAndLink = () => {
+    const isDemo = isDemoModeClient();
     const newSession: WhatsappDeviceSession = {
       isLinked: true,
-      phoneNumber: OFFICIAL_STONE_TECH_WHATSAPP,
-      accountName: "Stone Tech Architectural Atelier",
+      phoneNumber: getOfficialWhatsappNumber(),
+      accountName: isDemo ? `${DEMO_COMPANY_NAME} Atelier` : "Stone Tech Architectural Atelier",
       platform: "macOS Web Session (Multi-Device Engine)",
       linkedAt: new Date().toISOString(),
       lastActiveAt: new Date().toISOString(),
@@ -93,6 +95,7 @@ export function WhatsappLinkedDeviceDialog({
     const height = 820;
     const left = Math.max(0, (window.screen.width - width) / 2);
     const top = Math.max(0, (window.screen.height - height) / 2);
+    const officialPhone = getOfficialWhatsappNumber();
 
     const win = window.open(
       "https://web.whatsapp.com",
@@ -103,11 +106,11 @@ export function WhatsappLinkedDeviceDialog({
     if (win) {
       win.focus?.();
       toast.success(
-        "WhatsApp Web launched! Scan the QR code on your phone (+91 77420 90866) to link permanently.",
+        `WhatsApp Web launched! Scan the QR code on your phone (${officialPhone}) to link permanently.`,
       );
     } else {
       window.open("https://web.whatsapp.com", "_blank", "noopener,noreferrer");
-      toast.success("WhatsApp Web opened in new tab. Point your phone (+91 77420 90866) to scan!");
+      toast.success(`WhatsApp Web opened in new tab. Point your phone (${officialPhone}) to scan!`);
     }
   };
 
@@ -269,7 +272,7 @@ export function WhatsappLinkedDeviceDialog({
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     Due to WhatsApp&apos;s end-to-end encryption protocols, the official QR code
                     must be scanned directly from <b>web.whatsapp.com</b> using your business phone
-                    (<b>{OFFICIAL_STONE_TECH_WHATSAPP}</b>). Once scanned, your browser profile
+                    (<b>{getOfficialWhatsappNumber()}</b>). Once scanned, your browser profile
                     remains permanently linked to STOS.
                   </p>
                 </div>
@@ -291,7 +294,7 @@ export function WhatsappLinkedDeviceDialog({
                     className="border-[#c9d1d4] text-[#015474] hover:bg-[#e0f1f5] font-bold text-xs gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="h-4 w-4 text-[#006788]" />
-                    <span>Confirm Device Linked (+91 77420 90866)</span>
+                    <span>Confirm Device Linked ({getOfficialWhatsappNumber()})</span>
                   </Button>
                 </div>
               </div>
@@ -308,7 +311,7 @@ export function WhatsappLinkedDeviceDialog({
                     <code>web.whatsapp.com</code>.
                   </li>
                   <li>
-                    On your phone (<b>{OFFICIAL_STONE_TECH_WHATSAPP}</b>), open WhatsApp →{" "}
+                    On your phone (<b>{getOfficialWhatsappNumber()}</b>), open WhatsApp →{" "}
                     <b>Settings</b> / <b>Menu ⋮</b> → <b>Linked Devices</b> → <b>Link a Device</b>.
                   </li>
                   <li>Point your phone camera to the QR code on the WhatsApp Web screen.</li>

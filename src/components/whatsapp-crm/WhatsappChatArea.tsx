@@ -21,6 +21,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { openWhatsappToContact } from "@/lib/whatsapp";
 import type { WhatsappConversation, WhatsappMessage } from "./types";
+import { getOfficialWhatsappNumber } from "./device-session";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 interface WhatsappChatAreaProps {
   conversation: WhatsappConversation;
@@ -33,36 +35,39 @@ interface WhatsappChatAreaProps {
   insertedText?: string;
 }
 
-const TEMPLATES = [
-  {
-    title: "Intro & 2026 Stone Catalog",
-    text: "Namaste! Thank you for reaching out to Stone Tech — Architectural Stone Atelier. We specialize in natural stone wall claddings, bespoke CNC panels, and Italian marble surfaces. You can download our latest 2026 Architectural Catalog here:\nhttps://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_26-27.pdf\n\nHow may we assist your project today?",
-  },
-  {
-    title: "Flexible Stone Veneer 2026 Catalog",
-    text: "Namaste! Stone Tech Atelier presents our 2026 Ultra-Thin Flexible Natural Stone Veneer Architectural Collection (106 Pages, 98 Master Patterns) across Slate, Sandstone, Marble, and Limestone. Engineered with 100% natural stone face and reinforced fiberglass resin backing (~1.5 kg/m²).\n\nDownload our complete architectural catalog in your preferred language:\n• English: https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_English.pdf\n• हिंदी: https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_Hindi.pdf\n• ગુજરાતી: https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_Gujarati.pdf\n\nWould you like sample swatches or project pricing for your curved walls, facades, or furniture?",
-  },
-  {
-    title: "Solid Glass Bricks 2026 Catalog",
-    text: "Namaste! Stone Tech Atelier presents our 2026 Solid Glass Bricks Architectural Collection for luminous partitions, counter features, and facade accents. Download our complete 34-page architectural catalog:\nhttps://stonetech.in/catalogues/StoneTech_Solid_Glass_Bricks_Catalogue_2026.pdf\n\nWould you like sample bricks or technical installation details for your project?",
-  },
-  {
-    title: "Hollow Glass Bricks 2026 Catalog",
-    text: "Namaste! Stone Tech Atelier presents our 2026 Hollow & Architectural Glass Bricks Collection (49 Pages) featuring Clear and In-Color acoustic & thermal series with VetroKwik™ dry-interlocking system. Download our complete architectural catalog:\nhttps://stonetech.in/catalogues/StoneTech_Glass_Bricks_Catalogue_2026.pdf\n\nWould you like project pricing or technical specs for your wall dimensions?",
-  },
-  {
-    title: "Quarry & Mandir Experience Visit",
-    text: "Namaste! We would love to host you and your team at our Ahmedabad Stone Atelier and Experience Centre to review live full-scale mockup panels and natural textures. What day this week works best for a visit?",
-  },
-  {
-    title: "Quotation Follow-up",
-    text: "Namaste! Just checking in regarding the quotation we prepared for your stone requirement. Have you had a chance to review the specifications and quantities? Happy to adjust finishes or stone types as per your design intent.",
-  },
-  {
-    title: "Payment / Statement Reminder",
-    text: "Namaste! Sharing your verified account statement from Stone Tech. Please review the pending ledger balance. Kindly let us know once the transfer is processed so our accounts team can share the official tax receipt.",
-  },
-];
+function getWhatsappTemplates(isDemo: boolean) {
+  const company = isDemo ? DEMO_COMPANY_NAME : "Stone Tech";
+  return [
+    {
+      title: "Intro & 2026 Stone Catalog",
+      text: `Namaste! Thank you for reaching out to ${company} — Architectural Stone Atelier. We specialize in natural stone wall claddings, bespoke CNC panels, and Italian marble surfaces. You can download our latest 2026 Architectural Catalog here:\nhttps://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_26-27.pdf\n\nHow may we assist your project today?`,
+    },
+    {
+      title: "Flexible Stone Veneer 2026 Catalog",
+      text: `Namaste! ${company} Atelier presents our 2026 Ultra-Thin Flexible Natural Stone Veneer Architectural Collection (106 Pages, 98 Master Patterns) across Slate, Sandstone, Marble, and Limestone. Engineered with 100% natural stone face and reinforced fiberglass resin backing (~1.5 kg/m²).\n\nDownload our complete architectural catalog in your preferred language:\n• English: https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_English.pdf\n• हिंदी: https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_Hindi.pdf\n• ગુજરાતી: https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_Gujarati.pdf\n\nWould you like sample swatches or project pricing for your curved walls, facades, or furniture?`,
+    },
+    {
+      title: "Solid Glass Bricks 2026 Catalog",
+      text: `Namaste! ${company} Atelier presents our 2026 Solid Glass Bricks Architectural Collection for luminous partitions, counter features, and facade accents. Download our complete 34-page architectural catalog:\nhttps://stonetech.in/catalogues/StoneTech_Solid_Glass_Bricks_Catalogue_2026.pdf\n\nWould you like sample bricks or technical installation details for your project?`,
+    },
+    {
+      title: "Hollow Glass Bricks 2026 Catalog",
+      text: `Namaste! ${company} Atelier presents our 2026 Hollow & Architectural Glass Bricks Collection (49 Pages) featuring Clear and In-Color acoustic & thermal series with VetroKwik™ dry-interlocking system. Download our complete architectural catalog:\nhttps://stonetech.in/catalogues/StoneTech_Glass_Bricks_Catalogue_2026.pdf\n\nWould you like project pricing or technical specs for your wall dimensions?`,
+    },
+    {
+      title: "Quarry & Atelier Experience Visit",
+      text: `Namaste! We would love to host you and your team at our ${isDemo ? "Prahlad Nagar Atelier" : "Ahmedabad Stone Atelier and Experience Centre"} to review live full-scale mockup panels and natural textures. What day this week works best for a visit?`,
+    },
+    {
+      title: "Quotation Follow-up",
+      text: "Namaste! Just checking in regarding the quotation we prepared for your stone requirement. Have you had a chance to review the specifications and quantities? Happy to adjust finishes or stone types as per your design intent.",
+    },
+    {
+      title: "Payment / Statement Reminder",
+      text: `Namaste! Sharing your verified account statement from ${company}. Please review the pending ledger balance. Kindly let us know once the transfer is processed so our accounts team can share the official tax receipt.`,
+    },
+  ];
+}
 
 export function WhatsappChatArea({
   conversation,
@@ -141,7 +146,7 @@ export function WhatsappChatArea({
               openWhatsappToContact(conversation.phone, inputText.trim(), null, { mode: "web" });
               toast.success(`Opening WhatsApp Web for ${conversation.contactName}...`);
             }}
-            title="Launch WhatsApp Web (+91 77420 90866)"
+            title={`Launch WhatsApp Web (${getOfficialWhatsappNumber()})`}
           >
             <ExternalLink className="h-3 w-3" /> Open in WhatsApp Web
           </Button>
@@ -286,7 +291,7 @@ export function WhatsappChatArea({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-64">
-              {TEMPLATES.map((tpl) => (
+              {getWhatsappTemplates(isDemoModeClient()).map((tpl) => (
                 <DropdownMenuItem
                   key={tpl.title}
                   onClick={() => setInputText(tpl.text)}

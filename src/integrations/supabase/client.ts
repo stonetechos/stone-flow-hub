@@ -46,6 +46,9 @@ const DEMO_ISOLATED_TABLES = new Set([
   "favorites",
   "comments",
   "receipts",
+  "personal_transfers",
+  "bank_accounts",
+  "bank_transactions",
 ]);
 
 function isClientDemoMode(): boolean {

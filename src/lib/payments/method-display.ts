@@ -1,4 +1,5 @@
 import { PAYMENT_METHOD_LABELS, type PaymentMethod } from "./schema";
+import { isDemoModeClient } from "@/lib/demo/brand";
 
 export type PaymentAccountCategory =
   | "bob_current"
@@ -178,15 +179,17 @@ export function formatPaymentMethodDisplay(
     }
   }
 
+  const isDemo = isDemoModeClient();
   if (category === "upi_rishi") {
-    return "UPI Personal - Rishi";
+    return isDemo ? "UPI Personal - Vikram" : "UPI Personal - Rishi";
   }
   if (category === "upi_raman") {
-    return "UPI Personal - Raman";
+    return isDemo ? "UPI Personal - Ananya" : "UPI Personal - Raman";
   }
   if (category === "bob_current") {
+    const bankShort = isDemo ? "Axis Current" : "BOB Current";
     if (method === "upi_bob_current" || method === "upi_stone_tech") {
-      return "BOB Current (UPI)";
+      return `${bankShort} (UPI)`;
     }
     if (
       method === "bank_transfer" ||
@@ -195,9 +198,9 @@ export function formatPaymentMethodDisplay(
       method === "rtgs" ||
       method === "imps"
     ) {
-      return "BOB Current (Bank Transfer)";
+      return `${bankShort} (Bank Transfer)`;
     }
-    return "BOB Current Account";
+    return isDemo ? "Axis Current Account" : "BOB Current Account";
   }
   if (category === "cash") {
     return "Cash";

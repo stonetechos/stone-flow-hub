@@ -29,7 +29,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { parseWhatsappChatExport, extractContactFromFilename } from "./whatsapp-chat-parser";
 import type { WhatsappConversation, WhatsappMessage } from "./types";
-import { OFFICIAL_STONE_TECH_WHATSAPP } from "./device-session";
+import { getOfficialWhatsappNumber } from "./device-session";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 interface Props {
   open: boolean;
@@ -84,9 +85,10 @@ export function WhatsappOneTimeSyncDialog({
     if (res.messageCount > 0) {
       if (!contactName && res.contactName) setContactName(res.contactName);
       if (!phoneNumber && res.phone) setPhoneNumber(res.phone);
+      const senderLabel = isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech";
       const firstFew = res.messages
         .slice(0, 3)
-        .map((m) => `${m.sender === "team" ? "Stone Tech" : res.contactName}: ${m.text}`)
+        .map((m) => `${m.sender === "team" ? senderLabel : res.contactName}: ${m.text}`)
         .join("\n");
       setParsedPreview({
         count: res.messageCount,
@@ -128,7 +130,7 @@ export function WhatsappOneTimeSyncDialog({
       lastMessageAt: lastMsg?.timestamp || "Just now",
       unreadCount: 0,
       leadStage: "qualified",
-      assignedTo: "Rishi",
+      assignedTo: isDemoModeClient() ? "Aarav Sharma" : "Rishi",
       isGoneQuiet: false,
       tags: ["Imported Chat", "Synced"],
     };
@@ -181,7 +183,7 @@ export function WhatsappOneTimeSyncDialog({
                 <DialogTitle className="text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span>WhatsApp Business - STOS</span>
                   <Badge className="bg-white/20 text-[#e0f1f5] border-white/30 text-[10px] px-1.5 py-0 font-normal">
-                    {OFFICIAL_STONE_TECH_WHATSAPP}
+                    {getOfficialWhatsappNumber()}
                   </Badge>
                 </DialogTitle>
                 <DialogDescription className="text-[#e0f1f5]/85 text-[11px] sm:text-xs mt-0.5 truncate">
@@ -234,7 +236,7 @@ export function WhatsappOneTimeSyncDialog({
                 </div>
                 <ol className="list-decimal pl-4 space-y-1 text-[#015474]/90 text-[11px] leading-relaxed">
                   <li>
-                    Open WhatsApp on your phone (<b>{OFFICIAL_STONE_TECH_WHATSAPP}</b>)
+                    Open WhatsApp on your phone (<b>{getOfficialWhatsappNumber()}</b>)
                   </li>
                   <li>Open the conversation with the customer or architect</li>
                   <li>
@@ -370,7 +372,7 @@ export function WhatsappOneTimeSyncDialog({
                     <p className="text-muted-foreground text-xs leading-relaxed">
                       Launch WhatsApp Web in an independent, distraction-free companion window or
                       browser tab. Once you scan the QR code once on <code>web.whatsapp.com</code>{" "}
-                      using <b>{OFFICIAL_STONE_TECH_WHATSAPP}</b>, your browser keeps your business
+                      using <b>{getOfficialWhatsappNumber()}</b>, your browser keeps your business
                       session permanently active without needing the MacBook desktop app.
                     </p>
                   </div>
@@ -387,7 +389,7 @@ export function WhatsappOneTimeSyncDialog({
                       Click <b>Launch Official WhatsApp Web</b> below
                     </li>
                     <li>
-                      On your phone (<b>{OFFICIAL_STONE_TECH_WHATSAPP}</b>), open WhatsApp →{" "}
+                      On your phone (<b>{getOfficialWhatsappNumber()}</b>), open WhatsApp →{" "}
                       <b>Settings</b> / <b>⋮</b> → <b>Linked Devices</b> → <b>Link a Device</b>
                     </li>
                     <li>Scan the official QR code on screen. That&apos;s all!</li>
@@ -396,7 +398,7 @@ export function WhatsappOneTimeSyncDialog({
 
                 <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <span className="text-[11px] text-muted-foreground">
-                    Connected Business Line: <b>{OFFICIAL_STONE_TECH_WHATSAPP}</b>
+                    Connected Business Line: <b>{getOfficialWhatsappNumber()}</b>
                   </span>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                     <Button

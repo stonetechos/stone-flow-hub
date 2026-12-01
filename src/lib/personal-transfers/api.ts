@@ -1,13 +1,21 @@
 import { getDb } from "@/integrations/supabase/server-context";
 import { AppError, mapDbError } from "@/lib/errors";
+import { isDemoModeClient } from "@/lib/demo/brand";
 import {
   personalTransferInputSchema,
   type PersonalTransferInput,
   type PersonalTransferRow,
 } from "./schema";
 
-const PERSONAL_TRANSFERS_FALLBACK_KEY = "finance.personal_transfers";
-const LOCAL_STORAGE_KEY = "stos_personal_transfers_cache";
+function getFallbackAppSettingsKey(): string {
+  return isDemoModeClient() ? "finance.personal_transfers.demo" : "finance.personal_transfers";
+}
+
+function getLocalStorageKey(): string {
+  return isDemoModeClient()
+    ? "stos_personal_transfers_demo_cache"
+    : "stos_personal_transfers_cache";
+}
 
 export function isMissingTableError(error: unknown): boolean {
   if (!error) return false;
@@ -37,11 +45,95 @@ export function isMissingTableError(error: unknown): boolean {
   );
 }
 
+function getDemoTransfersFallback(): PersonalTransferRow[] {
+  const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const nowIso = new Date().toISOString();
+  return [
+    {
+      id: "demo-pt-01",
+      transfer_date: daysAgo(12),
+      from_account: "rishi_bank",
+      to_account: "stone_tech_current",
+      amount: 500000,
+      category: "capital_infusion",
+      reference_no: "NEFT-CAP-901",
+      remarks:
+        "Working capital infusion by Vikram Joshi into Monolith Stoneworks Axis Current A/c (+₹5,00,000 Company inflow)",
+      created_at: nowIso,
+      updated_at: nowIso,
+    },
+    {
+      id: "demo-pt-02",
+      transfer_date: daysAgo(9),
+      from_account: "other",
+      from_account_custom: "Zenith Living Spaces Site UPI",
+      to_account: "raman_upi",
+      amount: 125000,
+      category: "customer_receipt_diversion",
+      reference_no: "UPI-ZN-4412",
+      remarks: "Urgent site unload advance received into Ananya Deshmukh UPI (+₹1,25,000 Director)",
+      created_at: nowIso,
+      updated_at: nowIso,
+    },
+    {
+      id: "demo-pt-03",
+      transfer_date: daysAgo(8),
+      from_account: "raman_upi",
+      to_account: "stone_tech_current",
+      amount: 125000,
+      category: "capital_infusion",
+      reference_no: "IMPS-REC-4413",
+      remarks:
+        "Settled Zenith site advance into Monolith Axis Current A/c (Ananya net = ₹0, Company +₹1,25,000)",
+      created_at: nowIso,
+      updated_at: nowIso,
+    },
+    {
+      id: "demo-pt-04",
+      transfer_date: daysAgo(5),
+      from_account: "stone_tech_current",
+      to_account: "rishi_upi",
+      amount: 180000,
+      category: "drawings",
+      reference_no: "IMPS-DRW-712",
+      remarks: "Director monthly drawings from Monolith Axis Current (-₹1,80,000 Company outflow)",
+      created_at: nowIso,
+      updated_at: nowIso,
+    },
+    {
+      id: "demo-pt-05",
+      transfer_date: daysAgo(3),
+      from_account: "stone_tech_current",
+      to_account: "petty_cash",
+      amount: 50000,
+      category: "self_transfer",
+      reference_no: "CHQ-CONTRA-05",
+      remarks:
+        "Internal contra transfer to showroom cash drawer (₹0 net effect on Company scoped ledger)",
+      created_at: nowIso,
+      updated_at: nowIso,
+    },
+    {
+      id: "demo-pt-06",
+      transfer_date: daysAgo(1),
+      from_account: "rishi_bank",
+      to_account: "raman_upi",
+      amount: 60000,
+      category: "partner_settlement",
+      reference_no: "UPI-DIR-809",
+      remarks:
+        "Director inter-settlement: Vikram Bank → Ananya UPI (+₹60,000 Ananya / -₹60,000 Vikram)",
+      created_at: nowIso,
+      updated_at: nowIso,
+    },
+  ];
+}
+
 // In-memory / local storage fallback cache
 function getLocalFallback(): PersonalTransferRow[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+    const raw = window.localStorage.getItem(getLocalStorageKey());
     if (!raw) return [];
     return JSON.parse(raw) as PersonalTransferRow[];
   } catch {
@@ -52,7 +144,7 @@ function getLocalFallback(): PersonalTransferRow[] {
 function saveLocalFallback(items: PersonalTransferRow[]): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
+    window.localStorage.setItem(getLocalStorageKey(), JSON.stringify(items));
   } catch {
     // ignore
   }
@@ -65,6 +157,7 @@ export async function listPersonalTransfers(options?: {
   fromDate?: string;
   toDate?: string;
 }): Promise<PersonalTransferRow[]> {
+  const isDemo = isDemoModeClient();
   try {
     let query = getDb()
       .from("personal_transfers" as never)
@@ -92,6 +185,14 @@ export async function listPersonalTransfers(options?: {
     }
 
     const rows = (data as unknown as PersonalTransferRow[]) || [];
+    if (isDemo) {
+      const hasLiveLeak = rows.some((r) =>
+        /stone tech|rishi|raman/i.test(`${r.remarks ?? ""} ${r.reference_no ?? ""}`),
+      );
+      if (hasLiveLeak || rows.length === 0) {
+        return await listFromFallbackStorage(options);
+      }
+    }
     // Sync to local fallback for seamless offline reading
     saveLocalFallback(rows);
     return rows;
@@ -113,12 +214,12 @@ async function listFromFallbackStorage(options?: {
     const { data } = await getDb()
       .from("app_settings" as never)
       .select("value")
-      .eq("key" as never, PERSONAL_TRANSFERS_FALLBACK_KEY as never)
+      .eq("key" as never, getFallbackAppSettingsKey() as never)
       .maybeSingle();
 
     if (data && (data as { value?: unknown }).value) {
       const items = (data as { value: unknown }).value as PersonalTransferRow[];
-      if (Array.isArray(items)) {
+      if (Array.isArray(items) && items.length > 0) {
         let filtered = items;
         if (options?.fromDate) {
           filtered = filtered.filter((r) => r.transfer_date >= options.fromDate!);
@@ -134,9 +235,11 @@ async function listFromFallbackStorage(options?: {
     // Continue to local storage
   }
 
-  // 2. Read from local storage
+  // 2. Read from local storage (or Demo seed defaults when in Demo Mode)
   const localItems = getLocalFallback();
-  let filtered = localItems;
+  const resolvedItems =
+    localItems.length > 0 ? localItems : isDemoModeClient() ? getDemoTransfersFallback() : [];
+  let filtered = resolvedItems;
   if (options?.fromDate) {
     filtered = filtered.filter((r) => r.transfer_date >= options.fromDate!);
   }
@@ -219,7 +322,7 @@ async function createInFallbackStorage(
     await getDb()
       .from("app_settings" as never)
       .upsert({
-        key: PERSONAL_TRANSFERS_FALLBACK_KEY,
+        key: getFallbackAppSettingsKey(),
         value: updatedList,
         updated_at: new Date().toISOString(),
       } as never);
@@ -309,7 +412,7 @@ async function updateInFallbackStorage(
     await getDb()
       .from("app_settings" as never)
       .upsert({
-        key: PERSONAL_TRANSFERS_FALLBACK_KEY,
+        key: getFallbackAppSettingsKey(),
         value: updatedList,
         updated_at: new Date().toISOString(),
       } as never);
@@ -348,7 +451,7 @@ export async function deletePersonalTransfer(id: string): Promise<void> {
     await getDb()
       .from("app_settings" as never)
       .upsert({
-        key: PERSONAL_TRANSFERS_FALLBACK_KEY,
+        key: getFallbackAppSettingsKey(),
         value: updatedList,
         updated_at: new Date().toISOString(),
       } as never);

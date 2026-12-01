@@ -6,6 +6,7 @@
  */
 import { getDb } from "@/integrations/supabase/server-context";
 import { AppError, mapDbError } from "@/lib/errors";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 export interface BankAccountRow {
   id: string;
@@ -92,7 +93,57 @@ export const FALLBACK_ACCOUNTS: BankAccountRow[] = [
   },
 ];
 
+export const DEMO_FALLBACK_ACCOUNTS: BankAccountRow[] = [
+  {
+    id: "demo-axis-current",
+    name: "Axis Bank Current A/c (Monolith Stoneworks)",
+    bank_name: "Axis Corporate Bank",
+    account_number: "918020044112233",
+    account_type: "current",
+    upi_id: "monolith.demo@okaxis",
+    opening_balance: 1250000,
+    current_balance: 4243594,
+    is_active: true,
+    is_primary: true,
+    sort_order: 1,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "demo-axis-upi",
+    name: `Merchant UPI (${DEMO_COMPANY_NAME})`,
+    bank_name: "NPCI Corporate UPI",
+    account_number: "Linked: Axis Current 2233",
+    account_type: "clearing",
+    upi_id: "monolith.demo@okaxis",
+    opening_balance: 50000,
+    current_balance: 185000,
+    is_active: true,
+    is_primary: false,
+    sort_order: 2,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "demo-cash-drawer",
+    name: `${DEMO_COMPANY_NAME} Petty Cash & Site Float`,
+    bank_name: "Cash on Hand",
+    account_number: "Site & Showroom Drawer",
+    account_type: "cash",
+    upi_id: null,
+    opening_balance: 25000,
+    current_balance: 62500,
+    is_active: true,
+    is_primary: false,
+    sort_order: 3,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+];
+
 export async function listBankAccounts(): Promise<BankAccountRow[]> {
+  const isDemo = isDemoModeClient();
+  const fallback = isDemo ? DEMO_FALLBACK_ACCOUNTS : FALLBACK_ACCOUNTS;
   try {
     const { data, error } = await getDb()
       .from("bank_accounts" as never)
@@ -103,21 +154,34 @@ export async function listBankAccounts(): Promise<BankAccountRow[]> {
 
     if (error) {
       console.warn("[banking] Failed to fetch bank_accounts, using defaults:", error.message);
-      return FALLBACK_ACCOUNTS;
+      return fallback;
     }
 
     if (!data || data.length === 0) {
-      return FALLBACK_ACCOUNTS;
+      return fallback;
     }
 
-    return (data as unknown as BankAccountRow[]).map((acc) => ({
+    const mapped = (data as unknown as BankAccountRow[]).map((acc) => ({
       ...acc,
       opening_balance: Number(acc.opening_balance || 0),
       current_balance: Number(acc.current_balance || 0),
     }));
+
+    // In Demo Mode, never expose live Stone Tech accounts if RLS migration is still pending
+    if (isDemo) {
+      const hasLiveLeak = mapped.some(
+        (a) =>
+          a.name.toLowerCase().includes("stone tech") ||
+          a.account_number?.includes("7742090866") ||
+          a.account_number?.includes("53130200000136"),
+      );
+      if (hasLiveLeak) return DEMO_FALLBACK_ACCOUNTS;
+    }
+
+    return mapped;
   } catch (err) {
     console.warn("[banking] Error loading bank accounts:", err);
-    return FALLBACK_ACCOUNTS;
+    return fallback;
   }
 }
 

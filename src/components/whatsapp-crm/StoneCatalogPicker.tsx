@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import catalogItems from "@/data/wall-cladding-catalog.json";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 
 interface StoneCatalogPickerProps {
   onInsertText: (text: string) => void;
@@ -41,7 +42,8 @@ export function StoneCatalogPicker({ onInsertText, onAttachCatalogPdf }: StoneCa
       ? item.finishes.slice(0, 3).join(", ")
       : "Natural";
     const sizes = item.standardSizes || "Standard & Bespoke CNC Sizes";
-    const textToInsert = `*Stone Tech — ${item.name}*\n• Stone: ${item.stoneType || "Natural Stone"}\n• Finishes: ${finishes}\n• Available Sizes: ${sizes}\n• Thickness: ${item.thickness || "20-30mm"}\n📄 View in catalog: https://stonetech.in/wall-cladding-catalog#${item.slug}`;
+    const brand = isDemoModeClient() ? DEMO_COMPANY_NAME : "Stone Tech";
+    const textToInsert = `*${brand} — ${item.name}*\n• Stone: ${item.stoneType || "Natural Stone"}\n• Finishes: ${finishes}\n• Available Sizes: ${sizes}\n• Thickness: ${item.thickness || "20-30mm"}\n📄 View in catalog: https://stonetech.in/wall-cladding-catalog#${item.slug}`;
 
     onInsertText(textToInsert);
     setSelectedStone(item.id);

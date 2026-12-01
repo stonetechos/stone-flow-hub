@@ -204,27 +204,68 @@ export interface EnrichedTransferLedgerRow extends PersonalTransferRow {
 
 export type LedgerPerspective = "all" | "rishi" | "raman" | "company";
 
+const DEMO_ACCOUNT_LABELS: Record<string, { label: string; shortLabel: string }> = {
+  rishi_bank: { label: "Vikram Joshi — Personal Bank A/c", shortLabel: "Vikram Bank" },
+  rishi_upi: { label: "Vikram Joshi — UPI", shortLabel: "Vikram UPI" },
+  raman_bank: { label: "Ananya Deshmukh — Personal Bank A/c", shortLabel: "Ananya Bank" },
+  raman_upi: { label: "Ananya Deshmukh — UPI", shortLabel: "Ananya UPI" },
+  stone_tech_current: {
+    label: "Monolith Stoneworks — Axis Current A/c",
+    shortLabel: "Monolith Current (Axis)",
+  },
+  stone_tech_upi: {
+    label: "Monolith Stoneworks — Axis UPI Current A/c",
+    shortLabel: "Monolith UPI (Axis)",
+  },
+  petty_cash: {
+    label: "Monolith Stoneworks — Cash Drawer",
+    shortLabel: "Monolith Cash Drawer",
+  },
+};
+
+const DEMO_CATEGORY_LABELS: Record<string, string> = {
+  partner_settlement: "Director Settlement (Vikram ↔ Ananya)",
+  capital_infusion: "Capital Infusion (Director → Monolith Axis A/c)",
+};
+
 export function getAccountDef(id: string): TransferAccountDef | undefined {
   return TRANSFER_ACCOUNTS.find((a) => a.id === id);
 }
 
-export function getAccountDisplayName(id: string, customName?: string | null): string {
+export function getAccountDisplayName(
+  id: string,
+  customName?: string | null,
+  isDemo = false,
+): string {
   if (id === "other" && customName?.trim()) {
     return customName.trim();
+  }
+  if (isDemo && DEMO_ACCOUNT_LABELS[id]) {
+    return DEMO_ACCOUNT_LABELS[id].label;
   }
   const found = getAccountDef(id);
   return found ? found.label : id;
 }
 
-export function getAccountShortName(id: string, customName?: string | null): string {
+export function getAccountShortName(
+  id: string,
+  customName?: string | null,
+  isDemo = false,
+): string {
   if (id === "other" && customName?.trim()) {
     return customName.trim();
+  }
+  if (isDemo && DEMO_ACCOUNT_LABELS[id]) {
+    return DEMO_ACCOUNT_LABELS[id].shortLabel;
   }
   const found = getAccountDef(id);
   return found ? found.shortLabel : id;
 }
 
-export function getCategoryDisplayName(catId: string): string {
+export function getCategoryDisplayName(catId: string, isDemo = false): string {
+  if (isDemo && DEMO_CATEGORY_LABELS[catId]) {
+    return DEMO_CATEGORY_LABELS[catId];
+  }
   const found = TRANSFER_CATEGORIES.find((c) => c.id === catId);
   return found ? found.label : catId;
 }
@@ -232,13 +273,14 @@ export function getCategoryDisplayName(catId: string): string {
 /**
  * Computes running ledgers for a given perspective:
  * - 'all': displays all transfers with absolute values
- * - 'rishi': credits (inflows to Rishi), debits (outflows from Rishi), running net position
- * - 'raman': credits (inflows to Raman), debits (outflows from Raman), running net position
- * - 'company': credits (inflows to Stone Tech), debits (outflows from Stone Tech)
+ * - 'rishi': credits (inflows to first partner), debits (outflows from first partner), running net position
+ * - 'raman': credits (inflows to second partner), debits (outflows from second partner), running net position
+ * - 'company': credits (inflows to company), debits (outflows from company)
  */
 export function computeScopedLedger(
   transfers: PersonalTransferRow[],
   perspective: LedgerPerspective,
+  isDemo = false,
 ): {
   rows: EnrichedTransferLedgerRow[];
   totalInflow: number;
@@ -338,9 +380,9 @@ export function computeScopedLedger(
       ...t,
       fromAccountDef: fromDef,
       toAccountDef: toDef,
-      fromDisplay: getAccountDisplayName(t.from_account, t.from_account_custom),
-      toDisplay: getAccountDisplayName(t.to_account, t.to_account_custom),
-      categoryDisplay: getCategoryDisplayName(t.category),
+      fromDisplay: getAccountDisplayName(t.from_account, t.from_account_custom, isDemo),
+      toDisplay: getAccountDisplayName(t.to_account, t.to_account_custom, isDemo),
+      categoryDisplay: getCategoryDisplayName(t.category, isDemo),
       credit,
       debit,
       runningBalance: running,

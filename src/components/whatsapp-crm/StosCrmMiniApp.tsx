@@ -78,7 +78,11 @@ export function StosCrmMiniApp({
   });
 
   const handleShareQuoteOnWhatsapp = (quote: { quote_no: string; total: number; id: string }) => {
-    const text = `Namaste ${customer?.name || "Sir"},\nHere are the details for your quotation *${quote.quote_no}*:\n• Total Amount: *${formatInr(quote.total)}* (incl. GST)\n• Valid for: 15 Days\n\n📄 You can review your verified digital quotation online or download the softcopy here:\nhttps://stonetech.in/quotes/${quote.id}\n\nPlease let us know if you need any adjustments to dimensions or finishes.`;
+    const origin =
+      typeof window !== "undefined" && window.location?.origin
+        ? window.location.origin
+        : "https://stonetech.in";
+    const text = `Namaste ${customer?.name || "Sir"},\nHere are the details for your quotation *${quote.quote_no}*:\n• Total Amount: *${formatInr(quote.total)}* (incl. GST)\n• Valid for: 15 Days\n\n📄 You can review your verified digital quotation online or download the softcopy here:\n${origin}/quotes/${quote.id}\n\nPlease let us know if you need any adjustments to dimensions or finishes.`;
     onInsertToChat(text);
     toast.success(`Quotation ${quote.quote_no} details populated into message composer!`);
   };

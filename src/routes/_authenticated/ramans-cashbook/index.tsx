@@ -49,6 +49,7 @@ import { formatInr, formatDate } from "@/lib/format";
 import { qk } from "@/lib/query-keys";
 import { useRoles } from "@/hooks/use-roles";
 import { useCurrentUserEmail } from "@/lib/nav/preferences";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 import {
   listCashbookEntries,
   createCashbookEntry,
@@ -287,11 +288,15 @@ function RamansCashbookPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={t("cashbook.title", "Raman's Cashbook")}
-        subtitle={t(
-          "cashbook.subtitle",
-          "Cash in hand ledger managed by Raman Pupneja. Live tracking of cash in (+), cash out (-), running balances, and opening cash.",
-        )}
+        title={isDemoModeClient() ? "Director's Cashbook" : t("cashbook.title", "Raman's Cashbook")}
+        subtitle={
+          isDemoModeClient()
+            ? `Cash in hand ledger managed by ${DEMO_COMPANY_NAME}. Live tracking of cash in (+), cash out (-), running balances, and opening cash.`
+            : t(
+                "cashbook.subtitle",
+                "Cash in hand ledger managed by Raman Pupneja. Live tracking of cash in (+), cash out (-), running balances, and opening cash.",
+              )
+        }
         actions={
           <div className="flex items-center gap-2">
             <Button

@@ -57,6 +57,7 @@ import { TablePagination } from "@/components/data/Pagination";
 import { ConfirmDialog } from "@/components/data/ConfirmDialog";
 import { EmptyState, ErrorBlock, SkeletonTable } from "@/components/layout/States";
 import { formatInr, formatDate } from "@/lib/format";
+import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 import { qk } from "@/lib/query-keys";
 import { invalidatePersonalTransfers } from "@/lib/query-invalidation";
 import { toUserMessage } from "@/lib/errors";
@@ -100,6 +101,7 @@ const DEFAULT_FORM: PersonalTransferInput = {
 export function PersonalTransfersLedger() {
   const { t } = useTranslation();
   const qc = useQueryClient();
+  const isDemo = isDemoModeClient();
 
   const [perspective, setPerspective] = useState<LedgerPerspective>("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -176,18 +178,27 @@ export function PersonalTransfersLedger() {
   });
 
   // Calculate high-level KPI summaries for each entity
-  const rishiSummary = useMemo(() => computeScopedLedger(allTransfers, "rishi"), [allTransfers]);
-  const ramanSummary = useMemo(() => computeScopedLedger(allTransfers, "raman"), [allTransfers]);
-  const companySummary = useMemo(
-    () => computeScopedLedger(allTransfers, "company"),
-    [allTransfers],
+  const rishiSummary = useMemo(
+    () => computeScopedLedger(allTransfers, "rishi", isDemo),
+    [allTransfers, isDemo],
   );
-  const allSummary = useMemo(() => computeScopedLedger(allTransfers, "all"), [allTransfers]);
+  const ramanSummary = useMemo(
+    () => computeScopedLedger(allTransfers, "raman", isDemo),
+    [allTransfers, isDemo],
+  );
+  const companySummary = useMemo(
+    () => computeScopedLedger(allTransfers, "company", isDemo),
+    [allTransfers, isDemo],
+  );
+  const allSummary = useMemo(
+    () => computeScopedLedger(allTransfers, "all", isDemo),
+    [allTransfers, isDemo],
+  );
 
   // Current active ledger perspective
   const currentScoped = useMemo(() => {
-    return computeScopedLedger(allTransfers, perspective);
-  }, [allTransfers, perspective]);
+    return computeScopedLedger(allTransfers, perspective, isDemo);
+  }, [allTransfers, perspective, isDemo]);
 
   // Filtered rows for display
   const filteredRows = useMemo(() => {
@@ -339,7 +350,7 @@ export function PersonalTransfersLedger() {
   // Helper for Account Badge
   const renderAccountBadge = (accId: string, customName?: string | null) => {
     const def = getAccountDef(accId);
-    const label = getAccountShortName(accId, customName);
+    const label = getAccountShortName(accId, customName, isDemo);
 
     if (def?.owner === "rishi") {
       return (
@@ -415,7 +426,9 @@ export function PersonalTransfersLedger() {
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#015474] flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5 text-[#006788]" />
-                <span>{t("finance.rishiLedger", "Rishi Rai Ledger")}</span>
+                <span>
+                  {isDemo ? "Vikram Joshi Ledger" : t("finance.rishiLedger", "Rishi Rai Ledger")}
+                </span>
               </span>
               <div className="h-6 w-6 rounded-full bg-[#e0f1f5] text-[#015474] flex items-center justify-center">
                 {rishiSummary.netBalance >= 0 ? (
@@ -452,7 +465,11 @@ export function PersonalTransfersLedger() {
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5" />
-                <span>{t("finance.ramanLedger", "Raman Pupneja Ledger")}</span>
+                <span>
+                  {isDemo
+                    ? "Ananya Deshmukh Ledger"
+                    : t("finance.ramanLedger", "Raman Pupneja Ledger")}
+                </span>
               </span>
               <div className="h-6 w-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center dark:bg-amber-900/50 dark:text-amber-300">
                 {ramanSummary.netBalance >= 0 ? (
@@ -489,7 +506,11 @@ export function PersonalTransfersLedger() {
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5" />
-                <span>{t("finance.companyMovement", "Stone Tech Movement")}</span>
+                <span>
+                  {isDemo
+                    ? `${DEMO_COMPANY_NAME} Movement`
+                    : t("finance.companyMovement", "Stone Tech Movement")}
+                </span>
               </span>
               <div className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center dark:bg-emerald-900/50 dark:text-emerald-300">
                 <ArrowLeftRight className="h-3.5 w-3.5" />
@@ -549,7 +570,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-purple-500/30 hover:border-purple-500"
               onClick={() => handleOpenNew("stone_tech_current", "rishi_upi", "drawings")}
             >
-              Stone Tech BOB → Rishi UPI
+              {isDemo ? "Monolith Axis → Vikram UPI" : "Stone Tech BOB → Rishi UPI"}
             </Button>
             <Button
               size="sm"
@@ -557,7 +578,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-amber-500/30 hover:border-amber-500"
               onClick={() => handleOpenNew("stone_tech_current", "raman_upi", "drawings")}
             >
-              Stone Tech BOB → Raman UPI
+              {isDemo ? "Monolith Axis → Ananya UPI" : "Stone Tech BOB → Raman UPI"}
             </Button>
             <Button
               size="sm"
@@ -565,7 +586,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-purple-500/30 hover:border-purple-500"
               onClick={() => handleOpenNew("rishi_bank", "raman_upi", "partner_settlement")}
             >
-              Rishi Bank → Raman UPI
+              {isDemo ? "Vikram Bank → Ananya UPI" : "Rishi Bank → Raman UPI"}
             </Button>
             <Button
               size="sm"
@@ -573,7 +594,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-amber-500/30 hover:border-amber-500"
               onClick={() => handleOpenNew("raman_bank", "rishi_upi", "partner_settlement")}
             >
-              Raman Bank → Rishi UPI
+              {isDemo ? "Ananya Bank → Vikram UPI" : "Raman Bank → Rishi UPI"}
             </Button>
             <Button
               size="sm"
@@ -581,7 +602,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-emerald-500/30 hover:border-emerald-500"
               onClick={() => handleOpenNew("rishi_upi", "stone_tech_current", "capital_infusion")}
             >
-              Rishi UPI → Stone Tech BOB
+              {isDemo ? "Vikram UPI → Monolith Axis" : "Rishi UPI → Stone Tech BOB"}
             </Button>
             <Button
               size="sm"
@@ -589,7 +610,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-emerald-500/30 hover:border-emerald-500"
               onClick={() => handleOpenNew("raman_upi", "stone_tech_current", "capital_infusion")}
             >
-              Raman UPI → Stone Tech BOB
+              {isDemo ? "Ananya UPI → Monolith Axis" : "Raman UPI → Stone Tech BOB"}
             </Button>
             <Button
               size="sm"
@@ -597,7 +618,7 @@ export function PersonalTransfersLedger() {
               className="text-xs h-7 px-2.5 bg-background border-emerald-500/30 hover:border-emerald-500"
               onClick={() => handleOpenNew("stone_tech_current", "stone_tech_upi", "self_transfer")}
             >
-              BOB Current → BOB UPI
+              {isDemo ? "Axis Current → Axis UPI" : "BOB Current → BOB UPI"}
             </Button>
           </div>
 
@@ -629,15 +650,16 @@ export function PersonalTransfersLedger() {
               </TabsTrigger>
               <TabsTrigger value="rishi" className="text-xs px-3 gap-1">
                 <span className="h-2 w-2 rounded-full bg-purple-500 inline-block" />
-                Rishi Rai Ledger ({rishiSummary.transferCount})
+                {isDemo ? "Vikram Joshi" : "Rishi Rai"} Ledger ({rishiSummary.transferCount})
               </TabsTrigger>
               <TabsTrigger value="raman" className="text-xs px-3 gap-1">
                 <span className="h-2 w-2 rounded-full bg-amber-500 inline-block" />
-                Raman Pupneja Ledger ({ramanSummary.transferCount})
+                {isDemo ? "Ananya Deshmukh" : "Raman Pupneja"} Ledger ({ramanSummary.transferCount})
               </TabsTrigger>
               <TabsTrigger value="company" className="text-xs px-3 gap-1">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
-                Stone Tech Operations ({companySummary.transferCount})
+                {isDemo ? DEMO_COMPANY_NAME : "Stone Tech"} Operations (
+                {companySummary.transferCount})
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -973,18 +995,11 @@ export function PersonalTransfersLedger() {
                     <SelectValue placeholder="Select Sender Account" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="rishi_bank">Rishi Rai — Personal Bank A/c</SelectItem>
-                    <SelectItem value="rishi_upi">Rishi Rai — UPI</SelectItem>
-                    <SelectItem value="raman_bank">Raman Pupneja — Personal Bank A/c</SelectItem>
-                    <SelectItem value="raman_upi">Raman Pupneja — UPI</SelectItem>
-                    <SelectItem value="stone_tech_current">
-                      Stone Tech Operations — BOB Current A/c
-                    </SelectItem>
-                    <SelectItem value="stone_tech_upi">
-                      Stone Tech Operations — BOB UPI Current A/c
-                    </SelectItem>
-                    <SelectItem value="petty_cash">Stone Tech — Cash Drawer</SelectItem>
-                    <SelectItem value="other">Other Account</SelectItem>
+                    {TRANSFER_ACCOUNTS.map((acc) => (
+                      <SelectItem key={acc.id} value={acc.id}>
+                        {getAccountDisplayName(acc.id, undefined, isDemo)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 {formData.from_account === "other" && (
@@ -1018,18 +1033,11 @@ export function PersonalTransfersLedger() {
                     <SelectValue placeholder="Select Receiver Account" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="rishi_bank">Rishi Rai — Personal Bank A/c</SelectItem>
-                    <SelectItem value="rishi_upi">Rishi Rai — UPI</SelectItem>
-                    <SelectItem value="raman_bank">Raman Pupneja — Personal Bank A/c</SelectItem>
-                    <SelectItem value="raman_upi">Raman Pupneja — UPI</SelectItem>
-                    <SelectItem value="stone_tech_current">
-                      Stone Tech Operations — BOB Current A/c
-                    </SelectItem>
-                    <SelectItem value="stone_tech_upi">
-                      Stone Tech Operations — BOB UPI Current A/c
-                    </SelectItem>
-                    <SelectItem value="petty_cash">Stone Tech — Cash Drawer</SelectItem>
-                    <SelectItem value="other">Other Account</SelectItem>
+                    {TRANSFER_ACCOUNTS.map((acc) => (
+                      <SelectItem key={acc.id} value={acc.id}>
+                        {getAccountDisplayName(acc.id, undefined, isDemo)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 {formData.to_account === "other" && (
@@ -1066,7 +1074,7 @@ export function PersonalTransfersLedger() {
                     <SelectContent>
                       {TRANSFER_CATEGORIES.map((c) => (
                         <SelectItem key={c.id} value={c.id} className="text-xs">
-                          {c.label}
+                          {getCategoryDisplayName(c.id, isDemo)}
                         </SelectItem>
                       ))}
                     </SelectContent>

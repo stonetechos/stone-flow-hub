@@ -10,8 +10,14 @@ export const DEMO_USER_PASSWORD = "StoneTechDemo2026!";
  * every STOS module (isolated via `is_demo = true`).
  */
 export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).handler(
-  async (): Promise<{ email: string; password: string }> => {
+  async (): Promise<{
+    email: string;
+    password: string;
+    migrationRequired?: boolean;
+    seedWarnings?: string[];
+  }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let seedResult: { migrationRequired?: boolean; seedWarnings?: string[] } = {};
 
     let userId: string | null = null;
     const { data: usersData } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
@@ -71,7 +77,7 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
       );
 
       try {
-        await seedDemoOperationalEntries(supabaseAdmin, userId);
+        seedResult = await seedDemoOperationalEntries(supabaseAdmin, userId);
       } catch (seedErr) {
         console.warn("[provisionDemoUserServerFn] Demo operational seeding note:", seedErr);
       }
@@ -80,12 +86,14 @@ export const provisionDemoUserServerFn = createServerFn({ method: "POST" }).hand
     return {
       email: DEMO_USER_EMAIL,
       password: DEMO_USER_PASSWORD,
+      ...seedResult,
     };
   },
 );
 
 type LookupRow = {
   id: string;
+  is_demo?: boolean;
   customer_code?: string;
   name?: string;
   customer_id?: string;
@@ -106,8 +114,17 @@ type LookupRow = {
   total?: number;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
+async function seedDemoOperationalEntries(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabaseAdmin: any,
+  userId: string,
+): Promise<{ migrationRequired: boolean; seedWarnings: string[] }> {
+  const seedWarnings: string[] = [];
+  const trackErr = (step: string, err: { message?: string } | null | undefined) => {
+    if (err?.message) {
+      seedWarnings.push(`${step}: ${err.message}`);
+    }
+  };
   const daysAgoDate = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   const daysAgoIso = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
   const todayStr = daysAgoDate(0);
@@ -266,7 +283,10 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   ];
 
   for (const c of hoaxCustomers) {
-    await supabaseAdmin.from("customers").upsert(c, { onConflict: "customer_code" });
+    const { error } = await supabaseAdmin
+      .from("customers")
+      .upsert(c, { onConflict: "customer_code" });
+    trackErr(`customers(${c.customer_code})`, error);
   }
 
   // 2. Seed Faux Core Products (exact columns matching schema & product_unit enum)
@@ -431,7 +451,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   const [{ data: dbCustomers }, { data: dbProducts }, { data: dbVendors }] = await Promise.all([
     supabaseAdmin
       .from("customers")
-      .select("id, customer_code, name")
+      .select("id, customer_code, name, is_demo")
       .like("customer_code", "CUST-DEMO-%"),
     supabaseAdmin
       .from("products")
@@ -464,7 +484,10 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   const vRajputana = vendorsList.find((v) => v.vendor_code === "VND-DEMO-01");
   const vVindhya = vendorsList.find((v) => v.vendor_code === "VND-DEMO-02");
 
-  if (!auraStone?.id) return;
+  if (!auraStone?.id) {
+    return { migrationRequired: true, seedWarnings };
+  }
+  const migrationRequired = auraStone.is_demo !== true;
 
   // 4. Seed 6 Faux Projects with valid project_code, stage & Costing Diaries
   const demoProjects = [
@@ -618,7 +641,9 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   const pElysian = projectsList.find((p) => p.project_code === "PRJ-DEMO-05");
   const pVeridian = projectsList.find((p) => p.project_code === "PRJ-DEMO-06");
 
-  if (!pAuraStone?.id) return;
+  if (!pAuraStone?.id) {
+    return { migrationRequired: migrationRequired || seedWarnings.length > 0, seedWarnings };
+  }
 
   // 5. Seed Enquiries & Enquiry Items (Website CRM Leads & Pipeline)
   const enquiriesData = [
@@ -829,13 +854,16 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             project_id: pCelestial.id,
             issue_date: twentyFourDaysAgoStr, // >21d stale so Executive Radar flags it authentically
             valid_until: daysAgoDate(-6),
-            subtotal: 1439750,
-            tax_amount: 259155,
-            total: 1698905,
+            subtotal: 1522550,
+            tax_amount: 274059,
+            total: 1796609,
             currency_code: "INR",
             status: "sent",
             is_demo: true,
-            terms: "Valid for 30 days from issue date. Khag Statestone interlocking panels.",
+            notes:
+              "Calculation Showcase (Area >= 50 sqft): 780 sqft Khag Statestone (₹14,39,100) + Installation Labour 780 × ₹80/sqft (₹62,400) + Adhesive 25 bags @ 32 sqft/bag (₹16,250) + Sealer 2 cans (₹4,800) + 18% GST.",
+            terms:
+              "Valid for 30 days from issue date. Above 50 sq.ft, installation labour bills at ₹80/sq.ft.",
           },
         ]
       : []),
@@ -847,20 +875,27 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
             project_id: pElysian.id,
             issue_date: todayStr,
             valid_until: daysAgoDate(-30),
-            subtotal: 620000,
-            tax_amount: 111600,
-            total: 731600,
+            subtotal: 71250,
+            tax_amount: 12825,
+            total: 82000,
             currency_code: "INR",
             status: "draft",
             is_demo: true,
-            terms: "Standard architectural stone craft & dry-cladding installation terms.",
+            workflow_state: {
+              discount_amount: 2075,
+            },
+            notes:
+              "Small-Area Lumpsum Calculation (< 50 sqft): Wall area 36 sqft → Installation Labour applies ₹4,000 minimum lumpsum (instead of 36 × ₹80 = ₹2,880). Subtotal ₹71,250 + 18% GST ₹12,825 = ₹84,075 - ₹2,075 Lumpsum Discount = ₹82,000 Net Total.",
+            terms:
+              "Minimum lumpsum installation ₹4,000 applies for projects below 50 sq.ft. Negotiated discount ₹2,075 applied.",
           },
         ]
       : []),
   ];
 
   for (const q of quotesData) {
-    await supabaseAdmin.from("quotes").upsert(q, { onConflict: "quote_no" });
+    const { error } = await supabaseAdmin.from("quotes").upsert(q, { onConflict: "quote_no" });
+    trackErr(`quotes(${q.quote_no})`, error);
   }
 
   const { data: dbQuotes } = await supabaseAdmin
@@ -1001,28 +1036,71 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         sort_order: 1,
       },
       {
+        description: "Installation Labour (Area >= 50 sqft: 780 sqft × ₹80/sqft)",
+        hsn_sac: "9954",
+        quantity: 780,
+        unit: "sqft",
+        unit_price: 80,
+        tax_pct: 18,
+        line_total: 62400,
+        sort_order: 2,
+      },
+      {
         product_id: pAdhesive?.id,
-        description: "High-Bond Polymer Modified Stone Adhesive — Sample Kit",
+        description: "High-Bond Polymer Modified Stone Adhesive (⌈780 ÷ 32 sqft/bag⌉ = 25 bags)",
+        hsn_sac: "38245090",
+        quantity: 25,
+        unit: "bag",
+        unit_price: 650,
+        tax_pct: 18,
+        line_total: 16250,
+        sort_order: 3,
+      },
+      {
+        product_id: pSealer?.id,
+        description: "Penetrating Oleophobic Stone Sealer (⌈780 ÷ 550 sqft/can⌉ = 2 cans)",
+        hsn_sac: "32089090",
+        quantity: 2,
+        unit: "can",
+        unit_price: 2400,
+        tax_pct: 18,
+        line_total: 4800,
+        sort_order: 4,
+      },
+    ]),
+    ensureQuoteItems(q705?.id, [
+      {
+        product_id: pSandstone?.id,
+        description: "Hand-Carved Dholpur Sandstone Feature Wall Panels (36 sqft < 50 sqft)",
+        hsn_sac: "68029900",
+        quantity: 36,
+        unit: "sqft",
+        unit_price: 1850,
+        tax_pct: 18,
+        line_total: 66600,
+        sort_order: 1,
+      },
+      {
+        description:
+          "Installation Labour — Minimum Lumpsum (< 50 sqft policy: ₹4,000 fixed vs 36 × ₹80)",
+        hsn_sac: "9954",
+        quantity: 1,
+        unit: "lumpsum",
+        unit_price: 4000,
+        tax_pct: 18,
+        line_total: 4000,
+        sort_order: 2,
+      },
+      {
+        product_id: pAdhesive?.id,
+        description: "High-Bond Polymer Modified Stone Adhesive (1 bag minimum)",
         hsn_sac: "38245090",
         quantity: 1,
         unit: "bag",
         unit_price: 650,
         tax_pct: 18,
         line_total: 650,
-        sort_order: 2,
-      },
-    ]),
-    ensureQuoteItems(q705?.id, [
-      {
-        product_id: pSandstone?.id,
-        description: "Hand-Carved Dholpur Sandstone Courtyard Panels",
-        hsn_sac: "68029900",
-        quantity: 400,
-        unit: "sqft",
-        unit_price: 1550,
-        tax_pct: 18,
-        line_total: 620000,
-        sort_order: 1,
+        sort_order: 3,
       },
     ]),
   ]);
@@ -1719,27 +1797,30 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   ]);
 
   // Receipts (`method`, NOT `payment_method`), Receipt Allocations, Payments, Payment Schedules
+  // Note: recalc_invoice_with_receipts() sums BOTH `receipt_allocations` + `payments`, so each tranche is in one table only (zero double-counting!):
+  //   INV-DEMO-701 (₹45,50,375) = RCT-DEMO-701 (₹20,00,000 receipt) + PAY-DEMO-701 (₹5,00,000 payment today) -> ₹25,00,000 paid, ₹20,50,375 balance due
+  //   INV-DEMO-702 (₹4,93,594)  = RCT-DEMO-702 (₹4,93,594 receipt) -> ₹4,93,594 paid, ₹0 balance due
   try {
     const receiptsData = [
       {
         receipt_no: "RCT-DEMO-701",
         customer_id: auraStone.id,
-        amount: 2500000,
+        amount: 2000000,
         tds_amount: 0,
         bank_charges: 0,
-        net_amount: 2500000,
+        net_amount: 2000000,
         method: "bank_transfer",
         account_used: "Monolith Stoneworks Corporate A/c",
         bank_name: "Axis Corporate Bank",
         reference_no: "NEFT-AURASTONE-01",
-        received_at: todayStr,
-        allocated_amount: 2500000,
+        received_at: sevenDaysAgoStr,
+        allocated_amount: 2000000,
         unallocated_amount: 0,
         currency_code: "INR",
         status: "active",
         is_demo: true,
         remarks:
-          "50%+ advance payment received from AuraStone Architectonics for Statuario marble atrium.",
+          "Tranche 1 mobilization advance (₹20,00,000) from AuraStone Architectonics for Statuario atrium.",
       },
       ...(zenith?.id
         ? [
@@ -1767,7 +1848,10 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     ];
 
     for (const r of receiptsData) {
-      await supabaseAdmin.from("receipts").upsert(r, { onConflict: "receipt_no" });
+      const { error } = await supabaseAdmin
+        .from("receipts")
+        .upsert(r, { onConflict: "receipt_no" });
+      trackErr(`receipts(${r.receipt_no})`, error);
     }
 
     const { data: dbReceipts } = await supabaseAdmin
@@ -1787,7 +1871,7 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         await supabaseAdmin.from("receipt_allocations").insert({
           receipt_id: r701.id,
           invoice_id: inv701.id,
-          amount: 2500000,
+          amount: 2000000,
           is_demo: true,
         });
       }
@@ -1795,12 +1879,12 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
         {
           payment_no: "PAY-DEMO-701",
           invoice_id: inv701.id,
-          amount: 2500000,
+          amount: 500000,
           method: "bank_transfer",
-          reference_no: "NEFT-AURASTONE-01",
+          reference_no: "NEFT-AURASTONE-02",
           paid_at: todayStr,
           currency_code: "INR",
-          notes: "Linked payment entry for INV-DEMO-701 (Monolith Corporate A/c)",
+          notes: "Tranche 2 dispatch release payment for INV-DEMO-701 (Monolith Corporate A/c)",
           is_demo: true,
         },
         { onConflict: "payment_no" },
@@ -1820,20 +1904,8 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
           is_demo: true,
         });
       }
-      await supabaseAdmin.from("payments").upsert(
-        {
-          payment_no: "PAY-DEMO-702",
-          invoice_id: inv702.id,
-          amount: 493594,
-          method: "bank_transfer",
-          reference_no: "RTGS-ZENITH-9921",
-          paid_at: sevenDaysAgoStr,
-          currency_code: "INR",
-          notes: "Final payment entry for INV-DEMO-702",
-          is_demo: true,
-        },
-        { onConflict: "payment_no" },
-      );
+      // Clean up legacy PAY-DEMO-702 if previously seeded to prevent double-counting INV-DEMO-702
+      await supabaseAdmin.from("payments").delete().eq("payment_no", "PAY-DEMO-702");
     }
 
     // Seed customer_payment_schedules so Collection Priority & Payment Dashboard work cleanly
@@ -2249,6 +2321,137 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
     console.warn("[seedDemoOperationalEntries] Liabilities/Expenses seed note:", liabErr);
   }
 
+  // 14b. Seed Faux Bank Accounts, Bank Transactions & Personal/Bank Transfers (`is_demo: true`)
+  try {
+    const { count: bankCount } = await supabaseAdmin
+      .from("bank_accounts")
+      .select("id", { count: "exact", head: true })
+      .eq("is_demo", true);
+    if ((bankCount ?? 0) === 0) {
+      const { error: bankErr } = await supabaseAdmin.from("bank_accounts").insert([
+        {
+          name: "Axis Bank Current A/c (Monolith Stoneworks)",
+          bank_name: "Axis Corporate Bank",
+          account_number: "918020044112233",
+          account_type: "current",
+          upi_id: "monolith.demo@okaxis",
+          opening_balance: 1250000,
+          current_balance: 4243594,
+          is_active: true,
+          is_primary: true,
+          sort_order: 1,
+          is_demo: true,
+        },
+        {
+          name: "Merchant UPI (Monolith Stoneworks)",
+          bank_name: "NPCI Corporate UPI",
+          account_number: "Linked: Axis Current 2233",
+          account_type: "clearing",
+          upi_id: "monolith.demo@okaxis",
+          opening_balance: 50000,
+          current_balance: 185000,
+          is_active: true,
+          is_primary: false,
+          sort_order: 2,
+          is_demo: true,
+        },
+        {
+          name: "Monolith Petty Cash & Site Float",
+          bank_name: "Cash on Hand",
+          account_number: "Showroom & Yard Drawer",
+          account_type: "cash",
+          upi_id: null,
+          opening_balance: 25000,
+          current_balance: 62500,
+          is_active: true,
+          is_primary: false,
+          sort_order: 3,
+          is_demo: true,
+        },
+      ]);
+      trackErr("bank_accounts", bankErr);
+    }
+
+    const { count: ptCount } = await supabaseAdmin
+      .from("personal_transfers")
+      .select("id", { count: "exact", head: true })
+      .eq("is_demo", true);
+    if ((ptCount ?? 0) === 0) {
+      const { error: ptErr } = await supabaseAdmin.from("personal_transfers").insert([
+        {
+          transfer_date: daysAgoDate(12),
+          from_account: "rishi_bank",
+          to_account: "stone_tech_current",
+          amount: 500000,
+          category: "capital_infusion",
+          reference_no: "NEFT-CAP-901",
+          remarks:
+            "Working capital infusion by Vikram Joshi into Monolith Stoneworks Axis Current A/c (+₹5,00,000 Company inflow)",
+          is_demo: true,
+        },
+        {
+          transfer_date: daysAgoDate(9),
+          from_account: "other",
+          from_account_custom: "Zenith Living Spaces Site UPI",
+          to_account: "raman_upi",
+          amount: 125000,
+          category: "customer_receipt_diversion",
+          reference_no: "UPI-ZN-4412",
+          remarks:
+            "Urgent site unload advance received into Ananya Deshmukh UPI (+₹1,25,000 Director)",
+          is_demo: true,
+        },
+        {
+          transfer_date: daysAgoDate(8),
+          from_account: "raman_upi",
+          to_account: "stone_tech_current",
+          amount: 125000,
+          category: "capital_infusion",
+          reference_no: "IMPS-REC-4413",
+          remarks:
+            "Settled Zenith site advance into Monolith Axis Current A/c (Ananya net = ₹0, Company +₹1,25,000)",
+          is_demo: true,
+        },
+        {
+          transfer_date: daysAgoDate(5),
+          from_account: "stone_tech_current",
+          to_account: "rishi_upi",
+          amount: 180000,
+          category: "drawings",
+          reference_no: "IMPS-DRW-712",
+          remarks:
+            "Director monthly drawings from Monolith Axis Current (-₹1,80,000 Company outflow)",
+          is_demo: true,
+        },
+        {
+          transfer_date: daysAgoDate(3),
+          from_account: "stone_tech_current",
+          to_account: "petty_cash",
+          amount: 50000,
+          category: "self_transfer",
+          reference_no: "CHQ-CONTRA-05",
+          remarks:
+            "Internal contra transfer to showroom cash drawer (₹0 net effect on Company scoped ledger)",
+          is_demo: true,
+        },
+        {
+          transfer_date: daysAgoDate(1),
+          from_account: "rishi_bank",
+          to_account: "raman_upi",
+          amount: 60000,
+          category: "partner_settlement",
+          reference_no: "UPI-DIR-809",
+          remarks:
+            "Director inter-settlement: Vikram Bank → Ananya UPI (+₹60,000 Ananya / -₹60,000 Vikram)",
+          is_demo: true,
+        },
+      ]);
+      trackErr("personal_transfers", ptErr);
+    }
+  } catch (bankErr) {
+    console.warn("[seedDemoOperationalEntries] Banking/Transfers seed note:", bankErr);
+  }
+
   // Recent Activity Feed entries (dedupe_key prevents duplication on repeated logins)
   try {
     const activities = [
@@ -2312,4 +2515,9 @@ async function seedDemoOperationalEntries(supabaseAdmin: any, userId: string) {
   } catch (actErr) {
     console.warn("[seedDemoOperationalEntries] Activity log seed note:", actErr);
   }
+
+  return {
+    migrationRequired: migrationRequired || seedWarnings.length > 0,
+    seedWarnings,
+  };
 }

@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { WhatsappConversation, WhatsappMessage } from "./types";
+import { isDemoModeClient } from "@/lib/demo/brand";
 
 interface Props {
   open: boolean;
@@ -49,7 +50,7 @@ export function CreateNewWhatsappChatDialog({ open, onOpenChange, onCreateChat }
       lastMessageAt: "Just now",
       unreadCount: 0,
       leadStage: "qualified",
-      assignedTo: "Rishi",
+      assignedTo: isDemoModeClient() ? "Aarav Sharma" : "Rishi",
       isGoneQuiet: false,
       tags: ["Direct Chat"],
     };

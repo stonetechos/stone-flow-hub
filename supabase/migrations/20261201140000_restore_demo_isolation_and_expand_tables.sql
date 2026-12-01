@@ -54,10 +54,10 @@ DO $$
 DECLARE
   t text;
   tables text[] := ARRAY[
-    'customers','projects','products','vendors',
+    'customers','customer_contacts','projects','products','vendors',
     'enquiries','enquiry_items','followups','site_visits','project_notes',
     'rfqs','rfq_items','vendor_requests','vendor_quotes','vendor_quote_items',
-    'quotes','quote_items','sales_orders','sales_order_items','purchase_orders',
+    'quotes','quote_items','sales_orders','sales_order_items','purchase_orders','purchase_order_items',
     'production_orders','production_pieces','production_stages','qc_results',
     'inventory_items','inventory_movements','dispatches','dispatch_items',
     'invoices','invoice_items','payments','payment_links','receipts','receipt_allocations',
@@ -65,7 +65,9 @@ DECLARE
     'estimates','estimate_items','estimate_cost_components','estimate_payment_schedules','estimate_documents',
     'purchase_invoices','vendor_payments','vendor_ledger_entries',
     'liabilities','liability_payments','business_expenses','ramans_cashbook',
-    'installations','installation_teams','installation_progress','installation_materials','installation_signoffs',
+    'personal_transfers','bank_accounts','bank_transactions',
+    'installations','installation_teams','installation_agencies','installation_ledger',
+    'installation_progress','installation_materials','installation_signoffs',
     'employees','hr_attendance_days','hr_attendance_punches','hr_leave_requests','hr_leave_balances',
     'hr_payroll_runs','hr_payslips','hr_payslip_lines','hr_employee_payments','hr_loans','hr_reimbursements',
     'workforce_tasks','workforce_score_snapshots','owner_notes',
@@ -114,22 +116,38 @@ END $$;
 -- 6. Mark pre-existing seeded demo records cleanly with is_demo = true
 DO $$
 BEGIN
-  UPDATE public.customers SET is_demo = true WHERE customer_code LIKE 'CUST-DEMO-%';
-  UPDATE public.quotes SET is_demo = true WHERE quote_no LIKE 'QTE-DEMO-%';
-  UPDATE public.sales_orders SET is_demo = true WHERE order_no LIKE 'SO-DEMO-%';
-  UPDATE public.dispatches SET is_demo = true WHERE dispatch_no LIKE 'DSP-DEMO-%';
-  UPDATE public.invoices SET is_demo = true WHERE invoice_no LIKE 'INV-DEMO-%';
-  UPDATE public.receipts SET is_demo = true WHERE receipt_no LIKE 'RCT-DEMO-%';
-  UPDATE public.projects SET is_demo = true
-    WHERE name ILIKE '%AuraStone%' OR name ILIKE '%Zenith%' OR name ILIKE '%Obsidian%'
-       OR name ILIKE '%Celestial%' OR name ILIKE '%Elysian%' OR name ILIKE '%Veridian%';
-  UPDATE public.tasks SET is_demo = true
-    WHERE title ILIKE '%DSP-DEMO%' OR title ILIKE '%INV-DEMO%'
-       OR title ILIKE '%QTE-DEMO%' OR title ILIKE '%SO-DEMO%';
-  UPDATE public.liabilities SET is_demo = true
-    WHERE name IN ('Apex Logistics & Heavy Crane Fleet (Rental)', 'Metropolitan Industrial Power Grid — Unit 3');
-EXCEPTION WHEN OTHERS THEN
-  NULL;
+  BEGIN UPDATE public.customers SET is_demo = true WHERE customer_code LIKE 'CUST-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.products SET is_demo = true WHERE product_code LIKE 'PRD-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.vendors SET is_demo = true WHERE vendor_code LIKE 'VND-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.enquiries SET is_demo = true WHERE enquiry_no LIKE 'ENQ-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.quotes SET is_demo = true WHERE quote_no LIKE 'QTE-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.sales_orders SET is_demo = true WHERE so_no LIKE 'SO-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.dispatches SET is_demo = true WHERE dispatch_no LIKE 'DSP-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.invoices SET is_demo = true WHERE invoice_no LIKE 'INV-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.receipts SET is_demo = true WHERE receipt_no LIKE 'RCT-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN UPDATE public.payments SET is_demo = true WHERE payment_no LIKE 'PAY-DEMO-%'; EXCEPTION WHEN OTHERS THEN NULL; END;
+  BEGIN
+    UPDATE public.projects SET is_demo = true
+      WHERE project_code LIKE 'PRJ-DEMO-%'
+         OR name ILIKE '%AuraStone%' OR name ILIKE '%Zenith%' OR name ILIKE '%Obsidian%'
+         OR name ILIKE '%Celestial%' OR name ILIKE '%Elysian%' OR name ILIKE '%Veridian%';
+  EXCEPTION WHEN OTHERS THEN NULL;
+  END;
+  BEGIN
+    UPDATE public.tasks SET is_demo = true
+      WHERE title ILIKE '%DSP-DEMO%' OR title ILIKE '%INV-DEMO%'
+         OR title ILIKE '%QTE-DEMO%' OR title ILIKE '%SO-DEMO%';
+  EXCEPTION WHEN OTHERS THEN NULL;
+  END;
+  BEGIN
+    UPDATE public.liabilities SET is_demo = true
+      WHERE name IN (
+        'Apex Logistics & Heavy Crane Fleet (Rental)',
+        'Metropolitan Industrial Power Grid — Unit 3',
+        'Bodakdev Experience Atelier Lease'
+      );
+  EXCEPTION WHEN OTHERS THEN NULL;
+  END;
 END $$;
 
 NOTIFY pgrst, 'reload schema';
