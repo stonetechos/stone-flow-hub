@@ -139,7 +139,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200 shrink-0">
-                    On Track
+                    {isHindi ? "लक्ष्य पथ पर" : isGujarati ? "લક્ષ્ય પથ પર" : "On Track"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -181,7 +181,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 shrink-0">
-                    High Velocity
+                    {isHindi ? "उच्च गति" : isGujarati ? "ઉચ્ચ ગતિ" : "High Velocity"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -218,7 +218,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 shrink-0">
-                    Premium Pricing
+                    {isHindi ? "प्रीमियम मूल्य" : isGujarati ? "પ્રીમિયમ મૂલ્ય" : "Premium Pricing"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -259,7 +259,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200 shrink-0">
-                    High Intent
+                    {isHindi ? "उच्च प्राथमिकता" : isGujarati ? "ઉચ્ચ પ્રાથમિકતા" : "High Intent"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -321,7 +321,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200 shrink-0">
-                    Overdue &gt;30D
+                    {isHindi ? "अतिदेय >३० दिन" : isGujarati ? "મુદતવીતી >૩૦ દિવસ" : "Overdue >30D"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -362,7 +362,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
-                    Vehicle Pending
+                    {isHindi ? "वाहन लंबित" : isGujarati ? "વાહન બાકી" : "Vehicle Pending"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -399,7 +399,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
-                    Discrepancy
+                    {isHindi ? "विसंगति" : isGujarati ? "તફાવત" : "Discrepancy"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -440,7 +440,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 shrink-0">
-                    Stale &gt;7D
+                    {isHindi ? "निष्क्रिय >७ दिन" : isGujarati ? "નિષ્ક્રિય >૭ દિવસ" : "Stale >7D"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -481,7 +481,7 @@ export function SuperAdminOperationalPulseCard({
                     </span>
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
-                    Due This Week
+                    {isHindi ? "इस सप्ताह देय" : isGujarati ? "આ અઠવાડિયે બાકી" : "Due This Week"}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">

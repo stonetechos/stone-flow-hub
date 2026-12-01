@@ -1524,7 +1524,12 @@ function CopilotDock({
                   icon = <Truck className="h-3.5 w-3.5 text-[#00597b] shrink-0" />;
                 }
 
-                const desc = formatActivitySummary(a.summary || "", a.entity_type, t);
+                const desc = formatActivitySummary(
+                  a.summary || "",
+                  a.entity_type,
+                  t,
+                  i18n.language,
+                );
 
                 return (
                   <li
@@ -1572,6 +1577,49 @@ type TimelineEvent = {
   done?: boolean;
 };
 
+function localizeTaskTitle(title: string, lang?: string): string {
+  if (!title || !lang || lang.startsWith("en")) return title;
+  const isHi = lang.startsWith("hi");
+  const isGu = lang.startsWith("gu");
+  if (!isHi && !isGu) return title;
+
+  const dspTask = /^Assign delivery tempo & trailer for (.+?) (DSP-[A-Z0-9-]+)$/i.exec(title);
+  if (dspTask) {
+    const prod = autoTranslate(dspTask[1].trim(), lang);
+    const code = dspTask[2];
+    return isHi
+      ? `${prod} (${code}) के लिए डिलीवरी टेम्पो और ट्रेलर आवंटित करें`
+      : `${prod} (${code}) માટે ડિલિવરી ટેમ્પો અને ટ્રેલર ફાળવો`;
+  }
+
+  const invTask =
+    /^Call (.+?) accounts lead to resolve overdue invoice (INV-[A-Z0-9-]+)\s*\(([^)]+)\)$/i.exec(
+      title,
+    );
+  if (invTask) {
+    const cust = transliterateName(invTask[1].trim(), lang);
+    const invNo = invTask[2];
+    const amt = toIndicDigits(invTask[3].trim(), lang);
+    return isHi
+      ? `अतिदेय चालान ${invNo} (${amt}) के निपटान हेतु ${cust} के लेखा प्रमुख को कॉल करें`
+      : `મુદતવીતી ઇન્વૉઇસ ${invNo} (${amt}) ના ઉકેલ માટે ${cust} ના એકાઉન્ટ્સ લીડને કૉલ કરો`;
+  }
+
+  const qteTask = /^Follow up on stale quotation (QTE-[A-Z0-9-]+) for (.+?)\s*\(([^)]+)\)$/i.exec(
+    title,
+  );
+  if (qteTask) {
+    const qteNo = qteTask[1];
+    const cust = transliterateName(qteTask[2].trim(), lang);
+    const amt = toIndicDigits(qteTask[3].trim(), lang);
+    return isHi
+      ? `${cust} के लंबित कोटेशन ${qteNo} (${amt}) पर फ़ॉलो-अप करें`
+      : `${cust} ના બાકી ક્વોટેશન ${qteNo} (${amt}) પર ફોલો-અપ કરો`;
+  }
+
+  return autoTranslate(title, lang);
+}
+
 function TodayTimeline({
   followups,
   tasks,
@@ -1583,38 +1631,48 @@ function TodayTimeline({
   deliveriesToday: number;
   onToggleTask: (id: string, done: boolean) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
   const events = useMemo<TimelineEvent[]>(() => {
     const list: TimelineEvent[] = [];
     for (const f of followups.slice(0, 8)) {
       list.push({
         key: `f-${f.id}`,
-        time: new Date(f.scheduled_at).toLocaleTimeString(undefined, {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+        time: toIndicDigits(
+          new Date(f.scheduled_at).toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          lang,
+        ),
         label:
-          f.notes?.slice(0, 80) ??
+          (f.notes ? autoTranslate(f.notes.slice(0, 80), lang) : undefined) ??
           t("dashboard.followUpWithCustomer", {
-            customer: f.enquiry?.customer?.name ?? t("dashboard.customer", "customer"),
+            customer: transliterateName(
+              f.enquiry?.customer?.name ?? t("dashboard.customer", "customer"),
+              lang,
+            ),
             defaultValue: `Follow up with ${f.enquiry?.customer?.name ?? "customer"}`,
           }),
         kind: "follow-up",
         to: "/followups",
       });
     }
-    for (const t of tasks.slice(0, 6)) {
-      if (!t.due_at) continue;
+    for (const task of tasks.slice(0, 6)) {
+      if (!task.due_at) continue;
       list.push({
-        key: `t-${t.id}`,
-        time: new Date(t.due_at).toLocaleTimeString(undefined, {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        label: t.title,
+        key: `t-${task.id}`,
+        time: toIndicDigits(
+          new Date(task.due_at).toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          lang,
+        ),
+        label: localizeTaskTitle(task.title, lang),
         kind: "task",
         to: "/tasks",
-        done: t.status === "completed",
+        done: task.status === "completed",
       });
     }
     if (deliveriesToday > 0) {
@@ -1630,7 +1688,7 @@ function TodayTimeline({
       });
     }
     return list.sort((a, b) => (a.time > b.time ? 1 : -1)).slice(0, 12);
-  }, [followups, tasks, deliveriesToday, t]);
+  }, [followups, tasks, deliveriesToday, t, lang]);
 
   const iconFor = (k: TimelineEvent["kind"]) => {
     switch (k) {
@@ -2230,6 +2288,16 @@ function localizeInsightTitle(title: string, t: TFunction, lang?: string): strin
     return `${cust} — ${amt} ${t("insights.outstanding", "outstanding")} (${risk})`;
   }
 
+  // Pattern 8: "[Customer] — [Amount] lifetime value"
+  const m8 = /^(.+?)\s+—\s+(₹.+?)\s+lifetime value$/i.exec(title);
+  if (m8) {
+    const cust = transliterateName(m8[1].trim(), lang);
+    const amt = toIndicDigits(m8[2].trim(), lang);
+    if (lang === "hi") return `${cust} — ${amt} कुल आजीवन मूल्य`;
+    if (lang === "gu") return `${cust} — ${amt} કુલ આજીવન મૂલ્ય`;
+    return `${cust} — ${amt} lifetime value`;
+  }
+
   return title;
 }
 
@@ -2275,6 +2343,11 @@ function localizeInsightAction(label: string, t: TFunction, lang?: string): stri
   if (label === "Assign owner") {
     return t("insights.actionAssignOwner", "Assign owner");
   }
+  if (label === "Open customer intelligence") {
+    if (lang === "hi") return "ग्राहक इंटेलिजेंस खोलें";
+    if (lang === "gu") return "ગ્રાહક ઇન્ટેલિજન્સ ખોલો";
+    return label;
+  }
   return label;
 }
 
@@ -2287,7 +2360,79 @@ function formatActivityAction(action: string, t: TFunction): string {
   return norm;
 }
 
-function formatActivitySummary(summary: string, _entityType: string | null, t: TFunction): string {
+function formatActivitySummary(
+  summary: string,
+  _entityType: string | null,
+  t: TFunction,
+  lang?: string,
+): string {
+  const isHi = lang?.startsWith("hi");
+  const isGu = lang?.startsWith("gu");
+
+  if (isHi || isGu) {
+    const recM =
+      /^Recorded\s+(₹[\d,.]+)\s+NEFT advance receipt\s+([A-Z0-9-]+)\s+from\s+(.+)$/i.exec(summary);
+    if (recM) {
+      const amt = toIndicDigits(recM[1], lang);
+      const rctNo = recM[2];
+      const cust = transliterateName(recM[3].trim(), lang);
+      return isHi
+        ? `${cust} से ${amt} की NEFT अग्रिम रसीद ${rctNo} दर्ज की गई`
+        : `${cust} તરફથી ${amt} ની NEFT એડવાન્સ રસીદ ${rctNo} નોંધાઈ`;
+    }
+
+    const dspM = /^Dispatched\s+(\d+)\s+sqft\s+(.+?)\s*\(([^,]+),\s*Trailer\s+([^)]+)\)$/i.exec(
+      summary,
+    );
+    if (dspM) {
+      const sqft = toIndicDigits(dspM[1], lang);
+      const item = autoTranslate(dspM[2].trim(), lang);
+      const dspNo = dspM[3].trim();
+      const veh = dspM[4].trim();
+      return isHi
+        ? `${sqft} वर्गफुट ${item} भेजे गए (${dspNo}, ट्रेलर ${veh})`
+        : `${sqft} ચો.ફૂટ ${item} ડિસ્પેચ થયા (${dspNo}, ટ્રેલર ${veh})`;
+    }
+
+    const enqM =
+      /^New\s+(₹[\d,.]+L?)\s+villa elevation inquiry\s+([A-Z0-9-]+)\s+received from\s+(.+)$/i.exec(
+        summary,
+      );
+    if (enqM) {
+      const amt = toIndicDigits(enqM[1], lang);
+      const enqNo = enqM[2];
+      const cust = transliterateName(enqM[3].trim(), lang);
+      return isHi
+        ? `${cust} से ${amt} की नई विला एलिवेशन पूछताछ ${enqNo} प्राप्त हुई`
+        : `${cust} તરફથી ${amt} ની નવી વિલા એલિવેશન પૂછપરછ ${enqNo} મળી`;
+    }
+
+    const qteM = /^Sent\s+(₹[\d,.]+L?)\s+(.+?)\s+quotation\s+([A-Z0-9-]+)\s+to\s+(.+)$/i.exec(
+      summary,
+    );
+    if (qteM) {
+      const amt = toIndicDigits(qteM[1], lang);
+      const mat = autoTranslate(qteM[2].trim(), lang);
+      const qteNo = qteM[3];
+      const cust = transliterateName(qteM[4].trim(), lang);
+      return isHi
+        ? `${cust} को ${amt} का ${mat} कोटेशन ${qteNo} भेजा गया`
+        : `${cust} ને ${amt} નું ${mat} ક્વોટેશન ${qteNo} મોકલ્યું`;
+    }
+
+    const invM = /^Full\s+(₹[\d,.]+)\s+settlement closed on\s+([A-Z0-9-]+)\s+for\s+(.+)$/i.exec(
+      summary,
+    );
+    if (invM) {
+      const amt = toIndicDigits(invM[1], lang);
+      const invNo = invM[2];
+      const cust = transliterateName(invM[3].trim(), lang);
+      return isHi
+        ? `${cust} के चालान ${invNo} पर ${amt} का पूर्ण भुगतान निपटान पूरा हुआ`
+        : `${cust} ના ઇન્વૉઇસ ${invNo} પર ${amt} ની સંપૂર્ણ ચુકવણી પૂર્ણ થઈ`;
+    }
+  }
+
   const norm = summary
     .toLowerCase()
     .replace(/[_\s-]+/g, " ")
@@ -2318,7 +2463,7 @@ function formatActivitySummary(summary: string, _entityType: string | null, t: T
     return t("activity.summaries.paymentsCreated", "भुगतान दर्ज किया गया");
   if (norm.includes("payment") && norm.includes("updat"))
     return t("activity.summaries.paymentsUpdated", "भुगतान अपडेट हुआ");
-  return autoTranslate(summary);
+  return autoTranslate(summary, lang);
 }
 
 export interface DashboardSuggestionItem {
@@ -2403,8 +2548,8 @@ function buildSuggestions(
 
       return {
         to: i.action.href || "/quotes",
-        title: autoTranslate(title, lang),
-        subtitle: subtitle ? autoTranslate(subtitle, lang) : undefined,
+        title,
+        subtitle,
         badge,
         isRedFlag,
         priority: i.normalizedPriority,

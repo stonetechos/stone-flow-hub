@@ -20,11 +20,23 @@ import {
 } from "@/lib/vendors/delivery-prompts";
 import { VendorDeliveryPromptDialog } from "./VendorDeliveryPromptDialog";
 import { cn } from "@/lib/utils";
+import { toIndicDigits } from "@/lib/format";
+import { autoTranslate } from "@/lib/i18n/auto-translator";
+import { transliterateName } from "@/lib/i18n/transliterate";
 
 const VENDOR_TEXTS = {
   en: {
     title: "Team Deliveries Round the Corner",
     dueBadge: "Due within 5 Days",
+    earlyInquiries: "1-Day Early Inquiries Active",
+    dueLabel: "Due:",
+    clientLabel: "Client:",
+    dueToday: "Due Today",
+    dueTomorrow: "Due Tomorrow (1d)",
+    daysLeftSuffix: "days left",
+    askingFor: "Asking for:",
+    pendingVendor: "Pending Vendor Assignment",
+    whatsapp: "WhatsApp",
     subtitleSingle:
       "order approaching deadline — tap below to verify fabrication status with assigned team partners using 1-day safety buffer.",
     subtitlePlural:
@@ -32,19 +44,37 @@ const VENDOR_TEXTS = {
   },
   hi: {
     title: "आगामी टीम डिलीवरी",
-    dueBadge: "5 दिनों के भीतर देय",
+    dueBadge: "५ दिनों के भीतर देय",
+    earlyInquiries: "१-दिन पूर्व पूछताछ सक्रिय",
+    dueLabel: "देय:",
+    clientLabel: "ग्राहक:",
+    dueToday: "आज देय",
+    dueTomorrow: "कल देय (१ दिन)",
+    daysLeftSuffix: "दिन शेष",
+    askingFor: "प्रतीक्षा अवधि:",
+    pendingVendor: "विक्रेता असाइनमेंट लंबित",
+    whatsapp: "व्हाट्सएप",
     subtitleSingle:
-      "ऑर्डर की समय-सीमा नजदीक है — 1-दिन के सुरक्षा बफर के साथ असाइन टीम पार्टनर्स से निर्माण स्थिति की पुष्टि करने के लिए नीचे टैप करें।",
+      "ऑर्डर की समय-सीमा नजदीक है — १-दिन के सुरक्षा बफर के साथ असाइन टीम पार्टनर्स से निर्माण स्थिति की पुष्टि करने के लिए नीचे टैप करें।",
     subtitlePlural:
-      "ऑर्डर्स की समय-सीमा नजदीक है — 1-दिन के सुरक्षा बफर के साथ असाइन टीम पार्टनर्स से निर्माण स्थिति की पुष्टि करने के लिए नीचे टैप करें।",
+      "ऑर्डर्स की समय-सीमा नजदीक है — १-दिन के सुरक्षा बफर के साथ असाइन टीम पार्टनर्स से निर्माण स्थिति की पुष्टि करने के लिए नीचे टैप करें।",
   },
   gu: {
     title: "આગામી ટીમ ડિલિવરી",
-    dueBadge: "5 દિવસમાં બાકી",
+    dueBadge: "૫ દિવસમાં બાકી",
+    earlyInquiries: "૧-દિવસ અગાઉ પૂછપરછ સક્રિય",
+    dueLabel: "બાકી તારીખ:",
+    clientLabel: "ગ્રાહક:",
+    dueToday: "આજે બાકી",
+    dueTomorrow: "આવતીકાલે બાકી (૧ દિવસ)",
+    daysLeftSuffix: "દિવસ બાકી",
+    askingFor: "માગવામાં આવેલ:",
+    pendingVendor: "વેન્ડર અસાઇનમેન્ટ બાકી",
+    whatsapp: "વોટ્સએપ",
     subtitleSingle:
-      "ઓર્ડરની સમય-મર્યાદા નજીક છે — 1-દિવસના સલામતી બફર સાથે સોંપેલ ટીમ પાર્ટનર્સ પાસેથી ફેબ્રિકેશન સ્થિતિની ચકાસણી કરવા નીચે ટેપ કરો.",
+      "ઓર્ડરની સમય-મર્યાદા નજીક છે — ૧-દિવસના સલામતી બફર સાથે સોંપેલ ટીમ પાર્ટનર્સ પાસેથી ફેબ્રિકેશન સ્થિતિની ચકાસણી કરવા નીચે ટેપ કરો.",
     subtitlePlural:
-      "ઓર્ડર્સની સમય-મર્યાદા નજીક છે — 1-દિવસના સલામતી બફર સાથે સોંપેલ ટીમ પાર્ટનર્સ પાસેથી ફેબ્રિકેશન સ્થિતિની ચકાસણી કરવા નીચે ટેપ કરો.",
+      "ઓર્ડર્સની સમય-મર્યાદા નજીક છે — ૧-દિવસના સલામતી બફર સાથે સોંપેલ ટીમ પાર્ટનર્સ પાસેથી ફેબ્રિકેશન સ્થિતિની ચકાસણી કરવા નીચે ટેપ કરો.",
   },
 };
 
@@ -88,14 +118,15 @@ export function VendorDeliveryPromptCard() {
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5 break-words">
-                {prompts.length} {prompts.length === 1 ? t.subtitleSingle : t.subtitlePlural}
+                {toIndicDigits(prompts.length, lang)}{" "}
+                {prompts.length === 1 ? t.subtitleSingle : t.subtitlePlural}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20 font-medium shrink-0 self-start sm:self-auto">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>1-Day Early Inquiries Active</span>
+            <span>{t.earlyInquiries}</span>
           </div>
         </div>
 
@@ -104,6 +135,17 @@ export function VendorDeliveryPromptCard() {
           {prompts.map((item) => {
             const isDueToday = item.actualDaysRemaining === 0;
             const isDueTomorrow = item.actualDaysRemaining === 1;
+            const localizedVendorName =
+              item.vendorName === "Pending Vendor Assignment"
+                ? t.pendingVendor
+                : transliterateName(item.vendorName, lang);
+            const localizedVendorDays =
+              lang === "en"
+                ? item.vendorDaysText
+                : toIndicDigits(
+                    item.vendorDaysText.replace(/\bdays?\b/i, lang === "hi" ? "दिन" : "દિવસ"),
+                    lang,
+                  );
 
             return (
               <div
@@ -120,17 +162,19 @@ export function VendorDeliveryPromptCard() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-semibold text-sm text-foreground flex items-center gap-1.5">
                       <Package className="h-4 w-4 text-primary shrink-0" />
-                      {item.productName}
+                      {lang === "en" ? item.productName : autoTranslate(item.productName, lang)}
                     </span>
                     <Badge
                       variant="outline"
-                      className="text-[10px] font-mono uppercase px-1.5 py-0"
+                      className="text-[10px] font-mono uppercase px-1.5 py-0 notranslate"
+                      translate="no"
+                      data-no-translate="true"
                     >
                       {item.orderNo}
                     </Badge>
                     {item.projectName && (
                       <span className="text-xs text-muted-foreground truncate">
-                        ({item.projectName})
+                        ({lang === "en" ? item.projectName : autoTranslate(item.projectName, lang)})
                       </span>
                     )}
                   </div>
@@ -138,17 +182,19 @@ export function VendorDeliveryPromptCard() {
                   <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
                     <span className="flex items-center gap-1">
                       <Building2 className="h-3.5 w-3.5 text-muted-foreground/70" />
-                      <strong className="text-foreground font-medium">{item.vendorName}</strong>
+                      <strong className="text-foreground font-medium">{localizedVendorName}</strong>
                     </span>
                     <span className="text-muted-foreground/40">•</span>
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5 text-muted-foreground/70" />
-                      Due: {item.formattedDueDate}
+                      {t.dueLabel} {autoTranslate(item.formattedDueDate, lang)}
                     </span>
                     {item.customerName && (
                       <>
                         <span className="text-muted-foreground/40">•</span>
-                        <span>Client: {item.customerName}</span>
+                        <span>
+                          {t.clientLabel} {transliterateName(item.customerName, lang)}
+                        </span>
                       </>
                     )}
                   </div>
@@ -169,13 +215,14 @@ export function VendorDeliveryPromptCard() {
                       )}
                     >
                       {isDueToday
-                        ? "Due Today"
+                        ? t.dueToday
                         : isDueTomorrow
-                          ? "Due Tomorrow (1d)"
-                          : `${item.actualDaysRemaining} days left`}
+                          ? t.dueTomorrow
+                          : `${toIndicDigits(item.actualDaysRemaining, lang)} ${t.daysLeftSuffix}`}
                     </Badge>
                     <div className="text-[10px] text-muted-foreground mt-0.5">
-                      Asking for: <strong className="text-foreground">{item.vendorDaysText}</strong>
+                      {t.askingFor}{" "}
+                      <strong className="text-foreground">{localizedVendorDays}</strong>
                     </div>
                   </div>
 
@@ -185,7 +232,7 @@ export function VendorDeliveryPromptCard() {
                     className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5 h-8 px-3 shadow-xs"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
-                    <span>WhatsApp</span>
+                    <span>{t.whatsapp}</span>
                   </Button>
                 </div>
               </div>

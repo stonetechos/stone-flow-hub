@@ -28,7 +28,11 @@ export function ZohoDashboardHeader({
       <div className="flex items-center justify-between gap-3 pb-3 sm:pb-4 flex-wrap sm:flex-nowrap">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           {isDemo ? (
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white font-display font-black text-sm sm:text-base shadow-md shadow-primary/15 border border-cyan-300/40 select-none">
+            <div
+              className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white font-display font-black text-sm sm:text-base shadow-md shadow-primary/15 border border-cyan-300/40 select-none notranslate"
+              translate="no"
+              data-no-translate="true"
+            >
               MS
             </div>
           ) : (

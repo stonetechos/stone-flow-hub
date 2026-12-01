@@ -62,6 +62,10 @@ describe("transliterateName", () => {
     expect(transliterateName("CUS-000067", "gu")).toBe("CUS-000067");
     expect(transliterateName("QUO-000025", "hi")).toBe("QUO-000025");
     expect(transliterateName("QUO-000025", "gu")).toBe("QUO-000025");
+    expect(transliterateName("Kavita Singhania", "hi")).toBe("कविता सिंघानिया");
+    expect(transliterateName("Kavita Singhania", "gu")).toBe("કવિતા સિંઘાનિયા");
+    expect(transliterateName("AuraStone Architectonics", "hi")).toBe("ऑरास्टोन आर्किटेक्टोनिक्स");
+    expect(transliterateName("Monolith Stoneworks", "hi")).toBe("मोनोलिथ स्टोनवर्क्स");
   });
 
   it("handles null, undefined, empty strings cleanly", () => {

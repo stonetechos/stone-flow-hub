@@ -275,122 +275,140 @@ const COCKPIT_TEXTS = {
 function localizeAiSuggestionText(
   suggestion: FinancialAiSuggestion | undefined,
   lang: "en" | "hi" | "gu",
+  isDemo = false,
 ): { title: string; summary: string; details: string; actionLabel: string } {
-  if (!suggestion) {
-    return {
-      title: "",
-      summary:
-        lang === "gu"
-          ? "પર્સનલ સેવિંગ્સ એકાઉન્ટને અસર ન થાય તે માટે ગ્રાહકની રોકડ ચૂકવણી સીધી ક્વોરી અથવા ટ્રાન્સપોર્ટ એજન્સી ખાતામાં જમા કરાવો."
-          : lang === "hi"
-            ? "व्यक्तिगत बचत खातों पर असर से बचने के लिए ग्राहक के नकद भुगतान को सीधे खदान या परिवहन एजेंसी खातों में भेजें।"
-            : "Direct customer cash payments to quarry or transport agency accounts to avoid hitting personal savings accounts.",
-      details: "",
-      actionLabel: "",
-    };
-  }
+  const applyDemoBrand = (text: string) =>
+    isDemo
+      ? text
+          .replace(/Stone Tech/g, "Monolith Stoneworks")
+          .replace(/स्टोन टेक/g, "मोनोलिथ स्टोनवर्क्स")
+          .replace(/સ્ટોન ટેક/g, "મોનોલિથ સ્ટોનવર્ક્સ")
+      : text;
 
-  if (lang === "en") {
-    return {
-      title: suggestion.title,
-      summary: suggestion.summary,
-      details: suggestion.details,
-      actionLabel: suggestion.actionLabel,
-    };
-  }
-
-  if (suggestion.type === "direct_agency_offset") {
-    if (lang === "gu") {
+  const result = (() => {
+    if (!suggestion) {
       return {
-        title: "ગ્રાહકની રોકડ સીધી ક્વોરી / ટ્રાન્સપોર્ટર તરફ વાળો",
+        title: "",
         summary:
-          "રોકડ ડીલ પસંદ કરતા ગ્રાહકોને સ્ટોન ટેકની બાકી ચૂકવણી સામે સીધા ક્વોરી અથવા ટ્રાન્સપોર્ટ એજન્સીના ખાતામાં ચૂકવણી કરવા સૂચના આપો. આનાથી પર્સનલ સેવિંગ્સ ખાતાનો ઉપયોગ સંપૂર્ણપણે બચી જશે.",
-        details:
-          "ઇન્કમ ટેક્સ નિયમ 114E (SFT-004) હેઠળ વ્યક્તિગત બચત ખાતાઓમાં વાર્ષિક ₹૧૦ લાખથી વધુની રોકડ/ક્રેડિટ પર નજર રાખવામાં આવે છે. જ્યારે ગ્રાહક આપણા વતી ટ્રાન્સપોર્ટર અથવા ક્વોરી સપ્લાયરને સીધા ચૂકવે છે, ત્યારે વ્યક્તિગત ખાતામાં ₹૦ જમા થાય છે, જેનાથી ₹૧.૫ લાખનું કાનૂની હેડરૂમ બચે છે અને વેન્ડરની જવાબદારી તાત્કાલિક પતી જાય છે.",
-        actionLabel: "ડાયરેક્ટ એજન્સી ઑફસેટ નોંધો",
+          lang === "gu"
+            ? "પર્સનલ સેવિંગ્સ એકાઉન્ટને અસર ન થાય તે માટે ગ્રાહકની રોકડ ચૂકવણી સીધી ક્વોરી અથવા ટ્રાન્સપોર્ટ એજન્સી ખાતામાં જમા કરાવો."
+            : lang === "hi"
+              ? "व्यक्तिगत बचत खातों पर असर से बचने के लिए ग्राहक के नकद भुगतान को सीधे खदान या परिवहन एजेंसी खातों में भेजें।"
+              : "Direct customer cash payments to quarry or transport agency accounts to avoid hitting personal savings accounts.",
+        details: "",
+        actionLabel: "",
       };
     }
-    return {
-      title: "ग्राहक का नकद सीधे खदान / ट्रांसपोर्टर को भेजें",
-      summary:
-        "नकद सौदों का विकल्प चुनने वाले ग्राहकों को स्टोन टेक की देनदारी के बदले सीधे खदान या परिवहन एजेंसी खातों में भुगतान करने का निर्देश दें। यह व्यक्तिगत बचत खातों को पूरी तरह से बायपास करता है।",
-      details:
-        "आयकर नियम 114E (SFT-004) के तहत व्यक्तिगत बचत खातों में वार्षिक ₹10 लाख से अधिक की नकदी/जमा पर नजर रखी जाती है। जब कोई ग्राहक हमारी ओर से ट्रांसपोर्टर या सप्लायर को सीधे भुगतान करता है, तो व्यक्तिगत खातों में ₹0 आता है, जिससे वैधानिक हेडरूम सुरक्षित रहता है।",
-      actionLabel: "प्रत्यक्ष एजेंसी ऑफसेट दर्ज करें",
-    };
-  }
 
-  if (suggestion.type === "partner_rebalance") {
-    if (lang === "gu") {
+    if (lang === "en") {
+      return {
+        title: suggestion.title,
+        summary: suggestion.summary,
+        details: suggestion.details,
+        actionLabel: suggestion.actionLabel,
+      };
+    }
+
+    if (suggestion.type === "direct_agency_offset") {
+      if (lang === "gu") {
+        return {
+          title: "ગ્રાહકની રોકડ સીધી ક્વોરી / ટ્રાન્સપોર્ટર તરફ વાળો",
+          summary:
+            "રોકડ ડીલ પસંદ કરતા ગ્રાહકોને સ્ટોન ટેકની બાકી ચૂકવણી સામે સીધા ક્વોરી અથવા ટ્રાન્સપોર્ટ એજન્સીના ખાતામાં ચૂકવણી કરવા સૂચના આપો. આનાથી પર્સનલ સેવિંગ્સ ખાતાનો ઉપયોગ સંપૂર્ણપણે બચી જશે.",
+          details:
+            "ઇન્કમ ટેક્સ નિયમ 114E (SFT-004) હેઠળ વ્યક્તિગત બચત ખાતાઓમાં વાર્ષિક ₹૧૦ લાખથી વધુની રોકડ/ક્રેડિટ પર નજર રાખવામાં આવે છે. જ્યારે ગ્રાહક આપણા વતી ટ્રાન્સપોર્ટર અથવા ક્વોરી સપ્લાયરને સીધા ચૂકવે છે, ત્યારે વ્યક્તિગત ખાતામાં ₹૦ જમા થાય છે, જેનાથી ₹૧.૫ લાખનું કાનૂની હેડરૂમ બચે છે અને વેન્ડરની જવાબદારી તાત્કાલિક પતી જાય છે.",
+          actionLabel: "ડાયરેક્ટ એજન્સી ઑફસેટ નોંધો",
+        };
+      }
+      return {
+        title: "ग्राहक का नकद सीधे खदान / ट्रांसपोर्टर को भेजें",
+        summary:
+          "नकद सौदों का विकल्प चुनने वाले ग्राहकों को स्टोन टेक की देनदारी के बदले सीधे खदान या परिवहन एजेंसी खातों में भुगतान करने का निर्देश दें। यह व्यक्तिगत बचत खातों को पूरी तरह से बायपास करता है।",
+        details:
+          "आयकर नियम 114E (SFT-004) के तहत व्यक्तिगत बचत खातों में वार्षिक ₹10 लाख से अधिक की नकदी/जमा पर नजर रखी जाती है। जब कोई ग्राहक हमारी ओर से ट्रांसपोर्टर या सप्लायर को सीधे भुगतान करता है, तो व्यक्तिगत खातों में ₹0 आता है, जिससे वैधानिक हेडरूम सुरक्षित रहता है।",
+        actionLabel: "प्रत्यक्ष एजेंसी ऑफसेट दर्ज करें",
+      };
+    }
+
+    if (suggestion.type === "partner_rebalance") {
+      if (lang === "gu") {
+        return {
+          title: toIndicDigits(
+            suggestion.title
+              .replace("Switch Inbound UPI QR to", "ઇનબાઉન્ડ UPI QR બદલો")
+              .replace(
+                "Maintain Equalized Personal UPI Rotation",
+                "બંને પાર્ટનર્સ વચ્ચે સમાન UPI રોટેશન જાળવો",
+              ),
+            lang,
+          ),
+          summary: toIndicDigits(
+            suggestion.summary
+              .replace(/left/g, "બાકી")
+              .replace(/limit/g, "મર્યાદા")
+              .replace(/headroom/g, "હેડરૂમ"),
+            lang,
+          ),
+          details: toIndicDigits(suggestion.details, lang),
+          actionLabel: toIndicDigits(suggestion.actionLabel, lang),
+        };
+      }
       return {
         title: toIndicDigits(
           suggestion.title
-            .replace("Switch Inbound UPI QR to", "ઇનબાઉન્ડ UPI QR બદલો")
+            .replace("Switch Inbound UPI QR to", "इनबाउंड UPI QR बदलें")
             .replace(
               "Maintain Equalized Personal UPI Rotation",
-              "બંને પાર્ટનર્સ વચ્ચે સમાન UPI રોટેશન જાળવો",
+              "दोनों भागीदारों के बीच समान UPI रोटेशन बनाए रखें",
             ),
           lang,
         ),
         summary: toIndicDigits(
           suggestion.summary
-            .replace(/left/g, "બાકી")
-            .replace(/limit/g, "મર્યાદા")
-            .replace(/headroom/g, "હેડરૂમ"),
+            .replace(/left/g, "शेष")
+            .replace(/limit/g, "सीमा")
+            .replace(/headroom/g, "हेडरूम"),
           lang,
         ),
         details: toIndicDigits(suggestion.details, lang),
         actionLabel: toIndicDigits(suggestion.actionLabel, lang),
       };
     }
-    return {
-      title: toIndicDigits(
-        suggestion.title
-          .replace("Switch Inbound UPI QR to", "इनबाउंड UPI QR बदलें")
-          .replace(
-            "Maintain Equalized Personal UPI Rotation",
-            "दोनों भागीदारों के बीच समान UPI रोटेशन बनाए रखें",
-          ),
-        lang,
-      ),
-      summary: toIndicDigits(
-        suggestion.summary
-          .replace(/left/g, "शेष")
-          .replace(/limit/g, "सीमा")
-          .replace(/headroom/g, "हेडरूम"),
-        lang,
-      ),
-      details: toIndicDigits(suggestion.details, lang),
-      actionLabel: toIndicDigits(suggestion.actionLabel, lang),
-    };
-  }
 
-  if (suggestion.type === "current_account_route") {
-    if (lang === "gu") {
+    if (suggestion.type === "current_account_route") {
+      if (lang === "gu") {
+        return {
+          title: "₹૧.૫L થી વધુના ટ્રાન્ઝેક્શન કંપની કરન્ટ એકાઉન્ટ તરફ વાળો",
+          summary:
+            "₹૧,૫૦,૦૦૦ થી વધુના ઓર્ડર માટે સત્તાવાર GST ટેક્સ ઇન્વૉઇસ બનાવો અને બેંક ઑફ બરોડા કંપની કરન્ટ એકાઉન્ટમાં RTGS સ્વીકારો (કોઈ વ્યક્તિગત SFT મર્યાદા નથી).",
+          details:
+            "કોર્પોરેટ કરન્ટ એકાઉન્ટમાં કોઈ વ્યક્તિગત SFT મર્યાદા હોતી નથી અને તે ભવિષ્યની ક્રેડિટ લાઇન માટે કંપનીનું સત્તાવાર બેંકિંગ ટર્નઓવર વધારે છે.",
+          actionLabel: "GST ક્વોટ / બિલ બનાવો",
+        };
+      }
       return {
-        title: "₹૧.૫L થી વધુના ટ્રાન્ઝેક્શન કંપની કરન્ટ એકાઉન્ટ તરફ વાળો",
+        title: "₹1.5L से अधिक के लेन-देन कंपनी चालू खाते में भेजें",
         summary:
-          "₹૧,૫૦,૦૦૦ થી વધુના ઓર્ડર માટે સત્તાવાર GST ટેક્સ ઇન્વૉઇસ બનાવો અને બેંક ઑફ બરોડા કંપની કરન્ટ એકાઉન્ટમાં RTGS સ્વીકારો (કોઈ વ્યક્તિગત SFT મર્યાદા નથી).",
+          "₹1,50,000 से अधिक के ऑर्डर के लिए आधिकारिक GST टैक्स इनवॉइस जारी करें और बैंक ऑफ बड़ौदा कंपनी चालू खाते में RTGS स्वीकार करें (शून्य व्यक्तिगत SFT सीमा)।",
         details:
-          "કોર્પોરેટ કરન્ટ એકાઉન્ટમાં કોઈ વ્યક્તિગત SFT મર્યાદા હોતી નથી અને તે ભવિષ્યની ક્રેડિટ લાઇન માટે કંપનીનું સત્તાવાર બેંકિંગ ટર્નઓવર વધારે છે.",
-        actionLabel: "GST ક્વોટ / બિલ બનાવો",
+          "कॉर्पोरेट चालू खातों में कोई व्यक्तिगत SFT सीमा नहीं होती है और यह भविष्य की क्रेडिट सुविधाओं के लिए कंपनी के बैंकिंग टर्नओवर को बढ़ाता है।",
+        actionLabel: "GST कोट / बिल बनाएं",
       };
     }
+
     return {
-      title: "₹1.5L से अधिक के लेन-देन कंपनी चालू खाते में भेजें",
-      summary:
-        "₹1,50,000 से अधिक के ऑर्डर के लिए आधिकारिक GST टैक्स इनवॉइस जारी करें और बैंक ऑफ बड़ौदा कंपनी चालू खाते में RTGS स्वीकार करें (शून्य व्यक्तिगत SFT सीमा)।",
-      details:
-        "कॉर्पोरेट चालू खातों में कोई व्यक्तिगत SFT सीमा नहीं होती है और यह भविष्य की क्रेडिट सुविधाओं के लिए कंपनी के बैंकिंग टर्नओवर को बढ़ाता है।",
-      actionLabel: "GST कोट / बिल बनाएं",
+      title: suggestion.title,
+      summary: suggestion.summary,
+      details: suggestion.details,
+      actionLabel: suggestion.actionLabel,
     };
-  }
+  })();
 
   return {
-    title: suggestion.title,
-    summary: suggestion.summary,
-    details: suggestion.details,
-    actionLabel: suggestion.actionLabel,
+    title: applyDemoBrand(result.title),
+    summary: applyDemoBrand(result.summary),
+    details: applyDemoBrand(result.details),
+    actionLabel: applyDemoBrand(result.actionLabel),
   };
 }
 
@@ -779,7 +797,7 @@ export function SuperAdminFinancialCockpitBoxes({
                 <div className="h-3 w-4/5 bg-slate-200/60 dark:bg-slate-700/60 rounded animate-pulse mt-1.5" />
               ) : (
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed line-clamp-2">
-                  {localizeAiSuggestionText(topOffsetSuggestion, lang).summary}
+                  {localizeAiSuggestionText(topOffsetSuggestion, lang, isDemo).summary}
                 </p>
               )}
             </div>
@@ -1132,7 +1150,7 @@ export function SuperAdminFinancialCockpitBoxes({
 
             <div className="space-y-2.5">
               {aiSuggestions.map((sug) => {
-                const loc = localizeAiSuggestionText(sug, lang);
+                const loc = localizeAiSuggestionText(sug, lang, isDemo);
                 return (
                   <div
                     key={sug.id}

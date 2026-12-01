@@ -177,6 +177,50 @@ export const INDIC_DICTIONARY: Record<string, { hi: string; gu: string }> = {
     hi: "AI वित्तीय रणनीति और प्रत्यक्ष ऑफसेट खोलें",
     gu: "AI નાણાકીય વ્યૂહરચના અને ડાયરેક્ટ ઑફસેટ્સ ખોલો",
   },
+  "Open customer intelligence": {
+    hi: "ग्राहक इंटेलिजेंस खोलें",
+    gu: "ગ્રાહક ઇન્ટેલિજન્સ ખોલો",
+  },
+  "Customer lifetime value": {
+    hi: "ग्राहक आजीवन मूल्य",
+    gu: "ગ્રાહક આજીવન મૂલ્ય",
+  },
+  "Follow up": {
+    hi: "फ़ॉलो-अप करें",
+    gu: "ફોલો-અપ કરો",
+  },
+  "Due This Week": {
+    hi: "इस सप्ताह देय",
+    gu: "આ અઠવાડિયે બાકી",
+  },
+  "On Track": {
+    hi: "लक्ष्य पथ पर",
+    gu: "લક્ષ્ય પથ પર",
+  },
+  "High Velocity": {
+    hi: "उच्च गति",
+    gu: "ઉચ્ચ ગતિ",
+  },
+  "Premium Pricing": {
+    hi: "प्रीमियम मूल्य",
+    gu: "પ્રીમિયમ મૂલ્ય",
+  },
+  "High Intent": {
+    hi: "उच्च प्राथमिकता",
+    gu: "ઉચ્ચ પ્રાથમિકતા",
+  },
+  "Vehicle Pending": {
+    hi: "वाहन लंबित",
+    gu: "વાહન બાકી",
+  },
+  "Pending Vendor Assignment": {
+    hi: "विक्रेता असाइनमेंट लंबित",
+    gu: "વેન્ડર અસાઇનમેન્ટ બાકી",
+  },
+  "1-Day Early Inquiries Active": {
+    hi: "१-दिन पूर्व पूछताछ सक्रिय",
+    gu: "૧-દિવસ અગાઉ પૂછપરછ સક્રિય",
+  },
   "Instruct customers opting for cash deals to pay directly to quarry or transport agency accounts against Stone Tech payables. This completely bypasses personal savings accounts.":
     {
       hi: "नकद सौदों का विकल्प चुनने वाले ग्राहकों को स्टोन टेक की देनदारी के बदले सीधे खदान या परिवहन एजेंसी खातों में भुगतान करने का निर्देश दें। यह व्यक्तिगत बचत खातों को पूरी तरह से बायपास करता है।",
@@ -1700,6 +1744,29 @@ export const INDIC_WORD_LEXICON: Record<string, { hi: string; gu: string }> = {
   bopal: { hi: "बोपल", gu: "બોપલ" },
   surat: { hi: "सूरत", gu: "સુરત" },
   ahmedabad: { hi: "अहमदाबाद", gu: "અમદાવાદ" },
+  stale: { hi: "निष्क्रिय", gu: "નિષ્ક્રિય" },
+  resolve: { hi: "समाधान करें", gu: "ઉકેલ લાવો" },
+  assign: { hi: "सौंपें", gu: "સોંપો" },
+  assignment: { hi: "असाइनमेंट", gu: "અસાઇનમેન્ટ" },
+  asking: { hi: "प्रतीक्षा", gu: "માગણી" },
+  lead: { hi: "प्रमुख", gu: "લીડ" },
+  leads: { hi: "लीड्स", gu: "લીડ્સ" },
+  trailer: { hi: "ट्रेलर", gu: "ટ્રેલર" },
+  tempo: { hi: "टेम्पो", gu: "ટેમ્પો" },
+  recorded: { hi: "दर्ज", gu: "નોંધાયેલ" },
+  dispatched: { hi: "प्रेषित", gu: "ડિસ્પેચ" },
+  closed: { hi: "पूर्ण", gu: "બંધ / પૂર્ણ" },
+  lifetime: { hi: "आजीवन", gu: "આજીવન" },
+  value: { hi: "मूल्य", gu: "મૂલ્ય" },
+  intelligence: { hi: "इंटेलिजेंस", gu: "ઇન્ટેલિજન્સ" },
+  discrepancy: { hi: "विसंगति", gu: "તફાવત" },
+  velocity: { hi: "गति", gu: "ગતિ" },
+  intent: { hi: "प्राथमिकता", gu: "પ્રાથમિકતા" },
+  bookmatched: { hi: "बुकमैच्ड", gu: "બુકમેચ્ડ" },
+  panels: { hi: "पैनल्स", gu: "પેનલ્સ" },
+  villa: { hi: "विला", gu: "વિલા" },
+  received: { hi: "प्राप्त", gu: "મળેલ" },
+  sent: { hi: "भेजा गया", gu: "મોકલેલ" },
 };
 
 // ============================================================================
@@ -1992,12 +2059,54 @@ export function autoTranslate(text: string, targetLang?: string): string {
 
   // 21. Word-by-word intelligent lexicon tokenizer with transliteration fallback
   if (/[a-zA-Z]/.test(trimmed)) {
-    let candidateText = trimmed.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (m) => formatDate(m, lang));
+    const protectedCodes: string[] = [];
+    const protectCode = (m: string) => {
+      const idx = protectedCodes.length;
+      protectedCodes.push(m);
+      return (
+        String.fromCharCode(0xe010 + (Math.floor(idx / 16) % 16)) +
+        String.fromCharCode(0xe020 + (idx % 16))
+      );
+    };
+
+    // Preserve structured ERP document codes (e.g. QTE-DEMO-704, INV-DEMO-703, CUS-000067) & vehicle numbers
+    let candidateText = trimmed.replace(
+      /\b(?:QTE|QUO|INV|DSP|RCT|SO|PO|RFQ|ENQ|PRJ|CUS|CUST|PRD|VND|EMP|PINV|VP|INST)-(?:DEMO-)?[A-Z0-9-]+\b/gi,
+      protectCode,
+    );
+    candidateText = candidateText.replace(/\b[A-Z]{2}-\d{2}-[A-Z]{1,2}-\d{4}\b/g, protectCode);
+
+    candidateText = candidateText.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (m) => formatDate(m, lang));
     candidateText = candidateText.replace(/\b\d{1,2}[-/]\d{1,2}[-/]\d{4}\b/g, (m) =>
       toIndicDigits(m, lang),
     );
 
+    const PRESERVE_ACRONYMS = new Set([
+      "HSN",
+      "NEFT",
+      "RTGS",
+      "IMPS",
+      "UPI",
+      "UTR",
+      "SFT",
+      "PAN",
+      "TAN",
+      "CNC",
+      "B2B",
+      "CRM",
+      "ERP",
+      "LLP",
+      "STOS",
+      "PDF",
+      "CSV",
+      "EWB",
+      "PMT",
+    ]);
+
     const replaced = candidateText.replace(/\b[A-Za-z]+(?:'[a-z]+)?\b/g, (token) => {
+      if (PRESERVE_ACRONYMS.has(token)) {
+        return token;
+      }
       const lower = token.toLowerCase();
       if (INDIC_WORD_LEXICON[lower]) {
         return isHi ? INDIC_WORD_LEXICON[lower].hi : INDIC_WORD_LEXICON[lower].gu;
@@ -2010,8 +2119,17 @@ export function autoTranslate(text: string, targetLang?: string): string {
       return token;
     });
 
-    if (replaced !== trimmed) {
-      return toIndicDigits(replaced, lang);
+    const restored = toIndicDigits(replaced, lang).replace(
+      /[\uE010-\uE01F][\uE020-\uE02F]/g,
+      (seq) => {
+        const hi = seq.charCodeAt(0) - 0xe010;
+        const lo = seq.charCodeAt(1) - 0xe020;
+        return protectedCodes[hi * 16 + lo] ?? "";
+      },
+    );
+
+    if (restored !== trimmed) {
+      return restored;
     }
   }
 

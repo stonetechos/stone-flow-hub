@@ -285,9 +285,11 @@ export function ProfitTargetDashboardCard() {
                   <div className="flex items-center gap-2">
                     <div
                       className={cn(
-                        "flex h-7 w-7 items-center justify-center rounded-lg font-black text-xs",
+                        "flex h-7 w-7 items-center justify-center rounded-lg font-black text-xs notranslate",
                         sp.avatarColor || "bg-primary text-primary-foreground",
                       )}
+                      translate="no"
+                      data-no-translate="true"
                     >
                       {initials}
                     </div>

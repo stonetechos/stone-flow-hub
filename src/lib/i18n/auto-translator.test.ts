@@ -53,6 +53,14 @@ describe("autoTranslate - Deal, Status, and Date Localization", () => {
     expect(hiDate).toBe("५/११/२०२६");
   });
 
+  it("preserves ERP doc codes and HSN/NEFT acronyms while translating demo phrases", () => {
+    expect(autoTranslate("Open customer intelligence", "hi")).toBe("ग्राहक इंटेलिजेंस खोलें");
+    expect(autoTranslate("Open customer intelligence", "gu")).toBe("ગ્રાહક ઇન્ટેલિજન્સ ખોલો");
+    expect(autoTranslate("Due This Week", "hi")).toBe("इस सप्ताह देय");
+    expect(autoTranslate("HSN deficit for QTE-DEMO-704", "hi")).toContain("HSN");
+    expect(autoTranslate("HSN deficit for QTE-DEMO-704", "hi")).toContain("QTE-DEMO-704");
+  });
+
   it("reverse-translates Indic phrases and digits back to clean English", () => {
     expect(reverseTranslateToEnglish("ડીલ પ્રકાર")).toBe("Deal Type");
     expect(reverseTranslateToEnglish("જીએસટી ડીલ")).toBe("GST Deal");
