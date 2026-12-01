@@ -21,7 +21,7 @@
  *   - Architectural Lightbox Modal with full technical specifications
  */
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Layers,
@@ -55,15 +55,40 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { toIndicDigits } from "@/lib/format";
 
-// Static JSON catalogs
-import rawCladdingData from "@/data/wall-cladding-catalog.json";
-import rawVeneerData from "@/data/stone-veneer-catalog.json";
-import rawGlassData from "@/data/glass-bricks-catalog.json";
-import rawClayData from "@/data/flexible-clay-catalog.json";
-import rawPebblesData from "@/data/stone-pebbles-catalog.json";
-import rawInstallsData from "@/data/installed-works-gallery.json";
-import { CATALOG_ITEMS_BY_CODE } from "@/lib/i18n/catalogue-items-i18n";
-import { StoneGalleryFeed } from "@/components/landing/StoneGalleryFeed";
+// Dynamic per-tab JSON loaders & lazy Indic catalog dictionary to keep initial website bundle tiny
+type RawCatalogRecord = Array<Record<string, unknown>>;
+type CatalogI18nMap = Record<
+  string,
+  {
+    name?: { hi: string; gu: string };
+    category?: { hi: string; gu: string };
+    details?: { hi: string; gu: string };
+  }
+>;
+
+const StoneGalleryFeed = lazy(() =>
+  import("@/components/landing/StoneGalleryFeed").then((m) => ({
+    default: m.StoneGalleryFeed,
+  })),
+);
+
+async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord> {
+  switch (tab) {
+    case "stone-veneer":
+      return (await import("@/data/stone-veneer-catalog.json")).default as RawCatalogRecord;
+    case "glass-bricks":
+      return (await import("@/data/glass-bricks-catalog.json")).default as RawCatalogRecord;
+    case "clay-veneers":
+      return (await import("@/data/flexible-clay-catalog.json")).default as RawCatalogRecord;
+    case "pebbles":
+      return (await import("@/data/stone-pebbles-catalog.json")).default as RawCatalogRecord;
+    case "installations":
+      return (await import("@/data/installed-works-gallery.json")).default as RawCatalogRecord;
+    case "cladding":
+    default:
+      return (await import("@/data/wall-cladding-catalog.json")).default as RawCatalogRecord;
+  }
+}
 
 export type ProductTab =
   | "cladding"
@@ -383,9 +408,43 @@ export function MasterProductCatalog({
 
   const [lightboxItem, setLightboxItem] = useState<CatalogItem | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [loadedCatalogs, setLoadedCatalogs] = useState<
+    Partial<Record<ProductTab, RawCatalogRecord>>
+  >({});
+  const [catalogI18n, setCatalogI18n] = useState<CatalogI18nMap | null>(null);
+
+  useEffect(() => {
+    if (loadedCatalogs[currentTab]) return;
+    let cancelled = false;
+    void loadCatalogJsonForTab(currentTab).then((rows) => {
+      if (!cancelled) {
+        setLoadedCatalogs((prev) => ({ ...prev, [currentTab]: rows }));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentTab, loadedCatalogs]);
+
+  useEffect(() => {
+    if (lang === "en" || catalogI18n) return;
+    let cancelled = false;
+    void import("@/lib/i18n/catalogue-items-i18n").then((mod) => {
+      if (!cancelled) {
+        setCatalogI18n(mod.CATALOG_ITEMS_BY_CODE as CatalogI18nMap);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, catalogI18n]);
+
+  const activeRawRows = loadedCatalogs[currentTab];
 
   // Normalize data collections
   const currentDataset: CatalogItem[] = useMemo(() => {
+    if (!activeRawRows) return [];
+
     const getLoc = (
       entry: { hi: string; gu: string } | undefined,
       currentLang: "en" | "hi" | "gu",
@@ -396,9 +455,9 @@ export function MasterProductCatalog({
 
     switch (currentTab) {
       case "stone-veneer":
-        return (rawVeneerData as Array<Record<string, unknown>>).map((v) => {
+        return activeRawRows.map((v) => {
           const code = String(v.code);
-          const loc = lang !== "en" ? CATALOG_ITEMS_BY_CODE[code] : undefined;
+          const loc = lang !== "en" && catalogI18n ? catalogI18n[code] : undefined;
           const collection = String(v.collection || v.series || "Slate Stone Collection");
           const stoneType = String(v.stoneType || "Natural Stone");
           return {
@@ -441,9 +500,9 @@ export function MasterProductCatalog({
           };
         });
       case "glass-bricks":
-        return (rawGlassData as Array<Record<string, unknown>>).map((g) => {
+        return activeRawRows.map((g) => {
           const code = String(g.code);
-          const loc = lang !== "en" ? CATALOG_ITEMS_BY_CODE[code] : undefined;
+          const loc = lang !== "en" && catalogI18n ? catalogI18n[code] : undefined;
           const series = String(g.series || "Hollow Glass Bricks");
           const collection = String(g.collection || g.type || "Clear Architectural Series");
           return {
@@ -493,9 +552,9 @@ export function MasterProductCatalog({
           };
         });
       case "clay-veneers":
-        return (rawClayData as Array<Record<string, unknown>>).map((c) => {
+        return activeRawRows.map((c) => {
           const code = String(c.code);
-          const loc = lang !== "en" ? CATALOG_ITEMS_BY_CODE[code] : undefined;
+          const loc = lang !== "en" && catalogI18n ? catalogI18n[code] : undefined;
           const series = String(c.series || "Architectural 3D Textures");
           const profile = String(c.profile || "3D Relief");
           return {
@@ -538,9 +597,9 @@ export function MasterProductCatalog({
           };
         });
       case "pebbles":
-        return (rawPebblesData as Array<Record<string, unknown>>).map((p) => {
+        return activeRawRows.map((p) => {
           const code = String(p.code);
-          const loc = lang !== "en" ? CATALOG_ITEMS_BY_CODE[code] : undefined;
+          const loc = lang !== "en" && catalogI18n ? catalogI18n[code] : undefined;
           const category = String(p.category || "Semi-Precious Agates");
           const finish = String(p.finish || "Natural");
           return {
@@ -574,7 +633,7 @@ export function MasterProductCatalog({
           };
         });
       case "installations":
-        return (rawInstallsData as Array<Record<string, unknown>>).map((ins) => {
+        return activeRawRows.map((ins) => {
           const cat = String(ins.categoryLabel || ins.category || "Ultra-Thin Stone Veneer");
           const loc = String(ins.location || "Executed Project");
           return {
@@ -605,10 +664,10 @@ export function MasterProductCatalog({
         });
       case "cladding":
       default:
-        return (rawCladdingData as Array<Record<string, unknown>>).map((c) => {
+        return activeRawRows.map((c) => {
           const imgs = Array.isArray(c.images) ? (c.images as string[]) : [];
           const code = String(c.code || c.id);
-          const loc = lang !== "en" ? CATALOG_ITEMS_BY_CODE[code] : undefined;
+          const loc = lang !== "en" && catalogI18n ? catalogI18n[code] : undefined;
           const codeName = toIndicDigits(code, lang);
           return {
             id: String(c.id),
@@ -649,7 +708,7 @@ export function MasterProductCatalog({
           };
         });
     }
-  }, [currentTab, lang]);
+  }, [currentTab, lang, activeRawRows, catalogI18n]);
 
   // Progressive rendering for 120fps smooth scrolling: initial 24 items + auto-batching on scroll
   const BATCH_SIZE = 24;
@@ -891,13 +950,25 @@ export function MasterProductCatalog({
       {/* 1b. LIVE INSTAGRAM FEED OVER "FEW OF OUR WORKS" (WHEN INSTALLATIONS ACTIVE) */}
       {currentTab === "installations" && (
         <div className="pt-1 pb-3 animate-in fade-in duration-300">
-          <StoneGalleryFeed onSelectProduct={onSelectProduct} />
+          <Suspense
+            fallback={
+              <div className="h-64 w-full rounded-2xl bg-muted/20 animate-pulse flex items-center justify-center text-xs text-muted-foreground">
+                Loading Executed Architectural Works...
+              </div>
+            }
+          >
+            <StoneGalleryFeed onSelectProduct={onSelectProduct} />
+          </Suspense>
         </div>
       )}
 
       {/* 2. SQUEEZED PRODUCT GRID VIEWPORT WITH SMOOTH IN-BOX SCROLLING */}
       {currentTab !== "installations" &&
-        (displayedItems.length === 0 ? (
+        (!activeRawRows ? (
+          <div className="h-[480px] sm:h-[540px] w-full rounded-2xl border border-border/80 bg-muted/20 animate-pulse flex items-center justify-center text-sm font-medium text-muted-foreground">
+            Loading {tabMetadata.countLabel}...
+          </div>
+        ) : displayedItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border bg-card/40">
             <Layers className="h-10 w-10 text-muted-foreground/60 mb-3" />
             <p className="text-sm font-semibold text-foreground">No matching products found</p>

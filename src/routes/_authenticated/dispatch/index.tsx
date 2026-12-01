@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, lazy, Suspense } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Plus, Truck, MessageSquare, ExternalLink } from "lucide-react";
@@ -45,7 +45,9 @@ import { invalidateDispatch } from "@/lib/query-invalidation";
 import { useRoles } from "@/hooks/use-roles";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Navigation } from "lucide-react";
-import { LocalCartingView } from "../local-carting";
+const LocalCartingView = lazy(() =>
+  import("@/components/dispatch/LocalCartingView").then((m) => ({ default: m.LocalCartingView })),
+);
 
 export const Route = createFileRoute("/_authenticated/dispatch/")({
   ssr: false,
@@ -502,7 +504,9 @@ function DispatchPage() {
         </TabsContent>
 
         <TabsContent value="carting">
-          <LocalCartingView />
+          <Suspense fallback={<SkeletonTable rows={4} columns={5} />}>
+            <LocalCartingView />
+          </Suspense>
         </TabsContent>
       </Tabs>
 

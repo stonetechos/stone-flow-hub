@@ -477,13 +477,13 @@ export function DangerNotifications() {
 
   if (activeDangerInsights.length === 0) return null;
 
-  // Show top danger notifications at the top right
+  // Show top danger notification cleanly below the topbar
   return (
     <aside
       aria-label="Critical notifications"
-      className="fixed top-3 right-3 sm:top-4 sm:right-4 z-[99999] flex flex-col gap-2.5 w-[calc(100vw-1.5rem)] sm:w-[420px] max-w-[94vw] pointer-events-auto animate-in fade-in slide-in-from-top-2 duration-300"
+      className="fixed top-14 right-3 sm:top-16 sm:right-4 z-[9999] flex flex-col gap-2.5 w-[calc(100vw-1.5rem)] sm:w-[400px] max-w-[94vw] pointer-events-auto animate-in fade-in slide-in-from-top-2 duration-300"
     >
-      {activeDangerInsights.slice(0, 2).map((insight) => {
+      {activeDangerInsights.slice(0, 1).map((insight) => {
         const key = `${insight.source}:${insight.id}`;
         return (
           <DangerNotificationCard

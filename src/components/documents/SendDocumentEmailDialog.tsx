@@ -32,7 +32,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { enqueueMessage } from "@/lib/notifications/queue";
-import { downloadPdf, renderDocHtmlAsync } from "@/lib/pdf/generator";
 import {
   getWhatsappModePreference,
   openWhatsappToContact,
@@ -135,6 +134,7 @@ export function SendDocumentEmailDialog({
         if (attachPdf) {
           try {
             const { doc } = await buildDocument(entity, entityId);
+            const { downloadPdf } = await import("@/lib/pdf/generator");
             await downloadPdf(doc);
           } catch (e) {
             console.warn("Could not auto-download PDF:", e);
@@ -179,6 +179,7 @@ export function SendDocumentEmailDialog({
         });
       } else {
         const built = await buildDocument(entity, entityId);
+        const { renderDocHtmlAsync } = await import("@/lib/pdf/generator");
         const html = await renderDocHtmlAsync(built.doc);
         const introHtml = message
           .split("\n")

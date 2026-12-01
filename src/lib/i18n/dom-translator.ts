@@ -11,9 +11,14 @@
  * 4. Switching back to English restores the exact original English strings losslessly.
  */
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { autoTranslate, getActiveLanguage, reverseTranslateToEnglish } from "./auto-translator";
+import {
+  autoTranslate,
+  getActiveLanguage,
+  loadIndicEngine,
+  reverseTranslateToEnglish,
+} from "./auto-translator";
 
 function isPureOriginalEnglish(str: string | null | undefined): boolean {
   if (!str) return false;
@@ -112,17 +117,23 @@ function revertDocumentToEnglish() {
 export function useIndicDomAutoTranslator() {
   const { i18n } = useTranslation();
   const lang = i18n.language || getActiveLanguage();
+  const hasTranslatedRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
 
     if (lang === "en" || lang.startsWith("en")) {
-      revertDocumentToEnglish();
+      if (hasTranslatedRef.current) {
+        hasTranslatedRef.current = false;
+        revertDocumentToEnglish();
+      }
       return;
     }
 
+    let cancelled = false;
     let isTranslating = false;
     let scheduledFrame: number | null = null;
+    let observer: MutationObserver | null = null;
     const pendingNodes = new Set<Node>();
 
     const processTextNode = (textNode: Text) => {
@@ -226,38 +237,42 @@ export function useIndicDomAutoTranslator() {
       }
     };
 
-    // Initial walk on document.body
-    walkAndTranslate(document.body);
+    void loadIndicEngine().then(() => {
+      if (cancelled) return;
+      hasTranslatedRef.current = true;
+      walkAndTranslate(document.body);
 
-    const observer = new MutationObserver((mutations) => {
-      if (isTranslating) return;
-      for (const m of mutations) {
-        if (m.type === "characterData" && m.target.nodeType === Node.TEXT_NODE) {
-          pendingNodes.add(m.target);
-        } else if (m.type === "childList") {
-          for (let i = 0; i < m.addedNodes.length; i++) {
-            pendingNodes.add(m.addedNodes[i]);
+      observer = new MutationObserver((mutations) => {
+        if (isTranslating) return;
+        for (const m of mutations) {
+          if (m.type === "characterData" && m.target.nodeType === Node.TEXT_NODE) {
+            pendingNodes.add(m.target);
+          } else if (m.type === "childList") {
+            for (let i = 0; i < m.addedNodes.length; i++) {
+              pendingNodes.add(m.addedNodes[i]);
+            }
+          } else if (m.type === "attributes" && m.target.nodeType === Node.ELEMENT_NODE) {
+            pendingNodes.add(m.target);
           }
-        } else if (m.type === "attributes" && m.target.nodeType === Node.ELEMENT_NODE) {
-          pendingNodes.add(m.target);
         }
-      }
 
-      if (pendingNodes.size > 0 && scheduledFrame === null) {
-        scheduledFrame = requestAnimationFrame(flushQueue);
-      }
-    });
+        if (pendingNodes.size > 0 && scheduledFrame === null) {
+          scheduledFrame = requestAnimationFrame(flushQueue);
+        }
+      });
 
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true,
-      attributeFilter: ["placeholder", "title", "aria-label"],
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["placeholder", "title", "aria-label"],
+      });
     });
 
     return () => {
-      observer.disconnect();
+      cancelled = true;
+      observer?.disconnect();
       if (scheduledFrame !== null) {
         cancelAnimationFrame(scheduledFrame);
       }

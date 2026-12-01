@@ -35,7 +35,7 @@ import {
   renderDocWhatsAppText,
   type DocumentEntity,
 } from "@/lib/documents/engine";
-import { downloadPdf, previewPdf, printPdf, generatePdfBlob } from "@/lib/pdf/generator";
+import type { PdfDoc } from "@/lib/pdf/generator";
 import {
   buildWhatsappUrl,
   getWhatsappModePreference,
@@ -139,9 +139,10 @@ export function DocumentToolbar({ entity, entityId, hideEmail, hideWhatsapp, com
         return;
       }
 
-      // 1. Generate real binary PDF Blob
+      // 1. Generate real binary PDF Blob (lazy-loaded to avoid heavy jspdf bundle on initial mount)
       let pdfBlob: Blob | null = null;
       try {
+        const { generatePdfBlob } = await import("@/lib/pdf/generator");
         pdfBlob = await generatePdfBlob(built.doc);
       } catch (pdfErr) {
         console.warn("Could not generate PDF blob:", pdfErr);
@@ -345,7 +346,12 @@ export function DocumentToolbar({ entity, entityId, hideEmail, hideWhatsapp, com
           size={size}
           variant="outline"
           disabled={busy !== null}
-          onClick={() => run("preview", previewPdf)}
+          onClick={() =>
+            run("preview", async (doc: PdfDoc) => {
+              const { previewPdf } = await import("@/lib/pdf/generator");
+              return previewPdf(doc);
+            })
+          }
           title={t("common.preview", "Preview")}
         >
           <Eye className="h-4 w-4" />
@@ -355,7 +361,12 @@ export function DocumentToolbar({ entity, entityId, hideEmail, hideWhatsapp, com
           size={size}
           variant="outline"
           disabled={busy !== null}
-          onClick={() => run("print", printPdf)}
+          onClick={() =>
+            run("print", async (doc: PdfDoc) => {
+              const { printPdf } = await import("@/lib/pdf/generator");
+              return printPdf(doc);
+            })
+          }
           title={t("common.print", "Print")}
         >
           <Printer className="h-4 w-4" />
@@ -365,7 +376,12 @@ export function DocumentToolbar({ entity, entityId, hideEmail, hideWhatsapp, com
           size={size}
           variant="outline"
           disabled={busy !== null}
-          onClick={() => run("download", downloadPdf)}
+          onClick={() =>
+            run("download", async (doc: PdfDoc) => {
+              const { downloadPdf } = await import("@/lib/pdf/generator");
+              return downloadPdf(doc);
+            })
+          }
           title={t("common.downloadPdf", "Download PDF")}
         >
           <Download className="h-4 w-4" />

@@ -1,20 +1,11 @@
 /**
- * STOS — Page transition.
+ * STOS — Page transition container.
  *
- * STDL-approved motion: a short opacity fade on route change. No scale,
- * no translate, no bounce. Respects reduced-motion.
+ * Keeps route navigation immediate without tearing down and re-animating
+ * the container DOM node on every pathname switch.
  */
-import { useRouterState } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
 export function PageTransition({ children }: { children: ReactNode }) {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  return (
-    <div
-      key={pathname}
-      className="w-full max-w-full min-w-0 motion-safe:animate-[stone-page-in_180ms_var(--ease-out)_both]"
-    >
-      {children}
-    </div>
-  );
+  return <div className="w-full max-w-full min-w-0">{children}</div>;
 }

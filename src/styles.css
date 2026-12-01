@@ -1157,7 +1157,6 @@
   background-position:
     0 0,
     7px 7px;
-  background-attachment: fixed;
 }
 
 @utility card-3d-milky {
@@ -1186,21 +1185,6 @@
     0 10px 24px -2px var(--card-shadow-2, rgba(14, 116, 144, 0.08)),
     0 20px 28px -4px rgba(15, 23, 42, 0.06);
   border-radius: 1rem;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: var(--card-hover-border, rgba(34, 211, 238, 0.7));
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 1) inset,
-      0 -1px 0 var(--card-hover-glow, rgba(165, 243, 252, 0.6)) inset,
-      0 8px 16px -2px var(--card-hover-shadow, rgba(14, 116, 144, 0.12)),
-      0 18px 36px -4px var(--card-hover-shadow, rgba(14, 116, 144, 0.12)),
-      0 26px 36px -6px rgba(15, 23, 42, 0.08);
-  }
 }
 
 @utility card-3d-milky-sm {
@@ -1228,15 +1212,6 @@
     0 3px 6px -1px var(--card-shadow-1, rgba(8, 59, 67, 0.04)),
     0 8px 18px -2px var(--card-shadow-2, rgba(14, 116, 144, 0.07));
   border-radius: 0.75rem;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    border-color: var(--card-hover-border, rgba(34, 211, 238, 0.7));
-  }
 }
 
 @utility text-engraved-blue {

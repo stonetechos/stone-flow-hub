@@ -131,11 +131,17 @@ import {
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     try {
-      await context.queryClient.ensureQueryData({
+      const fetchPromise = context.queryClient.ensureQueryData({
         queryKey: SITE_SETTINGS_QUERY_KEY,
         queryFn: fetchSiteSettings,
-        staleTime: 30 * 1000,
+        staleTime: 60 * 1000,
       });
+      if (typeof window === "undefined") {
+        // Bound SSR cold-edge wait so HTML streams fast even on cold Cloudflare Workers
+        await Promise.race([fetchPromise, new Promise<void>((r) => setTimeout(r, 350))]);
+      } else {
+        await fetchPromise;
+      }
     } catch {
       /* ignore */
     }
@@ -171,6 +177,15 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:image",
         content: "https://stonetech.in/branding/stone-tech-og-banner.png?v=5",
+      },
+    ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        href: "/shree-yantra.webp",
+        type: "image/webp",
+        fetchpriority: "high",
       },
     ],
   }),
@@ -383,6 +398,46 @@ const QUICK_IDEA_SUGGESTIONS = [
   "Balcony Feature Wall",
 ];
 
+/** Defers heavy below-the-fold chunks until near viewport or user navigation. */
+function DeferredViewport({
+  forceMount = false,
+  fallback,
+  children,
+}: {
+  forceMount?: boolean;
+  fallback: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const [ready, setReady] = useState(forceMount);
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (forceMount || ready) {
+      if (!ready) setReady(true);
+      return;
+    }
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [forceMount, ready]);
+
+  if (ready) return <>{children}</>;
+  return <div ref={hostRef}>{fallback}</div>;
+}
+
 // Helper to compress image in browser using HTML5 Canvas
 async function compressImage(file: File, maxDimension = 1600, quality = 0.8): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -453,6 +508,7 @@ function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isEstimateOpen, setIsEstimateOpen] = useState(false);
   const [showcaseTab, setShowcaseTab] = useState<ProductTab>("cladding");
+  const [forceMountCatalog, setForceMountCatalog] = useState(false);
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [prepaymentDiscountSelected, setPrepaymentDiscountSelected] = useState(false);
   const [planDescription, setPlanDescription] = useState<string>("");
@@ -472,6 +528,8 @@ function HomePage() {
         s.includes("estimate")
       ) {
         setIsEstimateOpen(true);
+      } else if (h === "#wall-cladding-catalogue" || h === "#catalogues") {
+        setForceMountCatalog(true);
       }
     };
     handleHash();
@@ -540,14 +598,20 @@ function HomePage() {
           <nav className="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-bold text-[#015474] dark:text-[#67e8f9]">
             <a
               href="#wall-cladding-catalogue"
-              onClick={() => setShowcaseTab("cladding")}
+              onClick={() => {
+                setForceMountCatalog(true);
+                setShowcaseTab("cladding");
+              }}
               className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
             >
               {texts.nav.ourProducts || "Products"}
             </a>
             <a
               href="#wall-cladding-catalogue"
-              onClick={() => setShowcaseTab("installations")}
+              onClick={() => {
+                setForceMountCatalog(true);
+                setShowcaseTab("installations");
+              }}
               className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
             >
               {texts.nav.ourWork || "Works"}
@@ -640,6 +704,7 @@ function HomePage() {
                     <a
                       href="#wall-cladding-catalogue"
                       onClick={() => {
+                        setForceMountCatalog(true);
                         setShowcaseTab("cladding");
                         setMobileMenuOpen(false);
                       }}
@@ -653,6 +718,7 @@ function HomePage() {
                     <a
                       href="#wall-cladding-catalogue"
                       onClick={() => {
+                        setForceMountCatalog(true);
                         setShowcaseTab("installations");
                         setMobileMenuOpen(false);
                       }}
@@ -1074,21 +1140,30 @@ function HomePage() {
           </div>
 
           {/* MASTER ARCHITECTURAL PRODUCT DISPLAY WITH INTEGRATED TABS */}
-          <Suspense
+          <DeferredViewport
+            forceMount={forceMountCatalog}
             fallback={
               <div className="h-96 w-full rounded-2xl bg-muted/20 animate-pulse flex items-center justify-center text-muted-foreground text-sm font-medium">
                 Loading Architectural Stone Atelier Catalog...
               </div>
             }
           >
-            <MasterProductCatalog
-              activeTab={showcaseTab}
-              onTabChange={(tab) => setShowcaseTab(tab)}
-              onSelectProduct={(productDesc) => {
-                scrollToForm(productDesc);
-              }}
-            />
-          </Suspense>
+            <Suspense
+              fallback={
+                <div className="h-96 w-full rounded-2xl bg-muted/20 animate-pulse flex items-center justify-center text-muted-foreground text-sm font-medium">
+                  Loading Architectural Stone Atelier Catalog...
+                </div>
+              }
+            >
+              <MasterProductCatalog
+                activeTab={showcaseTab}
+                onTabChange={(tab) => setShowcaseTab(tab)}
+                onSelectProduct={(productDesc) => {
+                  scrollToForm(productDesc);
+                }}
+              />
+            </Suspense>
+          </DeferredViewport>
 
           {/* LUXURY ARCHITECTURAL SHOWCASE (WHEN INSTALLATIONS TAB ACTIVE) */}
           {showcaseTab === "installations" && (
@@ -1169,9 +1244,11 @@ function HomePage() {
       </section>
 
       {/* 3. BROAD "HOW TO REACH US" & VERIFIED RATINGS FOOTER */}
-      <Suspense fallback={<div className="h-64 w-full bg-muted/10 animate-pulse" />}>
-        <ContactCenter />
-      </Suspense>
+      <DeferredViewport fallback={<div className="h-64 w-full bg-muted/10 animate-pulse" />}>
+        <Suspense fallback={<div className="h-64 w-full bg-muted/10 animate-pulse" />}>
+          <ContactCenter />
+        </Suspense>
+      </DeferredViewport>
 
       {/* 4. FOOTER WITH BRAND ATELIER & EMPLOYEES LOGIN */}
       <footer className="content-visibility-auto border-t border-border/80 bg-background/80 py-6 px-4 text-xs text-muted-foreground pb-24 sm:pb-6">

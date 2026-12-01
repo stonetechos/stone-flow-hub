@@ -37,92 +37,125 @@ function parseSetting<K extends keyof SiteSettings>(
   return val;
 }
 
+const PUBLIC_SITE_SETTING_KEYS = [
+  "google_rating",
+  "site.google_rating",
+  "reviews",
+  "site.reviews",
+  "estimate_card_heading",
+  "site.estimate_card_heading",
+  "estimate_card_subtext",
+  "site.estimate_card_subtext",
+  "cladding_products",
+  "site.cladding_products",
+  "sidebar_tab_renames",
+  "site.sidebar_tab_renames",
+  "website_catalog_items",
+  "site.website_catalog_items",
+  "website_catalog_prices",
+  "site.website_catalog_prices",
+  "website_catalog_order",
+  "site.website_catalog_order",
+  "website_deleted_product_ids",
+  "site.website_deleted_product_ids",
+  "website_landing_content",
+  "site.website_landing_content",
+  "website.landing_content",
+];
+
 let cachedSettings: { data: SiteSettings; timestamp: number } | null = null;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
-export const fetchPublicSiteSettingsServerFn = createServerFn({ method: "GET" }).handler(
-  async (): Promise<SiteSettings> => {
-    if (cachedSettings && Date.now() - cachedSettings.timestamp < CACHE_TTL_MS) {
-      return cachedSettings.data;
-    }
+export function invalidatePublicSiteSettingsCache(): void {
+  cachedSettings = null;
+}
 
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+export async function loadCachedPublicSiteSettings(): Promise<SiteSettings> {
+  if (cachedSettings && Date.now() - cachedSettings.timestamp < CACHE_TTL_MS) {
+    return cachedSettings.data;
+  }
 
-      // 1. Try reading from app_settings
-      const { data, error } = await supabaseAdmin
-        .from("app_settings" as never)
-        .select("key, value" as never);
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-      if (error || !data || !Array.isArray(data)) {
-        return SITE_SETTINGS_DEFAULTS;
-      }
+    // Read only public site setting keys instead of scanning all app_settings rows
+    const { data, error } = await supabaseAdmin
+      .from("app_settings" as never)
+      .select("key, value" as never)
+      .in("key" as never, PUBLIC_SITE_SETTING_KEYS as never);
 
-      const rows: RawRow[] = (data as { key: string; value: unknown }[]).map((r) => ({
-        key: r.key.startsWith("site.") ? r.key.replace("site.", "") : r.key,
-        value: r.value,
-      }));
-
-      const result: SiteSettings = {
-        google_rating: parseSetting(rows, "google_rating", SITE_SETTINGS_DEFAULTS.google_rating),
-        reviews: parseSetting<"reviews">(
-          rows,
-          "reviews",
-          SITE_SETTINGS_DEFAULTS.reviews,
-        ) as SiteReview[],
-        estimate_card_heading: parseSetting(
-          rows,
-          "estimate_card_heading",
-          SITE_SETTINGS_DEFAULTS.estimate_card_heading,
-        ),
-        estimate_card_subtext: parseSetting(
-          rows,
-          "estimate_card_subtext",
-          SITE_SETTINGS_DEFAULTS.estimate_card_subtext,
-        ),
-        cladding_products: parseSetting(
-          rows,
-          "cladding_products",
-          SITE_SETTINGS_DEFAULTS.cladding_products,
-        ),
-        sidebar_tab_renames: parseSetting(
-          rows,
-          "sidebar_tab_renames",
-          SITE_SETTINGS_DEFAULTS.sidebar_tab_renames ?? {},
-        ),
-        website_catalog_items: parseSetting(
-          rows,
-          "website_catalog_items",
-          SITE_SETTINGS_DEFAULTS.website_catalog_items ?? [],
-        ),
-        website_catalog_prices: parseSetting(
-          rows,
-          "website_catalog_prices",
-          SITE_SETTINGS_DEFAULTS.website_catalog_prices ?? {},
-        ),
-        website_catalog_order: parseSetting(
-          rows,
-          "website_catalog_order",
-          SITE_SETTINGS_DEFAULTS.website_catalog_order ?? [],
-        ),
-        website_deleted_product_ids: parseSetting(
-          rows,
-          "website_deleted_product_ids",
-          SITE_SETTINGS_DEFAULTS.website_deleted_product_ids ?? [],
-        ),
-        website_landing_content: parseSetting(
-          rows,
-          "website_landing_content",
-          SITE_SETTINGS_DEFAULTS.website_landing_content ?? {},
-        ),
-      };
-      cachedSettings = { data: result, timestamp: Date.now() };
-      return result;
-    } catch (err) {
-      console.warn("[site-settings.functions] error fetching settings:", err);
+    if (error || !data || !Array.isArray(data)) {
       return SITE_SETTINGS_DEFAULTS;
     }
-  },
+
+    const rows: RawRow[] = (data as { key: string; value: unknown }[]).map((r) => ({
+      key: r.key.startsWith("site.") ? r.key.replace("site.", "") : r.key,
+      value: r.value,
+    }));
+
+    const result: SiteSettings = {
+      google_rating: parseSetting(rows, "google_rating", SITE_SETTINGS_DEFAULTS.google_rating),
+      reviews: parseSetting<"reviews">(
+        rows,
+        "reviews",
+        SITE_SETTINGS_DEFAULTS.reviews,
+      ) as SiteReview[],
+      estimate_card_heading: parseSetting(
+        rows,
+        "estimate_card_heading",
+        SITE_SETTINGS_DEFAULTS.estimate_card_heading,
+      ),
+      estimate_card_subtext: parseSetting(
+        rows,
+        "estimate_card_subtext",
+        SITE_SETTINGS_DEFAULTS.estimate_card_subtext,
+      ),
+      cladding_products: parseSetting(
+        rows,
+        "cladding_products",
+        SITE_SETTINGS_DEFAULTS.cladding_products,
+      ),
+      sidebar_tab_renames: parseSetting(
+        rows,
+        "sidebar_tab_renames",
+        SITE_SETTINGS_DEFAULTS.sidebar_tab_renames ?? {},
+      ),
+      website_catalog_items: parseSetting(
+        rows,
+        "website_catalog_items",
+        SITE_SETTINGS_DEFAULTS.website_catalog_items ?? [],
+      ),
+      website_catalog_prices: parseSetting(
+        rows,
+        "website_catalog_prices",
+        SITE_SETTINGS_DEFAULTS.website_catalog_prices ?? {},
+      ),
+      website_catalog_order: parseSetting(
+        rows,
+        "website_catalog_order",
+        SITE_SETTINGS_DEFAULTS.website_catalog_order ?? [],
+      ),
+      website_deleted_product_ids: parseSetting(
+        rows,
+        "website_deleted_product_ids",
+        SITE_SETTINGS_DEFAULTS.website_deleted_product_ids ?? [],
+      ),
+      website_landing_content: parseSetting(
+        rows,
+        "website_landing_content",
+        SITE_SETTINGS_DEFAULTS.website_landing_content ?? {},
+      ),
+    };
+    cachedSettings = { data: result, timestamp: Date.now() };
+    return result;
+  } catch (err) {
+    console.warn("[site-settings.functions] error fetching settings:", err);
+    return SITE_SETTINGS_DEFAULTS;
+  }
+}
+
+export const fetchPublicSiteSettingsServerFn = createServerFn({ method: "GET" }).handler(
+  async (): Promise<SiteSettings> => loadCachedPublicSiteSettings(),
 );
 
 const upsertInputSchema = z.object({

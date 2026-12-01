@@ -12,17 +12,9 @@
  * ...) keeps working unchanged; only this loader function changed.
  */
 import { getActiveCompanyProfile } from "@/lib/company/api";
-import {
-  STONE_TECH_UPI_ID,
-  STONE_TECH_UPI_QR_DATA_URL,
-  STONE_TECH_UPI_QR_PATH,
-} from "./upi-qr-asset";
-import {
-  STONE_TECH_CIRCULAR_LOGO_DATA_URL,
-  STONE_TECH_SIGNATURE_DATA_URL,
-} from "./logo-signature-assets";
 
-export { STONE_TECH_CIRCULAR_LOGO_DATA_URL, STONE_TECH_SIGNATURE_DATA_URL };
+export const STONE_TECH_UPI_ID = "stonetech.ahmedabad@okicici";
+const STONE_TECH_UPI_QR_PATH = "/branding/stonetech-upi-qr.png";
 
 export interface BrandingConfig {
   company_name: string;

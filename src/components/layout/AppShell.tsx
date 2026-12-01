@@ -28,7 +28,7 @@ import {
   ExternalLink,
   MessageSquare,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,7 +40,7 @@ import {
   SheetHeader,
 } from "@/components/ui/sheet";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -52,21 +52,39 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { GlobalSearchDialog } from "@/components/global/GlobalSearchDialog";
 import { NotificationsBell } from "@/components/global/NotificationsBell";
 import { Breadcrumbs } from "@/components/global/Breadcrumbs";
 import { LanguageToggle } from "@/components/global/LanguageToggle";
-import { SUPPORTED_LANGUAGES, type LangCode } from "@/lib/i18n";
+import { SUPPORTED_LANGUAGES, changeAppLanguage, type LangCode } from "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { SyncStatusIndicator } from "@/components/layout/SyncStatusIndicator";
 import { AppMark } from "@/components/brand/AppMark";
-import { Copilot } from "@/components/copilot/Copilot";
 import { DangerNotifications } from "@/components/insights/DangerNotifications";
 import { GrowthAdvisoryBroadcaster } from "@/components/insights/GrowthAdvisoryBroadcaster";
 import { NotificationBanner } from "@/components/global/NotificationBanner";
 import { StaffPermissionsPrompt } from "@/components/global/StaffPermissionsPrompt";
 import { AppDownloadBanner } from "@/components/global/AppDownloadBanner";
+
+const GlobalSearchDialog = lazy(() =>
+  import("@/components/global/GlobalSearchDialog").then((m) => ({
+    default: m.GlobalSearchDialog,
+  })),
+);
+const Copilot = lazy(() =>
+  import("@/components/copilot/Copilot").then((m) => ({ default: m.Copilot })),
+);
+const CustomizeNavigationDialog = lazy(() =>
+  import("@/components/navigation/CustomizeNavigationDialog").then((m) => ({
+    default: m.CustomizeNavigationDialog,
+  })),
+);
+const QuickRenameTabDialog = lazy(() =>
+  import("@/components/navigation/QuickRenameTabDialog").then((m) => ({
+    default: m.QuickRenameTabDialog,
+  })),
+);
+import type { RenameTarget } from "@/components/navigation/QuickRenameTabDialog";
 import { DemoProvider, useDemoMode } from "@/lib/demo/context";
 import { toIndicDigits } from "@/lib/format";
 
@@ -93,7 +111,6 @@ import {
   MAX_SIDEBAR_WIDTH,
 } from "@/lib/nav/custom-renames";
 import { ThemeSwitcher, useActiveTheme, THEMES } from "@/components/global/ThemeSwitcher";
-import { CustomizeNavigationDialog } from "@/components/navigation/CustomizeNavigationDialog";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -101,10 +118,6 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
-import {
-  QuickRenameTabDialog,
-  type RenameTarget,
-} from "@/components/navigation/QuickRenameTabDialog";
 
 // Sidebar collapsed state (per user, persisted in localStorage)
 const COLLAPSE_KEY = (uid: string | null): string =>
@@ -259,17 +272,15 @@ function NavLinkRow({
   const content = (
     <div className="group relative flex items-center">
       {collapsed ? (
-        <TooltipProvider delayDuration={200}>
-          <Tooltip>
-            <TooltipTrigger asChild>{link}</TooltipTrigger>
-            <TooltipContent
-              side="right"
-              className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
-            >
-              {label}
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger asChild>{link}</TooltipTrigger>
+          <TooltipContent
+            side="right"
+            className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
+          >
+            {label}
+          </TooltipContent>
+        </Tooltip>
       ) : (
         link
       )}
@@ -421,68 +432,66 @@ function NavGroupRow({
       <ContextMenu>
         <ContextMenuTrigger asChild>
           <div>
-            <TooltipProvider delayDuration={150}>
-              <Tooltip>
-                <TooltipTrigger asChild>{collapsedBtn}</TooltipTrigger>
-                <TooltipContent
-                  side="right"
-                  className="border-sidebar-border bg-sidebar p-2 text-xs text-sidebar-foreground shadow-xl min-w-[170px]"
-                >
-                  <div className="font-semibold text-sidebar-foreground border-b border-sidebar-border pb-1 mb-1.5 flex items-center justify-between">
-                    <span>{groupLabel}</span>
-                  </div>
-                  <div className="space-y-0.5">
-                    {group.items.map((item) => {
-                      const active = checkActive(item);
-                      const [itemPath, itemQuery] = item.to.includes("?")
-                        ? item.to.split("?")
-                        : [item.to, ""];
-                      const searchObj = itemQuery
-                        ? Object.fromEntries(new URLSearchParams(itemQuery).entries())
-                        : undefined;
-                      const labelText = getLabel(
-                        item.id,
-                        t(`nav.items.${item.id}`, item.label),
-                        item.label,
-                      );
-                      if (item.external) {
-                        return (
-                          <a
-                            key={item.id}
-                            href={item.to}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={onNavigate}
-                            className="flex items-center gap-2 rounded px-2 py-1 text-[11.5px] transition-colors text-sidebar-foreground/80 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                          >
-                            <item.icon className="h-3 w-3 shrink-0 opacity-80" />
-                            <span className="truncate">{labelText}</span>
-                            <ExternalLink className="h-2.5 w-2.5 ml-auto text-sidebar-foreground/60" />
-                          </a>
-                        );
-                      }
+            <Tooltip>
+              <TooltipTrigger asChild>{collapsedBtn}</TooltipTrigger>
+              <TooltipContent
+                side="right"
+                className="border-sidebar-border bg-sidebar p-2 text-xs text-sidebar-foreground shadow-xl min-w-[170px]"
+              >
+                <div className="font-semibold text-sidebar-foreground border-b border-sidebar-border pb-1 mb-1.5 flex items-center justify-between">
+                  <span>{groupLabel}</span>
+                </div>
+                <div className="space-y-0.5">
+                  {group.items.map((item) => {
+                    const active = checkActive(item);
+                    const [itemPath, itemQuery] = item.to.includes("?")
+                      ? item.to.split("?")
+                      : [item.to, ""];
+                    const searchObj = itemQuery
+                      ? Object.fromEntries(new URLSearchParams(itemQuery).entries())
+                      : undefined;
+                    const labelText = getLabel(
+                      item.id,
+                      t(`nav.items.${item.id}`, item.label),
+                      item.label,
+                    );
+                    if (item.external) {
                       return (
-                        <Link
+                        <a
                           key={item.id}
-                          to={itemPath as never}
-                          search={(searchObj || undefined) as never}
+                          href={item.to}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           onClick={onNavigate}
-                          className={cn(
-                            "flex items-center gap-2 rounded px-2 py-1 text-[11.5px] transition-colors",
-                            active
-                              ? "bg-sidebar-primary text-sidebar-primary-foreground font-semibold shadow-xs"
-                              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
-                          )}
+                          className="flex items-center gap-2 rounded px-2 py-1 text-[11.5px] transition-colors text-sidebar-foreground/80 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                         >
                           <item.icon className="h-3 w-3 shrink-0 opacity-80" />
                           <span className="truncate">{labelText}</span>
-                        </Link>
+                          <ExternalLink className="h-2.5 w-2.5 ml-auto text-sidebar-foreground/60" />
+                        </a>
                       );
-                    })}
-                  </div>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+                    }
+                    return (
+                      <Link
+                        key={item.id}
+                        to={itemPath as never}
+                        search={(searchObj || undefined) as never}
+                        onClick={onNavigate}
+                        className={cn(
+                          "flex items-center gap-2 rounded px-2 py-1 text-[11.5px] transition-colors",
+                          active
+                            ? "bg-sidebar-primary text-sidebar-primary-foreground font-semibold shadow-xs"
+                            : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
+                        )}
+                      >
+                        <item.icon className="h-3 w-3 shrink-0 opacity-80" />
+                        <span className="truncate">{labelText}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </TooltipContent>
+            </Tooltip>
           </div>
         </ContextMenuTrigger>
         <ContextMenuContent className="w-56 border-sidebar-border bg-sidebar text-sidebar-foreground shadow-xl">
@@ -1017,13 +1026,7 @@ function UserMenu({
                   data-no-translate="true"
                   translate="no"
                   onClick={() => {
-                    void i18n.changeLanguage(lang.code);
-                    try {
-                      localStorage.setItem("stos-lang", lang.code);
-                      document.documentElement.lang = lang.code;
-                    } catch {
-                      /* ignore */
-                    }
+                    void changeAppLanguage(lang.code);
                   }}
                   className={cn(
                     "py-1 px-1.5 rounded text-[11px] font-bold text-center transition-all border notranslate",
@@ -1077,6 +1080,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const activeThemeId = useActiveTheme();
   const currentTheme = THEMES.find((t) => t.id === activeThemeId) ?? THEMES[0];
   const { width: sidebarWidthPx, updateWidth: setSidebarWidth, resetWidth } = useSidebarWidth();
+  const [copilotOpen, setCopilotOpen] = useState(false);
   const [customizeNavOpen, setCustomizeNavOpen] = useState(false);
   const { rename } = useCustomNavRenames();
   const [renameTarget, setRenameTarget] = useState<RenameTarget | null>(null);
@@ -1142,6 +1146,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           target.tagName === "SELECT" ||
           target.isContentEditable ||
           target.getAttribute("role") === "combobox");
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
+        e.preventDefault();
+        setCopilotOpen((v) => !v);
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((v) => !v);
@@ -1276,27 +1285,25 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             {!collapsed && (
               <div className="flex items-center gap-1.5 pl-1.5">
-                <TooltipProvider delayDuration={200}>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        type="button"
-                        onClick={() => setCustomizeNavOpen(true)}
-                        className="flex items-center gap-1 px-1.5 py-1 rounded text-[10.5px] font-medium text-sidebar-foreground/80 hover:bg-white/12 hover:text-white transition-colors"
-                        aria-label="Customize tabs & sidebar width"
-                      >
-                        <Sliders className="h-3.5 w-3.5" />
-                        <span>{t("nav.customize", "Customize")}</span>
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={() => setCustomizeNavOpen(true)}
+                      className="flex items-center gap-1 px-1.5 py-1 rounded text-[10.5px] font-medium text-sidebar-foreground/80 hover:bg-white/12 hover:text-white transition-colors"
+                      aria-label="Customize tabs & sidebar width"
                     >
-                      Rename tabs &amp; adjust sidebar width
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
+                      <Sliders className="h-3.5 w-3.5" />
+                      <span>{t("nav.customize", "Customize")}</span>
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="top"
+                    className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
+                  >
+                    Rename tabs &amp; adjust sidebar width
+                  </TooltipContent>
+                </Tooltip>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-sidebar-foreground/60 font-semibold">
                   {i18n.language?.startsWith("hi")
                     ? currentTheme.label.replace(/^ST\b/, "स्टॉस")
@@ -1307,32 +1314,30 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </span>
               </div>
             )}
-            <TooltipProvider delayDuration={200}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    onClick={() => setCollapsed(!collapsed)}
-                    className="rounded-md p-1.5 text-sidebar-foreground/80 hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                    aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                    aria-pressed={collapsed}
-                  >
-                    {collapsed ? (
-                      <ChevronsRight className="h-4 w-4" aria-hidden />
-                    ) : (
-                      <ChevronsLeft className="h-4 w-4" aria-hidden />
-                    )}
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent
-                  side="right"
-                  className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={() => setCollapsed(!collapsed)}
+                  className="rounded-md p-1.5 text-sidebar-foreground/80 hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                  aria-pressed={collapsed}
                 >
-                  {collapsed ? "Expand" : "Collapse"}
-                  <span className="ml-1 opacity-60">⌘B</span>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+                  {collapsed ? (
+                    <ChevronsRight className="h-4 w-4" aria-hidden />
+                  ) : (
+                    <ChevronsLeft className="h-4 w-4" aria-hidden />
+                  )}
+                </button>
+              </TooltipTrigger>
+              <TooltipContent
+                side="right"
+                className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
+              >
+                {collapsed ? "Expand" : "Collapse"}
+                <span className="ml-1 opacity-60">⌘B</span>
+              </TooltipContent>
+            </Tooltip>
           </div>
         </aside>
 
@@ -1686,23 +1691,39 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
 
-        <GlobalSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
-        <CustomizeNavigationDialog open={customizeNavOpen} onOpenChange={setCustomizeNavOpen} />
-        <QuickRenameTabDialog
-          target={renameTarget}
-          onOpenChange={(open) => {
-            if (!open) setRenameTarget(null);
-          }}
-          onSave={(id, newLabel) => {
-            rename(id, newLabel);
-            setRenameTarget(null);
-          }}
-          onReset={(id) => {
-            rename(id, null);
-            setRenameTarget(null);
-          }}
-        />
-        <Copilot />
+        {searchOpen && (
+          <Suspense fallback={null}>
+            <GlobalSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+          </Suspense>
+        )}
+        {customizeNavOpen && (
+          <Suspense fallback={null}>
+            <CustomizeNavigationDialog open={customizeNavOpen} onOpenChange={setCustomizeNavOpen} />
+          </Suspense>
+        )}
+        {renameTarget && (
+          <Suspense fallback={null}>
+            <QuickRenameTabDialog
+              target={renameTarget}
+              onOpenChange={(open) => {
+                if (!open) setRenameTarget(null);
+              }}
+              onSave={(id, newLabel) => {
+                rename(id, newLabel);
+                setRenameTarget(null);
+              }}
+              onReset={(id) => {
+                rename(id, null);
+                setRenameTarget(null);
+              }}
+            />
+          </Suspense>
+        )}
+        {copilotOpen && (
+          <Suspense fallback={null}>
+            <Copilot open={copilotOpen} onOpenChange={setCopilotOpen} />
+          </Suspense>
+        )}
         <DangerNotifications />
         <GrowthAdvisoryBroadcaster />
         <NotificationBanner />

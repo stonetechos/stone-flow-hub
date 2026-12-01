@@ -17,13 +17,11 @@
  *    "Save as PDF". A true binary PDF generator can slot in later behind
  *    the same signature without touching call sites.
  */
+import { loadBranding, DEFAULT_BRANDING, type BrandingConfig } from "@/lib/branding";
 import {
-  loadBranding,
-  DEFAULT_BRANDING,
-  type BrandingConfig,
   STONE_TECH_CIRCULAR_LOGO_DATA_URL,
   STONE_TECH_SIGNATURE_DATA_URL,
-} from "@/lib/branding";
+} from "@/lib/branding/logo-signature-assets";
 import { STONE_TECH_UPI_ID, STONE_TECH_UPI_QR_DATA_URL } from "@/lib/branding/upi-qr-asset";
 import { amountToIndianWords } from "@/lib/format/words";
 import {

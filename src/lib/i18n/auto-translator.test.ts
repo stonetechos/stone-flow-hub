@@ -1,5 +1,9 @@
-import { describe, expect, it } from "bun:test";
-import { autoTranslate, reverseTranslateToEnglish } from "./auto-translator";
+import { beforeAll, describe, expect, it } from "bun:test";
+import { autoTranslate, loadIndicEngine, reverseTranslateToEnglish } from "./auto-translator";
+
+beforeAll(async () => {
+  await loadIndicEngine();
+});
 
 describe("autoTranslate - Deal, Status, and Date Localization", () => {
   it("translates deal types to Gujarati and Hindi", () => {

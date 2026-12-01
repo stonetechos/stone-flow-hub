@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { SUPPORTED_LANGUAGES, type LangCode } from "@/lib/i18n";
+import { SUPPORTED_LANGUAGES, changeAppLanguage, type LangCode } from "@/lib/i18n";
 
 const LANGUAGE_DISPLAY_NAMES: Record<string, string> = {
   en: "English",
@@ -21,13 +21,7 @@ export function LanguageToggle({ className }: { className?: string }) {
   const currentLang = (i18n.language?.substring(0, 2) || "en") as LangCode;
 
   const handleLanguageChange = (code: string) => {
-    void i18n.changeLanguage(code);
-    try {
-      localStorage.setItem("stos-lang", code);
-      document.documentElement.lang = code;
-    } catch {
-      /* ignore */
-    }
+    void changeAppLanguage(code);
   };
 
   const activeLangDef =

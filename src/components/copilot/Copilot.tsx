@@ -214,10 +214,24 @@ function deriveContext(path: string) {
   };
 }
 
-export function Copilot() {
+export function Copilot({
+  open: controlledOpen,
+  onOpenChange: controlledOnOpenChange,
+  defaultOpen = false,
+}: {
+  open?: boolean;
+  onOpenChange?: (v: boolean) => void;
+  defaultOpen?: boolean;
+} = {}) {
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
-  const [open, setOpen] = useState(false);
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  const open = controlledOpen ?? uncontrolledOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === "function" ? next(open) : next;
+    if (controlledOnOpenChange) controlledOnOpenChange(resolved);
+    else setUncontrolledOpen(resolved);
+  };
   const [isWideScreen, setIsWideScreen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [bookmarks, setBookmarks] = useState<ChatMsg[]>([]);
@@ -229,6 +243,7 @@ export function Copilot() {
   const aiStatusQ = useQuery({
     queryKey: ["ai", "status"],
     queryFn: () => getAiStatus(),
+    enabled: open,
     staleTime: 60_000,
   });
 

@@ -1,5 +1,5 @@
 /** Completion certificate — reuses branded PDF generator via print dialog. */
-import { printPdf, type PdfDoc } from "@/lib/pdf/generator";
+import type { PdfDoc } from "@/lib/pdf/generator";
 
 export function printCompletionCertificate(input: {
   installation_no: string;
@@ -30,5 +30,5 @@ export function printCompletionCertificate(input: {
       "This is to certify that the above installation has been completed and inspected by the customer, and all works are accepted as per specification.",
     footer: "Customer signature captured electronically on file.",
   };
-  printPdf(doc);
+  void import("@/lib/pdf/generator").then(({ printPdf }) => printPdf(doc));
 }
