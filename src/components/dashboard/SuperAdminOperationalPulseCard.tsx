@@ -259,10 +259,10 @@ export function SuperAdminOperationalPulseCard({
             <div className="mb-3.5">
               <h3 className="font-display text-sm sm:text-base font-black text-rose-950 dark:text-rose-200">
                 {isHindi
-                  ? "🔴 ध्यान देने योग्य समस्याएं एवं अवरोध"
+                  ? "🔴 आपके ध्यान देने योग्य मुद्दे"
                   : isGujarati
-                    ? "🔴 ધ્યાન આપવા જેવી સમસ્યાઓ અને અવરોધો"
-                    : "🔴 Issues Requiring Super Admin Attention"}
+                    ? "🔴 તમારા ધ્યાન આપવા જેવી બાબતો"
+                    : "🔴 Issues requiring your attention"}
               </h3>
             </div>
 
