@@ -242,7 +242,7 @@ export function StaffPermissionsPrompt() {
   return (
     <aside
       aria-label="Staff device permissions prompt"
-      className="fixed bottom-16 sm:bottom-6 right-3 sm:right-6 z-50 max-w-md w-[calc(100vw-1.5rem)] rounded-xl border border-teal-300/80 bg-white/95 dark:bg-slate-900/95 p-4 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-4 transition-all"
+      className="fixed bottom-16 sm:bottom-6 right-3 sm:right-6 z-50 max-w-md w-[calc(100vw-1.5rem)] rounded-xl border border-teal-300/80 bg-white dark:bg-slate-900 p-4 shadow-2xl"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">

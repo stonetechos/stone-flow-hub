@@ -218,7 +218,7 @@ export function ProfitTargetDashboardCard() {
         </div>
 
         {/* Progress Bar & KPI Rollup */}
-        <div className="rounded-xl border border-[#c9d1d4] bg-card/80 p-3.5 space-y-2.5 backdrop-blur-xs">
+        <div className="rounded-xl border border-[#c9d1d4] bg-card p-3.5 space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-sm">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-black text-[#015474] tabular-nums">

@@ -940,27 +940,14 @@
 
 @utility material-basalt {
   position: relative;
-  isolation: isolate;
   background: var(--material-basalt-fill);
   color: var(--color-text-on-material);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--material-specular);
-    mix-blend-mode: screen;
-    opacity: var(--material-grain-opacity-nav);
-    z-index: 0;
-  }
 }
 
 @utility material-sapphire {
   position: relative;
-  isolation: isolate;
   background: var(--sidebar, #083b43);
   color: var(--sidebar-foreground, #ffffff);
-  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.25);
 }
 
 /* Mobile nav drawer — guaranteed theme-responsive background.
@@ -976,82 +963,26 @@
 
 @utility material-granite {
   position: relative;
-  isolation: isolate;
   background: var(--material-granite-fill);
   color: var(--color-text-on-material);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--material-specular);
-    mix-blend-mode: screen;
-    opacity: var(--material-grain-opacity-exec);
-    z-index: 0;
-  }
 }
 
 @utility material-travertine {
   position: relative;
-  isolation: isolate;
   background: var(--material-travertine-fill);
   color: var(--color-text-primary);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--material-specular);
-    mix-blend-mode: multiply;
-    opacity: var(--material-grain-opacity-hero);
-    z-index: 0;
-  }
 }
 
-/* Reusable grain overlay (references the shared SVG filter). */
+/* Clean mineral surface fallback (no SVG filter or mix-blend-mode layers that
+   trigger Safari/WebKit compositor tile shading glitches during scroll/tab switch). */
 @utility stone-grain {
   position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: currentColor;
-    opacity: var(--material-grain-opacity-hero);
-    filter: url(#stone-grain);
-    mix-blend-mode: overlay;
-    z-index: 0;
-  }
 }
 
-/* Single specular sweep on mount — used sparingly on executive hero. */
+/* Crisp static hero surface without animated translucent sweep bands. */
 @utility specular-sweep {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 40%;
-    left: -50%;
-    background: linear-gradient(
-      100deg,
-      transparent 0%,
-      oklch(from white l c h / 0.1) 50%,
-      transparent 100%
-    );
-    animation: stone-specular-sweep 3.6s var(--ease-out) 0.3s 1 forwards;
-    pointer-events: none;
-    z-index: 1;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    &::before {
-      animation: none;
-      display: none;
-    }
-  }
 }
 
 @keyframes stone-specular-sweep {
@@ -1147,70 +1078,39 @@
 
 @utility paper-texture {
   background-color: var(--surface-base, var(--background, #faf9f6));
-  background-image:
-    radial-gradient(var(--paper-dot-color, rgba(150, 130, 115, 0.13)) 0.75px, transparent 0.75px),
-    radial-gradient(
-      var(--paper-dot-color-subtle, rgba(150, 130, 115, 0.08)) 0.75px,
-      var(--surface-base, var(--background, #faf9f6)) 0.75px
-    );
-  background-size: 14px 14px;
-  background-position:
-    0 0,
-    7px 7px;
 }
 
 @utility card-3d-milky {
   position: relative;
   background-color: var(--surface-card, #ffffff);
-  background-image:
-    var(
-      --card-top-glow,
-      radial-gradient(ellipse 100% 60% at 50% -15%, rgba(207, 250, 254, 0.4), transparent 70%)
-    ),
-    radial-gradient(
-      var(--paper-dot-color-subtle, rgba(150, 130, 115, 0.09)) 0.75px,
-      transparent 0.75px
-    );
-  background-size:
-    auto,
-    14px 14px;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.95);
-  border-left: 1.5px solid rgba(255, 255, 255, 0.9);
-  border-right: 1.5px solid var(--card-border-right, rgba(203, 213, 225, 0.8));
-  border-bottom: 2.5px solid var(--card-border-bottom, rgba(148, 163, 184, 0.7));
+  background-image: var(
+    --card-top-glow,
+    linear-gradient(180deg, rgba(224, 242, 254, 0.25) 0%, transparent 48px)
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-left: 1px solid var(--card-border-right, rgba(203, 213, 225, 0.7));
+  border-right: 1px solid var(--card-border-right, rgba(203, 213, 225, 0.75));
+  border-bottom: 2px solid var(--card-border-bottom, rgba(148, 163, 184, 0.65));
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 1) inset,
-    0 -1px 0 var(--card-border-right, rgba(203, 213, 225, 0.5)) inset,
-    0 4px 6px -1px var(--card-shadow-1, rgba(8, 59, 67, 0.05)),
-    0 10px 24px -2px var(--card-shadow-2, rgba(14, 116, 144, 0.08)),
-    0 20px 28px -4px rgba(15, 23, 42, 0.06);
+    0 1px 2px var(--card-shadow-1, rgba(8, 59, 67, 0.05)),
+    0 6px 16px -4px var(--card-shadow-2, rgba(14, 116, 144, 0.08));
   border-radius: 1rem;
 }
 
 @utility card-3d-milky-sm {
   position: relative;
   background-color: var(--surface-card, #ffffff);
-  background-image:
-    var(
-      --card-top-glow,
-      radial-gradient(ellipse 100% 60% at 50% -15%, rgba(207, 250, 254, 0.4), transparent 70%)
-    ),
-    radial-gradient(
-      var(--paper-dot-color-subtle, rgba(150, 130, 115, 0.09)) 0.75px,
-      transparent 0.75px
-    );
-  background-size:
-    auto,
-    14px 14px;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.95);
-  border-left: 1.5px solid rgba(255, 255, 255, 0.9);
-  border-right: 1.5px solid var(--card-border-right, rgba(203, 213, 225, 0.75));
-  border-bottom: 2px solid var(--card-border-bottom, rgba(148, 163, 184, 0.65));
+  background-image: var(
+    --card-top-glow,
+    linear-gradient(180deg, rgba(224, 242, 254, 0.22) 0%, transparent 36px)
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-left: 1px solid var(--card-border-right, rgba(203, 213, 225, 0.7));
+  border-right: 1px solid var(--card-border-right, rgba(203, 213, 225, 0.75));
+  border-bottom: 2px solid var(--card-border-bottom, rgba(148, 163, 184, 0.6));
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 1) inset,
-    0 -1px 0 var(--card-border-right, rgba(203, 213, 225, 0.4)) inset,
-    0 3px 6px -1px var(--card-shadow-1, rgba(8, 59, 67, 0.04)),
-    0 8px 18px -2px var(--card-shadow-2, rgba(14, 116, 144, 0.07));
+    0 1px 2px var(--card-shadow-1, rgba(8, 59, 67, 0.04)),
+    0 4px 12px -3px var(--card-shadow-2, rgba(14, 116, 144, 0.07));
   border-radius: 0.75rem;
 }
 
@@ -2393,10 +2293,9 @@ body[data-scroll-locked] {
   animation: stoneman-speech-bob 3.5s ease-in-out infinite;
 }
 
-/* Modern Web Performance: Defer offscreen rendering until scrolled near */
+/* Disabled content-visibility: auto to prevent WebKit/Safari scroll tile artifacts */
 .content-visibility-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 800px;
+  content-visibility: visible;
 }
 
 /* ERP Numeric input clarity: suppress browser spin-buttons from overlapping typed text */

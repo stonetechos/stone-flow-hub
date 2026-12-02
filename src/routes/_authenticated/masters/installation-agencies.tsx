@@ -266,7 +266,7 @@ function InstallationAgenciesPage() {
                 <TableHead className="min-w-[140px]">Contact Person</TableHead>
                 <TableHead className="min-w-[130px]">Phone</TableHead>
                 <TableHead className="w-20">Status</TableHead>
-                <TableHead className="w-36 text-right pr-4 sticky right-0 bg-background/95 backdrop-blur-xs">
+                <TableHead className="w-36 text-right pr-4 sticky right-0 bg-card">
                   Actions
                 </TableHead>
               </TableRow>
@@ -357,7 +357,7 @@ function InstallationAgenciesPage() {
                     </Badge>
                   </TableCell>
                   <TableCell
-                    className="py-3 text-right pr-4 sticky right-0 bg-background/95 backdrop-blur-xs"
+                    className="py-3 text-right pr-4 sticky right-0 bg-card"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="flex items-center justify-end gap-1.5">

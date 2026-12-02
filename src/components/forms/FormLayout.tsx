@@ -139,8 +139,7 @@ export function FormActions({
   return (
     <div
       className={cn(
-        "sticky bottom-0 z-40 -mx-2.5 sm:-mx-4 md:-mx-8 border-t border-border/80 bg-background/98 backdrop-blur shadow-lg",
-        "supports-[backdrop-filter]:bg-background/90",
+        "sticky bottom-0 z-40 -mx-2.5 sm:-mx-4 md:-mx-8 border-t border-border/80 bg-background shadow-lg",
         "py-2.5 pb-[max(0.6rem,env(safe-area-inset-bottom))]",
         className,
       )}

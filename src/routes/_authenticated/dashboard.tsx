@@ -492,7 +492,7 @@ function DashboardPage() {
 
                   {/* TAB 1: Fulfilment & Production */}
                   {opsSubTab === "fulfilment" && (
-                    <div className="space-y-4 sm:space-y-6 animate-in fade-in duration-200">
+                    <div className="space-y-4 sm:space-y-6">
                       {isSuperAdminOrDirector && (
                         <>
                           <SuperAdminQuoteChallanDiscrepancyCard />
@@ -511,10 +511,7 @@ function DashboardPage() {
 
                   {/* TAB 2: Cash & Liabilities */}
                   {opsSubTab === "money" && isSuperAdminOrDirector && (
-                    <div
-                      id="superadmin-financial-radar"
-                      className="space-y-4 sm:space-y-6 animate-in fade-in duration-200"
-                    >
+                    <div id="superadmin-financial-radar" className="space-y-4 sm:space-y-6">
                       <DueLiabilitiesPromptCard />
                       <DailyMoneyFlowCard />
                       <CashFlowSnapshot kpis={kpisQ.data} />
@@ -524,7 +521,7 @@ function DashboardPage() {
 
                   {/* TAB 3: Sales & Pipeline */}
                   {opsSubTab === "sales" && (
-                    <div className="space-y-4 sm:space-y-6 animate-in fade-in duration-200">
+                    <div className="space-y-4 sm:space-y-6">
                       <MySalesPerformanceCard
                         userId={user?.id}
                         userName={profileQ.data?.full_name || rawName || "Sales Executive"}
@@ -1420,10 +1417,7 @@ function CopilotDock({
   const { t, i18n } = useTranslation();
   const suggestions = buildSuggestions(topInsights, t, i18n.language);
   return (
-    <aside
-      className="space-y-4 xl:sticky xl:top-0 xl:self-start xl:max-h-[calc(100dvh-5.5rem)] xl:overflow-y-auto xl:pr-1 overscroll-contain"
-      style={{ scrollbarWidth: "thin" }}
-    >
+    <aside className="space-y-4 xl:self-start">
       {/* Critical Hub — Zero Truncation */}
       <SurfaceCard
         icon={<AlertTriangle className="h-4 w-4 text-rose-600 red-flag-icon shrink-0" />}

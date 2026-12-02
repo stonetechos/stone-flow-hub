@@ -196,7 +196,7 @@ function DangerNotificationCard({ insight, onDismiss, onAct }: DangerNotificatio
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative overflow-hidden rounded-2xl shadow-2xl border border-rose-300 dark:border-rose-800 bg-background/95 backdrop-blur-md select-none transition-shadow hover:shadow-rose-500/10 red-flag-card"
+      className="relative overflow-hidden rounded-2xl shadow-2xl border border-rose-300 dark:border-rose-800 bg-background select-none transition-shadow hover:shadow-rose-500/10 red-flag-card"
     >
       {/* Background Revealed on Swipe Right: Remove / Dismiss */}
       <div

@@ -1142,7 +1142,7 @@ function CustomersPage() {
               {/* Desktop Table View (>= sm) */}
               <div className="hidden sm:block">
                 <Table className="w-full table-fixed min-w-[1020px] table-sticky-head">
-                  <TableHeader sticky className="bg-white/95 backdrop-blur-xs">
+                  <TableHeader sticky className="bg-surface-card">
                     <TableRow>
                       <TableHead className="w-12 text-center px-1">
                         {t("common.srNo", "Sr. No.")}

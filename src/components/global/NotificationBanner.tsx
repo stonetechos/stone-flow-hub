@@ -151,11 +151,11 @@ export function NotificationBanner() {
   };
 
   return (
-    <div className="fixed top-2 sm:top-4 left-1/2 -translate-x-1/2 z-[9999] w-[94%] max-w-lg transition-all duration-300 animate-in slide-in-from-top-4 fade-in">
+    <div className="fixed top-2 sm:top-4 left-1/2 -translate-x-1/2 z-[9999] w-[94%] max-w-lg">
       <div
         onClick={handleBannerClick}
         className={cn(
-          "relative overflow-hidden rounded-xl border bg-background/95 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md cursor-pointer",
+          "relative overflow-hidden rounded-xl border bg-background p-3.5 sm:p-4 shadow-2xl cursor-pointer",
           "hover:border-primary/40 transition-colors",
           activeBanner.tier === "critical"
             ? "border-rose-500/30 ring-1 ring-rose-500/20"

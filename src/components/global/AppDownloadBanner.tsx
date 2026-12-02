@@ -102,7 +102,7 @@ export function AppDownloadBanner() {
     <>
       <aside
         aria-label="Staff mobile app install prompt"
-        className="fixed top-2 sm:top-4 inset-x-3 sm:inset-x-auto sm:right-6 sm:max-w-md z-40 rounded-2xl border border-teal-500/40 bg-white/95 dark:bg-slate-900/95 p-3.5 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-4 transition-all"
+        className="fixed top-2 sm:top-4 inset-x-3 sm:inset-x-auto sm:right-6 sm:max-w-md z-40 rounded-2xl border border-teal-500/40 bg-white dark:bg-slate-900 p-3.5 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-2.5 min-w-0">

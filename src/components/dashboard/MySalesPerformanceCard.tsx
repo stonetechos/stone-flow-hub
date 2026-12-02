@@ -418,7 +418,7 @@ export function MySalesPerformanceCard({
   };
 
   return (
-    <div className="rounded-2xl border border-teal-200/80 bg-white/95 dark:bg-slate-900/90 shadow-e2 overflow-hidden transition-all animate-in fade-in duration-300">
+    <div className="rounded-2xl border border-teal-200/80 bg-white dark:bg-slate-900 shadow-e2 overflow-hidden">
       {/* Top Banner: Salesperson Command Header */}
       <div className="bg-linear-to-r from-teal-900 via-slate-900 to-indigo-950 p-4 sm:p-5 text-white">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -470,7 +470,7 @@ export function MySalesPerformanceCard({
         {/* 4 Core Sales KPI Pulse Tiles */}
         <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {/* 1. Active Leads */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3 backdrop-blur-xs">
+          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
             <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
               <span>Active Leads</span>
               <Users className="h-3.5 w-3.5 text-teal-400" />
@@ -482,7 +482,7 @@ export function MySalesPerformanceCard({
           </div>
 
           {/* 2. Quotation Value */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3 backdrop-blur-xs">
+          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
             <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
               <span>Quotation Pipeline</span>
               <FileCheck className="h-3.5 w-3.5 text-blue-400" />
@@ -496,7 +496,7 @@ export function MySalesPerformanceCard({
           </div>
 
           {/* 3. Confirmed Orders */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3 backdrop-blur-xs">
+          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
             <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
               <span>Confirmed Orders</span>
               <PackageCheck className="h-3.5 w-3.5 text-amber-400" />
@@ -510,7 +510,7 @@ export function MySalesPerformanceCard({
           </div>
 
           {/* 4. Fulfilment & Dispatch */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3 backdrop-blur-xs">
+          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
             <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
               <span>Works in Fulfilment</span>
               <Truck className="h-3.5 w-3.5 text-emerald-400" />

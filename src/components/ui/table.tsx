@@ -37,8 +37,7 @@ const TableHeader = React.forwardRef<
     ref={ref}
     className={cn(
       "[&_tr]:border-b [&_tr]:border-border-subtle",
-      sticky &&
-        "sticky top-0 z-10 backdrop-blur supports-[backdrop-filter]:bg-[oklch(from_var(--surface-card)_l_c_h_/_0.85)] [&_th]:bg-transparent",
+      sticky && "sticky top-0 z-10 bg-surface-card [&_th]:bg-surface-card",
       className,
     )}
     {...props}

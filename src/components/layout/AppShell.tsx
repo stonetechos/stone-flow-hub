@@ -576,8 +576,8 @@ function NavGroupRow({
         isStandaloneActive
           ? "text-sidebar-primary-foreground bg-sidebar-primary shadow-xs"
           : hasActiveChild
-            ? "text-sidebar-foreground bg-white/12 shadow-xs border border-white/20 backdrop-blur-xs"
-            : "text-sidebar-foreground/85 hover:bg-white/12 hover:text-white transition-all duration-150",
+            ? "text-sidebar-foreground bg-white/12 shadow-xs border border-white/20"
+            : "text-sidebar-foreground/85 hover:bg-white/12 hover:text-white transition-colors duration-150",
       )}
       onClick={handleGroupClick}
       role={group.items.length > 0 ? "button" : undefined}
@@ -1442,10 +1442,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         {/* Main column: bounded to the viewport row height (min-h-0) so
             <main> below is the only scrolling region; header/breadcrumb/
-            demo banner are plain shrink-0 flow items instead of sticky. */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {/* Topbar (48px) — fixed chrome, no longer sticky-against-scroll */}
-          <header className="z-20 flex min-h-[calc(3rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] shrink-0 items-center gap-2 border-b border-border-subtle bg-surface-header/90 px-2 backdrop-blur supports-[backdrop-filter]:bg-surface-header/75 sm:px-3">
+            demo banner are opaque shrink-0 flow items with zero backdrop-filter
+            compositor bleed. */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-surface-base">
+          {/* Topbar (48px) — crisp opaque chrome */}
+          <header className="z-20 flex min-h-[calc(3rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] shrink-0 items-center gap-2 border-b border-border-subtle bg-surface-header px-2 sm:px-3">
             {/* Mobile nav trigger */}
             <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
               <SheetTrigger asChild>
@@ -1624,7 +1625,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {/* Breadcrumb rail — quiet, single line under the topbar */}
           {showBreadcrumbs && (
-            <div className="z-10 hidden shrink-0 border-b border-border-subtle bg-surface-base/85 px-4 py-1.5 backdrop-blur md:flex md:px-8">
+            <div className="z-10 hidden shrink-0 border-b border-border-subtle bg-surface-base px-4 py-1.5 md:flex md:px-8">
               <Breadcrumbs />
             </div>
           )}
@@ -1662,7 +1663,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <>
               <nav
                 aria-label="Mobile navigation"
-                className="fixed bottom-0 inset-x-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] items-center justify-around border-t border-[#c9d1d4] bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur supports-[backdrop-filter]:bg-white/90 md:hidden shadow-lg"
+                className="fixed bottom-0 inset-x-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] items-center justify-around border-t border-[#c9d1d4] bg-white pb-[env(safe-area-inset-bottom,0px)] md:hidden shadow-lg"
               >
                 <Link
                   to="/dashboard"

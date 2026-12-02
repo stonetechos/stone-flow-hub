@@ -441,7 +441,7 @@ export function WebsiteLandingContentEditor() {
       </Card>
 
       {/* Floating Save Actions Bar */}
-      <div className="sticky bottom-4 z-20 flex items-center justify-between p-3.5 rounded-2xl bg-card/95 backdrop-blur-md border border-border shadow-xl">
+      <div className="sticky bottom-4 z-20 flex items-center justify-between p-3.5 rounded-2xl bg-card border border-border shadow-xl">
         <div className="text-xs text-muted-foreground flex items-center gap-1.5">
           <Sparkles className="h-4 w-4 text-primary" />
           <span>Super Admin Mode: Changes save to cloud and immediately parse to stonetech.in</span>
