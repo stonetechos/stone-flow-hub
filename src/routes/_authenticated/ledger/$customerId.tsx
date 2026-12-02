@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MessageCircle, ShieldAlert } from "lucide-react";
+import { MessageCircle, ShieldAlert, BadgePercent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LoadingBlock, ErrorBlock } from "@/components/layout/States";
@@ -12,6 +12,7 @@ import { getCustomerLedger, getCustomerLedgerSummary } from "@/lib/customer-ledg
 import { CustomerLedgerPanel } from "@/components/customer-ledger/CustomerLedgerPanel";
 import { ShareStatementDialog } from "@/components/statements/ShareStatementDialog";
 import { RecordWriteOffDialog } from "@/components/write-offs/RecordWriteOffDialog";
+import type { WriteOffReason } from "@/lib/write-offs/api";
 import {
   getCurrentStatementTimestamp,
   type AccountingStatementData,
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/_authenticated/ledger/$customerId")({
 const TYPE_LABEL: Record<string, string> = {
   invoice: "Invoice",
   receipt: "Receipt",
-  credit_note: "Write-Off / Credit Note",
+  credit_note: "Credit Note / Discount",
   debit_note: "Debit Note",
   refund: "Refund",
   delivery_challan: "Delivery Challan (Cash)",
@@ -36,6 +37,8 @@ function LedgerPage() {
   const { customerId } = Route.useParams();
   const [statementOpen, setStatementOpen] = useState(false);
   const [writeOffOpen, setWriteOffOpen] = useState(false);
+  const [writeOffDefaultReason, setWriteOffDefaultReason] =
+    useState<WriteOffReason>("quality_issue");
 
   const cust = useQuery({
     queryKey: qk.customers.byId(customerId),
@@ -103,12 +106,27 @@ function LedgerPage() {
         subtitle="Every invoice, receipt, delivery challan, write-off and refund with a real-time running balance."
         actions={
           c ? (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="gap-1.5 border-teal-300 text-teal-800 hover:bg-teal-50 hover:text-teal-900 dark:border-teal-800 dark:text-teal-300"
+                onClick={() => {
+                  setWriteOffDefaultReason("upfront_discount");
+                  setWriteOffOpen(true);
+                }}
+              >
+                <BadgePercent className="h-4 w-4" />
+                5% Upfront Discount
+              </Button>
               <Button
                 size="sm"
                 variant="outline"
                 className="gap-1.5 border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-900/60 dark:text-red-300"
-                onClick={() => setWriteOffOpen(true)}
+                onClick={() => {
+                  setWriteOffDefaultReason("quality_issue");
+                  setWriteOffOpen(true);
+                }}
               >
                 <ShieldAlert className="h-4 w-4" />
                 Record Write-Off
@@ -139,6 +157,7 @@ function LedgerPage() {
         onOpenChange={setWriteOffOpen}
         customerId={customerId}
         customerName={c?.name}
+        defaultReason={writeOffDefaultReason}
         defaultAmount={
           summaryQ.data?.balance && summaryQ.data.balance > 0 ? summaryQ.data.balance : undefined
         }

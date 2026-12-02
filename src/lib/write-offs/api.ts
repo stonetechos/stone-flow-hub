@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AppError, mapDbError } from "@/lib/errors";
 
 export type WriteOffReason =
+  | "upfront_discount"
   | "quality_issue"
   | "late_delivery"
   | "transit_damage"
@@ -23,6 +24,13 @@ export const WRITE_OFF_REASONS: Record<
   WriteOffReason,
   { label: string; description: string; badgeClass: string; icon: string }
 > = {
+  upfront_discount: {
+    label: "5% Upfront Payment Discount",
+    description:
+      "5% privilege discount granted for full upfront / advance payment against quotation",
+    badgeClass: "bg-teal-100 text-teal-900 border-teal-300 dark:bg-teal-950/40 dark:text-teal-300",
+    icon: "🏷️",
+  },
   quality_issue: {
     label: "Quality / Shade Issue",
     description: "Slab defect, shade mismatch, polish/finish complaint",
@@ -104,6 +112,31 @@ export interface WriteOffSummary {
   todayAmount: number;
   count: number;
   byReason: Record<string, { count: number; amount: number; label: string }>;
+}
+
+/**
+ * Computes the 95% cash/bank receipt vs. 5% upfront discount credit note split
+ * for a gross quoted or invoiced total so total settled equals 100%.
+ */
+export function calculateUpfrontDiscountSplit(
+  grossAmount: number,
+  discountPct = 5,
+): {
+  grossAmount: number;
+  discountPct: number;
+  discountAmount: number;
+  payableAmount: number;
+} {
+  const safeGross = Math.max(0, Number(grossAmount) || 0);
+  const safePct = Math.max(0, Math.min(100, Number(discountPct) || 0));
+  const discountAmount = Math.round(safeGross * (safePct / 100) * 100) / 100;
+  const payableAmount = Math.max(0, Math.round((safeGross - discountAmount) * 100) / 100);
+  return {
+    grossAmount: Math.round(safeGross * 100) / 100,
+    discountPct: safePct,
+    discountAmount,
+    payableAmount,
+  };
 }
 
 /**

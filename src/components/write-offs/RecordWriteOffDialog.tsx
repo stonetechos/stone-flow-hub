@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Sparkles, FileText, AlertTriangle, ShieldAlert } from "lucide-react";
+import { FileText, AlertTriangle, ShieldAlert, BadgePercent } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -26,6 +26,7 @@ import { formatInr } from "@/lib/format";
 import { toUserMessage } from "@/lib/errors";
 import { qk } from "@/lib/query-keys";
 import {
+  calculateUpfrontDiscountSplit,
   createWriteOff,
   WRITE_OFF_REASONS,
   type WriteOffReason,
@@ -42,6 +43,7 @@ export interface RecordWriteOffDialogProps {
   invoiceId?: string | null;
   invoiceNo?: string;
   defaultAmount?: number;
+  defaultReason?: WriteOffReason;
   onSuccess?: (row: WriteOffRow) => void;
 }
 
@@ -51,8 +53,9 @@ export function RecordWriteOffDialog({
   customerId: initialCustomerId,
   customerName: initialCustomerName,
   invoiceId: initialInvoiceId,
-  invoiceNo: initialInvoiceNo,
+  invoiceNo: _initialInvoiceNo,
   defaultAmount,
+  defaultReason = "quality_issue",
   onSuccess,
 }: RecordWriteOffDialogProps) {
   const qc = useQueryClient();
@@ -62,7 +65,7 @@ export function RecordWriteOffDialog({
   const [amount, setAmount] = useState<string>(
     defaultAmount && defaultAmount > 0 ? String(defaultAmount) : "",
   );
-  const [reason, setReason] = useState<WriteOffReason>("quality_issue");
+  const [reason, setReason] = useState<WriteOffReason>(defaultReason);
   const [remarks, setRemarks] = useState<string>("");
   const [issuedAt, setIssuedAt] = useState<string>(new Date().toISOString().slice(0, 10));
 
@@ -71,12 +74,20 @@ export function RecordWriteOffDialog({
     if (open) {
       setCustomerId(initialCustomerId ?? null);
       setInvoiceId(initialInvoiceId ?? null);
+      setReason(defaultReason);
       if (defaultAmount && defaultAmount > 0) {
         setAmount(String(defaultAmount));
+      } else {
+        setAmount("");
+      }
+      if (defaultReason === "upfront_discount") {
+        setRemarks("5% upfront payment offer discount — remaining balance cleared in full.");
+      } else {
+        setRemarks("");
       }
       setIssuedAt(new Date().toISOString().slice(0, 10));
     }
-  }, [open, initialCustomerId, initialInvoiceId, defaultAmount]);
+  }, [open, initialCustomerId, initialInvoiceId, defaultAmount, defaultReason]);
 
   // Fetch customer ledger summary if customerId is present
   const ledgerSummaryQ = useQuery({
@@ -97,6 +108,19 @@ export function RecordWriteOffDialog({
   });
 
   const balanceDue = ledgerSummaryQ.data?.balance ?? 0;
+  const totalDebit = ledgerSummaryQ.data?.totalDebit ?? 0;
+  const fivePctOfBilled =
+    totalDebit > 0 ? calculateUpfrontDiscountSplit(totalDebit, 5).discountAmount : 0;
+  const isUpfrontDiscount = reason === "upfront_discount";
+
+  // Auto-link single open invoice when opened for settlement / discount so invoice status also clears
+  useEffect(() => {
+    if (!open || invoiceId || initialInvoiceId) return;
+    const openInvs = openInvoicesQ.data ?? [];
+    if (openInvs.length === 1) {
+      setInvoiceId(openInvs[0].id);
+    }
+  }, [open, invoiceId, initialInvoiceId, openInvoicesQ.data]);
 
   const mut = useMutation({
     mutationFn: () =>
@@ -144,15 +168,29 @@ export function RecordWriteOffDialog({
       <DialogContent className="max-w-md sm:max-w-lg">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300">
-              <ShieldAlert className="h-5 w-5" />
+            <div
+              className={
+                isUpfrontDiscount
+                  ? "flex h-9 w-9 items-center justify-center rounded-lg bg-[#e0f1f5] text-[#015474] dark:bg-teal-950/60 dark:text-teal-300"
+                  : "flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300"
+              }
+            >
+              {isUpfrontDiscount ? (
+                <BadgePercent className="h-5 w-5" />
+              ) : (
+                <ShieldAlert className="h-5 w-5" />
+              )}
             </div>
             <div>
               <DialogTitle className="text-base font-semibold">
-                Record Write-Off / Concession
+                {isUpfrontDiscount
+                  ? "5% Upfront Discount / Credit Note"
+                  : "Record Write-Off / Concession"}
               </DialogTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Adjust customer balance due to quality, delayed delivery, or commercial settlement.
+                {isUpfrontDiscount
+                  ? "Clear the remaining 5% upfront prepayment offer discount on the customer ledger and invoice."
+                  : "Adjust customer balance due to quality, delayed delivery, or commercial settlement."}
               </p>
             </div>
           </div>
@@ -209,7 +247,10 @@ export function RecordWriteOffDialog({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Amount */}
-            <Field label="Write-Off Amount" required>
+            <Field
+              label={isUpfrontDiscount ? "Discount / Credit Note Amount" : "Write-Off Amount"}
+              required
+            >
               <div className="relative">
                 <span className="absolute left-3 top-2.5 text-sm text-muted-foreground font-semibold">
                   ₹
@@ -219,21 +260,36 @@ export function RecordWriteOffDialog({
                   step="0.01"
                   inputMode="decimal"
                   placeholder="0.00"
-                  className="pl-7 font-mono font-medium text-base text-red-600 dark:text-red-400"
+                  className={
+                    isUpfrontDiscount
+                      ? "pl-7 font-mono font-medium text-base text-[#015474] dark:text-teal-300"
+                      : "pl-7 font-mono font-medium text-base text-red-600 dark:text-red-400"
+                  }
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   required
                 />
               </div>
-              {balanceDue > 0 && Number(amount) !== balanceDue && (
-                <button
-                  type="button"
-                  onClick={() => setAmount(String(balanceDue))}
-                  className="mt-1 text-xs text-primary hover:underline font-medium text-left"
-                >
-                  Fill full balance ({formatInr(balanceDue)})
-                </button>
-              )}
+              <div className="mt-1 flex flex-wrap items-center gap-2.5">
+                {balanceDue > 0 && Number(amount) !== balanceDue && (
+                  <button
+                    type="button"
+                    onClick={() => setAmount(String(balanceDue))}
+                    className="text-xs text-primary hover:underline font-medium text-left cursor-pointer"
+                  >
+                    Clear full balance ({formatInr(balanceDue)})
+                  </button>
+                )}
+                {isUpfrontDiscount && fivePctOfBilled > 0 && Number(amount) !== fivePctOfBilled && (
+                  <button
+                    type="button"
+                    onClick={() => setAmount(String(fivePctOfBilled))}
+                    className="text-xs text-teal-700 dark:text-teal-300 hover:underline font-medium text-left cursor-pointer"
+                  >
+                    Calc 5% of billed ({formatInr(fivePctOfBilled)})
+                  </button>
+                )}
+              </div>
             </Field>
 
             {/* Date */}
@@ -249,7 +305,18 @@ export function RecordWriteOffDialog({
 
           {/* Reason */}
           <Field label="Commercial Reason" required>
-            <Select value={reason} onValueChange={(v) => setReason(v as WriteOffReason)}>
+            <Select
+              value={reason}
+              onValueChange={(v) => {
+                const nextReason = v as WriteOffReason;
+                setReason(nextReason);
+                if (nextReason === "upfront_discount" && !remarks.trim()) {
+                  setRemarks(
+                    "5% upfront payment offer discount — remaining balance cleared in full.",
+                  );
+                }
+              }}
+            >
               <SelectTrigger>
                 <SelectValue placeholder="Select reason" />
               </SelectTrigger>
@@ -306,12 +373,16 @@ export function RecordWriteOffDialog({
           </Button>
           <Button
             type="button"
-            variant="destructive"
+            variant={isUpfrontDiscount ? "default" : "destructive"}
             onClick={() => mut.mutate()}
             disabled={!isValid || mut.isPending}
             className="shadow-sm font-semibold"
           >
-            {mut.isPending ? "Recording..." : `Authorize Write-Off (${formatInr(numAmount || 0)})`}
+            {mut.isPending
+              ? "Recording..."
+              : isUpfrontDiscount
+                ? `Apply 5% Discount (${formatInr(numAmount || 0)})`
+                : `Authorize Write-Off (${formatInr(numAmount || 0)})`}
           </Button>
         </DialogFooter>
       </DialogContent>

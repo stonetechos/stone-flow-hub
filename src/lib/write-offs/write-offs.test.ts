@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { calculateUpfrontDiscountSplit, WRITE_OFF_REASONS } from "./api";
 
 describe("Write-off & Settlement Calculations", () => {
   it("marks an invoice as fully paid when payment + write-off equals total value", () => {
@@ -93,5 +94,16 @@ describe("Write-off & Settlement Calculations", () => {
 
     // Other customer remains isolated
     expect(byCustomer["cust-varahi"]).toBe(300);
+  });
+
+  it("splits 5% upfront discount offer so 95% receipt + 5% credit note leaves zero outstanding", () => {
+    const quotedTotal = 1_00_000;
+    const split = calculateUpfrontDiscountSplit(quotedTotal, 5);
+
+    expect(split.grossAmount).toBe(1_00_000);
+    expect(split.discountAmount).toBe(5_000);
+    expect(split.payableAmount).toBe(95_000);
+    expect(split.payableAmount + split.discountAmount).toBe(quotedTotal);
+    expect(WRITE_OFF_REASONS.upfront_discount.label).toBe("5% Upfront Payment Discount");
   });
 });

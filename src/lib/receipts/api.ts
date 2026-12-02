@@ -106,6 +106,20 @@ export async function listOpenInvoicesForCustomer(customerId: string) {
   return data ?? [];
 }
 
+/** Active quotations (draft/sent/accepted/converted) for a customer — used for 5% upfront offer reference. */
+export async function listActiveQuotesForCustomer(customerId: string) {
+  const { data, error } = await getDb()
+    .from("quotes")
+    .select("id, quote_no, total, status, created_at")
+    .eq("customer_id", customerId)
+    .neq("status", "rejected")
+    .gt("total", 0)
+    .order("created_at", { ascending: false })
+    .limit(10);
+  if (error) throw new AppError(mapDbError(error));
+  return data ?? [];
+}
+
 /**
  * Guard against allocating more to an invoice than it still owes. The DB
  * happily accepts it and `recalc_invoice_with_receipts` then writes a

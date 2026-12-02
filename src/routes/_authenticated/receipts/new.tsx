@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Save, Trash2, BadgePercent } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -35,12 +35,21 @@ import {
 } from "@/components/forms/FormLayout";
 import { qk } from "@/lib/query-keys";
 import { toUserMessage } from "@/lib/errors";
-import { createReceipt, listOpenInvoicesForCustomer } from "@/lib/receipts/api";
+import {
+  createReceipt,
+  listActiveQuotesForCustomer,
+  listOpenInvoicesForCustomer,
+} from "@/lib/receipts/api";
 import { getCustomerLedgerSummary } from "@/lib/customer-ledger/api";
 import { RECEIPT_METHODS, RECEIPT_METHOD_LABELS } from "@/lib/receipts/schema";
 import { invalidateReceipt } from "@/lib/query-invalidation";
 import { formatInr, formatDate } from "@/lib/format";
-import { createWriteOff, WRITE_OFF_REASONS, type WriteOffReason } from "@/lib/write-offs/api";
+import {
+  calculateUpfrontDiscountSplit,
+  createWriteOff,
+  WRITE_OFF_REASONS,
+  type WriteOffReason,
+} from "@/lib/write-offs/api";
 
 const search = z.object({
   customer: z.string().uuid().optional(),
@@ -97,6 +106,14 @@ function NewReceiptPage() {
     enabled: !!customerId,
   });
 
+  const quotesQuery = useQuery({
+    queryKey: customerId
+      ? ["receipts", "activeQuotes", customerId]
+      : ["receipts", "activeQuotes", "none"],
+    queryFn: () => listActiveQuotesForCustomer(customerId!),
+    enabled: !!customerId,
+  });
+
   const openInvoicesTotal = useMemo(
     () => (invoicesQuery.data ?? []).reduce((s, inv) => s + Number(inv.balance_due || 0), 0),
     [invoicesQuery.data],
@@ -104,6 +121,38 @@ function NewReceiptPage() {
 
   const customerBalanceDue = Math.max(0, ledgerSummaryQuery.data?.balance ?? 0);
   const suggestedAmount = customerBalanceDue > 0 ? customerBalanceDue : openInvoicesTotal;
+  const latestActiveQuote = quotesQuery.data?.[0] ?? null;
+  const quotedReferenceAmount =
+    suggestedAmount > 0 ? suggestedAmount : Number(latestActiveQuote?.total || 0);
+  const fivePctSplit = useMemo(
+    () =>
+      quotedReferenceAmount > 0 ? calculateUpfrontDiscountSplit(quotedReferenceAmount, 5) : null,
+    [quotedReferenceAmount],
+  );
+
+  function applyUpfrontFivePercentOffer() {
+    if (!fivePctSplit || fivePctSplit.grossAmount <= 0) return;
+    setHasManualAmount(true);
+    setAmount(fivePctSplit.payableAmount);
+    const newNet = Math.max(0, fivePctSplit.payableAmount - tds - charges);
+    if (invoicesQuery.data && invoicesQuery.data.length > 0) {
+      autoAllocateInvoices(newNet, invoicesQuery.data);
+    }
+    setEnableWriteOff(true);
+    setWriteOffReason("upfront_discount");
+    setWriteOffAmount(fivePctSplit.discountAmount);
+    if (!writeOffRemarks.trim()) {
+      const refLabel =
+        suggestedAmount > 0
+          ? "outstanding balance"
+          : latestActiveQuote?.quote_no
+            ? `Quotation ${latestActiveQuote.quote_no}`
+            : "quotation total";
+      setWriteOffRemarks(
+        `5% upfront payment discount offered on ${refLabel} (${formatInr(fivePctSplit.grossAmount)}) — full & final settlement.`,
+      );
+    }
+  }
 
   function autoAllocateInvoices(
     targetNet: number,
@@ -214,10 +263,14 @@ function NewReceiptPage() {
       if (enableWriteOff && writeOffAmount > 0) {
         await createWriteOff({
           customer_id: customerId!,
-          invoice_id: allocations[0]?.invoice_id || null,
+          invoice_id: allocations[0]?.invoice_id || invoicesQuery.data?.[0]?.id || null,
           amount: writeOffAmount,
           reason: writeOffReason,
-          remarks: writeOffRemarks.trim() || `Adjusted with payment receipt ${receipt.receipt_no}`,
+          remarks:
+            writeOffRemarks.trim() ||
+            (writeOffReason === "upfront_discount"
+              ? `5% upfront payment discount settled with receipt ${receipt.receipt_no}`
+              : `Adjusted with payment receipt ${receipt.receipt_no}`),
           issued_at: receivedAt,
         });
       }
@@ -348,35 +401,68 @@ function NewReceiptPage() {
                     }}
                     required
                   />
-                  {suggestedAmount > 0 && (
-                    <div className="flex items-center justify-between text-xs text-muted-foreground mt-1.5">
-                      <span>
-                        Outstanding balance due:{" "}
-                        <strong className="text-foreground font-mono font-medium">
-                          {formatInr(suggestedAmount)}
-                        </strong>
-                      </span>
-                      {amount !== suggestedAmount && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAmount(suggestedAmount);
-                            setHasManualAmount(false);
-                            const newNet = Math.max(0, suggestedAmount - tds - charges);
-                            if (invoicesQuery.data && invoicesQuery.data.length > 0) {
-                              autoAllocateInvoices(newNet, invoicesQuery.data);
-                            }
-                          }}
-                          className="text-primary hover:underline font-medium cursor-pointer"
-                        >
-                          Fill full balance
-                        </button>
-                      )}
+                  {(suggestedAmount > 0 || quotedReferenceAmount > 0) && (
+                    <div className="mt-2 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                        <span>
+                          {suggestedAmount > 0 ? (
+                            <>
+                              Outstanding balance due:{" "}
+                              <strong className="text-foreground font-mono font-medium">
+                                {formatInr(suggestedAmount)}
+                              </strong>
+                            </>
+                          ) : (
+                            <>
+                              Quoted amount ({latestActiveQuote?.quote_no}):{" "}
+                              <strong className="text-foreground font-mono font-medium">
+                                {formatInr(quotedReferenceAmount)}
+                              </strong>
+                            </>
+                          )}
+                        </span>
+                        <div className="flex items-center gap-3">
+                          {fivePctSplit && fivePctSplit.discountAmount > 0 && (
+                            <button
+                              type="button"
+                              onClick={applyUpfrontFivePercentOffer}
+                              className="inline-flex items-center gap-1 rounded-md border border-teal-300 bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 hover:bg-teal-100 cursor-pointer dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-200"
+                            >
+                              <BadgePercent className="h-3 w-3" />
+                              Apply 5% Upfront Offer ({formatInr(fivePctSplit.payableAmount)})
+                            </button>
+                          )}
+                          {amount !== quotedReferenceAmount && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAmount(quotedReferenceAmount);
+                                setHasManualAmount(false);
+                                setEnableWriteOff(false);
+                                setWriteOffAmount(0);
+                                const newNet = Math.max(0, quotedReferenceAmount - tds - charges);
+                                if (invoicesQuery.data && invoicesQuery.data.length > 0) {
+                                  autoAllocateInvoices(newNet, invoicesQuery.data);
+                                }
+                              }}
+                              className="text-primary hover:underline font-medium cursor-pointer"
+                            >
+                              Fill full amount
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   )}
 
-                  {suggestedAmount > 0 && amount > 0 && suggestedAmount > amount && (
-                    <div className="mt-3 rounded-xl border border-red-200 bg-red-50/70 p-3 dark:border-red-950/60 dark:bg-red-950/30 space-y-3">
+                  {quotedReferenceAmount > 0 && amount > 0 && quotedReferenceAmount > amount && (
+                    <div
+                      className={
+                        writeOffReason === "upfront_discount" && enableWriteOff
+                          ? "mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3 dark:border-teal-900/60 dark:bg-teal-950/30 space-y-3"
+                          : "mt-3 rounded-xl border border-red-200 bg-red-50/70 p-3 dark:border-red-950/60 dark:bg-red-950/30 space-y-3"
+                      }
+                    >
                       <div className="flex items-start gap-2.5">
                         <input
                           type="checkbox"
@@ -386,37 +472,69 @@ function NewReceiptPage() {
                             const checked = e.target.checked;
                             setEnableWriteOff(checked);
                             if (checked && (!writeOffAmount || writeOffAmount === 0)) {
-                              setWriteOffAmount(Math.max(0, suggestedAmount - amount));
+                              setWriteOffAmount(Math.max(0, quotedReferenceAmount - amount));
                             }
                           }}
-                          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500 cursor-pointer"
+                          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500 cursor-pointer"
                         />
                         <div className="flex-1">
-                          <label
-                            htmlFor="enable-writeoff"
-                            className="text-xs font-bold text-red-900 dark:text-red-200 cursor-pointer block"
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <label
+                              htmlFor="enable-writeoff"
+                              className={
+                                writeOffReason === "upfront_discount" && enableWriteOff
+                                  ? "text-xs font-bold text-teal-900 dark:text-teal-200 cursor-pointer block"
+                                  : "text-xs font-bold text-red-900 dark:text-red-200 cursor-pointer block"
+                              }
+                            >
+                              Clear remaining difference of{" "}
+                              {formatInr(Math.max(0, quotedReferenceAmount - amount))} (Credit Note
+                              / Discount)
+                            </label>
+                            {(!enableWriteOff || writeOffReason !== "upfront_discount") && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const diff = Math.max(0, quotedReferenceAmount - amount);
+                                  setEnableWriteOff(true);
+                                  setWriteOffReason("upfront_discount");
+                                  setWriteOffAmount(diff);
+                                  if (!writeOffRemarks.trim()) {
+                                    setWriteOffRemarks(
+                                      `5% upfront payment discount offered on ${formatInr(quotedReferenceAmount)} — balance cleared in full.`,
+                                    );
+                                  }
+                                }}
+                                className="text-[11px] font-bold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+                              >
+                                Clear as 5% Upfront Discount
+                              </button>
+                            )}
+                          </div>
+                          <p
+                            className={
+                              writeOffReason === "upfront_discount" && enableWriteOff
+                                ? "text-[11px] text-teal-700/90 dark:text-teal-300/90 mt-0.5"
+                                : "text-[11px] text-red-700/80 dark:text-red-300/80 mt-0.5"
+                            }
                           >
-                            Write off remaining balance difference of{" "}
-                            {formatInr(Math.max(0, suggestedAmount - amount))}
-                          </label>
-                          <p className="text-[11px] text-red-700/80 dark:text-red-300/80 mt-0.5">
-                            Customer paid less due to quality complaints, delivery delays, damage,
-                            or settlement. Authorize write-off to balance ledger.
+                            Use for 5% upfront prepayment offer discounts, quality concessions, or
+                            commercial settlement so the balance does not stay outstanding.
                           </p>
                         </div>
                       </div>
 
                       {enableWriteOff && (
-                        <div className="space-y-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/40">
+                        <div className="space-y-2.5 pt-2 border-t border-border/50">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                               <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                                Write-Off Amount (₹)
+                                Discount / Credit Note Amount (₹)
                               </label>
                               <Input
                                 type="number"
                                 step="0.01"
-                                className="font-mono text-xs text-red-600 bg-white dark:bg-slate-900 h-8"
+                                className="font-mono text-xs text-teal-800 dark:text-teal-200 bg-white dark:bg-slate-900 h-8"
                                 value={writeOffAmount || ""}
                                 onChange={(e) => setWriteOffAmount(Number(e.target.value) || 0)}
                                 placeholder="0.00"
@@ -451,7 +569,7 @@ function NewReceiptPage() {
                             <Input
                               type="text"
                               className="text-xs bg-white dark:bg-slate-900 h-8"
-                              placeholder="e.g. Paid 25k against 27.5k due to shade mismatch & late arrival concession..."
+                              placeholder="e.g. 5% upfront payment discount against quotation total; full settlement..."
                               value={writeOffRemarks}
                               onChange={(e) => setWriteOffRemarks(e.target.value)}
                             />
@@ -667,6 +785,24 @@ function NewReceiptPage() {
               <FormSummaryRow label="Less: Bank charges" value={formatInr(-charges)} tone="muted" />
               <div className="my-1 border-t border-border/60" />
               <FormSummaryRow label="Net" value={formatInr(net)} emphasis />
+              {enableWriteOff && writeOffAmount > 0 && (
+                <FormSummaryRow
+                  label={
+                    writeOffReason === "upfront_discount"
+                      ? "5% Upfront Discount Credit Note"
+                      : "Write-Off / Concession"
+                  }
+                  value={formatInr(writeOffAmount)}
+                  tone="positive"
+                />
+              )}
+              {enableWriteOff && writeOffAmount > 0 && (
+                <FormSummaryRow
+                  label="Total Settled on Ledger"
+                  value={formatInr(net + writeOffAmount)}
+                  emphasis
+                />
+              )}
               <div className="my-1 border-t border-border/60" />
               <FormSummaryRow label="Allocated" value={formatInr(alloc)} />
               <FormSummaryRow

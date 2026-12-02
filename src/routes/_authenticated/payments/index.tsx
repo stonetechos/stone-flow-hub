@@ -12,8 +12,10 @@ import {
   Smartphone,
   AlertCircle,
   ShieldAlert,
+  BadgePercent,
 } from "lucide-react";
 import { RecordWriteOffDialog } from "@/components/write-offs/RecordWriteOffDialog";
+import type { WriteOffReason } from "@/lib/write-offs/api";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState, ErrorBlock, SkeletonTable } from "@/components/layout/States";
@@ -103,6 +105,8 @@ function UnifiedPaymentsPage() {
   const search = Route.useSearch();
   const nav = useNavigate();
   const [writeOffOpen, setWriteOffOpen] = useState(false);
+  const [writeOffDefaultReason, setWriteOffDefaultReason] =
+    useState<WriteOffReason>("quality_issue");
   const [activeTab, setActiveTab] = useState<"customer" | "vendor" | "agency">(
     (search.tab as "customer" | "vendor" | "agency") || "customer",
   );
@@ -133,7 +137,7 @@ function UnifiedPaymentsPage() {
             "Customer receipts, vendor bill payments, and installation agency disbursements under Money Flow.",
           )}
           actions={
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button asChild size="sm">
                 <Link to="/receipts/new">
                   <Plus className="mr-1.5 h-3.5 w-3.5" />
@@ -149,8 +153,23 @@ function UnifiedPaymentsPage() {
               <Button
                 size="sm"
                 variant="outline"
+                className="border-teal-300 text-teal-800 hover:bg-teal-50 hover:text-teal-900 dark:border-teal-800 dark:text-teal-300"
+                onClick={() => {
+                  setWriteOffDefaultReason("upfront_discount");
+                  setWriteOffOpen(true);
+                }}
+              >
+                <BadgePercent className="mr-1.5 h-3.5 w-3.5" />
+                5% Upfront Discount
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
                 className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-900/60 dark:text-red-300"
-                onClick={() => setWriteOffOpen(true)}
+                onClick={() => {
+                  setWriteOffDefaultReason("quality_issue");
+                  setWriteOffOpen(true);
+                }}
               >
                 <ShieldAlert className="mr-1.5 h-3.5 w-3.5" />
                 Record Write-Off
@@ -188,7 +207,11 @@ function UnifiedPaymentsPage() {
           </TabsContent>
         </Tabs>
 
-        <RecordWriteOffDialog open={writeOffOpen} onOpenChange={setWriteOffOpen} />
+        <RecordWriteOffDialog
+          open={writeOffOpen}
+          onOpenChange={setWriteOffOpen}
+          defaultReason={writeOffDefaultReason}
+        />
       </div>
     </AccountingGuard>
   );

@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, MessageCircle, ShieldAlert } from "lucide-react";
+import { BookOpen, MessageCircle, ShieldAlert, BadgePercent } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +27,7 @@ import { getCustomer } from "@/lib/customers/api";
 import { formatInr, formatDate } from "@/lib/format";
 import { ShareStatementDialog } from "@/components/statements/ShareStatementDialog";
 import { RecordWriteOffDialog } from "@/components/write-offs/RecordWriteOffDialog";
+import type { WriteOffReason } from "@/lib/write-offs/api";
 import {
   getCurrentStatementTimestamp,
   type AccountingStatementData,
@@ -35,7 +36,7 @@ import {
 const TYPE_LABEL: Record<string, string> = {
   invoice: "Invoice",
   receipt: "Receipt",
-  credit_note: "Write-Off / Credit Note",
+  credit_note: "Credit Note / Discount",
   debit_note: "Debit Note",
   refund: "Refund",
   delivery_challan: "Delivery Challan (Cash)",
@@ -51,6 +52,8 @@ export function CustomerLedgerPanel({
 }) {
   const [statementOpen, setStatementOpen] = useState(false);
   const [writeOffOpen, setWriteOffOpen] = useState(false);
+  const [writeOffDefaultReason, setWriteOffDefaultReason] =
+    useState<WriteOffReason>("quality_issue");
 
   const customerQ = useQuery({
     queryKey: qk.customers.byId(customerId),
@@ -124,12 +127,27 @@ export function CustomerLedgerPanel({
         <CardHeader className="flex flex-row items-center justify-between pb-3">
           <CardTitle className="text-sm font-semibold">Ledger entries</CardTitle>
           {showActions && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 text-xs gap-1.5 border-teal-300 text-teal-800 hover:bg-teal-50 hover:text-teal-900 dark:border-teal-800 dark:text-teal-300"
+                onClick={() => {
+                  setWriteOffDefaultReason("upfront_discount");
+                  setWriteOffOpen(true);
+                }}
+              >
+                <BadgePercent className="h-3.5 w-3.5" />
+                5% Upfront Discount
+              </Button>
               <Button
                 size="sm"
                 variant="outline"
                 className="h-8 text-xs gap-1.5 border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-900/60 dark:text-red-300"
-                onClick={() => setWriteOffOpen(true)}
+                onClick={() => {
+                  setWriteOffDefaultReason("quality_issue");
+                  setWriteOffOpen(true);
+                }}
               >
                 <ShieldAlert className="h-3.5 w-3.5" />
                 Write-Off / Concession
@@ -241,6 +259,7 @@ export function CustomerLedgerPanel({
         onOpenChange={setWriteOffOpen}
         customerId={customerId}
         customerName={c?.name}
+        defaultReason={writeOffDefaultReason}
         defaultAmount={
           summary.data?.balance && summary.data.balance > 0 ? summary.data.balance : undefined
         }
