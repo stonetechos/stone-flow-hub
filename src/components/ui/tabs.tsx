@@ -112,7 +112,7 @@ const TabsTrigger = React.forwardRef<
       }}
       onClick={handleClick}
       className={cn(
-        "relative inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap px-3.5 text-xs sm:text-sm font-semibold cursor-pointer transition-all",
+        "relative inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap px-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.02em] cursor-pointer transition-all",
         "text-slate-600 hover:text-cyan-800",
         "focus-visible:outline-none focus-visible:text-cyan-800",
         "disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed",

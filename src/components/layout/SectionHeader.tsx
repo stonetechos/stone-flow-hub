@@ -33,7 +33,7 @@ export function SectionHeader({
         )}
         <Tag
           className={cn(
-            "font-display font-semibold tracking-tight text-foreground",
+            "font-display font-semibold tracking-wide uppercase text-foreground",
             Tag === "h2" ? "text-base" : "text-sm",
           )}
         >

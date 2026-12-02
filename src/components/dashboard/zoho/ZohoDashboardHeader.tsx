@@ -73,7 +73,7 @@ export function ZohoDashboardHeader({
       </div>
 
       {/* Tabs Row — 3D Engraved Recessed Pill Bar */}
-      <div className="engraved-well flex items-center gap-1 sm:gap-1.5 overflow-x-auto rounded-xl p-1 sm:p-1.5 text-xs sm:text-sm max-w-full">
+      <div className="engraved-well flex items-center gap-1 sm:gap-1.5 overflow-x-auto rounded-xl p-1 sm:p-1.5 text-xs sm:text-sm uppercase tracking-[0.02em] max-w-full">
         <button
           type="button"
           onClick={() => onTabChange("operations")}

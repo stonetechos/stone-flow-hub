@@ -430,7 +430,7 @@ function DashboardPage() {
                       </h2>
                     </div>
 
-                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-border/60">
+                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-border/60 uppercase tracking-[0.02em]">
                       <button
                         type="button"
                         onClick={() => setOpsSubTab("fulfilment")}

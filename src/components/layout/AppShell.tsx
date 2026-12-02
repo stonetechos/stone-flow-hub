@@ -288,7 +288,7 @@ function NavLinkRow({
           <TooltipTrigger asChild>{link}</TooltipTrigger>
           <TooltipContent
             side="right"
-            className="border-sidebar-border bg-sidebar text-xs text-sidebar-foreground shadow-lg"
+            className="border-sidebar-border bg-sidebar text-xs uppercase tracking-wide text-sidebar-foreground shadow-lg"
           >
             {label}
           </TooltipContent>
@@ -797,7 +797,7 @@ function NavList({
   return (
     <nav
       className={cn(
-        "flex-1",
+        "flex-1 uppercase tracking-[0.02em]",
         scrollable ? "overflow-y-auto overflow-x-hidden" : "overflow-visible",
         collapsed ? "px-1.5 py-2 space-y-1.5" : "px-2 py-2 space-y-1.5",
       )}
@@ -1663,7 +1663,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <>
               <nav
                 aria-label="Mobile navigation"
-                className="fixed bottom-0 inset-x-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] items-center justify-around border-t border-[#c9d1d4] bg-white pb-[env(safe-area-inset-bottom,0px)] md:hidden shadow-lg"
+                className="fixed bottom-0 inset-x-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] items-center justify-around border-t border-[#c9d1d4] bg-white pb-[env(safe-area-inset-bottom,0px)] uppercase tracking-[0.02em] md:hidden shadow-lg"
               >
                 <Link
                   to="/dashboard"

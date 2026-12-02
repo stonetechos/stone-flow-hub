@@ -143,7 +143,7 @@ export function PageHeader({
             {displayEyebrow}
           </div>
         )}
-        <h1 className="font-display text-2xl font-black tracking-tight text-engraved-title sm:text-[28px] break-words text-balance">
+        <h1 className="font-display text-2xl font-black tracking-wide uppercase text-engraved-title sm:text-[28px] break-words text-balance">
           {displayTitle}
         </h1>
         {displaySubtitle && (

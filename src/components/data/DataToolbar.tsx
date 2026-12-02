@@ -67,7 +67,7 @@ export function DataToolbar({
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
         {displayTitle && (
           <div className="flex items-center gap-2">
-            <span className="font-display text-sm font-bold text-engraved-title">
+            <span className="font-display text-sm font-bold uppercase tracking-wide text-engraved-title">
               {displayTitle}
             </span>
             {typeof count === "number" && (

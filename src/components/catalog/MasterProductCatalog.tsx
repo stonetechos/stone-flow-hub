@@ -820,7 +820,7 @@ export function MasterProductCatalog({
       )}
     >
       {/* 1. MASTER PRODUCT DIVISION TABS STRIP (DIRECTLY IN THE CARD DISPLAY) */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/80 border border-border/60 overflow-x-auto scrollbar-none touch-pan-x [-webkit-overflow-scrolling:touch]">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/80 border border-border/60 overflow-x-auto scrollbar-none touch-pan-x [-webkit-overflow-scrolling:touch] uppercase tracking-[0.02em]">
         <button
           type="button"
           onClick={() => handleTabChange("cladding")}

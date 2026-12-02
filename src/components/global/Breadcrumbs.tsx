@@ -132,7 +132,7 @@ export function Breadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex items-center gap-1 overflow-hidden text-xs text-muted-foreground"
+      className="flex items-center gap-1 overflow-hidden text-xs uppercase tracking-[0.02em] text-muted-foreground"
     >
       <Link to="/dashboard" className="flex items-center gap-1 hover:text-foreground">
         <Home className="h-3.5 w-3.5" />

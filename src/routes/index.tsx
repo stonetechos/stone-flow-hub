@@ -595,7 +595,7 @@ function HomePage() {
           </Link>
 
           {/* Desktop Navigation Links — Signature Turquoise Architectural Theme */}
-          <nav className="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-bold text-[#015474] dark:text-[#67e8f9]">
+          <nav className="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-bold uppercase tracking-[0.02em] text-[#015474] dark:text-[#67e8f9]">
             <a
               href="#wall-cladding-catalogue"
               onClick={() => {
@@ -695,7 +695,7 @@ function HomePage() {
                     </div>
                   </SheetHeader>
 
-                  <div className="flex-1 overflow-y-auto p-4 space-y-1.5">
+                  <div className="flex-1 overflow-y-auto p-4 space-y-1.5 uppercase tracking-[0.02em]">
                     <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider px-2 py-1">
                       Explore Atelier
                     </div>

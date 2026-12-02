@@ -524,7 +524,7 @@ export function MySalesPerformanceCard({
       </div>
 
       {/* Subtab Selection Bar */}
-      <div className="flex items-center justify-between border-b border-border/80 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 overflow-x-auto">
+      <div className="flex items-center justify-between border-b border-border/80 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 overflow-x-auto uppercase tracking-[0.02em]">
         <div className="flex items-center gap-1">
           <button
             type="button"
