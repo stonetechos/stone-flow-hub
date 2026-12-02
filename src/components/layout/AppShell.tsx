@@ -916,11 +916,11 @@ function UserMenu({
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="w-72 overflow-hidden p-0 border-border-default shadow-e3"
+          className="w-72 overflow-y-auto p-0 border-border-default shadow-e3"
         >
           {/* Solid Dark Turquoise header with identity */}
           <div className="material-sapphire relative">
-            <div className="relative z-10 flex items-start gap-3 px-3.5 py-3.5">
+            <div className="relative z-10 flex items-start gap-3 px-3.5 py-2.5">
               <Avatar className="h-10 w-10 border border-white/25 shadow-md">
                 <AvatarFallback className="bg-sidebar-primary text-[13px] font-bold text-sidebar-primary-foreground">
                   {initials}

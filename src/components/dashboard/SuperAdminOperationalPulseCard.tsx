@@ -2,8 +2,6 @@ import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
-  CheckCircle2,
-  AlertTriangle,
   ArrowRight,
   TrendingUp,
   Truck,
@@ -14,7 +12,6 @@ import {
   Clock,
   ExternalLink,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { formatInr, toIndicDigits } from "@/lib/format";
 import type { DashboardKpis } from "@/lib/dashboard/api";
@@ -67,38 +64,17 @@ export function SuperAdminOperationalPulseCard({
       aria-label="Super Admin Operational Pulse"
     >
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3.5 mb-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white shadow-xs">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-display text-base sm:text-lg font-black tracking-tight text-engraved-title">
-                {isHindi
-                  ? "सुपर एडमिन कार्यकारी इंटेलिजेंस · संचालन पल्स"
-                  : isGujarati
-                    ? "સુપર એડમિન એક્ઝિક્યુટિવ ઇન્ટેલિજન્સ · ઓપરેશનલ પલ્સ"
-                    : "Executive Intelligence · Operational Health & Bottlenecks"}
-              </h2>
-              <Badge className="bg-[#e0f1f5] text-[#015474] dark:bg-cyan-950 dark:text-cyan-300 text-[10px] font-black uppercase tracking-wider border border-[#c9d1d4]">
-                {isHindi ? "सुपर एडमिन रडार" : isGujarati ? "સુપર એડમિન રડાર" : "Super Admin Radar"}
-              </Badge>
-            </div>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {isHindi
-                ? "रीयल-टाइम संचालन विश्लेषण: व्यवसाय में क्या अच्छा चल रहा है एवं किन मुद्दों पर तत्काल ध्यान चाहिए"
-                : isGujarati
-                  ? "રીઅલ-ટાઇમ ઓપરેશનલ વિશ્લેષણ: બિઝનેસમાં શું સારું ચાલી રહ્યું છે અને કઈ બાબતો પર ધ્યાન આપવું જરૂરી છે"
-                  : "Live business diagnostic: Highlights where operations excel vs. critical bottlenecks needing immediate executive action"}
-            </p>
-          </div>
+      <div className="flex items-center gap-2.5 border-b border-border/60 pb-3.5 mb-5">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white shadow-xs">
+          <ShieldCheck className="h-5 w-5" />
         </div>
-
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-muted-foreground">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>{isHindi ? "लाइव ऑडिट" : isGujarati ? "લાઇવ ઓડિટ" : "Live Pulse"}</span>
-        </div>
+        <h2 className="font-display text-base sm:text-lg font-black tracking-tight text-engraved-title">
+          {isHindi
+            ? "सुपर एडमिन कार्यकारी इंटेलिजेंस · संचालन पल्स"
+            : isGujarati
+              ? "સુપર એડમિન એક્ઝિક્યુટિવ ઇન્ટેલિજન્સ · ઓપરેશનલ પલ્સ"
+              : "Executive Intelligence · Operational Health & Bottlenecks"}
+        </h2>
       </div>
 
       {/* 2-Column Executive Health Grid: What's Going Good vs. Issues Requiring Attention */}
@@ -106,22 +82,14 @@ export function SuperAdminOperationalPulseCard({
         {/* COLUMN 1: THIS WAY YOU ARE GOING GOOD */}
         <div className="flex flex-col justify-between rounded-xl p-4 sm:p-5 bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50">
           <div>
-            <div className="flex items-center justify-between mb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xs">
-                  <CheckCircle2 className="h-4 w-4" />
-                </span>
-                <h3 className="font-display text-sm sm:text-base font-black text-emerald-950 dark:text-emerald-200">
-                  {isHindi
-                    ? "🟢 इस तरह आप अच्छा प्रदर्शन कर रहे हैं"
-                    : isGujarati
-                      ? "🟢 આ રીતે તમે સારું પ્રદર્શન કરી રહ્યા છો"
-                      : "🟢 This Way You Are Going Good"}
-                </h3>
-              </div>
-              <span className="text-[11px] font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400 bg-emerald-100/70 dark:bg-emerald-900/50 px-2 py-0.5 rounded-md">
-                {isHindi ? "4 उपलब्धियां" : isGujarati ? "4 સિદ્ધિઓ" : "5 Strengths"}
-              </span>
+            <div className="mb-3.5">
+              <h3 className="font-display text-sm sm:text-base font-black text-emerald-950 dark:text-emerald-200">
+                {isHindi
+                  ? "🟢 इस तरह आप अच्छा प्रदर्शन कर रहे हैं"
+                  : isGujarati
+                    ? "🟢 આ રીતે તમે સારું પ્રદર્શન કરી રહ્યા છો"
+                    : "🟢 This Way You Are Going Good"}
+              </h3>
             </div>
 
             <div className="space-y-3">
@@ -288,22 +256,14 @@ export function SuperAdminOperationalPulseCard({
         {/* COLUMN 2: ISSUES REQUIRING ATTENTION */}
         <div className="flex flex-col justify-between rounded-xl p-4 sm:p-5 bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50">
           <div>
-            <div className="flex items-center justify-between mb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs">
-                  <AlertTriangle className="h-4 w-4" />
-                </span>
-                <h3 className="font-display text-sm sm:text-base font-black text-rose-950 dark:text-rose-200">
-                  {isHindi
-                    ? "🔴 ध्यान देने योग्य समस्याएं एवं अवरोध"
-                    : isGujarati
-                      ? "🔴 ધ્યાન આપવા જેવી સમસ્યાઓ અને અવરોધો"
-                      : "🔴 Issues Requiring Super Admin Attention"}
-                </h3>
-              </div>
-              <span className="text-[11px] font-mono font-bold uppercase text-rose-700 dark:text-rose-400 bg-rose-100/70 dark:bg-rose-900/50 px-2 py-0.5 rounded-md">
-                {isHindi ? "कार्रवाई आवश्यक" : isGujarati ? "પગલાં જરૂરી" : "5 Action Items"}
-              </span>
+            <div className="mb-3.5">
+              <h3 className="font-display text-sm sm:text-base font-black text-rose-950 dark:text-rose-200">
+                {isHindi
+                  ? "🔴 ध्यान देने योग्य समस्याएं एवं अवरोध"
+                  : isGujarati
+                    ? "🔴 ધ્યાન આપવા જેવી સમસ્યાઓ અને અવરોધો"
+                    : "🔴 Issues Requiring Super Admin Attention"}
+              </h3>
             </div>
 
             <div className="space-y-3">
