@@ -27,6 +27,8 @@ import {
   Copy,
   ExternalLink,
   MessageSquare,
+  Radio,
+  RefreshCw,
 } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -85,10 +87,20 @@ const QuickRenameTabDialog = lazy(() =>
   })),
 );
 import type { RenameTarget } from "@/components/navigation/QuickRenameTabDialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { DemoProvider, useDemoMode } from "@/lib/demo/context";
 import { toIndicDigits } from "@/lib/format";
 
-import { DemoBadge, DemoBanner } from "@/components/global/DemoBadge";
+import { DemoBanner } from "@/components/global/DemoBadge";
 import {
   resolveNav,
   trackNavVisit,
@@ -841,11 +853,12 @@ function UserMenu({
   isSuperAdmin?: boolean;
 }) {
   const { t, i18n } = useTranslation();
-  const { isDemo, setMode } = useDemoMode();
+  const { isDemo, setMode, resetDemo } = useDemoMode();
   const currentLang = (i18n.language?.substring(0, 2) || "en") as LangCode;
   const navigate = useNavigate();
   const [email, setEmail] = useState<string>("");
   const [lastLogin, setLastLogin] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -885,172 +898,256 @@ function UserMenu({
     : t("user.firstSession", "First session");
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full p-0"
-          aria-label="Open user menu"
-        >
-          <Avatar className="h-8 w-8 border border-border-default">
-            <AvatarFallback className="bg-surface-panel text-[11px] font-medium text-text-primary">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-72 overflow-hidden p-0 border-border-default shadow-e3"
-      >
-        {/* Solid Dark Turquoise header with identity */}
-        <div className="material-sapphire relative">
-          <div className="relative z-10 flex items-start gap-3 px-3.5 py-3.5">
-            <Avatar className="h-10 w-10 border border-white/25 shadow-md">
-              <AvatarFallback className="bg-sidebar-primary text-[13px] font-bold text-sidebar-primary-foreground">
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full p-0"
+            aria-label="Open user menu"
+          >
+            <Avatar className="h-8 w-8 border border-border-default">
+              <AvatarFallback className="bg-surface-panel text-[11px] font-medium text-text-primary">
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <div className="min-w-0 flex-1">
-              <div className="truncate font-display text-[13px] font-bold text-white">
-                {isDemoActive ? "Demo Super Admin" : email || "Account"}
-              </div>
-              <div className="mt-0.5 flex items-center gap-1.5">
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-sm px-1.5 py-px font-mono text-[10px] uppercase tracking-wider",
-                    isSuperAdmin
-                      ? "bg-white/20 text-white border border-white/40 font-bold"
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          className="w-72 overflow-hidden p-0 border-border-default shadow-e3"
+        >
+          {/* Solid Dark Turquoise header with identity */}
+          <div className="material-sapphire relative">
+            <div className="relative z-10 flex items-start gap-3 px-3.5 py-3.5">
+              <Avatar className="h-10 w-10 border border-white/25 shadow-md">
+                <AvatarFallback className="bg-sidebar-primary text-[13px] font-bold text-sidebar-primary-foreground">
+                  {initials}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-display text-[13px] font-bold text-white">
+                  {isDemoActive ? "Demo Super Admin" : email || "Account"}
+                </div>
+                <div className="mt-0.5 flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-sm px-1.5 py-px font-mono text-[10px] uppercase tracking-wider",
+                      isSuperAdmin
+                        ? "bg-white/20 text-white border border-white/40 font-bold"
+                        : isAdmin
+                          ? "bg-sidebar-primary/25 text-sidebar-ring border border-sidebar-ring/40 font-semibold"
+                          : "bg-white/10 text-white/90",
+                    )}
+                  >
+                    {isSuperAdmin || isAdmin ? (
+                      <Shield className="h-2.5 w-2.5" aria-hidden />
+                    ) : null}
+                    {isSuperAdmin
+                      ? t("user.role.superAdmin", "Super Admin")
                       : isAdmin
-                        ? "bg-sidebar-primary/25 text-sidebar-ring border border-sidebar-ring/40 font-semibold"
-                        : "bg-white/10 text-white/90",
-                  )}
-                >
-                  {isSuperAdmin || isAdmin ? <Shield className="h-2.5 w-2.5" aria-hidden /> : null}
-                  {isSuperAdmin
-                    ? t("user.role.superAdmin", "Super Admin")
-                    : isAdmin
-                      ? t("user.role.admin", "Admin")
-                      : t("user.role.member", "Member")}
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-sidebar-ring">
-                  {t("brand.name", "STOS")}
-                </span>
+                        ? t("user.role.admin", "Admin")
+                        : t("user.role.member", "Member")}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-sidebar-ring">
+                    {t("brand.name", "STOS")}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="relative z-10 border-t border-white/12 px-3.5 py-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sidebar-ring/80">
+                <span>{t("user.lastLogin", "Last login")}</span>
+                <span>{lastLoginLabel}</span>
               </div>
             </div>
           </div>
-          <div className="relative z-10 border-t border-white/12 px-3.5 py-1.5">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sidebar-ring/80">
-              <span>{t("user.lastLogin", "Last login")}</span>
-              <span>{lastLoginLabel}</span>
-            </div>
-          </div>
-        </div>
 
-        <div className="bg-surface-card py-1">
-          <DropdownMenuItem asChild>
-            <a
-              href="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center w-full cursor-pointer text-xs"
-            >
-              <Globe className="mr-2 h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden />
-              <span className="flex-1 font-medium">
-                {t("user.visitWebsite", "Visit Public Website")}
-              </span>
-              <ExternalLink className="ml-auto h-3.5 w-3.5 text-muted-foreground" aria-hidden />
-            </a>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => void navigate({ to: "/settings" })}>
-            <UserIcon className="mr-2 h-4 w-4" aria-hidden />
-            {t("user.profile", "Profile")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => void navigate({ to: "/settings" })}>
-            <SettingsIcon className="mr-2 h-4 w-4" aria-hidden />
-            {t("user.preferences", "Preferences")}
-          </DropdownMenuItem>
-          {(isAdmin || isSuperAdmin) && (
-            <DropdownMenuItem onClick={() => void navigate({ to: "/admin/users" })}>
-              <ShieldCheck
+          <div className="bg-surface-card py-1">
+            {(isSuperAdmin || isAdmin || isDemoActive) && (
+              <>
+                <div className="px-2.5 py-1.5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-text-muted mb-1.5">
+                    <span className="flex items-center gap-1.5">
+                      <FlaskConical className="h-3.5 w-3.5 text-primary" aria-hidden />
+                      <span>{t("user.workspaceProfile", "Company Profile")}</span>
+                    </span>
+                    <span className="font-mono text-[10px] uppercase text-primary font-bold">
+                      {isDemoActive ? t("common.demo", "Demo") : t("common.live", "Live")}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void setMode(false)}
+                      disabled={!isDemoActive}
+                      className={cn(
+                        "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all border cursor-pointer",
+                        !isDemoActive
+                          ? "bg-[#015474] text-white border-[#015474] shadow-xs"
+                          : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
+                      )}
+                    >
+                      <Radio className="h-3 w-3 shrink-0" aria-hidden />
+                      <span className="truncate">Stone Tech</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void setMode(true)}
+                      disabled={isDemoActive}
+                      className={cn(
+                        "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all border cursor-pointer",
+                        isDemoActive
+                          ? "bg-amber-50 text-amber-900 border-amber-300 shadow-xs dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700"
+                          : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
+                      )}
+                    >
+                      <FlaskConical className="h-3 w-3 shrink-0" aria-hidden />
+                      <span className="truncate">{t("common.demo", "Demo")}</span>
+                    </button>
+                  </div>
+                </div>
+                {isDemoActive && (isAdmin || isSuperAdmin) && (
+                  <DropdownMenuItem onSelect={() => setConfirmReset(true)}>
+                    <RefreshCw className="mr-2 h-4 w-4 text-amber-600" aria-hidden />
+                    {t("common.resetDemoData", "Reset Demo Data")}
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator />
+              </>
+            )}
+
+            <DropdownMenuItem asChild>
+              <a
+                href="/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center w-full cursor-pointer text-xs"
+              >
+                <Globe className="mr-2 h-4 w-4 text-[#006788] dark:text-[#38bdf8]" aria-hidden />
+                <span className="flex-1 font-medium">
+                  {t("user.visitWebsite", "Visit Public Website")}
+                </span>
+                <ExternalLink className="ml-auto h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => void navigate({ to: "/communication" })}>
+              <MessageSquare
                 className="mr-2 h-4 w-4 text-[#006788] dark:text-[#38bdf8]"
                 aria-hidden
               />
-              <span>{t("admin.usersTitle", "User & Role Management")}</span>
+              <span className="flex-1 font-medium">
+                {t("user.whatsappCrm", "WhatsApp Web & CRM")}
+              </span>
+              <span className="relative flex h-2 w-2 ml-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006788] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006788]"></span>
+              </span>
             </DropdownMenuItem>
-          )}
-          {onOpenCustomizeNav && (
-            <DropdownMenuItem onClick={onOpenCustomizeNav}>
-              <Sliders className="mr-2 h-4 w-4" aria-hidden />
-              {t("user.customizeNav", "Customize Tabs & Width")}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => void navigate({ to: "/settings" })}>
+              <UserIcon className="mr-2 h-4 w-4" aria-hidden />
+              {t("user.profile", "Profile")}
             </DropdownMenuItem>
-          )}
-          {isAdmin && (
-            <DropdownMenuItem onSelect={() => void setMode(!isDemo)}>
-              <FlaskConical className="mr-2 h-4 w-4 text-primary" aria-hidden />
-              {isDemo
-                ? t("common.liveMode", "Switch to Live Mode")
-                : t("common.demoMode", "Demo Mode")}
+            <DropdownMenuItem onClick={() => void navigate({ to: "/settings" })}>
+              <SettingsIcon className="mr-2 h-4 w-4" aria-hidden />
+              {t("user.preferences", "Preferences")}
             </DropdownMenuItem>
-          )}
-          <DropdownMenuItem
-            onSelect={(e) => {
-              e.preventDefault();
-              onOpenShortcuts();
-            }}
-          >
-            <Keyboard className="mr-2 h-4 w-4" aria-hidden />
-            {t("user.keyboardShortcuts", "Keyboard shortcuts")}
-            <kbd className="ml-auto rounded border border-border-subtle bg-surface-panel px-1.5 py-0.5 font-mono text-[10px] text-text-muted">
-              ?
-            </kbd>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          {/* Quick Language switcher */}
-          <div className="px-2.5 py-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-text-muted mb-1.5">
-              <Languages className="h-3.5 w-3.5 text-primary" />
-              <span>{t("common.language", "Language / भाषा")}</span>
-            </div>
-            <div
-              className="grid grid-cols-3 gap-1 notranslate"
-              data-no-translate="true"
-              translate="no"
+            {(isAdmin || isSuperAdmin) && (
+              <DropdownMenuItem onClick={() => void navigate({ to: "/admin/users" })}>
+                <ShieldCheck
+                  className="mr-2 h-4 w-4 text-[#006788] dark:text-[#38bdf8]"
+                  aria-hidden
+                />
+                <span>{t("admin.usersTitle", "User & Role Management")}</span>
+              </DropdownMenuItem>
+            )}
+            {onOpenCustomizeNav && (
+              <DropdownMenuItem onClick={onOpenCustomizeNav}>
+                <Sliders className="mr-2 h-4 w-4" aria-hidden />
+                {t("user.customizeNav", "Customize Tabs & Width")}
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault();
+                onOpenShortcuts();
+              }}
             >
-              {SUPPORTED_LANGUAGES.map((lang) => (
-                <button
-                  key={lang.code}
-                  type="button"
-                  data-no-translate="true"
-                  translate="no"
-                  onClick={() => {
-                    void changeAppLanguage(lang.code);
-                  }}
-                  className={cn(
-                    "py-1 px-1.5 rounded text-[11px] font-bold text-center transition-all border notranslate",
-                    currentLang === lang.code
-                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                      : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
-                  )}
-                >
-                  {lang.nativeLabel}
-                </button>
-              ))}
+              <Keyboard className="mr-2 h-4 w-4" aria-hidden />
+              {t("user.keyboardShortcuts", "Keyboard shortcuts")}
+              <kbd className="ml-auto rounded border border-border-subtle bg-surface-panel px-1.5 py-0.5 font-mono text-[10px] text-text-muted">
+                ?
+              </kbd>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            {/* Quick Language switcher */}
+            <div className="px-2.5 py-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-text-muted mb-1.5">
+                <Languages className="h-3.5 w-3.5 text-primary" />
+                <span>{t("common.language", "Language / भाषा")}</span>
+              </div>
+              <div
+                className="grid grid-cols-3 gap-1 notranslate"
+                data-no-translate="true"
+                translate="no"
+              >
+                {SUPPORTED_LANGUAGES.map((lang) => (
+                  <button
+                    key={lang.code}
+                    type="button"
+                    data-no-translate="true"
+                    translate="no"
+                    onClick={() => {
+                      void changeAppLanguage(lang.code);
+                    }}
+                    className={cn(
+                      "py-1 px-1.5 rounded text-[11px] font-bold text-center transition-all border notranslate",
+                      currentLang === lang.code
+                        ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                        : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
+                    )}
+                  >
+                    {lang.nativeLabel}
+                  </button>
+                ))}
+              </div>
             </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={onSignOut}
+              className="text-intent-destructive focus:text-intent-destructive"
+            >
+              <LogOut className="mr-2 h-4 w-4" aria-hidden />
+              {t("user.signOut", "Sign out")}
+            </DropdownMenuItem>
           </div>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={onSignOut}
-            className="text-intent-destructive focus:text-intent-destructive"
-          >
-            <LogOut className="mr-2 h-4 w-4" aria-hidden />
-            {t("user.signOut", "Sign out")}
-          </DropdownMenuItem>
-        </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <AlertDialog open={confirmReset} onOpenChange={setConfirmReset}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("common.resetDemoTitle", "Reset all demo data?")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t(
+                "common.resetDemoDesc",
+                "This deletes every record created in Demo Mode and restores the original seeded dataset. Live data is untouched.",
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel", "Cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => void resetDemo()}>
+              {t("common.reset", "Reset")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
 
@@ -1185,6 +1282,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           Object.keys(window.localStorage || {}).forEach((k) => {
             if (k.startsWith("stos_auth_verified_")) window.localStorage.removeItem(k);
           });
+          window.localStorage.removeItem("stos_demo_mode");
+          window.localStorage.removeItem("stos_last_auth_email");
           Object.keys(window.sessionStorage || {}).forEach((k) => {
             if (k.startsWith("stos_auth_verified_")) window.sessionStorage.removeItem(k);
           });
@@ -1499,43 +1598,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Button>
             </div>
 
-            {/* shrink-0: priority topbar controls. Secondary indicators
-                (DemoBadge, SyncStatus) collapse to sm+ screens to preserve
-                mobile header spacing while LanguageToggle remains visible across all screens. */}
+            {/* shrink-0: priority topbar controls. Demo/Website/WhatsApp moved inside the Avatar dropdown for a clean header. */}
             <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
-              <div className="hidden sm:inline-flex">
-                <DemoBadge />
-              </div>
-
               <div className="hidden sm:inline-flex">
                 <SyncStatusIndicator />
               </div>
-              <a
-                href="/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg px-2 sm:px-2.5 text-xs font-bold bg-[#e0f1f5] text-[#015474] hover:bg-[#d0eaf1] dark:bg-[#015474]/30 dark:text-[#67e8f9] dark:hover:bg-[#015474]/50 border border-[#c9d1d4] dark:border-[#00597b] transition-all shadow-2xs cursor-pointer"
-                title={t(
-                  "header.openWebsite",
-                  "Visit Stone Tech Public Website (opens in new browser tab)",
-                )}
-              >
-                <Globe className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
-                <span className="hidden md:inline">{t("header.website", "Website")}</span>
-                <ExternalLink className="h-3 w-3 text-[#006788]/70 dark:text-[#38bdf8]/70" />
-              </a>
-              <Link
-                to="/communication"
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg px-2 sm:px-2.5 text-xs font-bold bg-[#e0f1f5] text-[#015474] hover:bg-[#d0eaf1] dark:bg-[#015474]/30 dark:text-[#67e8f9] dark:hover:bg-[#015474]/50 border border-[#c9d1d4] dark:border-[#00597b] transition-all shadow-2xs cursor-pointer"
-                title="Open WhatsApp Web & CRM (Option B: Linked Device · Chat Only)"
-              >
-                <MessageSquare className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
-                <span className="hidden md:inline">WhatsApp</span>
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006788] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006788]"></span>
-                </span>
-              </Link>
               <div className="inline-flex items-center">
                 <ThemeSwitcher />
               </div>
@@ -1554,31 +1621,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
             </div>
           </header>
-
-          {/* Mobile Quick Links Sub-bar — placed neatly below the header so it never collides with or hinders STOS brand title */}
-          <div className="flex sm:hidden items-center gap-2 border-b border-[#c9d1d4] dark:border-[#00597b]/40 bg-[#f4f9fa] dark:bg-[#002738]/80 px-3 py-1.5 shadow-2xs">
-            <a
-              href="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-1 h-7.5 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold bg-[#e0f1f5] text-[#015474] hover:bg-[#d0eaf1] dark:bg-[#015474]/40 dark:text-[#67e8f9] border border-[#c9d1d4] dark:border-[#00597b] transition-all shadow-2xs"
-            >
-              <Globe className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
-              <span>{t("header.website", "Website")}</span>
-              <ExternalLink className="h-3 w-3 text-[#006788]/70 dark:text-[#38bdf8]/70" />
-            </a>
-            <Link
-              to="/communication"
-              className="inline-flex flex-1 h-7.5 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold bg-[#e0f1f5] text-[#015474] hover:bg-[#d0eaf1] dark:bg-[#015474]/40 dark:text-[#67e8f9] border border-[#c9d1d4] dark:border-[#00597b] transition-all shadow-2xs"
-            >
-              <MessageSquare className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
-              <span>WhatsApp Web</span>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006788] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006788]"></span>
-              </span>
-            </Link>
-          </div>
 
           {/* Breadcrumb rail — quiet, single line under the topbar */}
           {showBreadcrumbs && (

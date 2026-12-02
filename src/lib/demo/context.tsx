@@ -68,24 +68,60 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Not signed in");
       const isDemoAccount = auth.user.email?.toLowerCase() === "demo@stonetech.in";
+
+      if (isDemoAccount && !demo) {
+        // Dedicated Demo account cannot view confidential live Stone Tech data directly;
+        // sign out cleanly so the user can authenticate with their Stone Tech account.
+        if (typeof window !== "undefined") {
+          try {
+            window.localStorage.removeItem("stos_demo_mode");
+            window.localStorage.removeItem("stos_last_auth_email");
+          } catch {
+            // ignore storage errors
+          }
+        }
+        await supabase.auth.signOut();
+        toast.info("Sign in with your Stone Tech account to switch to Live profile.");
+        if (typeof window !== "undefined") {
+          window.location.replace("/auth?flow=signin");
+        }
+        return { nextDemo: false, signedOutToAuth: true };
+      }
+
       const nextDemo = isDemoAccount ? true : demo;
+      if (typeof window !== "undefined") {
+        if (nextDemo) {
+          window.localStorage.setItem("stos_demo_mode", "true");
+        } else {
+          window.localStorage.removeItem("stos_demo_mode");
+        }
+      }
+
       const { error } = await supabase
         .from("profiles")
         .update({ is_demo_mode: nextDemo })
         .eq("id", auth.user.id);
       if (error) throw error;
-      return nextDemo;
-    },
-    onSuccess: async (nextDemo) => {
-      if (typeof window !== "undefined") {
-        if (nextDemo) {
-          localStorage.setItem("stos_demo_mode", "true");
-        } else {
-          localStorage.removeItem("stos_demo_mode");
+
+      if (nextDemo) {
+        try {
+          const { provisionDemoUserServerFn } = await import("@/lib/auth/demo.functions");
+          await provisionDemoUserServerFn();
+        } catch (provErr) {
+          console.warn("[DemoProvider] Demo provision note:", provErr);
         }
       }
+
+      return { nextDemo, signedOutToAuth: false };
+    },
+    onSuccess: async (res) => {
+      if (res.signedOutToAuth) return;
       await qc.invalidateQueries();
-      toast.success(nextDemo ? "Demo Mode active" : "Switched to Live Mode");
+      toast.success(
+        res.nextDemo
+          ? "Switched to Monolith Stoneworks (Demo Profile)"
+          : "Switched to Stone Tech (Live Profile)",
+      );
     },
     onError: (e: Error) => toast.error(e.message),
   });
