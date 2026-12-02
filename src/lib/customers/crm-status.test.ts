@@ -194,6 +194,15 @@ describe("Customer CRM Status", () => {
     expect(getCustomerSalesperson({})).toBeNull();
   });
 
+  it("isolates live Stone Tech salespeople (Rishi & Raman) from demo faux salespeople", async () => {
+    const { getVisibleSalespersonKeys, CUSTOMER_SALESPEOPLE } = await import("./crm-status");
+    expect(getVisibleSalespersonKeys(false)).toEqual(["rishi", "raman"]);
+    expect(getVisibleSalespersonKeys(true)).toEqual(["aarav", "kavita", "rohan"]);
+    for (const key of getVisibleSalespersonKeys(true)) {
+      expect(CUSTOMER_SALESPEOPLE[key].email).toContain("@monolithstoneworks.example");
+    }
+  });
+
   describe("buildCustomerFollowupWhatsappMessage", () => {
     it("builds a personalized follow-up message with contact person and salesperson signature", () => {
       const msg = buildCustomerFollowupWhatsappMessage({

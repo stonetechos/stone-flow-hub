@@ -603,7 +603,7 @@ function ExecutiveHero({
       : " L";
 
   const profitabilityQ = useQuery({
-    queryKey: ["executive", "company-profitability"],
+    queryKey: ["executive", "company-profitability", isDemoSession ? "demo" : "live"],
     queryFn: () => getCompanyProfitabilityAndTargets(),
     enabled: !!isDemoSession,
     staleTime: 60_000,

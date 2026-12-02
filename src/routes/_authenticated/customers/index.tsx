@@ -114,7 +114,12 @@ import {
   logCustomerContact,
   type CustomerRow,
 } from "@/lib/customers/api";
-import { CUSTOMER_SALESPEOPLE, type CustomerSalespersonKey } from "@/lib/customers/crm-status";
+import {
+  CUSTOMER_SALESPEOPLE,
+  getVisibleSalespersonKeys,
+  type CustomerSalespersonKey,
+} from "@/lib/customers/crm-status";
+import { useDemoMode } from "@/lib/demo/context";
 import {
   CUSTOMER_TYPES,
   SPACE_TYPES,
@@ -144,6 +149,7 @@ export const Route = createFileRoute("/_authenticated/customers/")({
 
 function CustomersPage() {
   const { t, i18n } = useTranslation();
+  const { isDemo } = useDemoMode();
   const qc = useQueryClient();
   const nav = useNavigate();
   const { edit, tab: urlTab, create } = Route.useSearch();
@@ -838,11 +844,14 @@ function CustomersPage() {
                     <SelectItem value="all">
                       {t("customers.filter.allAssignees", "All assignees")}
                     </SelectItem>
-                    {Object.values(CUSTOMER_SALESPEOPLE).map((sp) => (
-                      <SelectItem key={sp.key} value={sp.key}>
-                        👤 {transliterateName(sp.label, i18n.language)}
-                      </SelectItem>
-                    ))}
+                    {getVisibleSalespersonKeys(isDemo).map((key) => {
+                      const sp = CUSTOMER_SALESPEOPLE[key];
+                      return (
+                        <SelectItem key={sp.key} value={sp.key}>
+                          👤 {transliterateName(sp.label, i18n.language)}
+                        </SelectItem>
+                      );
+                    })}
                     <SelectItem value="unassigned">
                       {t("customers.filter.unassigned", "Unassigned")}
                     </SelectItem>
@@ -1670,6 +1679,7 @@ function CustomerFormDialog({
   onClearVoiceExtracted?: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const { isDemo } = useDemoMode();
   const qc = useQueryClient();
   const [form, setForm] = useState<CustomerCreateInput>(emptyForm);
   const [contacts, setContacts] = useState<CustomerContactInput[]>([]);
@@ -2102,21 +2112,14 @@ function CustomerFormDialog({
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="unassigned">Unassigned</SelectItem>
-                    <SelectItem value="aarav">
-                      👤 {transliterateName("Aarav Sharma", i18n.language)}
-                    </SelectItem>
-                    <SelectItem value="kavita">
-                      👤 {transliterateName("Kavita Singhania", i18n.language)}
-                    </SelectItem>
-                    <SelectItem value="rohan">
-                      👤 {transliterateName("Rohan Mehta", i18n.language)}
-                    </SelectItem>
-                    <SelectItem value="rishi">
-                      👤 {transliterateName("Rishi Rai", i18n.language)}
-                    </SelectItem>
-                    <SelectItem value="raman">
-                      👤 {transliterateName("Raman Pupneja", i18n.language)}
-                    </SelectItem>
+                    {getVisibleSalespersonKeys(isDemo).map((key) => {
+                      const sp = CUSTOMER_SALESPEOPLE[key];
+                      return (
+                        <SelectItem key={sp.key} value={sp.key}>
+                          👤 {transliterateName(sp.label, i18n.language)}
+                        </SelectItem>
+                      );
+                    })}
                   </SelectContent>
                 </Select>
               </div>

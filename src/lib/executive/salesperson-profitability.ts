@@ -9,6 +9,7 @@
  * - Smart actionable coaching suggestions (target deals & sq.ft needed to reach profit goals)
  */
 import { getDb } from "@/integrations/supabase/server-context";
+import { isDemoModeClient } from "@/lib/demo/brand";
 import { AppError, mapDbError } from "@/lib/errors";
 import { type ProjectCostingDiary } from "@/lib/projects/costing-diary";
 
@@ -153,16 +154,11 @@ export async function getCompanyProfitabilityAndTargets(
   }
 
   const companyTargetProfit = 50_00_000;
+  const isDemo = isDemoModeClient();
 
-  const ALL_KEYS: readonly SalespersonKey[] = [
-    "aarav",
-    "kavita",
-    "rohan",
-    "vijay",
-    "rishi",
-    "raman",
-    "unassigned",
-  ] as const;
+  const ALL_KEYS: readonly SalespersonKey[] = isDemo
+    ? (["aarav", "kavita", "rohan", "unassigned"] as const)
+    : (["rishi", "raman", "unassigned"] as const);
 
   // Initialize aggregators
   const scorecardMap = Object.fromEntries(
@@ -217,12 +213,14 @@ export async function getCompanyProfitabilityAndTargets(
     ).toLowerCase();
 
     let spKey: SalespersonKey = "unassigned";
-    if (rawSp.includes("aarav")) spKey = "aarav";
-    else if (rawSp.includes("kavita")) spKey = "kavita";
-    else if (rawSp.includes("rohan")) spKey = "rohan";
-    else if (rawSp.includes("vijay")) spKey = "vijay";
-    else if (rawSp.includes("rishi")) spKey = "rishi";
-    else if (rawSp.includes("raman")) spKey = "raman";
+    if (isDemo) {
+      if (rawSp.includes("aarav")) spKey = "aarav";
+      else if (rawSp.includes("kavita")) spKey = "kavita";
+      else if (rawSp.includes("rohan")) spKey = "rohan";
+    } else {
+      if (rawSp.includes("rishi")) spKey = "rishi";
+      else if (rawSp.includes("raman")) spKey = "raman";
+    }
 
     // Quotes for this project (exclude declined or expired quotes)
     const pQuotes = quotesByProj.get(p.id) || [];

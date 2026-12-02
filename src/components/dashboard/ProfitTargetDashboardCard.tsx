@@ -20,6 +20,7 @@ import {
   getCompanyProfitabilityAndTargets,
   type CompanyProfitabilityOverview,
 } from "@/lib/executive/salesperson-profitability";
+import { useDemoMode } from "@/lib/demo/context";
 import { formatInr, toIndicDigits } from "@/lib/format";
 import { transliterateName } from "@/lib/i18n/transliterate";
 import { cn } from "@/lib/utils";
@@ -136,11 +137,12 @@ export function localizeCoachingSuggestion(text: string, lang: string): string {
 
 export function ProfitTargetDashboardCard() {
   const { i18n } = useTranslation();
+  const { isDemo } = useDemoMode();
   const lang = (i18n.language?.substring(0, 2) || "en") as "en" | "hi" | "gu";
   const t = PROFIT_TEXTS[lang] || PROFIT_TEXTS.en;
 
   const q = useQuery({
-    queryKey: ["salesperson-profitability"],
+    queryKey: ["salesperson-profitability", isDemo ? "demo" : "live"],
     queryFn: () => getCompanyProfitabilityAndTargets(),
     staleTime: 30_000,
   });
@@ -165,15 +167,10 @@ export function ProfitTargetDashboardCard() {
   const data: CompanyProfitabilityOverview = q.data;
   const progressPct = Math.round(data.overallTargetProgressPct);
 
-  // Active salespeople to showcase (with deals or high targets)
+  // Active salespeople strictly scoped to current profile (Demo vs Stone Tech Live)
+  const allowedKeys = isDemo ? ["aarav", "kavita", "rohan"] : ["rishi", "raman"];
   const displaySalespeople = data.salespeople
-    .filter((sp) => sp.key !== "unassigned")
-    .filter((sp, _, arr) => {
-      const anyHasDeals = arr.some((s) => s.dealsCount > 0);
-      return anyHasDeals
-        ? sp.dealsCount > 0 || sp.targetProfit > 0
-        : ["aarav", "kavita", "rohan"].includes(sp.key);
-    })
+    .filter((sp) => allowedKeys.includes(sp.key))
     .slice(0, 3);
 
   return (
@@ -267,7 +264,9 @@ export function ProfitTargetDashboardCard() {
         </div>
 
         {/* Side-by-Side Salesperson Mini Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-0.5">
+        <div
+          className={cn("grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5", isDemo && "lg:grid-cols-3")}
+        >
           {displaySalespeople.map((sp) => {
             const initials = sp.name
               .split(" ")

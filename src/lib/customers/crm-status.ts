@@ -238,7 +238,7 @@ export const CUSTOMER_SALESPEOPLE: Record<CustomerSalespersonKey, CustomerSalesp
     key: "aarav",
     label: "Aarav Sharma",
     shortName: "Aarav",
-    email: "aarav.sharma@stonetech.in",
+    email: "aarav.sharma@monolithstoneworks.example",
     badgeTone: "bg-sky-50 text-sky-900 border-sky-300 hover:bg-sky-100",
     avatarTone: "bg-sky-600 text-white",
   },
@@ -246,7 +246,7 @@ export const CUSTOMER_SALESPEOPLE: Record<CustomerSalespersonKey, CustomerSalesp
     key: "kavita",
     label: "Kavita Singhania",
     shortName: "Kavita",
-    email: "kavita.singhania@stonetech.in",
+    email: "kavita.singhania@monolithstoneworks.example",
     badgeTone: "bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100",
     avatarTone: "bg-emerald-600 text-white",
   },
@@ -254,7 +254,7 @@ export const CUSTOMER_SALESPEOPLE: Record<CustomerSalespersonKey, CustomerSalesp
     key: "rohan",
     label: "Rohan Mehta",
     shortName: "Rohan",
-    email: "rohan.mehta@stonetech.in",
+    email: "rohan.mehta@monolithstoneworks.example",
     badgeTone: "bg-violet-50 text-violet-900 border-violet-300 hover:bg-violet-100",
     avatarTone: "bg-violet-600 text-white",
   },
@@ -284,6 +284,18 @@ export const CUSTOMER_SALESPEOPLE: Record<CustomerSalespersonKey, CustomerSalesp
   },
 };
 
+export const LIVE_SALESPERSON_KEYS: readonly CustomerSalespersonKey[] = ["rishi", "raman"];
+export const DEMO_SALESPERSON_KEYS: readonly CustomerSalespersonKey[] = [
+  "aarav",
+  "kavita",
+  "rohan",
+];
+
+/** Returns the profile-appropriate salesperson keys (Rishi & Raman for Stone Tech Live; Aarav, Kavita & Rohan for Demo). */
+export function getVisibleSalespersonKeys(isDemo: boolean): readonly CustomerSalespersonKey[] {
+  return isDemo ? DEMO_SALESPERSON_KEYS : LIVE_SALESPERSON_KEYS;
+}
+
 export function getCustomerSalesperson(
   customer?: {
     workflow_state?: unknown;
@@ -303,6 +315,9 @@ export function getCustomerSalesperson(
       "",
   ).toLowerCase();
 
+  if (raw.includes("aarav")) return "aarav";
+  if (raw.includes("kavita")) return "kavita";
+  if (raw.includes("rohan")) return "rohan";
   if (raw.includes("raman")) return "raman";
   if (raw.includes("rishi")) return "rishi";
   if (raw.includes("vijay")) return "vijay";

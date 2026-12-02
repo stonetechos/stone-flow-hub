@@ -42,7 +42,7 @@ function ProfitabilityDashboard() {
   const [statusFilter, setStatusFilter] = useState<"all" | "leakage" | "loss">("all");
 
   const q = useQuery({
-    queryKey: ["salesperson-profitability"],
+    queryKey: ["salesperson-profitability", isDemo ? "demo" : "live"],
     queryFn: () => getCompanyProfitabilityAndTargets(),
     staleTime: 30_000,
   });
@@ -55,7 +55,6 @@ function ProfitabilityDashboard() {
   const aarav = data.salespeople.find((s) => s.key === "aarav");
   const kavita = data.salespeople.find((s) => s.key === "kavita");
   const rohan = data.salespeople.find((s) => s.key === "rohan");
-  const vijay = data.salespeople.find((s) => s.key === "vijay");
   const rishi = data.salespeople.find((s) => s.key === "rishi");
   const raman = data.salespeople.find((s) => s.key === "raman");
 
@@ -173,13 +172,15 @@ function ProfitabilityDashboard() {
           </span>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {aarav && <SalespersonCard scorecard={aarav} />}
-          {kavita && <SalespersonCard scorecard={kavita} />}
-          {rohan && <SalespersonCard scorecard={rohan} />}
-          {!isDemo && (
+        <div className={cn("grid gap-4", isDemo ? "md:grid-cols-3" : "md:grid-cols-2")}>
+          {isDemo ? (
             <>
-              {vijay && <SalespersonCard scorecard={vijay} />}
+              {aarav && <SalespersonCard scorecard={aarav} />}
+              {kavita && <SalespersonCard scorecard={kavita} />}
+              {rohan && <SalespersonCard scorecard={rohan} />}
+            </>
+          ) : (
+            <>
               {rishi && <SalespersonCard scorecard={rishi} />}
               {raman && <SalespersonCard scorecard={raman} />}
             </>
@@ -257,18 +258,6 @@ function ProfitabilityDashboard() {
                 </>
               ) : (
                 <>
-                  <button
-                    type="button"
-                    onClick={() => setSalespersonFilter("vijay")}
-                    className={cn(
-                      "px-2.5 py-1 rounded-md font-medium transition-all",
-                      salespersonFilter === "vijay"
-                        ? "bg-teal-700 text-white shadow-2xs font-bold"
-                        : "text-slate-600",
-                    )}
-                  >
-                    Vijay
-                  </button>
                   <button
                     type="button"
                     onClick={() => setSalespersonFilter("rishi")}
