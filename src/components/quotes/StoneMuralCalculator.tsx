@@ -609,7 +609,7 @@ export function StoneMuralCalculator({
     if (wallAreaSqft <= 0) return [];
     const out: QuoteItemInput[] = [];
 
-    // 1. Base Stone Slabs
+    // 1. Stone Slab (Base Stone Slabs)
     if (baseStoneSourcing === "stone_tech") {
       if (stoneSlabsAmount > 0) {
         const desc = hasSpecificSlabs
@@ -642,7 +642,26 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 2. Base Stone CNC Job Work
+    // 2. Designing Charges
+    if (isDesigningActive && effectiveDesigningAmount > 0) {
+      const desc = designingNotes.trim()
+        ? `Mural 3D CAD & Artwork Designing Charges — ${designingNotes.trim()}`
+        : designingMode === "per_sqft"
+          ? `Mural 3D CAD & Artwork Designing Charges (@ ${formatInr(designingRateNum)}/sq ft)`
+          : "Mural 3D CAD & Artwork Designing Charges (Lump Sum)";
+
+      out.push({
+        product_id: null,
+        description: desc,
+        quantity: designingMode === "per_sqft" ? Math.round(wallAreaSqft * 100) / 100 : 1,
+        unit: designingMode === "per_sqft" ? "sqft" : "job",
+        unit_price: designingMode === "per_sqft" ? designingRateNum : effectiveDesigningAmount,
+        tax_pct: 0,
+        fulfilment: null,
+      });
+    }
+
+    // 3. CNC Charges
     if (cncEnabled && cncAmount > 0) {
       const cncLabel = selectedCnc ? selectedCnc.label : "Custom CNC Job Work";
       out.push({
@@ -656,20 +675,7 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 3. Base Stone Polishing Work (Optional)
-    if (polishingEnabled && polishingAmount > 0) {
-      out.push({
-        product_id: null,
-        description: "Base Stone Polishing Work — Mirror / High-Gloss Machine Polishing",
-        quantity: Math.round(wallAreaSqft * 100) / 100,
-        unit: "sqft",
-        unit_price: polRate,
-        tax_pct: 0,
-        fulfilment: null,
-      });
-    }
-
-    // 4. Base Stone Rubbing Work
+    // 4. Rubbing (plus optional Polishing)
     if (rubbingEnabled && rubbingAmount > 0) {
       out.push({
         product_id: null,
@@ -682,7 +688,31 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 5. Stone Pasting Work (Lump sum always!)
+    if (polishingEnabled && polishingAmount > 0) {
+      out.push({
+        product_id: null,
+        description: "Base Stone Polishing Work — Mirror / High-Gloss Machine Polishing",
+        quantity: Math.round(wallAreaSqft * 100) / 100,
+        unit: "sqft",
+        unit_price: polRate,
+        tax_pct: 0,
+        fulfilment: null,
+      });
+    }
+
+    // 5. Adhesive (plus optional Stone Pasting & Overlay / Inlay)
+    if (includeInstallation && effectiveAdhesivesAmount > 0 && activeAdhesiveCatalog) {
+      out.push({
+        product_id: null,
+        description: `Adhesive — ${activeAdhesiveCatalog.label}`,
+        quantity: adhesiveUnits,
+        unit: activeAdhesiveCatalog.unit,
+        unit_price: adhesiveUnitPrice,
+        tax_pct: 0,
+        fulfilment: null,
+      });
+    }
+
     if (isPastingActive && pastingAmount > 0) {
       out.push({
         product_id: null,
@@ -695,7 +725,6 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 6. Overlay Stone Piece & Carving (if enabled)
     if (overlayEnabled && effectiveOverlaySqft > 0) {
       if (overlaySourcing === "stone_tech") {
         if (overlayStoneAmount > 0) {
@@ -734,7 +763,7 @@ export function StoneMuralCalculator({
       }
     }
 
-    // 7. Installation Labour
+    // 6. Installation Work Labour
     if (includeInstallation && effectiveLabourAmount > 0) {
       out.push({
         product_id: null,
@@ -747,20 +776,7 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 8. Adhesives
-    if (includeInstallation && effectiveAdhesivesAmount > 0 && activeAdhesiveCatalog) {
-      out.push({
-        product_id: null,
-        description: `Adhesive — ${activeAdhesiveCatalog.label}`,
-        quantity: adhesiveUnits,
-        unit: activeAdhesiveCatalog.unit,
-        unit_price: adhesiveUnitPrice,
-        tax_pct: 0,
-        fulfilment: null,
-      });
-    }
-
-    // 9. Touch Up Work
+    // 7. Touch Up
     if (touchUpAmount > 0) {
       out.push({
         product_id: null,
@@ -773,40 +789,7 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 10. Carting / Freight
-    if (cartingNum > 0) {
-      out.push({
-        product_id: null,
-        description: `Carting & Transportation${cartingLocation.trim() ? ` (${cartingLocation.trim()})` : ""}`,
-        quantity: 1,
-        unit: "lot",
-        unit_price: cartingNum,
-        tax_pct: 0,
-        hsn_sac: "9965",
-        fulfilment: null,
-      });
-    }
-
-    // 11. Optional Designing Charges
-    if (isDesigningActive && effectiveDesigningAmount > 0) {
-      const desc = designingNotes.trim()
-        ? `Mural 3D CAD & Artwork Designing Charges — ${designingNotes.trim()}`
-        : designingMode === "per_sqft"
-          ? `Mural 3D CAD & Artwork Designing Charges (@ ${formatInr(designingRateNum)}/sq ft)`
-          : "Mural 3D CAD & Artwork Designing Charges (Lump Sum)";
-
-      out.push({
-        product_id: null,
-        description: desc,
-        quantity: designingMode === "per_sqft" ? Math.round(wallAreaSqft * 100) / 100 : 1,
-        unit: designingMode === "per_sqft" ? "sqft" : "job",
-        unit_price: designingMode === "per_sqft" ? designingRateNum : effectiveDesigningAmount,
-        tax_pct: 0,
-        fulfilment: null,
-      });
-    }
-
-    // 12. Optional Gold-leafing & Paint Artwork (Artisan Detailing - Always entered manually)
+    // 8. Gold Leafing or Artwork
     if (isGoldLeafingActive && effectiveGoldLeafingAmount > 0) {
       const desc = goldLeafingNotes.trim()
         ? `Mural Gold-leafing & Paint Artwork — ${goldLeafingNotes.trim()}`
@@ -819,6 +802,20 @@ export function StoneMuralCalculator({
         unit: "job",
         unit_price: effectiveGoldLeafingAmount,
         tax_pct: 0,
+        fulfilment: null,
+      });
+    }
+
+    // 9. Transportation
+    if (cartingNum > 0) {
+      out.push({
+        product_id: null,
+        description: `Carting & Transportation${cartingLocation.trim() ? ` (${cartingLocation.trim()})` : ""}`,
+        quantity: 1,
+        unit: "lot",
+        unit_price: cartingNum,
+        tax_pct: 0,
+        hsn_sac: "9965",
         fulfilment: null,
       });
     }
@@ -1096,7 +1093,7 @@ export function StoneMuralCalculator({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-semibold">1) Wall Size (Mural Area)</CardTitle>
+                <CardTitle className="text-sm font-semibold">Wall Size (Mural Area)</CardTitle>
               </div>
               <Select value={unit} onValueChange={(v) => setUnit(v as LengthUnit)}>
                 <SelectTrigger className="h-7 w-28 text-xs">
@@ -1160,9 +1157,7 @@ export function StoneMuralCalculator({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-semibold">
-                  2) Base Stone Slab Size & Sourcing
-                </CardTitle>
+                <CardTitle className="text-sm font-semibold">1) Stone Slab & Sourcing</CardTitle>
               </div>
               <Badge variant="outline" className="text-[11px] font-mono">
                 {slabsCount > 0 ? `${slabsCount} Slabs Required` : "— Slabs Required"}
@@ -1364,7 +1359,9 @@ export function StoneMuralCalculator({
                 <span>Grid Layout Optimization:</span>
                 <span className="font-mono text-foreground">
                   {hasSpecificSlabs
-                    ? `${slabCalc.slabsGrid.cols} cols × ${slabCalc.slabsGrid.rows} rows = ${slabCalc.slabsGrid.total} slabs`
+                    ? slabCalc.usedOffcutReuse && slabCalc.layoutNote
+                      ? slabCalc.layoutNote
+                      : `${slabCalc.slabsGrid.cols} cols × ${slabCalc.slabsGrid.rows} rows = ${slabCalc.slabsGrid.total} slabs`
                     : wallAreaSqft > 0
                       ? "Direct wall area used (Slab dimensions optional)"
                       : "Enter wall & slab dimensions"}
@@ -1379,7 +1376,7 @@ export function StoneMuralCalculator({
                     min="1"
                     placeholder={
                       hasSpecificSlabs
-                        ? String(slabCalc.slabsGrid.total)
+                        ? String(slabCalc.slabsRequired)
                         : wallAreaSqft > 0
                           ? "1"
                           : "—"
@@ -1405,7 +1402,222 @@ export function StoneMuralCalculator({
         </Card>
       </div>
 
-      {/* 3) Base Stone Works & Finishing Checklist */}
+      {/* 2) Designing Charges */}
+      <Card
+        className={`shadow-sm transition-colors ${
+          isDesigningActive ? "border-primary/50 bg-primary/[0.015]" : "border-border"
+        }`}
+      >
+        <CardHeader className="p-4 pb-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <Checkbox
+                id="mural-designing-toggle"
+                checked={isDesigningActive}
+                onCheckedChange={(c) => {
+                  setDesigningEnabled(!!c);
+                  if (!c) {
+                    setDesigningAmount("");
+                    setDesigningRate("");
+                  }
+                }}
+              />
+              <div className="flex items-center gap-2">
+                <PenTool className="h-4 w-4 text-primary" />
+                <div>
+                  <label
+                    htmlFor="mural-designing-toggle"
+                    className="cursor-pointer text-sm font-semibold text-foreground flex items-center gap-1.5"
+                  >
+                    <span>2) Designing Charges (2D/3D CAD Drawing & Custom Relief Artwork)</span>
+                    <Badge variant="outline" className="text-[10px] py-0 px-1.5 font-medium">
+                      Optional
+                    </Badge>
+                  </label>
+                  <p className="text-[11px] text-muted-foreground">
+                    Optional 3D CAD modeling, architectural shop drawings, or custom relief drafting
+                    fee.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <span className="font-mono text-xs font-semibold text-foreground">
+              {effectiveDesigningAmount > 0 ? formatInr(effectiveDesigningAmount) : "₹0 (Optional)"}
+            </span>
+          </div>
+        </CardHeader>
+
+        {isDesigningActive && (
+          <CardContent className="p-4 pt-2 space-y-3 border-t border-border/60">
+            {/* Mode Selector */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted-foreground">Charging Method:</span>
+              <div className="flex items-center rounded-lg border bg-muted/40 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setDesigningMode("lump_sum")}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${
+                    designingMode === "lump_sum"
+                      ? "bg-background text-foreground shadow-xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Fixed Lump Sum (₹)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDesigningMode("per_sqft")}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${
+                    designingMode === "per_sqft"
+                      ? "bg-background text-foreground shadow-xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Rate Per Sq Ft (₹/sq ft)
+                </button>
+              </div>
+            </div>
+
+            {/* Inputs based on Mode */}
+            {designingMode === "lump_sum" ? (
+              <div className="space-y-2">
+                <label className="text-xs font-medium text-muted-foreground">
+                  Designing Charges (₹ Lump Sum)
+                </label>
+                <div className="relative">
+                  <span className="absolute left-2.5 top-2 text-xs text-muted-foreground font-mono">
+                    ₹
+                  </span>
+                  <Input
+                    type="number"
+                    step="any"
+                    min="0"
+                    value={designingAmount}
+                    onChange={(e) => setDesigningAmount(e.target.value)}
+                    placeholder="e.g. 5000"
+                    className="pl-7 h-8 text-sm font-mono"
+                  />
+                </div>
+                {/* Quick Chips for Lump Sum */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[10px] text-muted-foreground font-medium mr-1">
+                    Quick Amounts:
+                  </span>
+                  {["2500", "5000", "7500", "10000", "15000", "20000"].map((amt) => (
+                    <button
+                      key={amt}
+                      type="button"
+                      onClick={() => {
+                        setDesigningAmount(amt);
+                        setDesigningEnabled(true);
+                      }}
+                      className={`text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
+                        designingAmount === amt
+                          ? "border-primary bg-primary/10 text-primary font-bold"
+                          : "border-border/80 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      ₹{Number(amt).toLocaleString("en-IN")}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-medium text-muted-foreground">
+                    Designing Rate (₹ / sq ft)
+                  </label>
+                  {wallAreaSqft > 0 && designingRateNum > 0 && (
+                    <span className="text-xs text-muted-foreground font-mono">
+                      {wallAreaSqft.toFixed(1)} sq ft &times; ₹{designingRateNum} ={" "}
+                      <strong className="text-foreground">
+                        {formatInr(effectiveDesigningAmount)}
+                      </strong>
+                    </span>
+                  )}
+                </div>
+                <div className="relative">
+                  <span className="absolute left-2.5 top-2 text-xs text-muted-foreground font-mono">
+                    ₹
+                  </span>
+                  <Input
+                    type="number"
+                    step="any"
+                    min="0"
+                    value={designingRate}
+                    onChange={(e) => setDesigningRate(e.target.value)}
+                    placeholder="e.g. 50"
+                    className="pl-7 h-8 text-sm font-mono"
+                  />
+                </div>
+                {/* Quick Chips for Per Sq Ft */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[10px] text-muted-foreground font-medium mr-1">
+                    Quick Rates:
+                  </span>
+                  {["25", "50", "75", "100", "150"].map((rate) => (
+                    <button
+                      key={rate}
+                      type="button"
+                      onClick={() => {
+                        setDesigningRate(rate);
+                        setDesigningEnabled(true);
+                      }}
+                      className={`text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
+                        designingRate === rate
+                          ? "border-primary bg-primary/10 text-primary font-bold"
+                          : "border-border/80 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      ₹{rate}/sq ft
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Optional Description / Scope of Designing */}
+            <div>
+              <label className="text-xs font-medium text-muted-foreground">
+                Design Scope / Notes (Optional)
+              </label>
+              <Input
+                value={designingNotes}
+                onChange={(e) => setDesigningNotes(e.target.value)}
+                placeholder="e.g. 3D high-relief CAD model creation & 2D architectural shop drawings"
+                className="mt-1 h-8 text-xs"
+              />
+              <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+                {[
+                  "3D Relief CAD Modeling",
+                  "2D Vector CAD Drawings",
+                  "3D CNC Toolpath Programming",
+                  "Visual Concept Artwork & Renders",
+                ].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => {
+                      setDesigningNotes((prev) => {
+                        const trimmed = prev.trim();
+                        if (!trimmed) return chip;
+                        if (trimmed.includes(chip)) return prev;
+                        return `${trimmed}; ${chip}`;
+                      });
+                    }}
+                    className="text-[10px] px-2 py-0.5 rounded-full border border-border/80 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    + {chip}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        )}
+      </Card>
+
+      {/* 3) CNC Charges & 4) Rubbing (Base Stone Works) */}
       <Card className="shadow-sm border-border">
         <CardHeader className="p-4 pb-2">
           <div className="flex items-center justify-between">
@@ -1420,8 +1632,8 @@ export function StoneMuralCalculator({
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
-            Checklist of operations to perform on the base stone: CNC carving, surface polishing,
-            and surface rubbing.
+            Work order on base stone: 3) CNC carving, 4) Surface rubbing, plus optional mirror
+            polishing.
           </p>
         </CardHeader>
         <CardContent className="p-4 pt-2 space-y-3.5">
@@ -1442,7 +1654,7 @@ export function StoneMuralCalculator({
                   htmlFor="mural-base-cnc-toggle"
                   className="cursor-pointer text-xs font-semibold text-foreground flex items-center gap-1.5"
                 >
-                  <span>CNC Work on Base Stone</span>
+                  <span>3) CNC Charges — Base Stone Carving</span>
                   <Badge variant="outline" className="text-[10px] py-0 px-1.5">
                     Carving & Dipping
                   </Badge>
@@ -1540,7 +1752,70 @@ export function StoneMuralCalculator({
             )}
           </div>
 
-          {/* Checklist Item 2: Polishing on Base Stone */}
+          {/* Checklist Item 2: Surface Rubbing on Base Stone (4th step) */}
+          <div
+            className={`rounded-md border p-3 transition-colors ${
+              rubbingEnabled ? "border-primary/40 bg-primary/[0.015]" : "border-border"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="mural-base-rubbing-toggle"
+                  checked={rubbingEnabled}
+                  onCheckedChange={(c) => setRubbingEnabled(!!c)}
+                />
+                <div>
+                  <label
+                    htmlFor="mural-base-rubbing-toggle"
+                    className="cursor-pointer text-xs font-semibold text-foreground flex items-center gap-1.5"
+                  >
+                    <span>4) Rubbing — Base Stone Surface Rubbing Work</span>
+                    <Badge variant="outline" className="text-[10px] py-0 px-1">
+                      Standard
+                    </Badge>
+                  </label>
+                  <p className="text-[11px] text-muted-foreground">
+                    Initial face calibration, leveling, and rubbing before carving or fixing.
+                  </p>
+                </div>
+              </div>
+              <div className="font-mono text-xs font-semibold text-primary">
+                {rubbingEnabled && rubbingAmount > 0
+                  ? `${formatInr(rubbingAmount)} (${formatInr(rubRate)}/sq ft)`
+                  : rubbingEnabled
+                    ? `${formatInr(rubRate)}/sq ft`
+                    : "Excluded (₹0)"}
+              </div>
+            </div>
+
+            {rubbingEnabled && (
+              <div className="mt-2.5 pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground">Surface Rubbing Rate:</span>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">₹</span>
+                    <Input
+                      type="number"
+                      step="any"
+                      min="0"
+                      value={rubbingRate}
+                      onChange={(e) => setRubbingRate(e.target.value)}
+                      className="h-7 w-20 text-right text-xs font-mono font-medium"
+                    />
+                    <span className="text-xs text-muted-foreground">/ sq ft</span>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground">(Default ₹25)</span>
+                </div>
+                <div className="font-mono text-xs font-bold text-foreground">
+                  {wallAreaSqft > 0
+                    ? `${wallAreaSqft.toFixed(1)} sq ft = ${formatInr(rubbingAmount)}`
+                    : "—"}
+                </div>
+              </div>
+            )}
+          </div>
+          {/* Checklist Item 3: Optional Mirror Polishing */}
           <div
             className={`rounded-md border p-3 transition-colors ${
               polishingEnabled ? "border-primary/40 bg-primary/[0.015]" : "border-border"
@@ -1605,74 +1880,108 @@ export function StoneMuralCalculator({
               </div>
             )}
           </div>
+        </CardContent>
+      </Card>
 
-          {/* Checklist Item 3: Surface Rubbing on Base Stone */}
-          <div
-            className={`rounded-md border p-3 transition-colors ${
-              rubbingEnabled ? "border-primary/40 bg-primary/[0.015]" : "border-border"
-            }`}
-          >
+      {/* 5) Adhesives */}
+      {/* Adhesives Card */}
+      <Card className="shadow-sm border-border">
+        <CardHeader className="p-4 pb-2">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-sm font-semibold">
+              5) Adhesive (Fetched from Cladding Studio)
+            </CardTitle>
+            <span className="font-mono text-xs font-semibold text-foreground">
+              {effectiveAdhesivesAmount > 0
+                ? formatInr(effectiveAdhesivesAmount)
+                : includeInstallation
+                  ? "—"
+                  : "₹0 (Excluded)"}
+            </span>
+          </div>
+        </CardHeader>
+        <CardContent className="p-4 pt-2 space-y-3">
+          <div>
+            <label className="text-xs font-medium text-muted-foreground">
+              Select Stone Adhesive Formulation
+            </label>
+            <Select value={selectedAdhesiveKey} onValueChange={setSelectedAdhesiveKey}>
+              <SelectTrigger className="mt-1 h-8 text-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {ADHESIVE_CATALOG.map((adh) => (
+                  <SelectItem key={adh.key} value={adh.key}>
+                    {adh.label} (₹{adh.defaultPricePerUnit}/{adh.unit})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="rounded-md bg-muted/30 p-2.5 text-xs space-y-1">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="mural-base-rubbing-toggle"
-                  checked={rubbingEnabled}
-                  onCheckedChange={(c) => setRubbingEnabled(!!c)}
-                />
-                <div>
-                  <label
-                    htmlFor="mural-base-rubbing-toggle"
-                    className="cursor-pointer text-xs font-semibold text-foreground flex items-center gap-1.5"
+              <span className="text-muted-foreground">Coverage per unit:</span>
+              <span className="font-mono text-foreground">
+                {activeAdhesiveCatalog?.coverageSqftPerUnit} sq ft / {activeAdhesiveCatalog?.unit}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground flex items-center gap-1.5">
+                <span>Quantity ({activeAdhesiveCatalog?.unit || "bag"}s):</span>
+                {adhesiveCustomUnits !== null && (
+                  <button
+                    type="button"
+                    onClick={() => setAdhesiveCustomUnits(null)}
+                    className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                    title="Reset to calculated units"
                   >
-                    <span>Base Stone Surface Rubbing Work</span>
-                    <Badge variant="outline" className="text-[10px] py-0 px-1">
-                      Standard
-                    </Badge>
-                  </label>
-                  <p className="text-[11px] text-muted-foreground">
-                    Initial face calibration, leveling, and rubbing before carving or fixing.
-                  </p>
-                </div>
-              </div>
-              <div className="font-mono text-xs font-semibold text-primary">
-                {rubbingEnabled && rubbingAmount > 0
-                  ? `${formatInr(rubbingAmount)} (${formatInr(rubRate)}/sq ft)`
-                  : rubbingEnabled
-                    ? `${formatInr(rubRate)}/sq ft`
-                    : "Excluded (₹0)"}
+                    Auto ({autoAdhesiveUnits})
+                  </button>
+                )}
+              </span>
+              <div className="flex items-center gap-1">
+                <Input
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder={String(autoAdhesiveUnits)}
+                  value={
+                    adhesiveCustomUnits !== null
+                      ? adhesiveCustomUnits
+                      : autoAdhesiveUnits > 0
+                        ? String(autoAdhesiveUnits)
+                        : ""
+                  }
+                  onFocus={(e) => e.target.select()}
+                  onChange={(e) => setAdhesiveCustomUnits(e.target.value)}
+                  className="h-6 w-20 text-right text-xs font-mono"
+                />
+                <span className="text-muted-foreground text-xs">
+                  {activeAdhesiveCatalog?.unit}(s)
+                </span>
               </div>
             </div>
-
-            {rubbingEnabled && (
-              <div className="mt-2.5 pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">Surface Rubbing Rate:</span>
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground">₹</span>
-                    <Input
-                      type="number"
-                      step="any"
-                      min="0"
-                      value={rubbingRate}
-                      onChange={(e) => setRubbingRate(e.target.value)}
-                      className="h-7 w-20 text-right text-xs font-mono font-medium"
-                    />
-                    <span className="text-xs text-muted-foreground">/ sq ft</span>
-                  </div>
-                  <span className="text-[10px] text-muted-foreground">(Default ₹25)</span>
-                </div>
-                <div className="font-mono text-xs font-bold text-foreground">
-                  {wallAreaSqft > 0
-                    ? `${wallAreaSqft.toFixed(1)} sq ft = ${formatInr(rubbingAmount)}`
-                    : "—"}
-                </div>
+            <div className="flex items-center justify-between pt-1 border-t border-border/60">
+              <span className="text-muted-foreground">Price per unit:</span>
+              <div className="flex items-center gap-1">
+                <span className="text-[11px]">₹</span>
+                <Input
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder={String(activeAdhesiveCatalog?.defaultPricePerUnit || 0)}
+                  value={adhesiveCustomPrice}
+                  onChange={(e) => setAdhesiveCustomPrice(e.target.value)}
+                  className="h-6 w-20 text-right text-xs font-mono"
+                />
               </div>
-            )}
+            </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* 4) Stone Pasting Work & Overlay / Inlay (Optional) */}
+      {/* Optional Stone Pasting Work & Overlay / Inlay */}
       <Card
         className={`shadow-sm transition-all border-border ${
           isPastingActive || overlayEnabled ? "border-amber-500/40 bg-amber-500/[0.015]" : ""
@@ -1682,7 +1991,7 @@ export function StoneMuralCalculator({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CardTitle className="text-sm font-semibold">
-                4) Stone Pasting Work & Overlay / Inlay (Optional)
+                Stone Pasting Work & Overlay / Inlay (Optional)
               </CardTitle>
             </div>
             <Badge
@@ -2084,11 +2393,11 @@ export function StoneMuralCalculator({
         </CardContent>
       </Card>
 
-      {/* 5) Site Labour & Touch Up Work */}
+      {/* 6) Installation Work Labour & 7) Touch Up */}
       <Card className="shadow-sm border-border">
         <CardHeader className="p-4 pb-2">
           <CardTitle className="text-sm font-semibold">
-            5) Installation Labour & Touch Up Work
+            6) Installation Work Labour & 7) Touch Up
           </CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-2 space-y-3">
@@ -2113,7 +2422,7 @@ export function StoneMuralCalculator({
                   htmlFor="mural-installation"
                   className="cursor-pointer text-xs font-medium text-foreground flex items-center gap-1.5"
                 >
-                  <span>Installation Labour (Default ₹200/sq ft)</span>
+                  <span>6) Installation Work Labour (Default ₹200/sq ft)</span>
                   {!includeInstallation && (
                     <span className="text-[10px] text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 px-1.5 py-0.5 rounded border border-amber-200">
                       Excluded (Supply Only)
@@ -2158,7 +2467,7 @@ export function StoneMuralCalculator({
                   htmlFor="mural-touchup"
                   className="cursor-pointer text-xs font-medium text-foreground"
                 >
-                  Touch Up Work (Default ₹200/sq ft)
+                  7) Touch Up Work (Default ₹200/sq ft)
                 </label>
                 <p className="text-[10px] text-muted-foreground">
                   Carving refinement, edge blending, and joint cleanup
@@ -2187,369 +2496,7 @@ export function StoneMuralCalculator({
         </CardContent>
       </Card>
 
-      {/* 6) Adhesives & 7) Carting */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Adhesives Card */}
-        <Card className="shadow-sm border-border">
-          <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-semibold">
-                6) Adhesives (Fetched from Cladding Studio)
-              </CardTitle>
-              <span className="font-mono text-xs font-semibold text-foreground">
-                {effectiveAdhesivesAmount > 0
-                  ? formatInr(effectiveAdhesivesAmount)
-                  : includeInstallation
-                    ? "—"
-                    : "₹0 (Excluded)"}
-              </span>
-            </div>
-          </CardHeader>
-          <CardContent className="p-4 pt-2 space-y-3">
-            <div>
-              <label className="text-xs font-medium text-muted-foreground">
-                Select Stone Adhesive Formulation
-              </label>
-              <Select value={selectedAdhesiveKey} onValueChange={setSelectedAdhesiveKey}>
-                <SelectTrigger className="mt-1 h-8 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ADHESIVE_CATALOG.map((adh) => (
-                    <SelectItem key={adh.key} value={adh.key}>
-                      {adh.label} (₹{adh.defaultPricePerUnit}/{adh.unit})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="rounded-md bg-muted/30 p-2.5 text-xs space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Coverage per unit:</span>
-                <span className="font-mono text-foreground">
-                  {activeAdhesiveCatalog?.coverageSqftPerUnit} sq ft / {activeAdhesiveCatalog?.unit}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground flex items-center gap-1.5">
-                  <span>Quantity ({activeAdhesiveCatalog?.unit || "bag"}s):</span>
-                  {adhesiveCustomUnits !== null && (
-                    <button
-                      type="button"
-                      onClick={() => setAdhesiveCustomUnits(null)}
-                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
-                      title="Reset to calculated units"
-                    >
-                      Auto ({autoAdhesiveUnits})
-                    </button>
-                  )}
-                </span>
-                <div className="flex items-center gap-1">
-                  <Input
-                    type="number"
-                    step="any"
-                    min="0"
-                    placeholder={String(autoAdhesiveUnits)}
-                    value={
-                      adhesiveCustomUnits !== null
-                        ? adhesiveCustomUnits
-                        : autoAdhesiveUnits > 0
-                          ? String(autoAdhesiveUnits)
-                          : ""
-                    }
-                    onFocus={(e) => e.target.select()}
-                    onChange={(e) => setAdhesiveCustomUnits(e.target.value)}
-                    className="h-6 w-20 text-right text-xs font-mono"
-                  />
-                  <span className="text-muted-foreground text-xs">
-                    {activeAdhesiveCatalog?.unit}(s)
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between pt-1 border-t border-border/60">
-                <span className="text-muted-foreground">Price per unit:</span>
-                <div className="flex items-center gap-1">
-                  <span className="text-[11px]">₹</span>
-                  <Input
-                    type="number"
-                    step="any"
-                    min="0"
-                    placeholder={String(activeAdhesiveCatalog?.defaultPricePerUnit || 0)}
-                    value={adhesiveCustomPrice}
-                    onChange={(e) => setAdhesiveCustomPrice(e.target.value)}
-                    className="h-6 w-20 text-right text-xs font-mono"
-                  />
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Carting / Transportation Card */}
-        <Card className="shadow-sm border-border">
-          <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Truck className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-semibold">
-                  7) Carting / Freight (As per Location)
-                </CardTitle>
-              </div>
-              <span className="font-mono text-xs font-semibold text-foreground">
-                {cartingNum > 0 ? formatInr(cartingNum) : "On Actuals"}
-              </span>
-            </div>
-          </CardHeader>
-          <CardContent className="p-4 pt-2 space-y-3">
-            <div>
-              <label className="text-xs font-medium text-muted-foreground">
-                Delivery Location / Site Address
-              </label>
-              <Input
-                value={cartingLocation}
-                onChange={(e) => setCartingLocation(e.target.value)}
-                placeholder="e.g. Ahmedabad to Mumbai Site, Local Delivery…"
-                className="mt-1 h-8 text-xs"
-              />
-              <p className="mt-1 text-[10px] text-muted-foreground">
-                Added as and when customer asks and carting agency confirms rates.
-              </p>
-            </div>
-            <div>
-              <label className="text-xs font-medium text-muted-foreground">
-                Carting Amount (₹ Lump Sum)
-              </label>
-              <Input
-                type="number"
-                step="any"
-                min="0"
-                value={cartingAmount}
-                onChange={(e) => setCartingAmount(e.target.value)}
-                placeholder="Enter ₹ amount quoted by transporter"
-                className="mt-1 h-8 text-sm font-mono"
-              />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* 8) Optional Designing Charges */}
-      <Card
-        className={`shadow-sm transition-colors ${
-          isDesigningActive ? "border-primary/50 bg-primary/[0.015]" : "border-border"
-        }`}
-      >
-        <CardHeader className="p-4 pb-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <Checkbox
-                id="mural-designing-toggle"
-                checked={isDesigningActive}
-                onCheckedChange={(c) => {
-                  setDesigningEnabled(!!c);
-                  if (!c) {
-                    setDesigningAmount("");
-                    setDesigningRate("");
-                  }
-                }}
-              />
-              <div className="flex items-center gap-2">
-                <PenTool className="h-4 w-4 text-primary" />
-                <div>
-                  <label
-                    htmlFor="mural-designing-toggle"
-                    className="cursor-pointer text-sm font-semibold text-foreground flex items-center gap-1.5"
-                  >
-                    <span>8) Designing Charges (2D/3D CAD Drawing & Custom Relief Artwork)</span>
-                    <Badge variant="outline" className="text-[10px] py-0 px-1.5 font-medium">
-                      Optional
-                    </Badge>
-                  </label>
-                  <p className="text-[11px] text-muted-foreground">
-                    Optional 3D CAD modeling, architectural shop drawings, or custom relief drafting
-                    fee.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <span className="font-mono text-xs font-semibold text-foreground">
-              {effectiveDesigningAmount > 0 ? formatInr(effectiveDesigningAmount) : "₹0 (Optional)"}
-            </span>
-          </div>
-        </CardHeader>
-
-        {isDesigningActive && (
-          <CardContent className="p-4 pt-2 space-y-3 border-t border-border/60">
-            {/* Mode Selector */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted-foreground">Charging Method:</span>
-              <div className="flex items-center rounded-lg border bg-muted/40 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setDesigningMode("lump_sum")}
-                  className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${
-                    designingMode === "lump_sum"
-                      ? "bg-background text-foreground shadow-xs font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Fixed Lump Sum (₹)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDesigningMode("per_sqft")}
-                  className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${
-                    designingMode === "per_sqft"
-                      ? "bg-background text-foreground shadow-xs font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Rate Per Sq Ft (₹/sq ft)
-                </button>
-              </div>
-            </div>
-
-            {/* Inputs based on Mode */}
-            {designingMode === "lump_sum" ? (
-              <div className="space-y-2">
-                <label className="text-xs font-medium text-muted-foreground">
-                  Designing Charges (₹ Lump Sum)
-                </label>
-                <div className="relative">
-                  <span className="absolute left-2.5 top-2 text-xs text-muted-foreground font-mono">
-                    ₹
-                  </span>
-                  <Input
-                    type="number"
-                    step="any"
-                    min="0"
-                    value={designingAmount}
-                    onChange={(e) => setDesigningAmount(e.target.value)}
-                    placeholder="e.g. 5000"
-                    className="pl-7 h-8 text-sm font-mono"
-                  />
-                </div>
-                {/* Quick Chips for Lump Sum */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[10px] text-muted-foreground font-medium mr-1">
-                    Quick Amounts:
-                  </span>
-                  {["2500", "5000", "7500", "10000", "15000", "20000"].map((amt) => (
-                    <button
-                      key={amt}
-                      type="button"
-                      onClick={() => {
-                        setDesigningAmount(amt);
-                        setDesigningEnabled(true);
-                      }}
-                      className={`text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
-                        designingAmount === amt
-                          ? "border-primary bg-primary/10 text-primary font-bold"
-                          : "border-border/80 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      ₹{Number(amt).toLocaleString("en-IN")}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    Designing Rate (₹ / sq ft)
-                  </label>
-                  {wallAreaSqft > 0 && designingRateNum > 0 && (
-                    <span className="text-xs text-muted-foreground font-mono">
-                      {wallAreaSqft.toFixed(1)} sq ft &times; ₹{designingRateNum} ={" "}
-                      <strong className="text-foreground">
-                        {formatInr(effectiveDesigningAmount)}
-                      </strong>
-                    </span>
-                  )}
-                </div>
-                <div className="relative">
-                  <span className="absolute left-2.5 top-2 text-xs text-muted-foreground font-mono">
-                    ₹
-                  </span>
-                  <Input
-                    type="number"
-                    step="any"
-                    min="0"
-                    value={designingRate}
-                    onChange={(e) => setDesigningRate(e.target.value)}
-                    placeholder="e.g. 50"
-                    className="pl-7 h-8 text-sm font-mono"
-                  />
-                </div>
-                {/* Quick Chips for Per Sq Ft */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[10px] text-muted-foreground font-medium mr-1">
-                    Quick Rates:
-                  </span>
-                  {["25", "50", "75", "100", "150"].map((rate) => (
-                    <button
-                      key={rate}
-                      type="button"
-                      onClick={() => {
-                        setDesigningRate(rate);
-                        setDesigningEnabled(true);
-                      }}
-                      className={`text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
-                        designingRate === rate
-                          ? "border-primary bg-primary/10 text-primary font-bold"
-                          : "border-border/80 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      ₹{rate}/sq ft
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Optional Description / Scope of Designing */}
-            <div>
-              <label className="text-xs font-medium text-muted-foreground">
-                Design Scope / Notes (Optional)
-              </label>
-              <Input
-                value={designingNotes}
-                onChange={(e) => setDesigningNotes(e.target.value)}
-                placeholder="e.g. 3D high-relief CAD model creation & 2D architectural shop drawings"
-                className="mt-1 h-8 text-xs"
-              />
-              <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-                {[
-                  "3D Relief CAD Modeling",
-                  "2D Vector CAD Drawings",
-                  "3D CNC Toolpath Programming",
-                  "Visual Concept Artwork & Renders",
-                ].map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    onClick={() => {
-                      setDesigningNotes((prev) => {
-                        const trimmed = prev.trim();
-                        if (!trimmed) return chip;
-                        if (trimmed.includes(chip)) return prev;
-                        return `${trimmed}; ${chip}`;
-                      });
-                    }}
-                    className="text-[10px] px-2 py-0.5 rounded-full border border-border/80 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                  >
-                    + {chip}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </CardContent>
-        )}
-      </Card>
-
-      {/* 9) Gold-leafing & Paint Artwork (Artisan Detailing - Always entered manually) */}
+      {/* 8) Gold-leafing & Paint Artwork (Artisan Detailing - Always entered manually) */}
       <Card
         className={`shadow-sm transition-colors ${
           isGoldLeafingActive
@@ -2578,7 +2525,7 @@ export function StoneMuralCalculator({
                     htmlFor="mural-gold-leafing-toggle"
                     className="cursor-pointer text-sm font-semibold text-foreground flex items-center gap-1.5"
                   >
-                    <span>9) Gold-leafing & Paint Artwork (Artisan Detailing)</span>
+                    <span>8) Gold-leafing & Paint Artwork (Artisan Detailing)</span>
                     <Badge
                       variant="outline"
                       className="text-[10px] py-0 px-1.5 font-medium border-amber-400/60 text-amber-700 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-950/30"
@@ -2708,6 +2655,54 @@ export function StoneMuralCalculator({
             </div>
           </CardContent>
         )}
+      </Card>
+
+      {/* 9) Transportation / Carting */}
+      {/* Carting / Transportation Card */}
+      <Card className="shadow-sm border-border">
+        <CardHeader className="p-4 pb-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Truck className="h-4 w-4 text-primary" />
+              <CardTitle className="text-sm font-semibold">
+                9) Transportation & Carting (As per Location)
+              </CardTitle>
+            </div>
+            <span className="font-mono text-xs font-semibold text-foreground">
+              {cartingNum > 0 ? formatInr(cartingNum) : "On Actuals"}
+            </span>
+          </div>
+        </CardHeader>
+        <CardContent className="p-4 pt-2 space-y-3">
+          <div>
+            <label className="text-xs font-medium text-muted-foreground">
+              Delivery Location / Site Address
+            </label>
+            <Input
+              value={cartingLocation}
+              onChange={(e) => setCartingLocation(e.target.value)}
+              placeholder="e.g. Ahmedabad to Mumbai Site, Local Delivery…"
+              className="mt-1 h-8 text-xs"
+            />
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              Added as and when customer asks and carting agency confirms rates.
+            </p>
+          </div>
+          <div>
+            <label className="text-xs font-medium text-muted-foreground">
+              Carting Amount (₹ Lump Sum)
+            </label>
+            <Input
+              type="number"
+              step="any"
+              min="0"
+              value={cartingAmount}
+              onChange={(e) => setCartingAmount(e.target.value)}
+              placeholder="Enter ₹ amount quoted by transporter"
+              className="mt-1 h-8 text-sm font-mono"
+            />
+          </div>
+        </CardContent>
       </Card>
 
       {/* Design Reference Attachment */}

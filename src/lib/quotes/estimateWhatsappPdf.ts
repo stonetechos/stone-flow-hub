@@ -308,13 +308,19 @@ export function buildMuralEstimateWhatsappMessage(
     input.baseStoneSourcing === "client_provided"
       ? `• Base Stone Slabs: Provided by Client (No stone cost; carving & processing only)`
       : `• Base Stone Slabs: ${formatInr(input.slabAmount)} (@ ${formatInr(input.slabPricePerSqft)}/sq ft)`,
+    input.designingAmount && input.designingAmount > 0
+      ? `• Designing Charges: ${formatInr(input.designingAmount)}${input.designingSummary ? ` (${input.designingSummary})` : ""}`
+      : null,
     input.cncAmount > 0
       ? `• Base Stone CNC Work: ${formatInr(input.cncAmount)} (${input.cncWorkSummary})`
       : null,
+    input.rubbingAmount > 0 ? `• Surface Rubbing: ${formatInr(input.rubbingAmount)}` : null,
     input.polishingAmount > 0
       ? `• Base Stone Polishing Work: ${formatInr(input.polishingAmount)}`
       : null,
-    input.rubbingAmount > 0 ? `• Surface Rubbing: ${formatInr(input.rubbingAmount)}` : null,
+    input.adhesivesAmount > 0
+      ? `• Adhesives: ${formatInr(input.adhesivesAmount)} (${input.adhesivesSummary})`
+      : null,
     input.pastingAmount && input.pastingAmount > 0
       ? `• Stone Pasting Work: ${formatInr(input.pastingAmount)} (Specialized epoxy & artisan bonding, lump sum)`
       : null,
@@ -329,15 +335,9 @@ export function buildMuralEstimateWhatsappMessage(
     input.installationLabourAmount > 0
       ? `• Installation Labour: ${formatInr(input.installationLabourAmount)}`
       : null,
-    input.adhesivesAmount > 0
-      ? `• Adhesives: ${formatInr(input.adhesivesAmount)} (${input.adhesivesSummary})`
-      : null,
     input.touchUpAmount > 0 ? `• Touch Up Work: ${formatInr(input.touchUpAmount)}` : null,
     input.goldLeafingAmount && input.goldLeafingAmount > 0
       ? `• Gold-leafing & Paint Artwork: ${formatInr(input.goldLeafingAmount)}${input.goldLeafingSummary ? ` (${input.goldLeafingSummary})` : ""}`
-      : null,
-    input.designingAmount && input.designingAmount > 0
-      ? `• Designing Charges: ${formatInr(input.designingAmount)}${input.designingSummary ? ` (${input.designingSummary})` : ""}`
       : null,
     input.cartingAmount > 0
       ? `• Carting / Freight: ${formatInr(input.cartingAmount)}${input.cartingLocation ? ` (${input.cartingLocation})` : ""}`

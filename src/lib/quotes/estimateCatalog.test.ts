@@ -195,6 +195,32 @@ describe("estimateCatalog - rounding and wastage calculations", () => {
       expect(res.totalSlabSqft).toBe(48);
     });
 
+    it("reuses single uncut edge-slab offcut for remainder strip (96x60 in wall with 85x39 in slabs = 2 slabs)", () => {
+      const res = calculateMuralSlabs({
+        wallHeight: 96,
+        wallLength: 60,
+        slabHeight: 85,
+        slabLength: 39,
+        unit: "in",
+      });
+
+      expect(res.wallSqft).toBe(40);
+      expect(res.slabsRequired).toBe(2);
+      expect(res.usedOffcutReuse).toBe(true);
+      expect(res.totalSlabSqft).toBe(47);
+
+      // Symmetric horizontal orientation (60" H x 96" W wall with 39" H x 85" W slabs)
+      const sym = calculateMuralSlabs({
+        wallHeight: 60,
+        wallLength: 96,
+        slabHeight: 39,
+        slabLength: 85,
+        unit: "in",
+      });
+      expect(sym.slabsRequired).toBe(2);
+      expect(sym.usedOffcutReuse).toBe(true);
+    });
+
     it("handles zero or empty values safely", () => {
       const res = calculateMuralSlabs({
         wallHeight: 0,
@@ -676,6 +702,22 @@ describe("estimateCatalog - rounding and wastage calculations", () => {
       );
       expect(msg).toContain("• Designing Charges: ₹5,000 (3D Relief CAD Modeling)");
       expect(msg).toContain("Total Estimate: ₹76,500");
+
+      // Verify exact 1->9 fabrication & site execution workflow order
+      const workflowPositions = [
+        msg.indexOf("• Base Stone Slabs:"),
+        msg.indexOf("• Designing Charges:"),
+        msg.indexOf("• Base Stone CNC Work:"),
+        msg.indexOf("• Surface Rubbing:"),
+        msg.indexOf("• Adhesives:"),
+        msg.indexOf("• Installation Labour:"),
+        msg.indexOf("• Touch Up Work:"),
+        msg.indexOf("• Gold-leafing & Paint Artwork:"),
+        msg.indexOf("• Carting / Freight:"),
+      ];
+      for (let i = 1; i < workflowPositions.length; i++) {
+        expect(workflowPositions[i]).toBeGreaterThan(workflowPositions[i - 1]);
+      }
     });
   });
 

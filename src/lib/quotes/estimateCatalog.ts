@@ -338,11 +338,13 @@ export interface MuralSlabCalculation {
   slabsGrid: { cols: number; rows: number; total: number };
   slabsByArea: number;
   totalSlabSqft: number;
+  usedOffcutReuse?: boolean;
+  layoutNote?: string;
 }
 
 /**
  * Calculates the number of stone slabs required to complete a mural wall.
- * Considers both rectangular tile/slab grid layout and area coverage.
+ * Considers rectangular grid layout, single-offcut edge-strip reuse, and area coverage.
  */
 export function calculateMuralSlabs(params: {
   wallHeight: number;
@@ -363,6 +365,7 @@ export function calculateMuralSlabs(params: {
       slabsGrid: { cols: 0, rows: 0, total: 0 },
       slabsByArea: 0,
       totalSlabSqft: 0,
+      usedOffcutReuse: false,
     };
   }
 
@@ -386,16 +389,78 @@ export function calculateMuralSlabs(params: {
       ? { cols: colsA, rows: rowsA, total: totalA }
       : { cols: colsB, rows: rowsB, total: totalB };
 
+  // Real-world fabrication offcut reuse:
+  // If placing full-height rows (or full-width columns) leaves a single remainder edge strip
+  // whose full dimensions fit inside a single uncut offcut rectangle from the edge slab
+  // (e.g. 96"H x 60"W wall with 85"H x 39"W slabs: 2 vertical slabs cover 85"x60" leaving
+  // an 85"x18" offcut on slab #2 which rotated covers the top 11"x60" strip -> 2 slabs).
+  const EPS = 1e-6;
+  const checkSingleOffcutStrip = (
+    wL: number,
+    wH: number,
+    sW: number,
+    sH: number,
+  ): number | null => {
+    const rowsFill = Math.floor((wH + EPS) / sH);
+    if (rowsFill >= 1) {
+      const remH = wH - rowsFill * sH;
+      if (remH > EPS && remH <= sH + EPS) {
+        const colsNeeded = ceilWhole(wL / sW);
+        const offW = colsNeeded * sW - wL;
+        if (offW > EPS) {
+          const fitsUnrotated = offW + EPS >= wL && sH + EPS >= remH;
+          const fitsRotated = sH + EPS >= wL && offW + EPS >= remH;
+          if (fitsUnrotated || fitsRotated) {
+            return colsNeeded * rowsFill;
+          }
+        }
+      }
+    }
+
+    const colsFill = Math.floor((wL + EPS) / sW);
+    if (colsFill >= 1) {
+      const remW = wL - colsFill * sW;
+      if (remW > EPS && remW <= sW + EPS) {
+        const rowsNeeded = ceilWhole(wH / sH);
+        const offH = rowsNeeded * sH - wH;
+        if (offH > EPS) {
+          const fitsUnrotated = sW + EPS >= remW && offH + EPS >= wH;
+          const fitsRotated = offH + EPS >= remW && sW + EPS >= wH;
+          if (fitsUnrotated || fitsRotated) {
+            return colsFill * rowsNeeded;
+          }
+        }
+      }
+    }
+
+    return null;
+  };
+
+  const offcutOptionA = checkSingleOffcutStrip(wallL, wallH, slabL, slabH);
+  const offcutOptionB = checkSingleOffcutStrip(wallL, wallH, slabH, slabL);
+  const offcutBest = [offcutOptionA, offcutOptionB].reduce<number | null>((best, cand) => {
+    if (cand === null) return best;
+    return best === null || cand < best ? cand : best;
+  }, null);
+
+  const usedOffcutReuse = offcutBest !== null && offcutBest < bestGrid.total;
+  const computedSlabs = usedOffcutReuse
+    ? offcutBest
+    : bestGrid.total > 0
+      ? bestGrid.total
+      : ceilWhole(wallArea / slabArea);
+
   const slabsByArea = ceilWhole(wallArea / slabArea);
 
   const slabsRequired =
     params.slabsCountOverride && params.slabsCountOverride > 0
       ? params.slabsCountOverride
-      : bestGrid.total > 0
-        ? bestGrid.total
-        : slabsByArea;
+      : computedSlabs;
 
   const totalSlabSqft = ceilWhole(slabsRequired * slabArea);
+  const layoutNote = usedOffcutReuse
+    ? `${offcutBest} slabs (edge offcut strip reused cleanly)`
+    : undefined;
 
   return {
     wallSqft: wallArea,
@@ -404,5 +469,7 @@ export function calculateMuralSlabs(params: {
     slabsGrid: bestGrid,
     slabsByArea,
     totalSlabSqft,
+    usedOffcutReuse,
+    layoutNote,
   };
 }
