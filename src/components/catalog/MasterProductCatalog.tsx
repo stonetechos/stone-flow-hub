@@ -408,6 +408,20 @@ export function MasterProductCatalog({
 
   const [lightboxItem, setLightboxItem] = useState<CatalogItem | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const tabStripRef = useRef<HTMLDivElement>(null);
+  const worksTabRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (currentTab !== "installations") return;
+    const strip = tabStripRef.current;
+    const tabBtn = worksTabRef.current;
+    if (!strip || !tabBtn) return;
+    const targetLeft = Math.max(
+      0,
+      tabBtn.offsetLeft - strip.clientWidth / 2 + tabBtn.offsetWidth / 2,
+    );
+    strip.scrollTo({ left: targetLeft, behavior: "smooth" });
+  }, [currentTab]);
   const [loadedCatalogs, setLoadedCatalogs] = useState<
     Partial<Record<ProductTab, RawCatalogRecord>>
   >({});
@@ -814,13 +828,17 @@ export function MasterProductCatalog({
 
   return (
     <div
+      id="catalog-tabs"
       className={cn(
-        "rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xs p-4 sm:p-6 shadow-md space-y-4",
+        "rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xs p-4 sm:p-6 shadow-md space-y-4 scroll-mt-20",
         className,
       )}
     >
       {/* 1. MASTER PRODUCT DIVISION TABS STRIP (DIRECTLY IN THE CARD DISPLAY) */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/80 border border-border/60 overflow-x-auto scrollbar-none touch-pan-x [-webkit-overflow-scrolling:touch] uppercase tracking-[0.02em]">
+      <div
+        ref={tabStripRef}
+        className="flex items-center gap-1.5 p-1 rounded-2xl bg-muted/80 border border-border/60 overflow-x-auto scrollbar-none touch-pan-x [-webkit-overflow-scrolling:touch] uppercase tracking-[0.02em]"
+      >
         <button
           type="button"
           onClick={() => handleTabChange("cladding")}
@@ -922,6 +940,7 @@ export function MasterProductCatalog({
         </button>
 
         <button
+          ref={worksTabRef}
           type="button"
           onClick={() => handleTabChange("installations")}
           className={cn(
@@ -949,7 +968,10 @@ export function MasterProductCatalog({
 
       {/* 1b. LIVE INSTAGRAM FEED OVER "FEW OF OUR WORKS" (WHEN INSTALLATIONS ACTIVE) */}
       {currentTab === "installations" && (
-        <div className="pt-1 pb-3 animate-in fade-in duration-300">
+        <div
+          id="our-works"
+          className="scroll-mt-20 sm:scroll-mt-24 pt-1 pb-3 animate-in fade-in duration-300"
+        >
           <Suspense
             fallback={
               <div className="h-64 w-full rounded-2xl bg-muted/20 animate-pulse flex items-center justify-center text-xs text-muted-foreground">

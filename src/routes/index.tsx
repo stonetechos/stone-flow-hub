@@ -25,10 +25,12 @@ import {
   useRef,
   useMemo,
   useEffect,
+  useCallback,
   lazy,
   Suspense,
   type FormEvent,
   type ChangeEvent,
+  type MouseEvent,
 } from "react";
 import { toIndicDigits } from "@/lib/format";
 import {
@@ -514,8 +516,86 @@ function HomePage() {
   const [planDescription, setPlanDescription] = useState<string>("");
   const [stonemanOpen, setStonemanOpen] = useState(false);
   const [stonemanDefaultTab, setStonemanDefaultTab] = useState<"faqs" | "track">("faqs");
+  const pendingScrollTargetRef = useRef<{ id: string; fallbackId?: string } | null>(null);
 
-  // Deep-link / WhatsApp share listener for estimate modal
+  const performSectionScroll = useCallback((targetId: string, fallbackId?: string) => {
+    if (typeof window === "undefined") return;
+
+    let attempts = 0;
+    const maxAttempts = 40; // ~1.6s budget for Radix scroll-lock release + lazy Suspense mount
+
+    const tryScroll = () => {
+      if (document.body.hasAttribute("data-scroll-locked") && attempts < maxAttempts) {
+        attempts += 1;
+        window.setTimeout(tryScroll, 40);
+        return;
+      }
+
+      const target =
+        document.getElementById(targetId) ||
+        (fallbackId ? document.getElementById(fallbackId) : null);
+
+      if (target) {
+        const headerEl = document.querySelector("header");
+        const headerOffset = headerEl ? headerEl.getBoundingClientRect().height + 10 : 72;
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+        window.scrollTo({ top, behavior: "smooth" });
+        return;
+      }
+
+      attempts += 1;
+      if (attempts < maxAttempts) {
+        window.setTimeout(tryScroll, 40);
+      }
+    };
+
+    tryScroll();
+  }, []);
+
+  const navigateToSection = useCallback(
+    (
+      e: MouseEvent<HTMLElement> | undefined,
+      targetId: string,
+      options?: { tab?: ProductTab; fromMobileDrawer?: boolean; fallbackId?: string },
+    ) => {
+      e?.preventDefault();
+
+      if (options?.tab) {
+        setForceMountCatalog(true);
+        setShowcaseTab(options.tab);
+      } else if (
+        targetId === "wall-cladding-catalogue" ||
+        targetId === "catalog-tabs" ||
+        targetId === "our-works" ||
+        targetId === "gallery-feed"
+      ) {
+        setForceMountCatalog(true);
+      }
+
+      if (options?.fromMobileDrawer) {
+        pendingScrollTargetRef.current = {
+          id: targetId,
+          fallbackId: options.fallbackId,
+        };
+        setMobileMenuOpen(false);
+        // Fallback trigger if onCloseAutoFocus does not run or completes early on touch webviews
+        window.setTimeout(() => {
+          const pending = pendingScrollTargetRef.current;
+          if (!pending) return;
+          pendingScrollTargetRef.current = null;
+          performSectionScroll(pending.id, pending.fallbackId);
+        }, 340);
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        performSectionScroll(targetId, options?.fallbackId);
+      });
+    },
+    [performSectionScroll],
+  );
+
+  // Deep-link / WhatsApp share listener for estimate modal & sections
   useEffect(() => {
     if (typeof window === "undefined") return;
     const handleHash = () => {
@@ -528,14 +608,19 @@ function HomePage() {
         s.includes("estimate")
       ) {
         setIsEstimateOpen(true);
+      } else if (h === "#works" || h === "#our-works" || h === "#gallery-feed") {
+        setForceMountCatalog(true);
+        setShowcaseTab("installations");
+        performSectionScroll("our-works", "wall-cladding-catalogue");
       } else if (h === "#wall-cladding-catalogue" || h === "#catalogues") {
         setForceMountCatalog(true);
+        performSectionScroll(h.slice(1));
       }
     };
     handleHash();
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
+  }, [performSectionScroll]);
 
   const scrollToForm = (productNameToSelect?: string, withDiscount = false) => {
     if (withDiscount) {
@@ -569,7 +654,7 @@ function HomePage() {
   // MAIN LIVSPACE-STYLE ARCHITECTURAL LANDING VIEW
   // -------------------------------------------------------------
   return (
-    <div className="min-h-screen paper-texture dark:bg-slate-950 text-foreground antialiased pb-20 sm:pb-12 w-full max-w-full overflow-x-hidden">
+    <div className="min-h-screen paper-texture dark:bg-slate-950 text-foreground antialiased pb-20 sm:pb-12 w-full max-w-full overflow-x-clip">
       {/* 1. STOS ENTERPRISE NAVBAR (TURQUOISE & PAPER WHITE) */}
       <header className="sticky top-0 z-40 border-b border-[#006788]/20 bg-background/95 backdrop-blur-md shadow-2xs pt-[max(env(safe-area-inset-top),0px)]">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
@@ -598,20 +683,19 @@ function HomePage() {
           <nav className="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-bold uppercase tracking-[0.02em] text-[#015474] dark:text-[#67e8f9]">
             <a
               href="#wall-cladding-catalogue"
-              onClick={() => {
-                setForceMountCatalog(true);
-                setShowcaseTab("cladding");
-              }}
+              onClick={(e) => navigateToSection(e, "wall-cladding-catalogue", { tab: "cladding" })}
               className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
             >
               {texts.nav.ourProducts || "Products"}
             </a>
             <a
-              href="#wall-cladding-catalogue"
-              onClick={() => {
-                setForceMountCatalog(true);
-                setShowcaseTab("installations");
-              }}
+              href="#our-works"
+              onClick={(e) =>
+                navigateToSection(e, "our-works", {
+                  tab: "installations",
+                  fallbackId: "wall-cladding-catalogue",
+                })
+              }
               className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
             >
               {texts.nav.ourWork || "Works"}
@@ -626,6 +710,7 @@ function HomePage() {
             </button>
             <a
               href="#why-us"
+              onClick={(e) => navigateToSection(e, "why-us")}
               className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
             >
               {texts.nav.whyUs || "Why us"}
@@ -650,6 +735,7 @@ function HomePage() {
             />
             <a
               href="#contact-us"
+              onClick={(e) => navigateToSection(e, "contact-us")}
               className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
             >
               {texts.nav.contact}
@@ -673,6 +759,16 @@ function HomePage() {
                 </SheetTrigger>
                 <SheetContent
                   side="right"
+                  onCloseAutoFocus={(e) => {
+                    const pending = pendingScrollTargetRef.current;
+                    if (pending) {
+                      e.preventDefault();
+                      pendingScrollTargetRef.current = null;
+                      requestAnimationFrame(() => {
+                        performSectionScroll(pending.id, pending.fallbackId);
+                      });
+                    }
+                  }}
                   className="w-[300px] sm:w-[340px] p-0 flex flex-col bg-background/98 backdrop-blur-md border-l border-border"
                 >
                   <SheetHeader className="p-4 border-b border-border text-left flex flex-row items-center justify-between space-y-0">
@@ -703,11 +799,12 @@ function HomePage() {
                     {/* Products */}
                     <a
                       href="#wall-cladding-catalogue"
-                      onClick={() => {
-                        setForceMountCatalog(true);
-                        setShowcaseTab("cladding");
-                        setMobileMenuOpen(false);
-                      }}
+                      onClick={(e) =>
+                        navigateToSection(e, "wall-cladding-catalogue", {
+                          tab: "cladding",
+                          fromMobileDrawer: true,
+                        })
+                      }
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <Layers className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
@@ -716,12 +813,14 @@ function HomePage() {
 
                     {/* Works */}
                     <a
-                      href="#wall-cladding-catalogue"
-                      onClick={() => {
-                        setForceMountCatalog(true);
-                        setShowcaseTab("installations");
-                        setMobileMenuOpen(false);
-                      }}
+                      href="#our-works"
+                      onClick={(e) =>
+                        navigateToSection(e, "our-works", {
+                          tab: "installations",
+                          fromMobileDrawer: true,
+                          fallbackId: "wall-cladding-catalogue",
+                        })
+                      }
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <Gem className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
@@ -744,7 +843,7 @@ function HomePage() {
                     {/* Why us */}
                     <a
                       href="#why-us"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => navigateToSection(e, "why-us", { fromMobileDrawer: true })}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <ShieldCheck className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
@@ -793,7 +892,9 @@ function HomePage() {
                     {/* Contact Us */}
                     <a
                       href="#contact-us"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) =>
+                        navigateToSection(e, "contact-us", { fromMobileDrawer: true })
+                      }
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <Phone className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
@@ -1056,7 +1157,13 @@ function HomePage() {
               {/* CTA */}
               <div className="pt-1 flex flex-wrap items-center gap-4">
                 <a
-                  href="#gallery-feed"
+                  href="#our-works"
+                  onClick={(e) =>
+                    navigateToSection(e, "our-works", {
+                      tab: "installations",
+                      fallbackId: "gallery-feed",
+                    })
+                  }
                   className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#006788] dark:text-[#38bdf8] transition-colors relative cursor-pointer"
                 >
                   <span className="relative pb-0.5">
