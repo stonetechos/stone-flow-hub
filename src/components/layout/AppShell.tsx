@@ -767,31 +767,22 @@ function NavList({
     return activeItem?.group ?? "overview";
   }, [path]);
 
-  // Smart Accordion: keep non-overview active group open, keep overview collapsed by default on refresh
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+  // Exclusive Accordion: keep non-overview active group open by default, and collapse other groups when any tab expands
+  const [openGroupId, setOpenGroupId] = useState<string | null>(() => {
     if (activeGroupId && activeGroupId !== "overview") {
-      return { [activeGroupId]: true };
+      return activeGroupId;
     }
-    return {};
+    return null;
   });
 
   useEffect(() => {
     if (activeGroupId && activeGroupId !== "overview") {
-      setOpenGroups((prev) => ({
-        ...prev,
-        [activeGroupId]: true,
-      }));
+      setOpenGroupId(activeGroupId);
     }
   }, [activeGroupId]);
 
   const toggleGroupOpen = (gid: string): void => {
-    setOpenGroups((prev) => {
-      const isCurrentlyOpen = prev[gid] ?? (gid !== "overview" && gid === activeGroupId);
-      return {
-        ...prev,
-        [gid]: !isCurrentlyOpen,
-      };
-    });
+    setOpenGroupId((prev) => (prev === gid ? null : gid));
   };
 
   return (
@@ -806,8 +797,7 @@ function NavList({
       {/* Primary Zoho-Style Accordion Groups */}
       {resolved.groups.map((group) => {
         if (group.items.length === 0 && group.id !== "overview" && !group.to) return null;
-        const isOpen =
-          openGroups[group.id] ?? (group.id !== "overview" && group.id === activeGroupId);
+        const isOpen = openGroupId === group.id;
         const hasActiveChild = group.items.some((item) => checkActive(item));
         const cleanPath = path.split("?")[0];
         const cleanGroupTo = group.to?.split("?")[0];
