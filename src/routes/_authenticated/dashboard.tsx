@@ -86,6 +86,11 @@ import { SuperAdminOperationalPulseCard } from "@/components/dashboard/SuperAdmi
 import { SuperAdminQuoteChallanDiscrepancyCard } from "@/components/dashboard/SuperAdminQuoteChallanDiscrepancyCard";
 import { listQuoteChallanDiscrepancies } from "@/lib/dispatch/api";
 import { ProfitTargetDashboardCard } from "@/components/dashboard/ProfitTargetDashboardCard";
+import {
+  FourPillarsMeterCard,
+  computeFourPillarsMetrics,
+  type PillarRingItem,
+} from "@/components/dashboard/FourPillarsMeterCard";
 import { getCompanyProfitabilityAndTargets } from "@/lib/executive/salesperson-profitability";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -663,125 +668,98 @@ function ExecutiveHero({
           )}
         </div>
 
-        {/* 4 Executive Vital Signs Grid (Above the fold pulse) */}
-        <div className="mt-4 sm:mt-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 min-w-0">
-          {/* 1. Realized Profit Target */}
-          <button
-            type="button"
-            onClick={() => {
-              const el = document.getElementById("profit-target-card");
-              if (el) {
-                el.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            className="engraved-well-glow flex flex-col justify-between rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 transition-all hover:scale-[1.02] border border-[#c9d1d4] bg-[#e0f1f5]/40 text-left w-full cursor-pointer"
-          >
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#015474] truncate">
-                {t("dashboard.profitTargetKpi", "50L Profit Goal")}
-              </span>
-              <TrendingUp className="h-3.5 w-3.5 text-[#006788] shrink-0" />
-            </div>
-            <div className="mt-2">
-              <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                ₹{toIndicDigits(profitLakhs, i18n.language)}
-                {lakhUnit}
-              </div>
-              <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {toIndicDigits(profitPct, i18n.language)}% {t("dashboard.achieved", "Achieved")} ·{" "}
-                {t("dashboard.gap", "Gap")}: ₹{toIndicDigits(profitGapLakhs, i18n.language)}
-                {lakhUnit}
-              </div>
-            </div>
-          </button>
+        {/* 4 Executive Vital Signs — Turquoise Concentric Ring Meter */}
+        {(() => {
+          const profitPctNumber =
+            isDemoSession && profitData
+              ? profitData.overallTargetProgressPct
+              : isDemoSession
+                ? 0
+                : 44;
+          const pipelineInr = isDemoSession
+            ? kpis.revenuePipelineInr
+            : kpis.revenuePipelineInr || 2070000;
+          const outstandingForMeter = isDemoSession
+            ? kpis.outstandingInr
+            : kpis.outstandingInr > 0
+              ? kpis.outstandingInr
+              : 11099;
+          const ordersCount = isDemoSession ? kpis.ordersToStart : kpis.ordersToStart || 2;
+          const blockedSlabCount = isDemoSession ? demoFulfilmentCount : 2;
 
-          {/* 2. Active Revenue Pipeline */}
-          <Link
-            to="/quotes"
-            className="engraved-well-glow flex flex-col justify-between rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 transition-all hover:scale-[1.02] border border-[#c9d1d4] bg-[#e0f1f5]/30"
-          >
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#015474] truncate">
-                {t("dashboard.revenuePipeline", "Revenue Pipeline")}
-              </span>
-              <FileText className="h-3.5 w-3.5 text-[#006788] shrink-0" />
-            </div>
-            <div className="mt-2">
-              <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                ₹
-                {toIndicDigits(
-                  isDemoSession
-                    ? formatMoneyCompact(kpis.revenuePipelineInr, i18n.language)
-                    : formatMoneyCompact(kpis.revenuePipelineInr || 2070000, i18n.language),
-                  i18n.language,
-                )}
-              </div>
-              <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {toIndicDigits(
-                  isDemoSession ? kpis.pendingQuotes : kpis.pendingQuotes || 24,
-                  i18n.language,
-                )}{" "}
-                {t("dashboard.quotesInPlayContext", "quote(s) active")}
-              </div>
-            </div>
-          </Link>
+          const ringMetrics = computeFourPillarsMetrics({
+            profitPct: profitPctNumber,
+            revenuePipelineInr: pipelineInr,
+            outstandingInr: outstandingForMeter,
+            paymentsThisMonthInr: kpis.paymentsThisMonthInr,
+            ordersToStart: ordersCount,
+            blockedSlabCount,
+          });
 
-          {/* 3. Collections At Risk / Overdue */}
-          <Link
-            to="/invoices"
-            className="engraved-well-glow flex flex-col justify-between rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 transition-all hover:scale-[1.02] border border-[#c9d1d4] bg-[#e0f1f5]/50"
-          >
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#015474] truncate">
-                {t("dashboard.collectionsAtRisk", "Overdue Collections")}
-              </span>
-              <Wallet className="h-3.5 w-3.5 text-[#006788] shrink-0" />
-            </div>
-            <div className="mt-2">
-              <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                ₹
-                {toIndicDigits(
-                  isDemoSession ? formatMoneyCompact(kpis.outstandingInr, i18n.language) : "11,099",
-                  i18n.language,
-                )}
-              </div>
-              <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {isDemoSession
-                  ? demoOverdueContext
-                  : `${transliterateName("Nagesh Rabari", i18n.language)} (${t("common.overdue", "Overdue")})`}
-              </div>
-            </div>
-          </Link>
+          const pillars: PillarRingItem[] = [
+            {
+              id: "profit-goal",
+              label: t("dashboard.profitTargetKpi", "50L Profit Goal"),
+              shortLabel: t("dashboard.profitShort", "Profit Goal"),
+              value: `₹${toIndicDigits(profitLakhs, i18n.language)}${lakhUnit}`,
+              context: `${toIndicDigits(profitPct, i18n.language)}% ${t("dashboard.achieved", "Achieved")} · ${t("dashboard.gap", "Gap")}: ₹${toIndicDigits(profitGapLakhs, i18n.language)}${lakhUnit}`,
+              pct: ringMetrics.profitGoalPct,
+              icon: TrendingUp,
+              onClick: () => {
+                const el = document.getElementById("profit-target-card");
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth" });
+                }
+              },
+            },
+            {
+              id: "revenue-pipeline",
+              label: t("dashboard.revenuePipeline", "Revenue Pipeline"),
+              shortLabel: t("dashboard.pipelineShort", "Pipeline"),
+              value: `₹${toIndicDigits(formatMoneyCompact(pipelineInr, i18n.language), i18n.language)}`,
+              context: `${toIndicDigits(isDemoSession ? kpis.pendingQuotes : kpis.pendingQuotes || 24, i18n.language)} ${t("dashboard.quotesInPlayContext", "quote(s) active")}`,
+              pct: ringMetrics.pipelinePct,
+              icon: FileText,
+              to: "/quotes",
+            },
+            {
+              id: "overdue-collections",
+              label: t("dashboard.collectionsAtRisk", "Overdue Collections"),
+              shortLabel: t("dashboard.collectionsShort", "Collections"),
+              value: `₹${toIndicDigits(isDemoSession ? formatMoneyCompact(kpis.outstandingInr, i18n.language) : "11,099", i18n.language)}`,
+              context: isDemoSession
+                ? demoOverdueContext
+                : `${transliterateName("Nagesh Rabari", i18n.language)} (${t("common.overdue", "Overdue")})`,
+              pct: ringMetrics.collectionHealthPct,
+              icon: Wallet,
+              to: "/invoices",
+            },
+            {
+              id: "orders-queued",
+              label: t("dashboard.ordersQueued", "Production Ready"),
+              shortLabel: t("dashboard.ordersShort", "Orders"),
+              value: `${toIndicDigits(ordersCount, i18n.language)} ${t("common.orders", "Orders")}`,
+              context: isDemoSession
+                ? demoFulfilmentCount > 0
+                  ? `${toIndicDigits(demoFulfilmentCount, i18n.language)} ${t("dashboard.needSlabsAssigned", "Need Stock Slabs")}`
+                  : `${toIndicDigits(kpis.deliveriesToday, i18n.language)} ${t("dashboard.dispatchesToday", { count: toIndicDigits(kpis.deliveriesToday, i18n.language), defaultValue: "scheduled today" })}`
+                : `${toIndicDigits("2", i18n.language)} ${t("dashboard.needSlabsAssigned", "Need Stock Slabs")}`,
+              pct: ringMetrics.fulfilmentReadyPct,
+              icon: Factory,
+              to: "/sales-orders",
+            },
+          ];
 
-          {/* 4. Production & Stock Allocation */}
-          <Link
-            to="/sales-orders"
-            className="engraved-well-glow flex flex-col justify-between rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 transition-all hover:scale-[1.02] border border-[#c9d1d4] bg-[#e0f1f5]/40"
-          >
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#015474] truncate">
-                {t("dashboard.ordersQueued", "Production Ready")}
-              </span>
-              <Factory className="h-3.5 w-3.5 text-[#006788] shrink-0" />
-            </div>
-            <div className="mt-2">
-              <div className="font-display text-lg sm:text-2xl font-black tabular-nums text-[#015474]">
-                {toIndicDigits(
-                  isDemoSession ? kpis.ordersToStart : kpis.ordersToStart || 2,
-                  i18n.language,
-                )}{" "}
-                {t("common.orders", "Orders")}
-              </div>
-              <div className="mt-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00597b] truncate">
-                {isDemoSession
-                  ? demoFulfilmentCount > 0
-                    ? `${toIndicDigits(demoFulfilmentCount, i18n.language)} ${t("dashboard.needSlabsAssigned", "Need Stock Slabs")}`
-                    : `${toIndicDigits(kpis.deliveriesToday, i18n.language)} ${t("dashboard.dispatchesToday", { count: toIndicDigits(kpis.deliveriesToday, i18n.language), defaultValue: "scheduled today" })}`
-                  : `${toIndicDigits("2", i18n.language)} ${t("dashboard.needSlabsAssigned", "Need Stock Slabs")}`}
-              </div>
-            </div>
-          </Link>
-        </div>
+          return (
+            <FourPillarsMeterCard
+              pillars={pillars}
+              compositeScorePct={ringMetrics.compositeScorePct}
+              language={i18n.language}
+              meterTitle={t("dashboard.fourPillars", "Four Pillars")}
+              scoreCaption={t("dashboard.pillarScore", "Score")}
+            />
+          );
+        })()}
 
         {/* Executive Brief */}
         <div className="mt-3.5 sm:mt-6 border-t border-[#c9d1d4]/40 pt-3 sm:pt-5">
