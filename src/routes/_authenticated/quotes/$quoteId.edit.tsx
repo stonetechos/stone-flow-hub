@@ -169,6 +169,9 @@ function EditQuotePage() {
         hybrid_invoiced_amount: split.invoicedAmount,
         discount_amount: disc > 0 ? disc : null,
         include_prepayment_offer: offerActive,
+        client_provided_slab:
+          Boolean(wf.client_provided_slab) ||
+          detectClientProvidedSlabFromItems(undefined, query.data.wall_estimate, query.data.terms),
       });
     }
   }, [query.data]);
@@ -477,9 +480,15 @@ function EditQuotePage() {
         }
         totalAmount={Number(query.data?.total) || 0}
         clientProvidedSlab={
-          detectClientProvidedSlabFromItems(undefined, query.data?.wall_estimate) ||
-          hasClientBreakageDisclaimer(form.terms)
+          form.client_provided_slab ??
+          (detectClientProvidedSlabFromItems(
+            itemsQuery.data,
+            query.data?.wall_estimate,
+            form.terms,
+          ) ||
+            hasClientBreakageDisclaimer(form.terms))
         }
+        onChangeClientProvidedSlab={(val) => set("client_provided_slab", val)}
       />
 
       <QuickForm

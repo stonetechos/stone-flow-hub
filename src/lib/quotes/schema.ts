@@ -58,6 +58,7 @@ export const quoteCreateSchema = z
     hybrid_invoiced_amount: z.coerce.number().min(0).nullable().optional(),
     discount_amount: z.coerce.number().min(0).nullable().optional(),
     include_prepayment_offer: z.boolean().optional(),
+    client_provided_slab: z.boolean().optional(),
     items: z.array(quoteItemInputSchema).min(1, "Add at least one line item"),
     /** Estimate Studio calculator worksheet (walls, products, installation,
      *  discount) that produced these items, when the quote was created via
@@ -104,6 +105,7 @@ export const quoteUpdateSchema = z.object({
   hybrid_invoiced_amount: z.coerce.number().min(0).nullable().optional(),
   discount_amount: z.coerce.number().min(0).nullable().optional(),
   include_prepayment_offer: z.boolean().optional(),
+  client_provided_slab: z.boolean().optional(),
   wall_estimate: z.record(z.unknown()).nullable().optional(),
 });
 export type QuoteUpdateInput = z.infer<typeof quoteUpdateSchema>;

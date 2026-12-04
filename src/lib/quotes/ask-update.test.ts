@@ -41,6 +41,17 @@ describe("buildQuoteUpdateWhatsappMessage", () => {
 
     expect(msg).toContain("Note: Samples were delivered to your office yesterday.");
   });
+
+  it("labels jobwork quotations as Quote for Jobwork when isJobwork is true", () => {
+    const msg = buildQuoteUpdateWhatsappMessage({
+      quoteNo: "QUO-000105",
+      customerName: "Brijesh Patel",
+      isJobwork: true,
+    });
+
+    expect(msg).toContain("Quote for Jobwork *QUO-000105*");
+    expect(msg).toContain("status of the quote for jobwork");
+  });
 });
 
 describe("extractCandidatePhones", () => {

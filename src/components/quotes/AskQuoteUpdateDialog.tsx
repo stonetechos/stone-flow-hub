@@ -35,11 +35,13 @@ import {
 } from "@/lib/quotes/ask-update";
 import { getCustomerContacts } from "@/lib/customers/api";
 import type { QuoteListItem } from "@/lib/quotes/api";
+import { isJobworkQuoteRecord } from "@/lib/quotes/terms";
 
 export interface AskQuoteUpdateDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   quote: QuoteListItem | null;
+  isJobwork?: boolean;
   onSuccess?: () => void;
 }
 
@@ -47,6 +49,7 @@ export function AskQuoteUpdateDialog({
   open,
   onOpenChange,
   quote,
+  isJobwork,
   onSuccess,
 }: AskQuoteUpdateDialogProps) {
   const [phone, setPhone] = useState("");
@@ -74,12 +77,15 @@ export function AskQuoteUpdateDialog({
   useEffect(() => {
     if (!open || !quote) return;
 
+    const resolvedIsJobwork =
+      isJobwork ?? isJobworkQuoteRecord(quote as Parameters<typeof isJobworkQuoteRecord>[0]);
     const defaultMsg = buildQuoteUpdateWhatsappMessage({
       quoteNo: quote.quote_no,
       total: quote.total,
       customerName: quote.customer?.name,
       projectName: quote.project?.name,
       validUntil: quote.valid_until,
+      isJobwork: resolvedIsJobwork,
     });
     setMessage(defaultMsg);
 
@@ -91,7 +97,7 @@ export function AskQuoteUpdateDialog({
     setPhone(defaultPhone);
     setCopied(false);
     setIsSending(false);
-  }, [open, quote, candidatePhones]);
+  }, [open, quote, isJobwork, candidatePhones]);
 
   const handleResetMessage = () => {
     if (!quote) return;

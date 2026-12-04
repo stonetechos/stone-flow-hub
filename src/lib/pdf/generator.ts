@@ -189,13 +189,16 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
     /work.*finished/i.test(doc.notes || "") ||
     /work.*completed/i.test(doc.notes || "");
 
+  const isJobworkQuote = isQuote && /job\s*work/i.test(doc.title || "");
   const titleText = isWorkCompletion
     ? "WORK COMPLETION CHALLAN"
-    : isQuote
-      ? "QUOTE"
-      : isInvoice
-        ? "GST INVOICE"
-        : (doc.title || doc.kind || "DOCUMENT").toUpperCase();
+    : isJobworkQuote
+      ? "QUOTE FOR JOBWORK"
+      : isQuote
+        ? "QUOTE"
+        : isInvoice
+          ? "GST INVOICE"
+          : (doc.title || doc.kind || "DOCUMENT").toUpperCase();
 
   const numberLabel = isQuote ? "# :" : isInvoice ? "Invoice#" : "# :";
   const dateLabel = isQuote ? "Quote Date" : "Date";
@@ -906,12 +909,15 @@ async function generateVectorPdfFallback(doc: PdfDoc): Promise<Blob> {
   // Top styling: Clean Zoho Books slate aesthetic
   const isCash = isCashDealDoc(doc);
   const isQuote = doc.kind === "quotation" || doc.kind === "estimate";
+  const isJobworkQuote = isQuote && /job\s*work/i.test(doc.title || "");
   const isInvoice = doc.kind === "invoice";
-  const titleText = isQuote
-    ? "QUOTE"
-    : isInvoice
-      ? "GST INVOICE"
-      : (doc.title || doc.kind || "DOCUMENT").toUpperCase();
+  const titleText = isJobworkQuote
+    ? "QUOTE FOR JOBWORK"
+    : isQuote
+      ? "QUOTE"
+      : isInvoice
+        ? "GST INVOICE"
+        : (doc.title || doc.kind || "DOCUMENT").toUpperCase();
 
   // Company Name (Left)
   pdf.setFont("helvetica", "bold");

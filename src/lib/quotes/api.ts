@@ -315,6 +315,9 @@ export async function createQuote(input: QuoteCreateInput): Promise<QuoteRow> {
     ...(parsed.include_prepayment_offer !== undefined
       ? { include_prepayment_offer: parsed.include_prepayment_offer }
       : {}),
+    ...(parsed.client_provided_slab !== undefined
+      ? { client_provided_slab: parsed.client_provided_slab }
+      : {}),
     ...(parsed.hybrid_cash_amount !== undefined
       ? { hybrid_cash_amount: parsed.hybrid_cash_amount }
       : {}),
@@ -789,6 +792,9 @@ export async function updateQuote(id: string, input: QuoteUpdateInput): Promise<
     ...(parsed.discount_amount !== undefined ? { discount_amount: parsed.discount_amount } : {}),
     ...(parsed.include_prepayment_offer !== undefined
       ? { include_prepayment_offer: parsed.include_prepayment_offer }
+      : {}),
+    ...(parsed.client_provided_slab !== undefined
+      ? { client_provided_slab: parsed.client_provided_slab }
       : {}),
   };
 

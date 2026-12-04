@@ -257,6 +257,18 @@ describe("PDF Generator", () => {
     expect(html).not.toContain("Shree Yantra");
   });
 
+  it("renders QUOTE FOR JOBWORK title when quotation title specifies Quote for Jobwork", () => {
+    const jobworkDoc: PdfDoc = {
+      ...sampleDoc,
+      kind: "quotation",
+      title: "Quote for Jobwork",
+      number: "QUO-000099",
+    };
+    const html = renderDocHtml(jobworkDoc);
+    expect(html).toContain("QUOTE FOR JOBWORK");
+    expect(html).toContain("<title>Quote for Jobwork · QUO-000099</title>");
+  });
+
   it("resolveInvoicePaymentTerm correctly identifies concise terms and calculates net days", () => {
     expect(resolveInvoicePaymentTerm("Net 30", "2026-11-01", "2026-12-01")).toBe("Net 30");
     expect(resolveInvoicePaymentTerm("Due on Receipt", "2026-11-05", "2026-11-05")).toBe(

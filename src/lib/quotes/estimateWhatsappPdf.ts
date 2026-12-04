@@ -165,7 +165,9 @@ function renderEstimateHtml(
         ${logo}
         <div class="brand-tagline">${esc(brand.tagline || "ever evolving!")}</div>
       </div>
-      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${accent}">Project Estimate</div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${accent}">${
+        /quote for jobwork/i.test(message) ? "Quote for Jobwork" : "Project Estimate"
+      }</div>
     </header>
     <div class="msg">${esc(message)}</div>
     ${photos}
@@ -299,9 +301,15 @@ export function buildMuralEstimateWhatsappMessage(
     ? `This estimate is valid for ${input.validityDays} days. Final cost may vary slightly based on actual site conditions.`
     : `Final cost may vary slightly based on actual site conditions.`;
 
+  const isJobwork =
+    input.baseStoneSourcing === "client_provided" ||
+    input.overlayDetails?.sourcing === "client_provided";
+
   const lines: Array<string | null> = [
     `Hi ${input.greetingName},`,
-    `Here is the estimate for the Stone Mural project based on the shared details:`,
+    isJobwork
+      ? `Here is the *Quote for Jobwork* (client-supplied slabs) for the Stone Mural project based on the shared details:`
+      : `Here is the estimate for the Stone Mural project based on the shared details:`,
     input.sceneDescription ? `• Artwork Scene & Scope: ${input.sceneDescription}` : null,
     `• Wall Size: ${input.wallSizeSummary} (${input.wallSqft.toFixed(1)} sq ft)`,
     `• Slabs Required: ${input.slabsCount} slab(s) — ${input.slabDetails} (Total: ${input.totalSlabSqft} sq ft)`,

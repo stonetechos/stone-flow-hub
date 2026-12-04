@@ -197,10 +197,15 @@ export function detectDealScopeFromItems(
   return hasInstall ? "supply_and_installation" : "supply_only";
 }
 
-/** Helper to detect if a quotation involves client-provided stone / slab from items or worksheet metadata. */
+/** Helper to detect if a quotation involves client-provided stone / slab from items, worksheet metadata, or terms. */
 export function detectClientProvidedSlabFromItems(
-  items?: Array<{ description?: string | null; unit_price?: number | string | null }>,
+  items?: Array<{
+    description?: string | null;
+    notes?: string | null;
+    unit_price?: number | string | null;
+  }>,
   worksheet?: unknown,
+  terms?: string | null,
 ): boolean {
   // Check worksheet metadata if available
   if (worksheet && typeof worksheet === "object") {
@@ -208,25 +213,40 @@ export function detectClientProvidedSlabFromItems(
     const slab = ws.slab as Record<string, unknown> | undefined;
     if (slab && typeof slab === "object" && slab.sourcing === "client_provided") return true;
     if (ws.baseStoneSourcing === "client_provided") return true;
+    if (ws.clientProvidedSlab === true || ws.client_provided_slab === true) return true;
     const overlay = ws.overlay as Record<string, unknown> | undefined;
     if (overlay && typeof overlay === "object" && overlay.sourcing === "client_provided")
       return true;
   }
 
+  // Check terms breakage disclaimer clause (set when Client-Provided Slab toggle is active)
+  if (terms && hasClientBreakageDisclaimer(terms)) {
+    return true;
+  }
+
   // Check line items descriptions & notes
   if (Array.isArray(items)) {
     return items.some((it) => {
-      const desc = (it.description || "").toLowerCase();
+      const desc = `${it.description || ""} ${it.notes || ""}`.toLowerCase();
       const isClientProvided =
         desc.includes("provided by client") ||
         desc.includes("client-provided") ||
         desc.includes("client provided") ||
         desc.includes("client scope") ||
-        desc.includes("supplied by client");
+        desc.includes("supplied by client") ||
+        desc.includes("client-supplied") ||
+        desc.includes("client supplied") ||
+        desc.includes("client slab") ||
+        desc.includes("client's slab") ||
+        desc.includes("customer slab") ||
+        desc.includes("customer provided") ||
+        desc.includes("party slab") ||
+        desc.includes("material by client") ||
+        desc.includes("stone by client");
 
       if (isClientProvided) return true;
 
-      // In case description has "base stone" and unit_price is 0
+      // In case description has "base stone" or "slab" and mentions client at ₹0 rate
       if (
         (desc.includes("base stone") || desc.includes("slab")) &&
         (Number(it.unit_price) === 0 || it.unit_price === "0") &&
@@ -239,6 +259,24 @@ export function detectClientProvidedSlabFromItems(
   }
 
   return false;
+}
+
+/** Detects whether a saved quotation record represents a Quote for Jobwork (client-supplied slabs). */
+export function isJobworkQuoteRecord(
+  quote?: {
+    workflow_state?: unknown;
+    wall_estimate?: unknown;
+    terms?: string | null;
+  } | null,
+  items?: Array<{
+    description?: string | null;
+    notes?: string | null;
+    unit_price?: number | string | null;
+  }>,
+): boolean {
+  const wf = (quote?.workflow_state as Record<string, unknown> | null) ?? {};
+  if (Boolean(wf.client_provided_slab) || Boolean(wf.is_jobwork)) return true;
+  return detectClientProvidedSlabFromItems(items, quote?.wall_estimate, quote?.terms);
 }
 
 /** Checks whether a terms text already contains the client breakage disclaimer clause. */

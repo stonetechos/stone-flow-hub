@@ -344,6 +344,20 @@ describe("Quote Terms & Conditions Engine", () => {
           },
         ),
       ).toBe(false);
+
+      // From manual customer slab description or breakage disclaimer terms
+      expect(
+        detectClientProvidedSlabFromItems([
+          { description: "CNC Carving on Client Slab (40mm Sandstone)", unit_price: 450 },
+        ]),
+      ).toBe(true);
+      expect(
+        detectClientProvidedSlabFromItems(
+          [{ description: "CNC Job Work Charges", unit_price: 450 }],
+          undefined,
+          "Client-Supplied Stone Disclaimer: Zero liability for natural cracks.",
+        ),
+      ).toBe(true);
     });
   });
 

@@ -34,6 +34,7 @@ import {
   detectClientProvidedSlabFromItems,
   detectDealScopeFromItems,
   generateQuoteTerms,
+  isJobworkQuoteRecord,
   type DealScope,
 } from "@/lib/quotes/terms";
 import { cn } from "@/lib/utils";
@@ -720,6 +721,11 @@ function QuotesPage() {
                       <span className={cn("h-1.5 w-1.5 rounded-full shrink-0", cfg.dotColor)} />
                       <span>{t(`quotes.saleMode.${mode}`, cfg.shortLabel)}</span>
                     </span>
+                    {isJobworkQuoteRecord(r) && (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300">
+                        Quote for Jobwork
+                      </span>
+                    )}
 
                     {assignment.fulfilmentType === "in_stock" ||
                     assignment.fulfilmentType === "stock_lifted" ||
@@ -855,6 +861,11 @@ function QuotesPage() {
                                   />
                                   <span>{t(`quotes.saleMode.${mode}`, cfg.shortLabel)}</span>
                                 </span>
+                                {isJobworkQuoteRecord(r) && (
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300">
+                                    Quote for Jobwork
+                                  </span>
+                                )}
                                 {mode === "invoiced" ? (
                                   isInvoiced && activeInvoice ? (
                                     <Link
@@ -1632,6 +1643,7 @@ function CreateQuoteDialog({
         notes: [notes, discountNote, sceneNote].filter(Boolean).join("\n\n") || null,
         terms: terms ? terms.trim() : null,
         include_prepayment_offer: includePrepaymentOffer,
+        client_provided_slab: isClientProvidedSlab,
         sale_mode: saleMode,
         hybrid_cash_amount:
           saleMode === "hybrid" && hybridCashAmount ? Number(hybridCashAmount) : undefined,
@@ -1704,6 +1716,7 @@ function CreateQuoteDialog({
       notes: notes || null,
       terms: terms ? terms.trim() : null,
       include_prepayment_offer: includePrepaymentOffer,
+      client_provided_slab: isClientProvidedSlab,
       sale_mode: saleMode,
       hybrid_cash_amount:
         saleMode === "hybrid" && hybridCashAmount ? Number(hybridCashAmount) : undefined,

@@ -7,6 +7,7 @@ export interface BuildQuoteUpdateMessageParams {
   projectName?: string | null;
   validUntil?: string | null;
   customNote?: string | null;
+  isJobwork?: boolean;
 }
 
 /**
@@ -22,13 +23,15 @@ export function buildQuoteUpdateWhatsappMessage(params: BuildQuoteUpdateMessageP
     typeof params.total === "number" && !isNaN(params.total) && params.total > 0
       ? ` (Total: *₹${Math.round(params.total).toLocaleString("en-IN")}*)`
       : "";
+  const quoteLabel = params.isJobwork ? "Quote for Jobwork" : "Quotation";
+  const quoteNounLower = params.isJobwork ? "quote for jobwork" : "quotation";
 
   const lines = [
     `Namaste${greetingName}! 🙏`,
     "",
-    `Following up from *Stone Tech Architectural Atelier* regarding our Quotation *${quoteNo}*${projectClause}${totalClause}.`,
+    `Following up from *Stone Tech Architectural Atelier* regarding our ${quoteLabel} *${quoteNo}*${projectClause}${totalClause}.`,
     "",
-    "We wanted to check on the status of the quotation we sent earlier. We are eagerly expecting your kind confirmation or reply on the proposal.",
+    `We wanted to check on the status of the ${quoteNounLower} we sent earlier. We are eagerly expecting your kind confirmation or reply on the proposal.`,
     "",
     "If any further negotiation, quantity adjustment, or re-structuring / alternative selection of stone products, finishes, or specifications is required, please do let us know — we are more than happy to tailor the proposal to your exact project requirements!",
   ];

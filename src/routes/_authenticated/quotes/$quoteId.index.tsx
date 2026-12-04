@@ -480,6 +480,9 @@ function QuoteDetailPage() {
   const hybridSplit = getQuoteHybridSplit(quote);
   const assignment = parseQuoteVendorAssignment(quote, linkedSo.data);
   const discountAmount = getQuoteDiscount(quote);
+  const isJobworkQuote =
+    Boolean(quoteWf.client_provided_slab) ||
+    detectClientProvidedSlabFromItems(items.data, quote.wall_estimate, quote.terms);
 
   return (
     <div>
@@ -517,6 +520,11 @@ function QuoteDetailPage() {
                   className={cn("h-1.5 w-1.5 rounded-full", SALE_MODE_CONFIG[saleMode].dotColor)}
                 />
                 {SALE_MODE_CONFIG[saleMode].label}
+              </span>
+            )}
+            {isJobworkQuote && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                Quote for Jobwork · Client Slabs
               </span>
             )}
             {assignment.fulfilmentType === "in_stock" ? (
@@ -703,6 +711,11 @@ function QuoteDetailPage() {
                   onClick={() => setAssignVendorOpen(true)}
                   title="Assign order fulfilment to Live Stock on-hand or Outsource to Vendor"
                 >
+                  {isJobworkQuote && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                      Quote for Jobwork · Client Slabs
+                    </span>
+                  )}
                   {assignment.fulfilmentType === "in_stock" ? (
                     <>
                       <Boxes className="mr-1.5 h-4 w-4 text-emerald-600" />
@@ -2028,6 +2041,7 @@ function QuoteDetailPage() {
         open={askUpdateOpen}
         onOpenChange={setAskUpdateOpen}
         quote={quote}
+        isJobwork={isJobworkQuote}
         onSuccess={() => {
           invalidateQuote(qc, quoteId);
         }}

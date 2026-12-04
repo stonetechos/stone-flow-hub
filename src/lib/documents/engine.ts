@@ -443,8 +443,10 @@ export async function buildDocument(entity: DocumentEntity, id: string): Promise
             { label: "Total", value: inr(q.total) },
           ];
       const scope = detectDealScopeFromItems(items);
-      const isClientSlab = detectClientProvidedSlabFromItems(items, q.wall_estimate);
       const rawTerms = q.terms && q.terms.trim() ? q.terms.trim() : null;
+      const isClientSlab =
+        Boolean(wf.client_provided_slab) ||
+        detectClientProvidedSlabFromItems(items, q.wall_estimate, rawTerms);
       const termsHasOffer = hasEarlyPaymentDiscountDisclaimer(rawTerms);
       const includePrepaymentOffer =
         wf.include_prepayment_offer !== undefined
@@ -482,7 +484,7 @@ export async function buildDocument(entity: DocumentEntity, id: string): Promise
       return {
         doc: {
           kind: "quotation",
-          title: "Quotation",
+          title: isClientSlab ? "Quote for Jobwork" : "Quotation",
           number: q.quote_no,
           date: q.issue_date ?? q.created_at?.slice(0, 10) ?? "",
           from: companyFrom,
