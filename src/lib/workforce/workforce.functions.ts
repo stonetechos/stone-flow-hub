@@ -557,13 +557,24 @@ export const getEmployeeServerFn = createServerFn({ method: "POST" })
 export const listEmployeesServerFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((raw) => z.object({ q: z.string().optional() }).parse(raw))
-  .handler(async ({ data }) => {
+  .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let query = supabaseAdmin
+    const { data: callerProfile } = await supabaseAdmin
+      .from("profiles")
+      .select("is_demo_mode, email")
+      .eq("id", context.userId)
+      .maybeSingle();
+    const isCallerDemo =
+      Boolean((callerProfile as { is_demo_mode?: boolean } | null)?.is_demo_mode) ||
+      (callerProfile as { email?: string | null } | null)?.email?.toLowerCase() ===
+        "demo@stonetech.in";
+
+    const queryBase = supabaseAdmin
       .from("employees")
       .select("*")
       .order("full_name", { ascending: true })
       .limit(500);
+    let query = queryBase;
     if (data.q?.trim()) {
       const s = data.q.trim();
       query = query.or(
@@ -580,7 +591,16 @@ export const listEmployeesServerFn = createServerFn({ method: "POST" })
       console.error("[workforce.functions] listEmployeesServerFn failed:", error);
       throw new Error(error.message || "Failed to list employees");
     }
-    return (emps ?? []).map((e) => {
+    const filteredEmps = (emps ?? []).filter((e) => {
+      const isDemoRow =
+        Boolean((e as { is_demo?: boolean }).is_demo) ||
+        String(e.employee_code || "").startsWith("EMP-DEMO-") ||
+        String(e.email || "")
+          .toLowerCase()
+          .endsWith("@monolithstoneworks.example");
+      return isCallerDemo ? isDemoRow : !isDemoRow;
+    });
+    return filteredEmps.map((e) => {
       let code = e.employee_code;
       const normEmail = (e.email || "").toLowerCase();
       const normName = (e.full_name || "").toLowerCase();

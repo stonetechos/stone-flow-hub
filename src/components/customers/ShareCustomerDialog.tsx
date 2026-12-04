@@ -23,7 +23,12 @@ import {
   normalizeWhatsappPhone,
 } from "@/lib/whatsapp";
 import { listEmployees } from "@/lib/workforce/api";
-import { CUSTOMER_SALESPEOPLE, type CustomerSalespersonKey } from "@/lib/customers/crm-status";
+import {
+  CUSTOMER_SALESPEOPLE,
+  getVisibleSalespersonKeys,
+  type CustomerSalespersonKey,
+} from "@/lib/customers/crm-status";
+import { useDemoMode } from "@/lib/demo/context";
 
 interface RecentRecipient {
   name: string;
@@ -41,6 +46,7 @@ export function ShareCustomerDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const { isDemo } = useDemoMode();
   const [recipientPhone, setRecipientPhone] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [customMessage, setCustomMessage] = useState("");
@@ -49,7 +55,7 @@ export function ShareCustomerDialog({
 
   // Load team members / employees for quick selection
   const employeesQ = useQuery({
-    queryKey: ["employees-for-share"],
+    queryKey: ["employees-for-share", isDemo ? "demo" : "live"],
     queryFn: () => listEmployees(""),
     staleTime: 5 * 60_000,
     enabled: open,
@@ -117,8 +123,8 @@ export function ShareCustomerDialog({
       }
     }
 
-    // 2. Salespeople fallbacks if not in employees
-    for (const key of Object.keys(CUSTOMER_SALESPEOPLE) as CustomerSalespersonKey[]) {
+    // 2. Salespeople fallbacks if not in employees (scoped cleanly to active profile: Live vs Demo)
+    for (const key of getVisibleSalespersonKeys(isDemo)) {
       const sp = CUSTOMER_SALESPEOPLE[key];
       // If salesperson matches customer's assigned_to, place them first
       const isAssigned =
@@ -149,7 +155,7 @@ export function ShareCustomerDialog({
     }
 
     return list.slice(0, 8);
-  }, [employeesQ.data, recentRecipients, customer]);
+  }, [employeesQ.data, recentRecipients, customer, isDemo]);
 
   if (!customer) return null;
 

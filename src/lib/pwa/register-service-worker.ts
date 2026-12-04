@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { listPendingOperations } from "@/lib/pwa/sync-queue";
 import { isCapacitorAppOrigin } from "@/lib/capacitor/server-origin-allowlist";
 
-const SW_CACHE_VERSION = "stos-82";
+const SW_CACHE_VERSION = "stos-83";
 let registered = false;
 
 export function registerServiceWorker(): void {
@@ -44,6 +44,8 @@ export function registerServiceWorker(): void {
   }
 
   window.addEventListener("load", () => {
+    const hadControllerAtBoot = Boolean(navigator.serviceWorker.controller);
+
     void navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then((registration) => {
@@ -75,10 +77,22 @@ export function registerServiceWorker(): void {
       })
       .catch((err) => console.warn("[pwa] service worker registration failed", err));
 
-    // When the service worker swaps controllers, NEVER violently reload the active page!
-    // Automatic reloads cause multi-refresh loops, disrupt user scroll positions, and drop form inputs.
+    // When the service worker swaps controllers over an already-open tab, surface a
+    // non-disruptive 1-click Reload prompt (never force-reload automatically, which would
+    // drop unsaved form inputs or cause refresh loops).
+    let updatePrompted = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       console.info("[pwa] Active service worker controller changed.");
+      if (!hadControllerAtBoot || updatePrompted) return;
+      updatePrompted = true;
+      toast.info("A new STOS update is ready — click Reload to load the latest version.", {
+        id: "stos-sw-update",
+        duration: Infinity,
+        action: {
+          label: "Reload",
+          onClick: () => window.location.reload(),
+        },
+      });
     });
 
     navigator.serviceWorker.addEventListener("message", (event) => {

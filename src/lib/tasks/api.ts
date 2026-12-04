@@ -1,6 +1,7 @@
 /** Tasks: universal task system. Polymorphic entity_type/entity_id. */
 import { z } from "zod";
 import { getDb } from "@/integrations/supabase/server-context";
+import { isDemoModeClient } from "@/lib/demo/brand";
 import { AppError, mapDbError } from "@/lib/errors";
 import { zOptional, zRequired } from "@/lib/zod";
 import type { DbTable, DbEnum } from "@/lib/types";
@@ -111,10 +112,14 @@ export interface AssignableUser {
 }
 
 export async function listAssignableUsers(): Promise<AssignableUser[]> {
-  const { data, error } = await getDb()
+  let query = getDb()
     .from("profiles")
     .select("id, full_name, email")
     .order("full_name", { ascending: true });
+  if (!isDemoModeClient()) {
+    query = query.neq("email", "demo@stonetech.in");
+  }
+  const { data, error } = await query;
   if (error) throw new AppError(mapDbError(error));
   return data ?? [];
 }
