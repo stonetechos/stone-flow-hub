@@ -1,20 +1,25 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
-  TrendingUp,
-  Truck,
-  ShieldCheck,
   Building2,
+  ChevronDown,
+  Clock,
   DollarSign,
   FileCheck2,
-  Clock,
-  ExternalLink,
+  ShieldCheck,
+  TrendingUp,
+  Truck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatInr, toIndicDigits } from "@/lib/format";
+import { toIndicDigits } from "@/lib/format";
 import type { DashboardKpis } from "@/lib/dashboard/api";
+import {
+  buildOperationalPulseData,
+  type PulseIconKey,
+  type PulseSignalItem,
+} from "./operational-pulse-signals";
 
 interface SuperAdminOperationalPulseCardProps {
   kpis?: DashboardKpis;
@@ -23,454 +28,451 @@ interface SuperAdminOperationalPulseCardProps {
   dueLiabilities?: Array<{ name: string; amount: number; due_day_of_month?: number | null }>;
 }
 
-export function SuperAdminOperationalPulseCard({
-  kpis,
-  discrepancyCount = 1,
-  vendorPromptCount = 0,
-  dueLiabilities = [],
-}: SuperAdminOperationalPulseCardProps) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language;
-  const isHindi = lang === "hi";
-  const isGujarati = lang === "gu";
+type PulseFilter = "all" | "strength" | "attention";
 
-  // Dynamic values or realistic operational benchmarks
-  const targetAchievedPct = 85;
-  const realizedRevenue =
-    kpis?.paymentsThisMonthInr && kpis.paymentsThisMonthInr > 0
-      ? kpis.paymentsThisMonthInr
-      : 4250000;
-  const targetRevenue = 5000000;
+const PULSE_ICONS: Record<PulseIconKey, typeof TrendingUp> = {
+  trending: TrendingUp,
+  truck: Truck,
+  dollar: DollarSign,
+  file: FileCheck2,
+  clock: Clock,
+  building: Building2,
+};
 
-  const onTimeDispatchRate = 98.4;
-  const grossMarginPct = 38.6;
-  const pipelineInr =
-    kpis?.revenuePipelineInr && kpis.revenuePipelineInr > 0 ? kpis.revenuePipelineInr : 12845000;
+function PulseSignalRow({
+  item,
+  isExpanded,
+  onToggle,
+}: {
+  item: PulseSignalItem;
+  isExpanded: boolean;
+  onToggle: () => void;
+}) {
+  const Icon = PULSE_ICONS[item.icon];
+  const isAttention = item.kind === "attention";
+  const isHighPriority = isAttention && item.priority === "high";
 
-  const overdueInr =
-    kpis?.outstandingInr && kpis.outstandingInr > 0 ? kpis.outstandingInr : 1059640;
-
-  const discrepancies = Math.max(discrepancyCount, 1);
-  const unassignedDispatches = 2;
-  const staleQuotesCount = 3;
+  const handleActionClick = (scrollToId: string) => {
+    document.getElementById(scrollToId)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div
       className={cn(
-        "card-3d-milky relative overflow-hidden rounded-2xl p-4 sm:p-6 lg:p-7 border border-[#c9d1d4] dark:border-slate-800",
-        "bg-gradient-to-br from-white/95 via-sky-50/30 to-amber-50/20 dark:from-slate-900/90 dark:via-slate-900/80 dark:to-slate-950",
+        "rounded-xl border transition-all duration-200 overflow-hidden",
+        isAttention
+          ? cn(
+              "border-l-[3px] border-l-[#015474] dark:border-l-cyan-400",
+              isExpanded
+                ? "border-[#0891b2] bg-white dark:bg-[#053142] shadow-sm"
+                : "border-[#b8dde7] dark:border-cyan-900/50 bg-[#f2fafc]/90 dark:bg-[#032431]/80 hover:border-[#006788] hover:bg-white dark:hover:bg-[#053142]",
+            )
+          : isExpanded
+            ? "border-[#06b6d4] bg-white dark:bg-[#053142] shadow-sm"
+            : "border-[#c9d1d4] dark:border-cyan-900/50 bg-white/80 dark:bg-[#032431]/75 hover:border-[#0891b2] hover:bg-white dark:hover:bg-[#053142]",
+      )}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isExpanded}
+        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left cursor-pointer"
+      >
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <span
+            className={cn(
+              "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
+              isAttention
+                ? isHighPriority
+                  ? "bg-[#015474] text-[#67e8f9] dark:bg-cyan-900 dark:text-cyan-200"
+                  : "bg-[#e0f1f5] text-[#015474] dark:bg-cyan-950 dark:text-cyan-300"
+                : "bg-[#cffafe]/80 text-[#006788] dark:bg-cyan-950/80 dark:text-cyan-300",
+            )}
+          >
+            <Icon className="h-3.5 w-3.5" />
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-bold text-[#012b3c] dark:text-cyan-100 leading-snug break-words">
+              {item.title}
+            </div>
+            <div className="mt-0.5 font-mono text-[11px] font-black text-[#006788] dark:text-cyan-300 tabular-nums">
+              {item.metricBadge}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            className={cn(
+              "rounded-full px-2 py-0.5 font-mono text-[9.5px] font-black uppercase tracking-wider whitespace-nowrap",
+              isAttention
+                ? isHighPriority
+                  ? "bg-[#015474] text-[#a5f3fc] dark:bg-cyan-500/20 dark:text-cyan-200"
+                  : "bg-[#006788]/15 text-[#015474] dark:bg-cyan-900/60 dark:text-cyan-200"
+                : "bg-[#e0f1f5] text-[#00597b] dark:bg-cyan-900/50 dark:text-cyan-200",
+            )}
+          >
+            {item.statusTag}
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 text-[#006788] dark:text-cyan-400 transition-transform duration-200",
+              isExpanded && "rotate-180",
+            )}
+          />
+        </div>
+      </button>
+
+      {isExpanded && (
+        <div className="px-3.5 pb-3 pt-0.5 border-t border-[#e0f1f5] dark:border-cyan-900/40 bg-gradient-to-b from-[#f5fbfc]/70 to-white dark:from-[#042938]/50 dark:to-[#042431]">
+          <p className="mt-2 text-[11.5px] text-[#355563] dark:text-cyan-200/80 leading-relaxed">
+            {item.description}
+          </p>
+          <div className="mt-2.5 flex items-center justify-end">
+            {item.scrollToId ? (
+              <button
+                type="button"
+                onClick={() => handleActionClick(item.scrollToId!)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#e0f1f5] hover:bg-[#cbe7ee] dark:bg-cyan-900/60 dark:hover:bg-cyan-900 px-2.5 py-1 text-[10.5px] font-bold text-[#015474] dark:text-cyan-100 transition-colors cursor-pointer"
+              >
+                <span>{item.ctaLabel}</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            ) : item.to ? (
+              <Link
+                to={item.to}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10.5px] font-bold transition-colors",
+                  isAttention
+                    ? "bg-[#015474] hover:bg-[#006788] text-white dark:bg-cyan-600 dark:hover:bg-cyan-500"
+                    : "bg-[#e0f1f5] hover:bg-[#cbe7ee] text-[#015474] dark:bg-cyan-900/60 dark:hover:bg-cyan-900 dark:text-cyan-100",
+                )}
+              >
+                <span>{item.ctaLabel}</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function SuperAdminOperationalPulseCard({
+  kpis,
+  discrepancyCount = 1,
+}: SuperAdminOperationalPulseCardProps) {
+  const { i18n } = useTranslation();
+  const lang = i18n.language;
+  const isHindi = lang === "hi";
+  const isGujarati = lang === "gu";
+
+  const [filter, setFilter] = useState<PulseFilter>("all");
+  const [expandAll, setExpandAll] = useState(false);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
+    "profit-goal": true,
+    "overdue-receivables": true,
+  });
+
+  const pulse = useMemo(
+    () => buildOperationalPulseData({ kpis, discrepancyCount, lang }),
+    [kpis, discrepancyCount, lang],
+  );
+
+  const toggleItem = (id: string) => {
+    setExpandAll(false);
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleToggleExpandAll = () => {
+    setExpandAll((prev) => !prev);
+  };
+
+  const isRowExpanded = (id: string) => expandAll || Boolean(expandedIds[id]);
+
+  // SVG dual-ring geometry for the turquoise telemetry header pod
+  const outerR = 23;
+  const innerR = 16;
+  const outerC = 2 * Math.PI * outerR;
+  const innerC = 2 * Math.PI * innerR;
+  const outerOffset = outerC * (1 - pulse.momentumHealthPct / 100);
+  const innerOffset = innerC * (1 - pulse.queueControlPct / 100);
+
+  const labels = {
+    heading: isHindi
+      ? "कार्यकारी इंटेलिजेंस · संचालन स्वास्थ्य और बाधाएं"
+      : isGujarati
+        ? "એક્ઝિક્યુટિવ ઇન્ટેલિજન્સ · ઓપરેશનલ સ્વાસ્થ્ય"
+        : "Executive Intelligence · Operational Health & Bottlenecks",
+    all: isHindi ? "सभी" : isGujarati ? "બધા" : "All",
+    goingGood: isHindi ? "मजबूत प्रदर्शन" : isGujarati ? "મજબૂત પ્રદર્શન" : "Going Strong",
+    attention: isHindi
+      ? "ध्यान देने योग्य"
+      : isGujarati
+        ? "ધ્યાન આપવા યોગ્ય"
+        : "Requiring Attention",
+    expandAll: isHindi ? "सभी खोलें" : isGujarati ? "બધું ખોલો" : "Expand All",
+    compact: isHindi ? "संक्षिप्त" : isGujarati ? "ટૂંકું" : "Compact",
+    pulseScore: isHindi ? "पल्स" : isGujarati ? "પલ્સ" : "Pulse",
+    profitChip: isHindi ? "लाभ लक्ष्य" : isGujarati ? "નફા લક્ષ્ય" : "Profit Goal",
+    dispatchChip: isHindi ? "समय प्रेषण" : isGujarati ? "સમય ડિસ્પેચ" : "On-Time",
+    marginChip: isHindi ? "मार्जिन" : isGujarati ? "માર્જિન" : "Margin",
+    alertsChip: isHindi ? "सक्रिय अलर्ट" : isGujarati ? "સક્રિય અલર્ટ" : "Action Queue",
+  };
+
+  return (
+    <section
+      className={cn(
+        "card-3d-milky relative overflow-hidden rounded-2xl p-4 sm:p-6 border border-[#c9d1d4] dark:border-cyan-900/60",
+        "bg-gradient-to-br from-[#f8fcfd] via-[#eef8fa]/70 to-[#e0f1f5]/50 dark:from-[#031c26] dark:via-[#042431] dark:to-[#031b24]",
         "shadow-xs transition-all duration-300",
       )}
       aria-label="Super Admin Operational Pulse"
     >
-      {/* Header bar */}
-      <div className="flex items-center gap-2.5 border-b border-border/60 pb-3.5 mb-5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white shadow-xs">
-          <ShieldCheck className="h-5 w-5" />
+      {/* Top Header + Controls */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#c9d1d4]/70 dark:border-cyan-900/50 pb-3.5 mb-4">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white shadow-xs">
+            <ShieldCheck className="h-5 w-5" />
+          </div>
+          <h2 className="font-display text-sm sm:text-base lg:text-lg font-black uppercase tracking-tight text-engraved-title break-words">
+            {labels.heading}
+          </h2>
         </div>
-        <h2 className="font-display text-base sm:text-lg font-black tracking-tight text-engraved-title">
-          {isHindi
-            ? "सुपर एडमिन कार्यकारी इंटेलिजेंस · संचालन पल्स"
-            : isGujarati
-              ? "સુપર એડમિન એક્ઝિક્યુટિવ ઇન્ટેલિજન્સ · ઓપરેશનલ પલ્સ"
-              : "Executive Intelligence · Operational Health & Bottlenecks"}
-        </h2>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {/* Segmented Filter Pills */}
+          <div className="inline-flex items-center rounded-xl bg-[#e0f1f5]/85 dark:bg-[#012b3c] p-0.5 border border-[#c9d1d4] dark:border-cyan-900/60">
+            {(
+              [
+                {
+                  id: "all" as const,
+                  label: `${labels.all} (${toIndicDigits(pulse.strengths.length + pulse.attentions.length, lang)})`,
+                },
+                {
+                  id: "strength" as const,
+                  label: `${labels.goingGood} (${toIndicDigits(pulse.strengths.length, lang)})`,
+                },
+                {
+                  id: "attention" as const,
+                  label: `${labels.attention} (${toIndicDigits(pulse.attentions.length, lang)})`,
+                },
+              ] as const
+            ).map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id)}
+                  className={cn(
+                    "px-2.5 py-1 rounded-lg font-mono text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer",
+                    active
+                      ? "bg-[#015474] text-white shadow-xs dark:bg-cyan-600"
+                      : "text-[#015474] dark:text-cyan-300 hover:bg-white/60 dark:hover:bg-cyan-950/60",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleToggleExpandAll}
+            className="px-2.5 py-1.5 rounded-xl border border-[#c9d1d4] dark:border-cyan-900/60 bg-white/80 dark:bg-[#012b3c] font-mono text-[10px] font-bold uppercase tracking-wider text-[#015474] dark:text-cyan-200 hover:bg-[#e0f1f5] dark:hover:bg-cyan-950 transition-colors cursor-pointer"
+          >
+            {expandAll ? labels.compact : labels.expandAll}
+          </button>
+        </div>
       </div>
 
-      {/* 2-Column Executive Health Grid: What's Going Good vs. Issues Requiring Attention */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
-        {/* COLUMN 1: THIS WAY YOU ARE GOING GOOD */}
-        <div className="flex flex-col justify-between rounded-xl p-4 sm:p-5 bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50">
-          <div>
-            <div className="mb-3.5">
-              <h3 className="font-display text-sm sm:text-base font-black text-emerald-950 dark:text-emerald-200">
-                {isHindi
-                  ? "🟢 इस तरह आप अच्छा प्रदर्शन कर रहे हैं"
-                  : isGujarati
-                    ? "🟢 આ રીતે તમે સારું પ્રદર્શન કરી રહ્યા છો"
-                    : "🟢 This Way You Are Going Good"}
-              </h3>
+      {/* Deep Turquoise Telemetry Strip */}
+      <div className="rounded-xl bg-gradient-to-r from-[#012b3c] via-[#013b52] to-[#00506b] border border-[#006788]/50 p-3 sm:px-4 sm:py-3 mb-4 text-white shadow-[inset_0_1px_0_rgba(165,243,252,0.18)]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="relative h-14 w-14 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
+                <circle
+                  cx={30}
+                  cy={30}
+                  r={outerR}
+                  fill="none"
+                  stroke="rgba(34, 211, 238, 0.2)"
+                  strokeWidth={4.5}
+                />
+                <circle
+                  cx={30}
+                  cy={30}
+                  r={outerR}
+                  fill="none"
+                  stroke="#22d3ee"
+                  strokeWidth={4.5}
+                  strokeLinecap="round"
+                  strokeDasharray={outerC}
+                  strokeDashoffset={outerOffset}
+                  transform="rotate(-90 30 30)"
+                />
+                <circle
+                  cx={30}
+                  cy={30}
+                  r={innerR}
+                  fill="none"
+                  stroke="rgba(165, 243, 252, 0.18)"
+                  strokeWidth={4}
+                />
+                <circle
+                  cx={30}
+                  cy={30}
+                  r={innerR}
+                  fill="none"
+                  stroke="#67e8f9"
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                  strokeDasharray={innerC}
+                  strokeDashoffset={innerOffset}
+                  transform="rotate(-90 30 30)"
+                />
+              </svg>
+              <span className="absolute font-display text-[11px] font-black text-white tabular-nums">
+                {toIndicDigits(pulse.momentumHealthPct, lang)}%
+              </span>
             </div>
 
-            <div className="space-y-3">
-              {/* Strength 1: Profit Target */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-emerald-100 dark:border-emerald-900/30 shadow-xs hover:border-emerald-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                    <TrendingUp className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `₹50 लाख मासिक लाभ लक्ष्य — ${toIndicDigits(targetAchievedPct, lang)}% प्राप्त (${formatInr(realizedRevenue, lang)})`
-                        : isGujarati
-                          ? `₹50 લાખ માસિક નફાનો લક્ષ્યાંક — ${toIndicDigits(targetAchievedPct, lang)}% પ્રાપ્ત (${formatInr(realizedRevenue, lang)})`
-                          : `50L Monthly Profit Goal — ${targetAchievedPct}% Met (${formatInr(realizedRevenue, lang)})`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200 shrink-0">
-                    {isHindi ? "लक्ष्य पथ पर" : isGujarati ? "લક્ષ્ય પથ પર" : "On Track"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "ऑरास्टोन आर्किटेक्टोनिक्स (आरव शर्मा) से ₹45.5L ऑर्डर एवं ₹25L अग्रिम वसूली। जेनिथ लिविंग स्पेस (कविता सिंघानिया) से 100% पूर्ण भुगतान।"
-                    : isGujarati
-                      ? "ઓરાસ્ટોન આર્કિટેક્ટોનિક્સ (આરવ શર્મા) પાસેથી ₹45.5L ઓર્ડર અને ₹25L એડવાન્સ. ઝેનિથ લિવિંગ (કવિતા સિંઘાનિયા) પાસેથી 100% સંપૂર્ણ ચુકવણી."
-                      : "AuraStone Architectonics (Aarav Sharma) secured ₹45.5L order with ₹25L advance. Zenith Living Spaces (Kavita Singhania) achieved 100% full settlement."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      document
-                        .getElementById("profit-target-card")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>
-                      {isHindi ? "लक्ष्य देखें" : isGujarati ? "લક્ષ્યાંક જુઓ" : "Inspect Goal"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </button>
-                </div>
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#67e8f9]">
+                {labels.pulseScore}
               </div>
-
-              {/* Strength 2: Factory Fabrication On-Time Rate */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-emerald-100 dark:border-emerald-900/30 shadow-xs hover:border-emerald-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                    <Truck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `कारखाना निर्माण एवं समय पर प्रेषण दर: ${toIndicDigits(onTimeDispatchRate, lang)}%`
-                        : isGujarati
-                          ? `ફેક્ટરી ફેબ્રિકેશન અને સમયસર ડિસ્પેચ રેટ: ${toIndicDigits(onTimeDispatchRate, lang)}%`
-                          : `Fabrication & On-Time Dispatch: ${onTimeDispatchRate}%`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 shrink-0">
-                    {isHindi ? "उच्च गति" : isGujarati ? "ઉચ્ચ ગતિ" : "High Velocity"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "सीएनसी स्लाइसिंग, वॉटरजेट इनले और एज प्रोफाइलिंग बिना किसी रुकावट के पूरी क्षमता पर कार्यरत हैं। शून्य प्लांट डाउनटाइम।"
-                    : isGujarati
-                      ? "સીએનસી સ્લાઇસિંગ, વોટરજેટ ઇનલે અને ધાર પ્રોફાઇલિંગ કોઈ પણ અડચણ વિના કાર્યરત. ઝીરો પ્લાન્ટ ડાઉનટાઇમ."
-                      : "CNC slicing, waterjet inlay, and edge profiling operating at peak throughput with zero unplanned plant downtime."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/dispatch"
-                    className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi ? "प्रेषण लॉग" : isGujarati ? "ડિસ્પેચ લોગ" : "Dispatch Log"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Strength 3: Realized Gross Margin */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-emerald-100 dark:border-emerald-900/30 shadow-xs hover:border-emerald-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                    <DollarSign className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `वास्तविक सकल लाभ मार्जिन (Gross Margin): ${toIndicDigits(grossMarginPct, lang)}%`
-                        : isGujarati
-                          ? `વાસ્તવિક ગ્રોસ નફા માર્જિન: ${toIndicDigits(grossMarginPct, lang)}%`
-                          : `Realized Gross Margin: ${grossMarginPct}%`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 shrink-0">
-                    {isHindi ? "प्रीमियम मूल्य" : isGujarati ? "પ્રીમિયમ મૂલ્ય" : "Premium Pricing"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "इतालवी स्टैच्यूरियो मार्बल, जेनिथ लक्ज़री सैंडस्टोन वॉटर फीचर्स एवं सीएनसी म्यूरल्स पर उत्कृष्ट मूल्य निर्धारण एवं मार्जिन सुरक्षा।"
-                    : isGujarati
-                      ? "ઇટાલિયન સ્ટેચ્યુઆરિયો માર્બલ, ઝેનિથ લક્ઝરી સેન્ડસ્ટોન વૉટર ફીચર્સ અને સીએનસી મ્યુરલ્સ પર ઉત્કૃષ્ટ કિંમત અને માર્જિન સુરક્ષા."
-                      : "Healthy pricing power and margin preservation across Italian Statuario marble, Zenith luxury sandstone water features, and bespoke CNC carvings."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/quotes"
-                    className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi
-                        ? "कोटेशन मार्जिन"
-                        : isGujarati
-                          ? "ક્વોટેશન માર્જિન"
-                          : "Quotation Margins"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Strength 4: Deal Pipeline */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-emerald-100 dark:border-emerald-900/30 shadow-xs hover:border-emerald-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                    <FileCheck2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `सक्रिय कोटेशन पाइपलाइन: ${formatInr(pipelineInr, lang)}`
-                        : isGujarati
-                          ? `સક્રિય ક્વોટેશન પાઇપલાઇન: ${formatInr(pipelineInr, lang)}`
-                          : `Active Deal Pipeline: ${formatInr(pipelineInr, lang)}`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200 shrink-0">
-                    {isHindi ? "उच्च प्राथमिकता" : isGujarati ? "ઉચ્ચ પ્રાથમિકતા" : "High Intent"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "अहमदाबाद, मुंबई, दिल्ली एवं बेंगलुरु के प्रमुख आर्किटेक्ट्स (जैसे सेलेस्टियल हाइट्स एवं एलिसियन एटेलियर) से उच्च-गुणवत्ता वाले प्रस्ताव सक्रिय हैं।"
-                    : isGujarati
-                      ? "અમદાવાદ, મુંબઈ, દિલ્હી અને બેંગલુરુના અગ્રણી આર્કિટેક્ટ્સ (જેમ કે સેલેસ્ટિયલ હાઇટ્સ અને એલિસિયન) તરફથી દરખાસ્તો સક્રિય."
-                      : "Qualified architectural proposals actively progressing across Bengaluru, Mumbai, Ahmedabad, and NCR (including Celestial Heights & Elysian Atelier)."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/quotes"
-                    className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi ? "पाइपलाइन खोलें" : isGujarati ? "પાઇપલાઇન ખોલો" : "View Pipeline"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
+              <div className="font-display text-sm font-black tracking-tight text-white">
+                {toIndicDigits(pulse.strengths.length, lang)} {labels.goingGood} ·{" "}
+                {toIndicDigits(pulse.attentions.length, lang)} {labels.attention}
               </div>
             </div>
           </div>
-        </div>
 
-        {/* COLUMN 2: ISSUES REQUIRING ATTENTION */}
-        <div className="flex flex-col justify-between rounded-xl p-4 sm:p-5 bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50">
-          <div>
-            <div className="mb-3.5">
-              <h3 className="font-display text-sm sm:text-base font-black text-rose-950 dark:text-rose-200">
-                {isHindi
-                  ? "🔴 आपके ध्यान देने योग्य मुद्दे"
-                  : isGujarati
-                    ? "🔴 તમારા ધ્યાન આપવા જેવી બાબતો"
-                    : "🔴 Issues requiring your attention"}
-              </h3>
-            </div>
-
-            <div className="space-y-3">
-              {/* Issue 1: Overdue Receivables */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-rose-100 dark:border-rose-900/30 shadow-xs hover:border-rose-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-rose-950 dark:text-rose-200">
-                    <Clock className="h-3.5 w-3.5 text-rose-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `अतिदेय ग्राहक वसूली (>30 दिन): ${formatInr(overdueInr, lang)}`
-                        : isGujarati
-                          ? `મુદતવીતી ગ્રાહક વસૂલાત (>30 દિવસ): ${formatInr(overdueInr, lang)}`
-                          : `Overdue Receivables (>30 Days): ${formatInr(overdueInr, lang)}`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200 shrink-0">
-                    {isHindi ? "अतिदेय >३० दिन" : isGujarati ? "મુદતવીતી >૩૦ દિવસ" : "Overdue >30D"}
-                  </span>
+          {/* 4 Quick Turquoise Telemetry Chips */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {[
+              {
+                key: "profit",
+                label: labels.profitChip,
+                value: `${toIndicDigits(pulse.targetAchievedPct, lang)}%`,
+                targetFilter: "strength" as const,
+                targetId: "profit-goal",
+              },
+              {
+                key: "dispatch",
+                label: labels.dispatchChip,
+                value: `${toIndicDigits(pulse.onTimeDispatchRate, lang)}%`,
+                targetFilter: "strength" as const,
+                targetId: "dispatch-velocity",
+              },
+              {
+                key: "margin",
+                label: labels.marginChip,
+                value: `${toIndicDigits(pulse.grossMarginPct, lang)}%`,
+                targetFilter: "strength" as const,
+                targetId: "gross-margin",
+              },
+              {
+                key: "alerts",
+                label: labels.alertsChip,
+                value: `${toIndicDigits(pulse.attentions.length, lang)}`,
+                targetFilter: "attention" as const,
+                targetId: "overdue-receivables",
+              },
+            ].map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => {
+                  setFilter(chip.targetFilter);
+                  setExpandedIds((prev) => ({ ...prev, [chip.targetId]: true }));
+                }}
+                className="rounded-lg bg-white/8 hover:bg-white/14 border border-cyan-300/20 px-2.5 py-1.5 text-left transition-colors cursor-pointer"
+              >
+                <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#a5f3fc]/80 truncate">
+                  {chip.label}
                 </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "ऑब्सिडियन फेसाड्स इनवॉइस INV-DEMO-703 (₹10,59,640) 35 दिनों से अतिदेय है। सेल्स लीड: रोहन मेहता। साइट पर अगला बैच भेजने से पहले भुगतान की पुष्टि अनिवार्य करें।"
-                    : isGujarati
-                      ? "ઓબ્સિડિયન ફેસાડ્સ ઇન્વૉઇસ INV-DEMO-703 (₹10,59,640) મુદતવીતી છે. સેલ્સ: રોહન મહેતા. સાઇટ પર વધુ માલ મોકલતા પહેલા ચુકવણી પૂર્ણ કરો."
-                      : "Obsidian Facades & Estates invoice INV-DEMO-703 (₹10,59,640) overdue >30 days. Sales lead: Rohan Mehta. Recommend holding subsequent lot releases until cleared."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/invoices"
-                    className="text-[10px] font-bold text-rose-700 dark:text-rose-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi
-                        ? "इनवॉइस फॉलो-अप"
-                        : isGujarati
-                          ? "ઇન્વૉઇસ ફોલો-અપ"
-                          : "Follow Up Receivables"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
+                <div className="font-display text-sm font-black text-white tabular-nums">
+                  {chip.value}
                 </div>
-              </div>
-
-              {/* Issue 2: Pending Vehicle & Driver Assignment */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-rose-100 dark:border-rose-900/30 shadow-xs hover:border-rose-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-rose-950 dark:text-rose-200">
-                    <Truck className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `डिलीवरी चालान वाहन एवं ड्राइवर लंबित: ${toIndicDigits(unassignedDispatches, lang)} ऑर्डर तैयार`
-                        : isGujarati
-                          ? `ડિલિવરી ચલણ વાહન અને ડ્રાઇવર બાકી: ${toIndicDigits(unassignedDispatches, lang)} ઓર્ડર તૈયાર`
-                          : `Dispatches Awaiting Vehicle: ${unassignedDispatches} Ready at Unit`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
-                    {isHindi ? "वाहन लंबित" : isGujarati ? "વાહન બાકી" : "Vehicle Pending"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "DSP-DEMO-703 (ऑब्सिडियन रेनफॉरेस्ट पैनल्स) एवं DSP-DEMO-704 (जेनिथ लिविंग कार्य समापन चालान) कार्यशाला में तैयार हैं। स्थानीय टेम्पो और ड्राइवर सौंपें।"
-                    : isGujarati
-                      ? "DSP-DEMO-703 (રેનફોરેસ્ટ પેનલ્સ) અને DSP-DEMO-704 (કામ પૂરું થયેલ ચલણ) તૈયાર છે. વાહન સોંપો."
-                      : "DSP-DEMO-703 (Obsidian Rain Forest panels) and DSP-DEMO-704 (Zenith Living handover) packed at workshop; vehicle allocation pending."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/dispatch"
-                    className="text-[10px] font-bold text-rose-700 dark:text-rose-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi ? "वाहन सौंपें" : isGujarati ? "વાહન સોંપો" : "Assign Transport"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Issue 3: Material Discrepancy Alert */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-rose-100 dark:border-rose-900/30 shadow-xs hover:border-rose-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-rose-950 dark:text-rose-200">
-                    <FileCheck2 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `कोटेशन बनाम चालान विसंगति: ${toIndicDigits(discrepancies, lang)} चालान में अंतर`
-                        : isGujarati
-                          ? `ક્વોટેશન વિરુદ્ધ ચલણ તફાવત: ${toIndicDigits(discrepancies, lang)} ચલણમાં વિસંગતતા`
-                          : `Quotation vs Challan Discrepancy: ${discrepancies} Alert`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
-                    {isHindi ? "विसंगति" : isGujarati ? "તફાવત" : "Discrepancy"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "DSP-DEMO-705 में एलिसियन एटेलियर के 450 वर्गफुट स्वीकृत कोटेशन के मुकाबले 420 वर्गफुट प्रेषित हुआ है। सुपर एडमिन सत्यापन आवश्यक।"
-                    : isGujarati
-                      ? "DSP-DEMO-705 માં એલિસિયન એટેલિયરના 450 ચો.ફૂટ સામે 420 ચો.ફૂટ ડિસ્પેચ થયો છે. સુપર એડમિન ચકાસણી જરૂરી."
-                      : "DSP-DEMO-705 has 420 sqft dispatched vs 450 sqft on accepted quote for Elysian Atelier & Interiors. Requires Super Admin review."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/dispatch"
-                    className="text-[10px] font-bold text-rose-700 dark:text-rose-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi
-                        ? "विसंगति सत्यापित करें"
-                        : isGujarati
-                          ? "વિસંગતતા ચકાસો"
-                          : "Verify Challan"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Issue 4: Stale High-Value Quotes */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-rose-100 dark:border-rose-900/30 shadow-xs hover:border-rose-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-rose-950 dark:text-rose-200">
-                    <Clock className="h-3.5 w-3.5 text-orange-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? `निष्क्रिय उच्च-मूल्य कोटेशन (>7 दिन): ${toIndicDigits(staleQuotesCount, lang)} प्रस्ताव प्रतीक्षारत`
-                        : isGujarati
-                          ? `નિષ્ક્રિય ઉચ્ચ-મૂલ્ય ક્વોટેશન (>7 દિવસ): ${toIndicDigits(staleQuotesCount, lang)} દરખાસ્તો બાકી`
-                          : `Stale High-Value Quotes (>7 Days): ${staleQuotesCount} Awaiting Response`}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 shrink-0">
-                    {isHindi ? "निष्क्रिय >७ दिन" : isGujarati ? "નિષ્ક્રિય >૭ દિવસ" : "Stale >7D"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "QTE-DEMO-704 सेलेस्टियल हाइट्स डेवलपर्स (₹16.98 लाख) 8 दिनों से प्रतीक्षारत है। इस सप्ताह डील बंद करने के लिए आरव शर्मा को फॉलो-अप निर्देश दें।"
-                    : isGujarati
-                      ? "QTE-DEMO-704 સેલેસ્ટિયલ હાઇટ્સ ડેવલપર્સ (₹16.98 લાખ) 8 દિવસથી બાકી છે. ડીલ ક્લોઝ કરવા આરવ શર્મા દ્વારા ફોલો-અપ કરાવો."
-                      : "QTE-DEMO-704 for Celestial Heights Developers (₹16.98L) awaiting sign-off >7 days. Follow-up prompt to Aarav Sharma recommended."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/quotes"
-                    className="text-[10px] font-bold text-rose-700 dark:text-rose-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi
-                        ? "कोटेशन फॉलो-अप"
-                        : isGujarati
-                          ? "ક્વોટેશન ફોલો-અપ"
-                          : "Nudge Clients"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Issue 5: Operating Facility Liabilities Due */}
-              <div className="group rounded-xl p-3 bg-white/80 dark:bg-slate-900/60 border border-rose-100 dark:border-rose-900/30 shadow-xs hover:border-rose-300 transition-all">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-rose-950 dark:text-rose-200">
-                    <Building2 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-                    <span>
-                      {isHindi
-                        ? "लॉजिस्टिक्स क्रेन किराया एवं औद्योगिक पावर ग्रिड बिल देय (₹1,13,800)"
-                        : isGujarati
-                          ? "લોજિસ્ટિક્સ ક્રેન ભાડું અને પાવર ગ્રીડ બિલ બાકી (₹1,13,800)"
-                          : "Crane Fleet Rental & Industrial Power Due (₹1,13,800)"}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 shrink-0">
-                    {isHindi ? "इस सप्ताह देय" : isGujarati ? "આ અઠવાડિયે બાકી" : "Due This Week"}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  {isHindi
-                    ? "एपेक्स लॉजिस्टिक्स क्रेन बेड़ा किराया (₹72,000) एवं मेट्रोपॉलिटन पावर ग्रिड बिल (₹41,800) इस सप्ताह देय है। संवितरण के बाद प्रविष्टि दर्ज करें।"
-                    : isGujarati
-                      ? "એપેક્સ લોજિસ્ટિક્સ ક્રેન ભાડું (₹72,000) અને પાવર ગ્રીડ બિલ (₹41,800) આ અઠવાડિયે બાકી છે. ચુકવણી પછી એન્ટ્રી કરો."
-                      : "Apex Heavy Crane Fleet Rental (₹72,000) & Metropolitan Power Grid Unit 3 (₹41,800) due this week. Record entry once disbursed."}
-                </p>
-                <div className="mt-2 flex items-center justify-end">
-                  <Link
-                    to="/liabilities"
-                    className="text-[10px] font-bold text-rose-700 dark:text-rose-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>
-                      {isHindi
-                        ? "देनदारियां देखें"
-                        : isGujarati
-                          ? "દેવાદારીઓ જુઓ"
-                          : "View Liabilities"}
-                    </span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-            </div>
+              </button>
+            ))}
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Main Interactive Columns */}
+      <div
+        className={cn(
+          "grid gap-4 sm:gap-5 items-start",
+          filter === "all" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1",
+        )}
+      >
+        {(filter === "all" || filter === "strength") && (
+          <div className="rounded-xl p-3.5 sm:p-4 bg-[#e0f1f5]/50 dark:bg-[#02202c]/70 border border-[#c9d1d4] dark:border-cyan-900/50">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 rounded-full bg-[#06b6d4] shadow-[0_0_8px_#06b6d4]"
+                />
+                <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-[#015474] dark:text-cyan-200">
+                  {labels.goingGood}
+                </h3>
+              </div>
+              <span className="rounded-full bg-[#cffafe] dark:bg-cyan-900/70 px-2 py-0.5 font-mono text-[10px] font-black text-[#006788] dark:text-cyan-200 tabular-nums">
+                {toIndicDigits(pulse.strengths.length, lang)}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              {pulse.strengths.map((item) => (
+                <PulseSignalRow
+                  key={item.id}
+                  item={item}
+                  isExpanded={isRowExpanded(item.id)}
+                  onToggle={() => toggleItem(item.id)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(filter === "all" || filter === "attention") && (
+          <div className="rounded-xl p-3.5 sm:p-4 bg-[#d9eef4]/65 dark:bg-[#011c26]/85 border border-[#9fd4e3] dark:border-cyan-800/60">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 rounded-full bg-[#015474] dark:bg-cyan-400 shadow-[0_0_8px_#0891b2]"
+                />
+                <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-[#013b52] dark:text-cyan-100">
+                  {labels.attention}
+                </h3>
+              </div>
+              <span className="rounded-full bg-[#015474] dark:bg-cyan-600 px-2 py-0.5 font-mono text-[10px] font-black text-white tabular-nums">
+                {toIndicDigits(pulse.attentions.length, lang)}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              {pulse.attentions.map((item) => (
+                <PulseSignalRow
+                  key={item.id}
+                  item={item}
+                  isExpanded={isRowExpanded(item.id)}
+                  onToggle={() => toggleItem(item.id)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
