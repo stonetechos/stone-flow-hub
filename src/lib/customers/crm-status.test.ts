@@ -249,6 +249,53 @@ describe("Customer CRM Status", () => {
       expect(msg).toContain("unable to finalise");
       expect(msg).toContain("Stone Tech");
     });
+
+    it("follows CRM status: sends feedback + remaining payment follow-up when order is completed", () => {
+      const msg = buildCustomerFollowupWhatsappMessage({
+        customerName: "Sukumar Padarthi",
+        salesperson: "rishi",
+        status: "order_completed",
+        balanceDue: 45000,
+      });
+
+      expect(msg).toContain("Hi Sukumar Padarthi,");
+      expect(msg.toLowerCase()).toContain("feedback");
+      expect(msg.toLowerCase()).toContain("remaining payment");
+      expect(msg).toContain("₹45,000");
+      expect(msg).not.toContain("unable to finalise");
+      expect(msg).toContain("Rishi Rai");
+    });
+
+    it("follows CRM status across installation, artwork, order placed, and payment pending", () => {
+      const instMsg = buildCustomerFollowupWhatsappMessage({
+        customerName: "Neha Desai",
+        status: "installation_team_working",
+      });
+      expect(instMsg.toLowerCase()).toContain("site installation");
+      expect(instMsg).not.toContain("unable to finalise");
+
+      const artMsg = buildCustomerFollowupWhatsappMessage({
+        customerName: "Neha Desai",
+        status: "artwork_team_working",
+      });
+      expect(artMsg.toLowerCase()).toContain("artwork and fabrication");
+
+      const placedMsg = buildCustomerFollowupWhatsappMessage({
+        customerName: "Neha Desai",
+        status: "order_placed",
+        orderNo: "SO-104",
+      });
+      expect(placedMsg).toContain("#SO-104");
+      expect(placedMsg.toLowerCase()).toContain("confirming your order");
+
+      const payMsg = buildCustomerFollowupWhatsappMessage({
+        customerName: "Neha Desai",
+        status: "payment_pending",
+        balanceDue: 120000,
+      });
+      expect(payMsg).toContain("₹1,20,000");
+      expect(payMsg.toLowerCase()).toContain("pending payment");
+    });
   });
 
   describe("Customer Payment Promise & 2-Day Reminder Flag", () => {
@@ -406,6 +453,29 @@ describe("Customer CRM Status", () => {
       expect(msg).toContain("Order Placed");
       expect(msg).toContain("Thank you for confirming your order with Stone Tech");
       expect(msg).toContain("Warm regards");
+    });
+
+    it("builds WhatsApp status message for Order Completed asking for feedback and remaining payment", () => {
+      const withBalance = buildCustomerStatusWhatsappMessage({
+        customerName: "Sukumar Padarthi",
+        status: "order_completed",
+        salesperson: "rishi",
+        balanceDue: 32500,
+      });
+
+      expect(withBalance).toContain("Hi Sukumar Padarthi,");
+      expect(withBalance).toContain("Order Completed");
+      expect(withBalance.toLowerCase()).toContain("feedback");
+      expect(withBalance.toLowerCase()).toContain("remaining balance payment");
+      expect(withBalance).toContain("₹32,500");
+      expect(withBalance).toContain("Rishi Rai");
+
+      const noExactBalance = buildCustomerStatusWhatsappMessage({
+        customerName: "Sukumar Padarthi",
+        status: "order_completed",
+      });
+      expect(noExactBalance.toLowerCase()).toContain("feedback");
+      expect(noExactBalance.toLowerCase()).toContain("remaining balance payment");
     });
 
     it("identifies when customer is NOT updated with the current status", () => {

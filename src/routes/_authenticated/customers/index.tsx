@@ -905,12 +905,15 @@ function CustomersPage() {
                   const cleanWaPhone = waPhone.replace(/[^0-9]/g, "");
                   const serial = extractCustomerSerialNumber(c.customer_code);
                   const orderInfo = customerOrderMap.get(c.id);
+                  const ledgerSummary = ledgerQuery.data?.get(c.id);
                   const waFollowupText = buildCustomerFollowupWhatsappMessage({
                     customerName: c.name,
                     contactPerson: norm.contact_person,
                     companyName: norm.company_name,
                     salesperson: getCustomerSalesperson(c),
                     orderNo: orderInfo?.urgentOrderNo,
+                    status: getCustomerResponseStatus(c),
+                    balanceDue: ledgerSummary?.balance,
                   });
                   const waUrl = buildWhatsappUrl(cleanWaPhone, waFollowupText, "wa.me");
 
@@ -1070,7 +1073,9 @@ function CustomersPage() {
                               }
                               phone={c.primary_phone || c.whatsapp}
                               whatsapp={c.whatsapp || c.primary_phone}
+                              salesperson={getCustomerSalesperson(c)}
                               companyName={c.company_name}
+                              balanceDue={ledgerSummary?.balance}
                               isActive={c.is_active}
                               workflowState={c.workflow_state}
                               externalRef={c.external_ref}
@@ -1194,12 +1199,15 @@ function CustomersPage() {
                       const cleanWaPhone = waPhone.replace(/[^0-9]/g, "");
                       const serial = extractCustomerSerialNumber(c.customer_code);
                       const orderInfo = customerOrderMap.get(c.id);
+                      const rowLedgerSummary = ledgerQuery.data?.get(c.id);
                       const waFollowupText = buildCustomerFollowupWhatsappMessage({
                         customerName: c.name,
                         contactPerson: norm.contact_person,
                         companyName: norm.company_name,
                         salesperson: getCustomerSalesperson(c),
                         orderNo: orderInfo?.urgentOrderNo,
+                        status: getCustomerResponseStatus(c),
+                        balanceDue: rowLedgerSummary?.balance,
                       });
                       const waUrl = buildWhatsappUrl(cleanWaPhone, waFollowupText, "wa.me");
 
@@ -1362,7 +1370,9 @@ function CustomersPage() {
                                 }
                                 phone={c.primary_phone || c.whatsapp}
                                 whatsapp={c.whatsapp || c.primary_phone}
+                                salesperson={getCustomerSalesperson(c)}
                                 companyName={c.company_name}
+                                balanceDue={rowLedgerSummary?.balance}
                                 isActive={c.is_active}
                                 workflowState={c.workflow_state}
                                 externalRef={c.external_ref}

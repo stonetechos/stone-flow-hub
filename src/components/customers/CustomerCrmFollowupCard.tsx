@@ -69,9 +69,10 @@ import { StatusWhatsappNotificationDialog } from "./StatusWhatsappNotificationDi
 
 interface CustomerCrmFollowupCardProps {
   customer: CustomerRow;
+  balanceDue?: number | null;
 }
 
-export function CustomerCrmFollowupCard({ customer }: CustomerCrmFollowupCardProps) {
+export function CustomerCrmFollowupCard({ customer, balanceDue }: CustomerCrmFollowupCardProps) {
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const customerId = customer.id;
@@ -344,7 +345,9 @@ export function CustomerCrmFollowupCard({ customer }: CustomerCrmFollowupCardPro
             }
             phone={customer.primary_phone || customer.whatsapp}
             whatsapp={customer.whatsapp || customer.primary_phone}
+            salesperson={getCustomerSalesperson(customer)}
             companyName={customer.company_name}
+            balanceDue={balanceDue}
             isActive={customer.is_active}
             workflowState={customer.workflow_state}
             externalRef={customer.external_ref}
@@ -613,6 +616,8 @@ export function CustomerCrmFollowupCard({ customer }: CustomerCrmFollowupCardPro
                             .contact_person,
                           companyName: (customer as { company_name?: string | null }).company_name,
                           salesperson: getCustomerSalesperson(customer),
+                          status: getCustomerResponseStatus(customer),
+                          balanceDue: balanceDue ?? paymentReminder.promisedAmount,
                         }),
                         "wa.me",
                       )}
@@ -1142,6 +1147,7 @@ export function CustomerCrmFollowupCard({ customer }: CustomerCrmFollowupCardPro
         status={statusNotification.status}
         salesperson={getCustomerSalesperson(customer)}
         companyName={customer.company_name}
+        balanceDue={balanceDue ?? paymentReminder.promisedAmount}
       />
     </Card>
   );

@@ -369,13 +369,17 @@ export interface BuildCustomerFollowupWhatsappOptions {
   companyName?: string | null;
   salesperson?: CustomerSalespersonKey | string | null;
   orderNo?: string | null;
+  status?: CustomerResponseStatus | null;
+  balanceDue?: number | null;
 }
 
 /**
- * Builds the standard WhatsApp follow-up message for a customer.
+ * Builds the WhatsApp follow-up message for a customer aligned with their current CRM status.
  *
- * Prompts the customer for a status update on their natural stone requirement,
- * and asks if they need any assistance or are unable to finalise.
+ * When a CRM status is supplied (e.g. `order_completed`, `installation_team_working`,
+ * `artwork_team_working`, `order_placed`, `payment_pending`), the follow-up message
+ * continues naturally on the same lines as that status rather than defaulting to a
+ * pre-order quotation confirmation prompt.
  */
 export function buildCustomerFollowupWhatsappMessage(
   options: BuildCustomerFollowupWhatsappOptions,
@@ -383,9 +387,98 @@ export function buildCustomerFollowupWhatsappMessage(
   const greetingName = options.contactPerson?.trim() || options.customerName?.trim() || "";
   const greeting = greetingName ? `Hi ${greetingName},` : "Hello,";
 
+  const orderTag = options.orderNo ? ` (Order/Quote #${options.orderNo})` : "";
   const contextLine = options.orderNo
     ? `Following up regarding your natural stone requirement (Order/Quote #${options.orderNo}) with Stone Tech.`
     : `Following up regarding your natural stone requirement with Stone Tech.`;
+
+  const hasExactBalance = typeof options.balanceDue === "number" && options.balanceDue > 0;
+  const remainingAmountPhrase = hasExactBalance
+    ? `remaining payment of ₹${options.balanceDue!.toLocaleString("en-IN")}`
+    : "any remaining payment";
+  const pendingAmountPhrase = hasExactBalance
+    ? `pending payment of ₹${options.balanceDue!.toLocaleString("en-IN")}`
+    : "pending payment";
+
+  let bodyParagraphs: string[];
+  switch (options.status) {
+    case "order_completed":
+      bodyParagraphs = [
+        `Hope you are enjoying your completed stone work${orderTag} by Stone Tech!`,
+        "Following up to hear your valuable feedback on our craftsmanship, finishing, and overall installation experience.",
+        `Also, this is a gentle reminder to kindly arrange the settlement of ${remainingAmountPhrase} at your convenience. Please let us know if you need our bank account details or UPI QR code.`,
+        "Thank you once again for choosing Stone Tech!",
+      ];
+      break;
+    case "installation_team_working":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `Following up regarding the ongoing site installation work${orderTag} by our Stone Tech team. Kindly share how the work is progressing on site or let us know if any coordination is needed from our end.`,
+        "Looking forward to hearing from you.",
+      ];
+      break;
+    case "artwork_team_working":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `Following up regarding your stone artwork and fabrication work${orderTag}, which is currently underway with our Stone Tech workshop team. Please let us know if you would like a progress update or have any inputs to share.`,
+        "Looking forward to hearing from you.",
+      ];
+      break;
+    case "order_placed":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `Thank you once again for confirming your order${orderTag} with Stone Tech. We are following up regarding production/dispatch coordination and site readiness — please let us know if there are any schedule updates.`,
+        "Looking forward to hearing from you.",
+      ];
+      break;
+    case "payment_pending":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `Following up gently regarding the ${pendingAmountPhrase}${orderTag} with Stone Tech as discussed. Kindly arrange the transfer or share confirmation once processed.`,
+        "Please let us know if you need our bank account details or UPI QR code again.",
+      ];
+      break;
+    case "order_cancelled_delay":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `Checking in regarding your stone project${orderTag} which was paused due to delays. Whenever your site schedule is ready to resume, please let us know and our team will be glad to assist.`,
+        "Looking forward to hearing from you.",
+      ];
+      break;
+    case "order_cancelled_change_of_plans":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        "Just checking in from Stone Tech — whenever your stone requirements or project plans realign for current or upcoming spaces, we would be happy to assist.",
+        "Looking forward to staying connected.",
+      ];
+      break;
+    case "regular_future_requirement":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        "Checking in from Stone Tech to see if you have any upcoming natural stone, cladding, or architectural carving requirements we can assist you with.",
+        "Looking forward to collaborating with you.",
+      ];
+      break;
+    case "inactive_no_response":
+    case "dormant":
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `Checking back in regarding your natural stone requirement${orderTag} with Stone Tech. Whenever convenient, please let us know if you would like us to revisit or assist with anything.`,
+        "Looking forward to hearing from you.",
+      ];
+      break;
+    case "awaiting_reply":
+    case "followup_pending":
+    case "active_responsive":
+    case "do_not_contact":
+    default:
+      bodyParagraphs = [
+        "Hope you are doing well.",
+        `${contextLine} Kindly update us on the status, or please let us know if you need any assistance or are unable to finalise so we can assist you.`,
+        "Looking forward to hearing from you.",
+      ];
+      break;
+  }
 
   const salespersonKey =
     options.salesperson === "raman" || options.salesperson === "rishi"
@@ -402,17 +495,12 @@ export function buildCustomerFollowupWhatsappMessage(
     ? `Regards,\n${signatureName}\nStone Tech`
     : `Regards,\nStone Tech`;
 
-  return [
-    greeting,
-    "",
-    "Hope you are doing well.",
-    "",
-    `${contextLine} Kindly update us on the status, or please let us know if you need any assistance or are unable to finalise so we can assist you.`,
-    "",
-    "Looking forward to hearing from you.",
-    "",
-    signature,
-  ].join("\n");
+  const lines: string[] = [greeting];
+  for (const para of bodyParagraphs) {
+    lines.push("", para);
+  }
+  lines.push("", signature);
+  return lines.join("\n");
 }
 
 export interface CustomerPaymentReminderInfo {
@@ -584,6 +672,7 @@ export interface BuildCustomerStatusWhatsappOptions {
   salesperson?: CustomerSalespersonKey | string | null;
   companyName?: string | null;
   customNotes?: string | null;
+  balanceDue?: number | null;
 }
 
 /**
@@ -597,6 +686,13 @@ export function buildCustomerStatusWhatsappMessage(
 
   const statusConfig = CUSTOMER_RESPONSE_STATUS_CONFIG[options.status];
   const statusLabel = statusConfig?.label || "Status Updated";
+  const hasExactBalance = typeof options.balanceDue === "number" && options.balanceDue > 0;
+  const remainingPaymentNote = hasExactBalance
+    ? `Additionally, kindly arrange the settlement of your remaining balance payment of ₹${options.balanceDue!.toLocaleString("en-IN")} at your convenience (please let us know if you need our bank details or UPI QR code).`
+    : "Additionally, kindly arrange the settlement of any remaining balance payment at your convenience (please let us know if you need our bank details or UPI QR code).";
+  const pendingPaymentNote = hasExactBalance
+    ? `This is a gentle update regarding the pending payment of ₹${options.balanceDue!.toLocaleString("en-IN")} for your natural stone order with Stone Tech as discussed. Kindly arrange the transfer or share the confirmation once processed.`
+    : "This is a gentle update regarding the pending payment for your natural stone order with Stone Tech as discussed. Kindly arrange the transfer or share the confirmation once processed.";
 
   let statusDetails = "";
   switch (options.status) {
@@ -614,11 +710,12 @@ export function buildCustomerStatusWhatsappMessage(
       break;
     case "order_completed":
       statusDetails =
-        "We are delighted to share that your stone requirement/order has been successfully completed and delivered! Thank you for choosing Stone Tech. It has been a pleasure working on your project.";
+        "We are delighted to share that your stone work/order has been successfully completed! Thank you for choosing Stone Tech — it has been a pleasure working on your project.\n\n" +
+        "We would truly appreciate your valuable feedback on our craftsmanship, finishing, and overall work experience.\n\n" +
+        remainingPaymentNote;
       break;
     case "payment_pending":
-      statusDetails =
-        "This is a gentle update regarding the pending payment for your natural stone order with Stone Tech as discussed. Kindly arrange the transfer or share the confirmation once processed.";
+      statusDetails = pendingPaymentNote;
       break;
     case "active_responsive":
       statusDetails =

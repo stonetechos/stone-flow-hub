@@ -47,6 +47,7 @@ export interface StatusWhatsappNotificationDialogProps {
   status: CustomerResponseStatus;
   salesperson?: string | null;
   companyName?: string | null;
+  balanceDue?: number | null;
   onSuccess?: () => void;
 }
 
@@ -61,6 +62,7 @@ export function StatusWhatsappNotificationDialog({
   status,
   salesperson,
   companyName,
+  balanceDue,
   onSuccess,
 }: StatusWhatsappNotificationDialogProps) {
   const qc = useQueryClient();
@@ -80,6 +82,7 @@ export function StatusWhatsappNotificationDialog({
         status,
         salesperson,
         companyName,
+        balanceDue,
       });
       setMessage(generated);
     }
@@ -93,6 +96,7 @@ export function StatusWhatsappNotificationDialog({
     status,
     salesperson,
     companyName,
+    balanceDue,
   ]);
 
   const markSentMutation = useMutation({

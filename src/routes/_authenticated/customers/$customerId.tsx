@@ -79,6 +79,7 @@ import { BusinessTimeline } from "@/components/timeline/BusinessTimeline";
 import { useCustomerTimeline } from "@/lib/timeline/hooks";
 import { DeliveryChallanListPanel } from "@/components/dispatch/DeliveryChallanListPanel";
 import { CustomerLedgerPanel } from "@/components/customer-ledger/CustomerLedgerPanel";
+import { getCustomerLedgerSummary } from "@/lib/customer-ledger/api";
 import { StatusPill } from "@/components/entity/StatusPill";
 import { DetailActionBar } from "@/components/entity/DetailActionBar";
 import { formatInr, formatDate } from "@/lib/format";
@@ -92,6 +93,7 @@ import { extractCustomerSerialNumber } from "@/lib/customers/payment-status";
 import { CustomerCrmFollowupCard } from "@/components/customers/CustomerCrmFollowupCard";
 import {
   buildCustomerFollowupWhatsappMessage,
+  getCustomerResponseStatus,
   getCustomerSalesperson,
 } from "@/lib/customers/crm-status";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
@@ -746,6 +748,12 @@ function CustomerHub() {
     staleTime: 60_000,
     gcTime: 10 * 60_000,
   });
+  const ledgerSummaryQ = useQuery({
+    queryKey: ["customer-ledger-summary", customerId],
+    queryFn: () => getCustomerLedgerSummary(customerId),
+    staleTime: 60_000,
+    gcTime: 10 * 60_000,
+  });
   const nextFupRow = (nextFupQ.data ?? [])[0] ?? null;
 
   if (q.isLoading) return <LoadingBlock />;
@@ -807,7 +815,9 @@ function CustomerHub() {
                 }
                 phone={c.primary_phone || c.whatsapp}
                 whatsapp={c.whatsapp || c.primary_phone}
+                salesperson={getCustomerSalesperson(c)}
                 companyName={c.company_name}
+                balanceDue={ledgerSummaryQ.data?.balance}
                 isActive={c.is_active}
                 workflowState={c.workflow_state}
                 externalRef={c.external_ref}
@@ -874,6 +884,8 @@ function CustomerHub() {
                           contactPerson: (c as { contact_person?: string | null }).contact_person,
                           companyName: (c as { company_name?: string | null }).company_name,
                           salesperson: getCustomerSalesperson(c),
+                          status: getCustomerResponseStatus(c),
+                          balanceDue: ledgerSummaryQ.data?.balance,
                         }),
                         "wa.me",
                       ),
@@ -1002,7 +1014,7 @@ function CustomerHub() {
         </TabsList>
 
         <TabsContent value="overview" className="mt-4 space-y-4">
-          <CustomerCrmFollowupCard customer={c} />
+          <CustomerCrmFollowupCard customer={c} balanceDue={ledgerSummaryQ.data?.balance} />
 
           {/* Repeat Projects & Multi-Project Workflow Banner */}
           <Card className="shadow-1 border-primary/20 bg-gradient-to-r from-slate-50/60 to-white">

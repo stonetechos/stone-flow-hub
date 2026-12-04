@@ -43,6 +43,7 @@ export interface CustomerResponseStatusSelectProps {
   whatsapp?: string | null;
   salesperson?: string | null;
   companyName?: string | null;
+  balanceDue?: number | null;
   isActive?: boolean;
   workflowState?: unknown;
   externalRef?: unknown;
@@ -59,6 +60,7 @@ export function CustomerResponseStatusSelect({
   whatsapp,
   salesperson,
   companyName,
+  balanceDue,
   isActive = true,
   workflowState,
   externalRef,
@@ -331,6 +333,7 @@ export function CustomerResponseStatusSelect({
         status={pendingStatus}
         salesperson={salesperson}
         companyName={companyName}
+        balanceDue={balanceDue}
       />
     </>
   );
