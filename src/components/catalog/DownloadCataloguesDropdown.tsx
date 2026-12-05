@@ -649,16 +649,16 @@ export function DownloadCataloguesDropdown({
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 <Landmark className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
                 {lang === "gu"
-                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૧૧ પાન)"
+                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૨ પાન)"
                   : lang === "hi"
-                    ? "पाषाण मूर्तियां एवं कलाकृतियां (११ पृष्ठ)"
-                    : "Stone Sculptures & Articles (11 Pgs)"}
+                    ? "पाषाण मूर्तियां एवं कलाकृतियां (२२ पृष्ठ)"
+                    : "Stone Sculptures & Articles (22 Pgs)"}
               </span>
               <Badge
                 variant="outline"
                 className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/35 text-[#015474] dark:text-[#67e8f9]"
               >
-                {lang === "gu" ? "૨૬ ડિઝાઇન્સ" : lang === "hi" ? "२६ डिज़ाइन्स" : "26 Designs"}
+                {lang === "gu" ? "૭૦ ડિઝાઇન્સ" : lang === "hi" ? "७० डिज़ाइन्स" : "70 Designs"}
               </Badge>
             </div>
 
@@ -673,7 +673,9 @@ export function DownloadCataloguesDropdown({
                       : "Marble Murtis, Fountains, Benches"}
                 </span>
               </span>
-              <span className="text-[10px] font-mono font-semibold text-foreground/80">7.5 MB</span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">
+                20.6 MB
+              </span>
             </div>
 
             <div className="flex items-center gap-1.5 pt-0.5">

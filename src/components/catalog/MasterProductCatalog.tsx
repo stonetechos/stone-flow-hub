@@ -1016,10 +1016,10 @@ export function MasterProductCatalog({
           <Landmark className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
           <span>
             {lang === "gu"
-              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૬)"
+              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૭૦)"
               : lang === "hi"
-                ? "पाषाण मूर्तियां एवं कलाकृतियां (२६)"
-                : "Stone Sculptures & Articles (26)"}
+                ? "पाषाण मूर्तियां एवं कलाकृतियां (७०)"
+                : "Stone Sculptures & Articles (70)"}
           </span>
         </button>
 

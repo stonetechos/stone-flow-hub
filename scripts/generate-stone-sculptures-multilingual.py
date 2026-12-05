@@ -581,8 +581,8 @@ body {
 def generate_html(lang="en"):
     total_products = len(SCULPTURES)
     items_per_page = 4
-    num_product_pages = (total_products + items_per_page - 1) // items_per_page  # 7 pages (26 items)
-    total_pages = 1 + 1 + num_product_pages + 1 + 1  # 11 pages
+    num_product_pages = (total_products + items_per_page - 1) // items_per_page
+    total_pages = 1 + 1 + num_product_pages + 1 + 1
 
     doc_title = (
         "Stone Tech Atelier — Stone Sculptures & Decorative Stone Articles Catalogue (2026-2027)"
@@ -1104,10 +1104,11 @@ def generate_html(lang="en"):
     studio_addr = COMMON_I18N["experience_center_address"][lang]
 
     if lang == "hi":
+        end_code = to_indic(f"ST-SC-{total_products:03d}", "hi")
         b_sub = "हस्त-नक्काशीदार पाषाण मूर्तियां, फव्वारे एवं सजावटी कलाकृतियां"
         b_c2_title = "निजी एवं वास्तुशिल्पीय ऑर्डर पूछताछ"
-        b_c2_body = """<strong>अपॉइंटमेंट एवं कस्टम कोटेशन:</strong><br>
-        • चयनित उत्पाद कोड (उदा. ST-SC-001 से ST-SC-026) और वांछित ऊंचाई/साइज़ हमें WhatsApp पर भेजें।<br>
+        b_c2_body = f"""<strong>अपॉइंटमेंट एवं कस्टम कोटेशन:</strong><br>
+        • चयनित उत्पाद कोड (उदा. ST-SC-००१ से {end_code}) और वांछित ऊंचाई/साइज़ हमें WhatsApp पर भेजें।<br>
         • प्रोजेक्ट आर्किटेक्ट्स और इंटीरियर डिजाइनरों हेतु विशेष ट्रेड प्राइसिंग व 3D स्केल कंसल्टेशन उपलब्ध है।<br><br>
         <strong>संपर्क माध्यम:</strong><br>
         • WhatsApp एवं सेल्स हॉटलाइन: +91 97844 52998 / +91 77420 90866<br>
@@ -1115,10 +1116,11 @@ def generate_html(lang="en"):
         • वेबसाइट: www.stonetech.in"""
         b_disc = "हस्त-नक्काशीदार पाषाण मूर्तियों, देवालय प्रतिमाओं एवं वास्तुशिल्पीय कलाकृतियों के प्रत्यक्ष निर्माता एवं निर्यातक।<br>सर्वाधिकार सुरक्षित © २०२६-२०२७ स्टोन टेक प्राइवेट लिमिटेड। प्राकृतिक पाषाण की नसों व रंगों में स्वाभाविक भिन्नता संभव है।"
     elif lang == "gu":
+        end_code = to_indic(f"ST-SC-{total_products:03d}", "gu")
         b_sub = "હાથ-કોતરણીદાર પાષાણ મૂર્તિઓ, ફુવારા અને સુશોભન કલાકૃતિઓ"
         b_c2_title = "બેસ્પોક ઓર્ડર અને આર્કિટેક્ટ પૂછપરછ"
-        b_c2_body = """<strong>કસ્ટમ ક્વોટેશન અને ઓર્ડર માટે:</strong><br>
-        • પસંદ કરેલ પ્રોડક્ટ કોડ (દા.ત. ST-SC-001 થી ST-SC-026) અને જરૂરી ઊંચાઈ/માપ અમને WhatsApp પર મોકલો.<br>
+        b_c2_body = f"""<strong>કસ્ટમ ક્વોટેશન અને ઓર્ડર માટે:</strong><br>
+        • પસંદ કરેલ પ્રોડક્ટ કોડ (દા.ત. ST-SC-૦૦૧ થી {end_code}) અને જરૂરી ઊંચાઈ/માપ અમને WhatsApp પર મોકલો.<br>
         • પ્રોજેક્ટ આર્કિટેક્ટ્સ અને ઇન્ટિરિયર ડિઝાઇનર્સ માટે ખાસ ટ્રેડ પ્રાઇસિંગ અને સાઇઝ કન્સલ્ટેશન ઉપલબ્ધ છે.<br><br>
         <strong>સંપર્ક વિગતો:</strong><br>
         • WhatsApp અને સેલ્સ હોટલાઇન: +91 97844 52998 / +91 77420 90866<br>
@@ -1126,10 +1128,11 @@ def generate_html(lang="en"):
         • વેબસાઇટ: www.stonetech.in"""
         b_disc = "હાથ-કોતરણીદાર પાષાણ મૂર્તિઓ, મંદિર શિલ્પો અને વાસ્તુશિલ્પીય કલાકૃતિઓના સીધા ઉત્પાદક અને નિકાસકાર.<br>સર્વાધિકાર સુરક્ષિત © ૨૦૨૬-૨૦૨૭ સ્ટોન ટેક પ્રાઇવેટ લિમિટેડ. કુદરતી પથ્થરની નસોમાં સ્વાભાવિક ભિન્નતા શક્ય છે."
     else:
+        end_code = f"ST-SC-{total_products:03d}"
         b_sub = "Hand-Carved Stone Sculptures, Water Fountains &amp; Decorative Articles"
         b_c2_title = "BESPOKE COMMISSIONS &amp; ARCHITECTURAL ENQUIRIES"
-        b_c2_body = """<strong>Request Instant Quotation:</strong><br>
-        • Share your selected item code (e.g., ST-SC-001 to ST-SC-026) and preferred height/dimensions via WhatsApp or our website inquiry form.<br>
+        b_c2_body = f"""<strong>Request Instant Quotation:</strong><br>
+        • Share your selected item code (e.g., ST-SC-001 to {end_code}) and preferred height/dimensions via WhatsApp or our website inquiry form.<br>
         • Dedicated trade support available for architects, landscape studios, and hospitality developments.<br><br>
         <strong>Direct Channels:</strong><br>
         • WhatsApp &amp; Sales Hotline: +91 97844 52998 / +91 77420 90866<br>
