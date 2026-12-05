@@ -30,6 +30,7 @@ import {
   Compass,
   CircleDot,
   Camera,
+  Landmark,
   X,
   ChevronDown,
   ChevronUp,
@@ -82,6 +83,8 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/flexible-clay-catalog.json")).default as RawCatalogRecord;
     case "pebbles":
       return (await import("@/data/stone-pebbles-catalog.json")).default as RawCatalogRecord;
+    case "sculptures":
+      return (await import("@/data/stone-sculptures-catalog.json")).default as RawCatalogRecord;
     case "installations":
       return (await import("@/data/installed-works-gallery.json")).default as RawCatalogRecord;
     case "cladding":
@@ -96,6 +99,7 @@ export type ProductTab =
   | "glass-bricks"
   | "clay-veneers"
   | "pebbles"
+  | "sculptures"
   | "installations";
 
 export interface CatalogItemSpec {
@@ -345,7 +349,12 @@ const LOCALIZED_CATALOG_STRINGS: Record<string, { hi: string; gu: string }> = {
   },
   "Live Executed": { hi: "लाइव स्थापित", gu: "લાઇવ સ્થાપિત" },
 
-  // Units
+  // Units & Spec Labels
+  "Stone Material": { hi: "प्राकृतिक पाषाण सामग्री", gu: "કુદરતી પથ્થર સામગ્રી" },
+  "Plinth / Base": { hi: "आधार / प्लिंथ", gu: "આધાર / પ્લિન્થ" },
+  "Available Sizes": { hi: "उपलब्ध माप", gu: "ઉપલબ્ધ માપ" },
+  "Color Tone": { hi: "रंग टोन", gu: "રંગ" },
+  Packaging: { hi: "पैकेजिंग", gu: "પેકેજિંગ" },
   "sq.ft": { hi: "वर्ग फुट", gu: "ચોરસ ફૂટ" },
   pc: { hi: "नग", gu: "નંગ" },
   kg: { hi: "किग्रा", gu: "કિગ્રા" },
@@ -426,6 +435,10 @@ export function MasterProductCatalog({
     Partial<Record<ProductTab, RawCatalogRecord>>
   >({});
   const [catalogI18n, setCatalogI18n] = useState<CatalogI18nMap | null>(null);
+  const [sculptureI18n, setSculptureI18n] = useState<Record<
+    string,
+    Partial<Record<"hi" | "gu", Record<string, string>>>
+  > | null>(null);
 
   useEffect(() => {
     if (loadedCatalogs[currentTab]) return;
@@ -439,6 +452,21 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [currentTab, loadedCatalogs]);
+
+  useEffect(() => {
+    if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
+    let cancelled = false;
+    void import("@/data/stone-sculptures-i18n.json").then((mod) => {
+      if (!cancelled) {
+        setSculptureI18n(
+          mod.default.items as Record<string, Partial<Record<"hi" | "gu", Record<string, string>>>>,
+        );
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, currentTab, sculptureI18n]);
 
   useEffect(() => {
     if (lang === "en" || catalogI18n) return;
@@ -646,6 +674,39 @@ export function MasterProductCatalog({
             ],
           };
         });
+      case "sculptures":
+        return activeRawRows.map((s) => {
+          const code = String(s.code || s.id);
+          const loc = lang !== "en" && sculptureI18n ? sculptureI18n[code]?.[lang] : undefined;
+          const name = loc?.name || String(s.name || "");
+          const category = loc?.category || String(s.category || "Stone Sculptures");
+          const stoneType = loc?.stoneType || String(s.stoneType || "Natural Stone");
+          const baseMaterial = loc?.baseMaterial || String(s.baseMaterial || "");
+          const finish = loc?.finish || String(s.finish || "Hand-Carved");
+          const color = loc?.color || String(s.color || "");
+          const desc = loc?.desc || String(s.desc || "");
+          return {
+            id: code,
+            code: code,
+            name,
+            category,
+            subCategory: finish,
+            image: String(s.image || ""),
+            price: null,
+            unit: null,
+            sizes: toIndicDigits(String(s.sizes || "Custom Dimensions"), lang),
+            details: stoneType,
+            desc,
+            specs: [
+              { label: "Category", val: category },
+              { label: "Stone Material", val: stoneType },
+              { label: "Plinth / Base", val: baseMaterial },
+              { label: "Available Sizes", val: toIndicDigits(String(s.sizes || ""), lang) },
+              { label: "Color Tone", val: color },
+              { label: "Packaging", val: String(s.packaging || "") },
+            ],
+          };
+        });
       case "installations":
         return activeRawRows.map((ins) => {
           const cat = String(ins.categoryLabel || ins.category || "Ultra-Thin Stone Veneer");
@@ -722,7 +783,7 @@ export function MasterProductCatalog({
           };
         });
     }
-  }, [currentTab, lang, activeRawRows, catalogI18n]);
+  }, [currentTab, lang, activeRawRows, catalogI18n, sculptureI18n]);
 
   // Progressive rendering for 120fps smooth scrolling: initial 24 items + auto-batching on scroll
   const BATCH_SIZE = 24;
@@ -820,6 +881,9 @@ export function MasterProductCatalog({
     },
     pebbles: {
       countLabel: lang === "gu" ? "જાતો" : lang === "hi" ? "किस्में" : "Varieties",
+    },
+    sculptures: {
+      countLabel: lang === "gu" ? "કલાકૃતિઓ" : lang === "hi" ? "कलाकृतियां" : "Creations",
     },
     installations: {
       countLabel: lang === "gu" ? "પ્રોજેક્ટ્સ" : lang === "hi" ? "प्रोजेक्ट्स" : "Projects",
@@ -936,6 +1000,26 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "पाषाण कंकड़ (पेबल्स) (७५)"
                 : "Stone Pebbles (75)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("sculptures")}
+          className={cn(
+            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "sculptures"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <Landmark className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
+          <span>
+            {lang === "gu"
+              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૬)"
+              : lang === "hi"
+                ? "पाषाण मूर्तियां एवं कलाकृतियां (२६)"
+                : "Stone Sculptures & Articles (26)"}
           </span>
         </button>
 

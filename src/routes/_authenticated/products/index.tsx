@@ -63,11 +63,12 @@ import { StoneVeneerCatalog } from "@/components/catalog/StoneVeneerCatalog";
 import { GlassBricksCatalog } from "@/components/catalog/GlassBricksCatalog";
 import { FlexibleClayCatalog } from "@/components/catalog/FlexibleClayCatalog";
 import { StonePebblesCatalog } from "@/components/catalog/StonePebblesCatalog";
+import { StoneSculpturesCatalog } from "@/components/catalog/StoneSculpturesCatalog";
 import { InstalledWorksGallery } from "@/components/catalog/InstalledWorksGallery";
 import { WebsiteProductsBackend } from "@/components/admin/WebsiteProductsBackend";
 import { SidebarTabsBackend } from "@/components/admin/SidebarTabsBackend";
 import { DEFAULT_NATURAL_STONE_PRODUCTS } from "@/lib/products/default-catalog";
-import { Sliders, Globe, PanelLeft, ShieldAlert, CircleDot } from "lucide-react";
+import { Sliders, Globe, PanelLeft, ShieldAlert, CircleDot, Landmark } from "lucide-react";
 import { useRoles } from "@/hooks/use-roles";
 
 export const Route = createFileRoute("/_authenticated/products/")({
@@ -101,6 +102,8 @@ function ProductsPage() {
     | "veneer"
     | "glass-bricks"
     | "clay-veneers"
+    | "pebbles"
+    | "sculptures"
     | "installations"
     | "sidebar-tabs"
     | "inventory"
@@ -210,6 +213,8 @@ function ProductsPage() {
               | "veneer"
               | "glass-bricks"
               | "clay-veneers"
+              | "pebbles"
+              | "sculptures"
               | "installations"
               | "sidebar-tabs"
               | "inventory",
@@ -262,6 +267,13 @@ function ProductsPage() {
             >
               <CircleDot className="h-3.5 w-3.5 text-amber-500" />
               <span>Stone Pebbles (75)</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="sculptures"
+              className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
+            >
+              <Landmark className="h-3.5 w-3.5 text-[#0891b2]" />
+              <span>Stone Sculptures (26)</span>
             </TabsTrigger>
             <TabsTrigger
               value="installations"
@@ -324,6 +336,10 @@ function ProductsPage() {
 
         <TabsContent value="pebbles" className="pt-2">
           <StonePebblesCatalog />
+        </TabsContent>
+
+        <TabsContent value="sculptures" className="pt-2">
+          <StoneSculpturesCatalog />
         </TabsContent>
 
         <TabsContent value="installations" className="pt-2">

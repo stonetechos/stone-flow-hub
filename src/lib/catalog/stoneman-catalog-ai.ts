@@ -17,6 +17,7 @@ import rawStoneVeneer from "@/data/stone-veneer-catalog.json";
 import rawGlassBricks from "@/data/glass-bricks-catalog.json";
 import rawFlexibleClay from "@/data/flexible-clay-catalog.json";
 import rawStonePebbles from "@/data/stone-pebbles-catalog.json";
+import rawStoneSculptures from "@/data/stone-sculptures-catalog.json";
 import {
   readCustomCatalogItems,
   readDeletedProductIds,
@@ -105,6 +106,7 @@ export function getUnifiedCatalog(customDeletedIds?: string[]): {
     ...(rawGlassBricks as unknown as CatalogProduct[]),
     ...(rawFlexibleClay as unknown as CatalogProduct[]),
     ...(rawStonePebbles as unknown as CatalogProduct[]),
+    ...(rawStoneSculptures as unknown as CatalogProduct[]),
     ...customItems,
   ];
 

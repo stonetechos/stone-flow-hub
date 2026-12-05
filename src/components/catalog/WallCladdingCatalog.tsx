@@ -803,6 +803,52 @@ export function WallCladdingCatalog({
                     <span className="text-[10px] text-muted-foreground font-mono">16.2 MB</span>
                   </a>
                 </div>
+
+                {/* 6. Stone Sculptures & Decorative Stone Articles Catalogue */}
+                <div className="rounded-lg border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+                      <FileDown className="h-3.5 w-3.5 text-[#006788]" />
+                      {lang === "gu"
+                        ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ"
+                        : lang === "hi"
+                          ? "पाषाण मूर्तियां एवं कलाकृतियां"
+                          : "Stone Sculptures & Articles"}
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/40 text-[#015474] dark:text-[#67e8f9]"
+                    >
+                      11 Pgs
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1">
+                    <a
+                      href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_English.pdf"
+                      download="StoneTech_Stone_Sculptures_Catalogue_English.pdf"
+                      className="py-1 px-1.5 text-[10px] font-semibold rounded border bg-background/80 hover:bg-accent border-border text-foreground flex items-center justify-center gap-1"
+                    >
+                      <Download className="h-2.5 w-2.5 text-[#006788]" />
+                      EN
+                    </a>
+                    <a
+                      href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
+                      download="StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
+                      className="py-1 px-1.5 text-[10px] font-semibold rounded border bg-background/80 hover:bg-accent border-border text-foreground flex items-center justify-center gap-1"
+                    >
+                      <Download className="h-2.5 w-2.5 text-[#006788]" />
+                      हिंदी
+                    </a>
+                    <a
+                      href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
+                      download="StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
+                      className="py-1 px-1.5 text-[10px] font-semibold rounded border bg-background/80 hover:bg-accent border-border text-foreground flex items-center justify-center gap-1"
+                    >
+                      <Download className="h-2.5 w-2.5 text-[#006788]" />
+                      ગુજરાતી
+                    </a>
+                  </div>
+                </div>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

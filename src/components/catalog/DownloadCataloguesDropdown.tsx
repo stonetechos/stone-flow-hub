@@ -20,6 +20,7 @@ import {
   Compass,
   CircleDot,
   Camera,
+  Landmark,
   MessageCircle,
   Copy,
   Check,
@@ -106,18 +107,18 @@ export function DownloadCataloguesDropdown({
   const getShareText = () => {
     if (lang === "gu") {
       return (
-        "નમસ્તે! સ્ટોન ટેકના તમામ વાસ્તુશિલ્પીય કેટલોગ્સ (વોલ ક્લેડિંગ, સ્ટોન વિનિયર, ગ્લાસ બ્રિક્સ, ક્લે વિનિયર, સ્ટોન પેબલ્સ અને પ્રોજેક્ટ્સ) ઓનલાઇન જોવા અને PDF ડાઉનલોડ કરવા માટે અહીં ક્લિક કરો:\n👉 " +
+        "નમસ્તે! સ્ટોન ટેકના તમામ વાસ્તુશિલ્પીય કેટલોગ્સ (વોલ ક્લેડિંગ, સ્ટોન વિનિયર, ગ્લાસ બ્રિક્સ, ક્લે વિનિયર, સ્ટોન પેબલ્સ, પથ્થરની મૂર્તિઓ અને પ્રોજેક્ટ્સ) ઓનલાઇન જોવા અને PDF ડાઉનલોડ કરવા માટે અહીં ક્લિક કરો:\n👉 " +
         shareUrl
       );
     }
     if (lang === "hi") {
       return (
-        "नमस्ते! स्टोन टेक के सभी वास्तुशिल्पीय कैटलॉग (वॉल क्लैडिंग, स्टोन विनियर, ग्लास ब्रिक्स, क्ले विनियर, स्टोन पेबल्स एवं प्रोजेक्ट्स) ऑनलाइन देखने एवं PDF डाउनलोड करने हेतु यहाँ क्लिक करें:\n👉 " +
+        "नमस्ते! स्टोन टेक के सभी वास्तुशिल्पीय कैटलॉग (वॉल क्लैडिंग, स्टोन विनियर, ग्लास ब्रिक्स, क्ले विनियर, स्टोन पेबल्स, पाषाण मूर्तियां एवं प्रोजेक्ट्स) ऑनलाइन देखने एवं PDF डाउनलोड करने हेतु यहाँ क्लिक करें:\n👉 " +
         shareUrl
       );
     }
     return (
-      "Namaste! Explore & Download Stone Tech's Architectural Catalogues (Wall Cladding, Ultra-Thin Stone Veneer, Glass Bricks, Flexible Clay Veneers, Stone Pebbles & Executed Projects):\n👉 " +
+      "Namaste! Explore & Download Stone Tech's Architectural Catalogues (Wall Cladding, Ultra-Thin Stone Veneer, Glass Bricks, Flexible Clay Veneers, Stone Pebbles, Stone Sculptures & Executed Projects):\n👉 " +
       shareUrl
     );
   };
@@ -642,7 +643,65 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
-          {/* 6. Executed Works & Architectural Portfolio */}
+          {/* 6. Stone Sculptures & Decorative Stone Articles */}
+          <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <Landmark className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
+                {lang === "gu"
+                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૧૧ પાન)"
+                  : lang === "hi"
+                    ? "पाषाण मूर्तियां एवं कलाकृतियां (११ पृष्ठ)"
+                    : "Stone Sculptures & Articles (11 Pgs)"}
+              </span>
+              <Badge
+                variant="outline"
+                className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/35 text-[#015474] dark:text-[#67e8f9]"
+              >
+                {lang === "gu" ? "૨૬ ડિઝાઇન્સ" : lang === "hi" ? "२६ डिज़ाइन्स" : "26 Designs"}
+              </Badge>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground pt-0.5">
+              <span className="flex items-center gap-1">
+                <Download className="h-3 w-3 text-[#006788] dark:text-[#38bdf8]" />
+                <span>
+                  {lang === "gu"
+                    ? "આરસ મૂર્તિઓ, ફુવારા, બેન્ચ, ફાનસ"
+                    : lang === "hi"
+                      ? "संगमरमर मूर्तियां, फव्वारे, बेंच, लालटेन"
+                      : "Marble Murtis, Fountains, Benches"}
+                </span>
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">7.5 MB</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_English.pdf"
+                download="StoneTech_Stone_Sculptures_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
+                download="StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
+                download="StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
+          {/* 7. Executed Works & Architectural Portfolio */}
           <div className="rounded-xl border border-[#006788]/20 bg-[#e0f1f5]/30 dark:bg-[#015474]/15 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
@@ -711,10 +770,10 @@ export function DownloadCataloguesDropdown({
             <Check className="h-3 w-3 text-emerald-500" />
             <span>
               {lang === "gu"
-                ? "તમામ ૬ વાસ્તુશિલ્પીય કેટલોગ્સ ઉપલબ્ધ છે"
+                ? "તમામ ૭ વાસ્તુશિલ્પીય કેટલોગ્સ ઉપલબ્ધ છે"
                 : lang === "hi"
-                  ? "सभी ६ वास्तुशिल्पीय कैटलॉग उपलब्ध हैं"
-                  : "All 6 Architectural Catalogues Listed"}
+                  ? "सभी ७ वास्तुशिल्पीय कैटलॉग उपलब्ध हैं"
+                  : "All 7 Architectural Catalogues Listed"}
             </span>
           </div>
           <div className="h-4" />
