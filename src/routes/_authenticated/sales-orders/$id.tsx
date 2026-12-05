@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useDetailHotkeys } from "@/hooks/use-detail-hotkeys";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -58,11 +58,17 @@ import { formatInr } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/sales-orders/$id")({
   ssr: false,
+  validateSearch: (s: Record<string, unknown>): { action?: string } => ({
+    action: typeof s.action === "string" ? s.action : undefined,
+  }),
   component: SalesOrderDetailPage,
 });
 
 function SalesOrderDetailPage() {
   const { id } = Route.useParams();
+  const { action } = Route.useSearch();
+  const handledActionRef = useRef<string | null>(null);
+  const [highlightFulfilment, setHighlightFulfilment] = useState(false);
   const nav = useNavigate();
   useDetailHotkeys({ onBack: () => nav({ to: "/sales-orders" }) });
   const qc = useQueryClient();
@@ -77,6 +83,22 @@ function SalesOrderDetailPage() {
     queryKey: qk.salesOrders.items(id),
     queryFn: () => listSalesOrderItems(id),
   });
+
+  useEffect(() => {
+    if (
+      action === "assign-fulfilment" &&
+      query.data &&
+      handledActionRef.current !== `${id}:${action}`
+    ) {
+      handledActionRef.current = `${id}:${action}`;
+      setHighlightFulfilment(true);
+      requestAnimationFrame(() => {
+        document
+          .getElementById("fulfilment-section")
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  }, [action, id, query.data]);
   const dispatchesQuery = useQuery({
     queryKey: ["dispatches", "sales-order", id],
     queryFn: () => listDispatchesBySalesOrder(id),
@@ -415,7 +437,14 @@ function SalesOrderDetailPage() {
             );
           })()}
 
-          <Card>
+          <Card
+            id="fulfilment-section"
+            className={
+              highlightFulfilment
+                ? "ring-2 ring-[#006788] border-[#006788] shadow-md transition-all"
+                : undefined
+            }
+          >
             <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-2 gap-2">
               <div>
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">

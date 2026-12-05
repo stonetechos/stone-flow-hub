@@ -24,6 +24,12 @@ import type { TFunction } from "i18next";
 import { transliterateName } from "@/lib/i18n/transliterate";
 import { autoTranslate } from "@/lib/i18n/auto-translator";
 import { greetingFor, getNocturnalQuip, isNocturnalHour } from "@/lib/dashboard/greeting";
+import {
+  buildExecutiveBrief,
+  stripLeadingEmoji,
+  splitRouteTarget,
+  type ExecutiveBriefItem,
+} from "@/lib/dashboard/executive-brief";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useRoles } from "@/hooks/use-roles";
@@ -338,7 +344,7 @@ function DashboardPage() {
   const topInsights = [...demoFilteredInsights]
     .sort((a, b) => b.normalizedPriority - a.normalizedPriority)
     .slice(0, 5);
-  const brief = buildBrief(
+  const brief = buildExecutiveBrief({
     topInsights,
     tasks,
     t,
@@ -346,8 +352,8 @@ function DashboardPage() {
     vendorPromptCount,
     dueLiabilities,
     discrepancyCount,
-    i18n.language,
-  );
+    lang: i18n.language,
+  });
   const headline = kpis
     ? pickHeadline(kpis, t, i18n.language)
     : {
@@ -593,7 +599,7 @@ function ExecutiveHero({
   name: string;
   today: string;
   headline: HeadlineMetric;
-  brief: string[];
+  brief: ExecutiveBriefItem[];
   nocturnalQuip?: string;
   kpis: DashboardKpis;
   isDemoSession?: boolean;
@@ -763,27 +769,68 @@ function ExecutiveHero({
 
         {/* Executive Brief */}
         <div className="mt-3.5 sm:mt-6 border-t border-[#c9d1d4]/40 pt-3 sm:pt-5">
-          <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.22em] text-[#015474]">
+          <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.22em] text-[#015474]">
             {t("dashboard.executiveBrief", "Executive brief")}
           </div>
-          <ul className="space-y-1.5 sm:space-y-2 min-w-0">
-            {brief.map((line, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-2 sm:gap-2.5 text-xs sm:text-[14px] font-semibold leading-relaxed text-slate-700 min-w-0"
-              >
-                <span
-                  aria-hidden
-                  className="mt-1.5 sm:mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#006788] shadow-sm shadow-[#006788]/50"
-                />
-                <span className="min-w-0 flex-1 break-words">
-                  {line.replace(
-                    /^[\p{Emoji}\p{Extended_Pictographic}\u2000-\u3300\uD800-\uDFFF\s]+/u,
-                    "",
-                  )}
-                </span>
-              </li>
-            ))}
+          <ul className="space-y-2 sm:space-y-2.5 min-w-0">
+            {brief.map((item) => {
+              const primaryTarget = splitRouteTarget(item.to);
+              return (
+                <li
+                  key={item.id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-[#c9d1d4]/70 bg-[#f6fbfc]/80 dark:bg-[#042431]/70 px-3 py-2 text-xs sm:text-[13.5px] leading-relaxed text-slate-700 dark:text-cyan-100 min-w-0 hover:border-[#006788]/60 transition-colors"
+                >
+                  <div className="flex items-start gap-2 sm:gap-2.5 min-w-0 flex-1">
+                    <span
+                      aria-hidden
+                      className="mt-1.5 sm:mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#006788] shadow-sm shadow-[#006788]/50"
+                    />
+                    <div className="min-w-0 flex-1 break-words font-medium">
+                      <Link
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        to={primaryTarget.to as any}
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        search={primaryTarget.search as any}
+                        className="font-bold text-[#015474] dark:text-cyan-200 hover:underline mr-1.5"
+                      >
+                        {item.label}:
+                      </Link>
+                      <span>{stripLeadingEmoji(item.text)}</span>
+                      {item.entityLinks && item.entityLinks.length > 0 && (
+                        <span className="inline-flex flex-wrap items-center gap-1 ml-1.5 align-baseline">
+                          {item.entityLinks.map((entity) => {
+                            const entityTarget = splitRouteTarget(entity.to);
+                            return (
+                              <Link
+                                key={entity.label}
+                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                to={entityTarget.to as any}
+                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                search={entityTarget.search as any}
+                                className="inline-flex items-center rounded-md bg-[#e0f1f5] hover:bg-[#cde8ef] dark:bg-cyan-900/70 px-1.5 py-0.5 text-[11px] font-bold text-[#015474] dark:text-cyan-100 underline decoration-[#006788]/40 underline-offset-2 transition-colors"
+                              >
+                                {entity.label}
+                              </Link>
+                            );
+                          })}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <Link
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    to={primaryTarget.to as any}
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    search={primaryTarget.search as any}
+                    className="inline-flex items-center gap-1 self-start sm:self-center shrink-0 rounded-lg bg-[#015474] hover:bg-[#006788] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-white transition-colors"
+                  >
+                    <span>{item.actionLabel}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -1407,40 +1454,48 @@ function CopilotDock({
           </div>
         ) : (
           <ul className="space-y-2">
-            {suggestions.map((s, idx) => (
-              <li key={`${s.to}-${s.title}-${idx}`}>
-                <Link
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  to={s.to as any}
-                  className={cn(
-                    "engraved-well flex flex-col gap-1 rounded-xl p-2.5 transition-all hover:scale-[1.01] hover:shadow-xs group",
-                    s.isRedFlag
-                      ? "border border-rose-300/80 bg-rose-50/50 hover:bg-rose-50 text-rose-950 red-flag-card"
-                      : "border border-[#c9d1d4] bg-card hover:bg-accent/40 text-foreground",
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-1.5">
-                    <span
-                      className={cn(
-                        "rounded-md px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider shadow-2xs",
-                        s.isRedFlag
-                          ? "bg-rose-600 text-white red-flag-badge"
-                          : "bg-[#e0f1f5] text-[#015474] border border-[#c9d1d4]",
-                      )}
-                    >
-                      {s.badge}
-                    </span>
-                    <ArrowRight className="h-3 w-3 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
-                  </div>
-                  <div className="font-bold text-xs leading-snug break-words">{s.title}</div>
-                  {s.subtitle && (
-                    <div className="text-[10px] text-muted-foreground font-medium break-words">
-                      {s.subtitle}
+            {suggestions.map((s, idx) => {
+              const target = splitRouteTarget(s.to);
+              return (
+                <li key={`${s.to}-${s.title}-${idx}`}>
+                  <Link
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    to={target.to as any}
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    search={target.search as any}
+                    className={cn(
+                      "engraved-well flex flex-col gap-1 rounded-xl p-2.5 transition-all hover:scale-[1.01] hover:shadow-xs group",
+                      s.isRedFlag
+                        ? "border border-rose-300/80 bg-rose-50/50 hover:bg-rose-50 text-rose-950 red-flag-card"
+                        : "border border-[#c9d1d4] bg-card hover:bg-accent/40 text-foreground",
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span
+                        className={cn(
+                          "rounded-md px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider shadow-2xs",
+                          s.isRedFlag
+                            ? "bg-rose-600 text-white red-flag-badge"
+                            : "bg-[#e0f1f5] text-[#015474] border border-[#c9d1d4]",
+                        )}
+                      >
+                        {s.badge}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors">
+                        {s.ctaLabel && <span>{s.ctaLabel}</span>}
+                        <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
                     </div>
-                  )}
-                </Link>
-              </li>
-            ))}
+                    <div className="font-bold text-xs leading-snug break-words">{s.title}</div>
+                    {s.subtitle && (
+                      <div className="text-[10px] text-muted-foreground font-medium break-words">
+                        {s.subtitle}
+                      </div>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
       </SurfaceCard>
@@ -1933,193 +1988,6 @@ function pickHeadline(k: DashboardKpis, t: TFunction, lang?: string): HeadlineMe
   };
 }
 
-/**
- * Headline brief derived from top processed insights and urgent tasks.
- */
-function buildBrief(
-  topInsights: ProcessedInsight[],
-  tasks: TaskRow[],
-  t: TFunction,
-  kpis?: DashboardKpis,
-  vendorPromptCount = 0,
-  dueLiabilities: import("@/lib/liabilities/liability-prompts").DueLiabilityPromptItem[] = [],
-  discrepancyCount = 0,
-  lang?: string,
-): string[] {
-  const isHindi = lang === "hi";
-  const isGujarati = lang === "gu";
-
-  const lines: string[] = [];
-
-  // 1. Critical Discrepancies or Rent/Liabilities
-  if (discrepancyCount > 0) {
-    lines.push(
-      discrepancyCount === 1
-        ? t(
-            "dashboard.briefDiscrepancySingle",
-            "1 delivery challan has material product discrepancies against approved quotation specifications.",
-          )
-        : t(
-            "dashboard.briefDiscrepancyMultiple",
-            "{{count}} delivery challans have material product discrepancies against approved quotation specifications.",
-            { count: discrepancyCount },
-          ),
-    );
-  } else if (dueLiabilities.length > 0) {
-    const rentItem = dueLiabilities.find((l) => l.isRent);
-    if (rentItem) {
-      lines.push(
-        isHindi
-          ? `इस महीने का किराया (${rentItem.name}) देय है (${formatInr(rentItem.amount)})। भुगतान हो गया हो तो प्रविष्टि करें।`
-          : isGujarati
-            ? `આ મહિનાનું ભાડું (${rentItem.name}) બાકી છે (${formatInr(rentItem.amount)}). ચુકવણી થઈ ગઈ હોય તો એન્ટ્રી કરો.`
-            : `The rent of this month (${rentItem.name}) is now due (${formatInr(rentItem.amount)}). If paid, please record the entry.`,
-      );
-    } else {
-      const topDue = dueLiabilities[0];
-      lines.push(
-        `${topDue.name} (${formatInr(topDue.amount)}) — ` +
-          t("dashboard.dueThisMonthRecordEntry", "due this month. If paid, please record entry."),
-      );
-    }
-  }
-
-  // 2. Fulfilment & Live Stock assignment blockers (Grouped - NOT repeated!)
-  const fulfilmentAlerts = topInsights.filter((i) =>
-    /assign live stock|fulfilment/i.test(i.action?.label || i.title),
-  );
-  if (fulfilmentAlerts.length > 0) {
-    const names = Array.from(
-      new Set(
-        fulfilmentAlerts
-          .map((a) => {
-            const m = /·\s*(.+)$/.exec(a.action?.label || "") || /for\s+([^(]+)/i.exec(a.title);
-            return m ? transliterateName(m[1].trim(), lang) : null;
-          })
-          .filter(Boolean),
-      ),
-    );
-
-    const nameStr = names.slice(0, 2).join(isHindi ? " और " : isGujarati ? " અને " : " & ");
-    if (isHindi) {
-      lines.push(
-        `आपूर्ति अवरोध: ${toIndicDigits(fulfilmentAlerts.length, lang)} पुष्ट ऑर्डर (${nameStr}) को कटिंग शुरू करने से पहले लाइव स्टॉक स्लैब सौंपना आवश्यक है।`,
-      );
-    } else if (isGujarati) {
-      lines.push(
-        `પૂર્તિ અવરોધ: ${toIndicDigits(fulfilmentAlerts.length, lang)} પુષ્ટ ઓર્ડર (${nameStr}) ને કટિંગ શરૂ કરતાં પહેલાં લાઇવ સ્ટોક સ્લેબ સોંપવું જરૂરી છે.`,
-      );
-    } else {
-      lines.push(
-        `Fulfilment Blocker: ${fulfilmentAlerts.length} confirmed order(s) (${nameStr}) require Live Stock slab reservation before cutting begins.`,
-      );
-    }
-  } else if (vendorPromptCount > 0) {
-    lines.push(
-      vendorPromptCount === 1
-        ? t(
-            "dashboard.briefVendorDeliverySingle",
-            "1 team delivery is round the corner (due within 5 days). Tap prompt below to nudge partner.",
-          )
-        : t(
-            "dashboard.briefVendorDeliveryMultiple",
-            "{{count}} team deliveries are round the corner (due within 5 days). Tap prompt below to nudge team partners.",
-            { count: vendorPromptCount },
-          ),
-    );
-  }
-
-  // 3. Cash Collections & Overdue Receivables
-  const overdueAlerts = topInsights.filter((i) =>
-    /collect|overdue/i.test(i.action?.label || i.title),
-  );
-  if (overdueAlerts.length > 0) {
-    const topOverdue = overdueAlerts[0];
-    const match = /Collect\s+([^·]+)·\s*(.+)/i.exec(topOverdue.action?.label || "");
-    if (match) {
-      const amt = toIndicDigits(match[1].trim(), lang);
-      const debtor = transliterateName(match[2].trim(), lang);
-      if (isHindi) {
-        lines.push(
-          `वसूली चेतावनी: ${debtor} से ${amt} अतिदेय है — नए माल की डिलीवरी से पहले भुगतान की पुष्टि करें।`,
-        );
-      } else if (isGujarati) {
-        lines.push(
-          `વસૂલાત ચેતવણી: ${debtor} પાસેથી ${amt} મુદતવીતી છે — નવા માલની ડિલિવરી પહેલાં ચુકવણીની પુષ્ટિ કરો.`,
-        );
-      } else {
-        lines.push(
-          `Collection Alert: ${amt} overdue from ${debtor} — follow up prior to releasing next dispatches.`,
-        );
-      }
-    }
-  }
-
-  // 4. Stale Quotations & Pipeline Hygiene
-  const staleQuotes = topInsights.filter((i) => /stale|awaiting/i.test(i.title));
-  if (staleQuotes.length > 0) {
-    const qMatch = /^([A-Z0-9-]+)\s+is\s+stale\s+[-—–]\s+(\d+)d/i.exec(staleQuotes[0].title);
-    if (qMatch) {
-      const qNo = qMatch[1];
-      const days = toIndicDigits(qMatch[2], lang);
-      if (isHindi) {
-        lines.push(
-          `कोटेशन समीक्षा: ${qNo} पर पिछले ${days} दिनों से कोई जवाब नहीं आया है — समीक्षा या आर्काइव करें।`,
-        );
-      } else if (isGujarati) {
-        lines.push(
-          `ક્વોટેશન સમીક્ષા: ${qNo} પર છેલ્લા ${days} દિવસથી કોઈ જવાબ નથી મળ્યો — સમીક્ષા અથવા આર્કાઇવ કરો.`,
-        );
-      } else {
-        lines.push(
-          `Pipeline Hygiene: ${qNo} is stale (${days}d awaiting response) — follow up or archive to keep pipeline clean.`,
-        );
-      }
-    } else {
-      lines.push(localizeInsightTitle(staleQuotes[0].title, t, lang));
-    }
-  }
-
-  // 5. If we still need an operational line or if everything is clean:
-  if (lines.length < 3 && kpis) {
-    if (kpis.overdueFollowups > 0) {
-      lines.push(
-        isHindi
-          ? `${toIndicDigits(kpis.overdueFollowups, lang)} ग्राहक फॉलो-अप अतिदेय हैं — आज संपर्क सुनिश्चित करें।`
-          : isGujarati
-            ? `${toIndicDigits(kpis.overdueFollowups, lang)} ગ્રાહક ફોલો-અપ મુદતવીતી છે — આજે સંપર્ક કરો.`
-            : `${kpis.overdueFollowups} client follow-up(s) are overdue — follow up today.`,
-      );
-    } else if (kpis.activeEnquiries > 0 && lines.length < 3) {
-      lines.push(
-        isHindi
-          ? `${toIndicDigits(kpis.activeEnquiries, lang)} सक्रिय CRM पूछताछ प्रगति पर हैं।`
-          : isGujarati
-            ? `${toIndicDigits(kpis.activeEnquiries, lang)} સક્રિય CRM પૂછપરછ પ્રગતિમાં છે.`
-            : `${kpis.activeEnquiries} active CRM inquiries currently in progress.`,
-      );
-    }
-  }
-
-  const urgentTasks = tasks.filter((t) => t.priority === "urgent").length;
-  if (urgentTasks > 0 && lines.length < 4) {
-    lines.push(
-      t("dashboard.urgentTasks", {
-        count: toIndicDigits(urgentTasks, lang),
-        defaultValue: `${toIndicDigits(urgentTasks, lang)} urgent task(s) requiring immediate attention.`,
-      }),
-    );
-  }
-
-  if (lines.length === 0) {
-    lines.push(
-      t("dashboard.briefQuiet", "Everything is operating smoothly. Zero bottlenecks detected."),
-    );
-  }
-
-  return lines.slice(0, 4);
-}
-
 function localizeInsightTitle(title: string, t: TFunction, lang?: string): string {
   // Pattern 1: "[Name] — 0 orders · Inactive client profile ([Level])"
   const m1 = /^(.+?)\s+—\s+0\s+orders\s+·\s+Inactive\s+client\s+profile\s+\((.+?)\)$/i.exec(title);
@@ -2443,6 +2311,7 @@ export interface DashboardSuggestionItem {
   title: string;
   subtitle?: string;
   badge: string;
+  ctaLabel?: string;
   isRedFlag: boolean;
   priority?: number;
 }
@@ -2488,6 +2357,7 @@ function buildSuggestions(
 
       let title = localizeInsightAction(i.action.label, t, lang);
       let subtitle: string | undefined = undefined;
+      let ctaLabel: string = isHindi ? "खोलें" : isGujarati ? "ખોલો" : "Open";
 
       // Check pattern: "Assign Live Stock / Partner · [Name]"
       if (/Assign Live Stock/i.test(i.action.label)) {
@@ -2499,10 +2369,18 @@ function buildSuggestions(
             ? `લાઇવ સ્ટોક / પાર્ટનર સોંપો — ${name}`
             : `Assign Live Stock — ${name}`;
 
-        const qMatch = /Quote\s+([A-Z0-9-]+)/i.exec(i.title);
-        subtitle = qMatch
-          ? `${qMatch[1]} · ${t("dashboard.deadlineNotSet", "Delivery deadline pending")}`
-          : t("dashboard.slabAllocationPending", "Slab allocation pending");
+        const docMatch = /(?:Quote|Order)\s+([A-Z0-9-]+)/i.exec(i.title);
+        const deadlineDetail =
+          /Delivery deadline (?:overdue by \d+d|is TODAY|in \d+ days?)|Due in \d+ days?/i.exec(
+            i.title,
+          )?.[0];
+        const statusText = deadlineDetail
+          ? deadlineDetail
+          : docMatch
+            ? t("dashboard.deadlineNotSet", "Delivery deadline pending")
+            : t("dashboard.slabAllocationPending", "Slab allocation pending");
+        subtitle = docMatch ? `${docMatch[1]} · ${statusText}` : statusText;
+        ctaLabel = isHindi ? "स्लैब सौंपें" : isGujarati ? "સ્લેબ સોંપો" : "Assign Now";
       } else if (/Collect/i.test(i.action.label)) {
         const cMatch = /Collect\s+([^·]+)·\s*(.+)/i.exec(i.action.label);
         if (cMatch) {
@@ -2511,9 +2389,11 @@ function buildSuggestions(
           title = `${t("insights.actionCollect", "Collect")} ${amt} — ${cust}`;
           subtitle = t("dashboard.overdueBalanceNotice", "Invoice payment overdue");
         }
+        ctaLabel = isHindi ? "वसूली खोलें" : isGujarati ? "વસૂલાત ખોલો" : "Collect";
       } else if (/stale|awaiting/i.test(i.title)) {
         title = localizeInsightTitle(i.title, t, lang);
         subtitle = i.action.label ? localizeInsightAction(i.action.label, t, lang) : undefined;
+        ctaLabel = isHindi ? "कोटेशन खोलें" : isGujarati ? "ક્વોટેશન ખોલો" : "Open Quote";
       } else {
         subtitle = i.title ? localizeInsightTitle(i.title, t, lang) : undefined;
       }
@@ -2523,6 +2403,7 @@ function buildSuggestions(
         title,
         subtitle,
         badge,
+        ctaLabel,
         isRedFlag,
         priority: i.normalizedPriority,
       };

@@ -230,7 +230,7 @@ export const OrderVendorAssignmentProvider: InsightProvider = {
         why,
         action: {
           label: `Assign Live Stock / Partner · ${customerName}`,
-          href: `/sales-orders/${so.id}`,
+          href: `/sales-orders/${so.id}?action=assign-fulfilment`,
         },
         entity: {
           type: "sales_order",
@@ -330,7 +330,7 @@ export const OrderVendorAssignmentProvider: InsightProvider = {
         why,
         action: {
           label: `Assign Live Stock / Partner · ${customerName}`,
-          href: `/quotes/${q.id}`,
+          href: `/quotes/${q.id}?action=assign-fulfilment`,
         },
         entity: {
           type: "quote",

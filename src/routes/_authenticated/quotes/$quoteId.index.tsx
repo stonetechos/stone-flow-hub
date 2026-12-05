@@ -1,7 +1,7 @@
 import { dispatchSystemNotification } from "@/lib/notifications/systemNotifications.functions";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useDetailHotkeys } from "@/hooks/use-detail-hotkeys";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -128,6 +128,9 @@ type QuoteStatus = DbTable<"quotes">["status"];
 
 export const Route = createFileRoute("/_authenticated/quotes/$quoteId/")({
   ssr: false,
+  validateSearch: (s: Record<string, unknown>): { action?: string } => ({
+    action: typeof s.action === "string" ? s.action : undefined,
+  }),
   component: QuoteDetailPage,
 });
 
@@ -135,6 +138,8 @@ function QuoteDetailPage() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || "en";
   const { quoteId } = Route.useParams();
+  const { action } = Route.useSearch();
+  const handledActionRef = useRef<string | null>(null);
   const qc = useQueryClient();
   const nav = useNavigate();
   useDetailHotkeys({ onBack: () => nav({ to: "/quotes" }) });
@@ -154,6 +159,17 @@ function QuoteDetailPage() {
     staleTime: 60_000,
     gcTime: 10 * 60_000,
   });
+
+  useEffect(() => {
+    if (
+      action === "assign-fulfilment" &&
+      q.data &&
+      handledActionRef.current !== `${quoteId}:${action}`
+    ) {
+      handledActionRef.current = `${quoteId}:${action}`;
+      setAssignVendorOpen(true);
+    }
+  }, [action, quoteId, q.data]);
   const items = useQuery({
     queryKey: qk.quotes.items(quoteId),
     queryFn: () => getQuoteItems(quoteId, q.data?.workflow_state),
