@@ -381,12 +381,7 @@ function DashboardPage() {
           ) : kpisQ.error ? (
             <ErrorBlock message={toUserMessage(kpisQ.error)} onRetry={() => void kpisQ.refetch()} />
           ) : (
-            <div
-              className={cn(
-                "grid grid-cols-1 gap-4 sm:gap-6 w-full max-w-full min-w-0 items-start",
-                opsSubTab === "money" ? "xl:grid-cols-1" : "xl:grid-cols-[minmax(0,1fr)_320px]",
-              )}
-            >
+            <div className="grid grid-cols-1 gap-4 sm:gap-6 w-full max-w-full min-w-0 items-start xl:grid-cols-[minmax(0,1fr)_320px]">
               {/* MAIN COLUMN */}
               <div className="space-y-4 sm:space-y-6 w-full max-w-full min-w-0">
                 <ExecutiveHero
@@ -503,7 +498,7 @@ function DashboardPage() {
 
                   {/* TAB 1: Fulfilment & Production */}
                   {opsSubTab === "fulfilment" && (
-                    <div className="space-y-4 sm:space-y-6">
+                    <div className="space-y-4 sm:space-y-6 w-full max-w-full min-w-0">
                       {isSuperAdminOrDirector && (
                         <>
                           <SuperAdminQuoteChallanDiscrepancyCard />
@@ -522,7 +517,10 @@ function DashboardPage() {
 
                   {/* TAB 2: Cash & Liabilities */}
                   {opsSubTab === "money" && isSuperAdminOrDirector && (
-                    <div id="superadmin-financial-radar" className="space-y-4 sm:space-y-6">
+                    <div
+                      id="superadmin-financial-radar"
+                      className="space-y-4 sm:space-y-6 w-full max-w-full min-w-0"
+                    >
                       <DueLiabilitiesPromptCard />
                       <DailyMoneyFlowCard />
                       <CashFlowSnapshot kpis={kpisQ.data} />
@@ -532,7 +530,7 @@ function DashboardPage() {
 
                   {/* TAB 3: Sales & Pipeline */}
                   {opsSubTab === "sales" && (
-                    <div className="space-y-4 sm:space-y-6">
+                    <div className="space-y-4 sm:space-y-6 w-full max-w-full min-w-0">
                       <MySalesPerformanceCard
                         userId={user?.id}
                         userName={profileQ.data?.full_name || rawName || "Sales Executive"}
@@ -553,13 +551,11 @@ function DashboardPage() {
               </div>
 
               {/* RIGHT RAIL */}
-              {opsSubTab !== "money" && (
-                <CopilotDock
-                  topInsights={topInsights}
-                  activity={activityQ.data ?? []}
-                  activityLoading={activityQ.isLoading}
-                />
-              )}
+              <CopilotDock
+                topInsights={topInsights}
+                activity={activityQ.data ?? []}
+                activityLoading={activityQ.isLoading}
+              />
             </div>
           )}
         </div>

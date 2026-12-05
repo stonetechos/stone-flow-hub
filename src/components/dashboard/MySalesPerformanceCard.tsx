@@ -418,36 +418,37 @@ export function MySalesPerformanceCard({
   };
 
   return (
-    <div className="rounded-2xl border border-teal-200/80 bg-white dark:bg-slate-900 shadow-e2 overflow-hidden">
-      {/* Top Banner: Salesperson Command Header */}
-      <div className="bg-linear-to-r from-teal-900 via-slate-900 to-indigo-950 p-4 sm:p-5 text-white">
+    <div className="w-full max-w-full min-w-0 rounded-2xl border border-[#c9d1d4] dark:border-cyan-900/60 bg-white dark:bg-[#031c26] shadow-xs overflow-hidden">
+      {/* Top Banner: Deep Ocean Turquoise Salesperson Command Header */}
+      <div className="bg-gradient-to-r from-[#012b3c] via-[#013b52] to-[#00506b] p-4 sm:p-5 text-white border-b border-[#006788]/40">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300 ring-2 ring-teal-400/30">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#22d3ee]/15 text-[#67e8f9] ring-2 ring-[#22d3ee]/30">
               <TrendingUp className="h-6 w-6" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="font-display text-base sm:text-lg font-bold tracking-tight text-white">
-                  {transliterateName(userName, i18n.language)}'s Sales KRA &amp; Performance Hub
+                  {transliterateName(userName, i18n.language)}&apos;s Sales KRA &amp; Performance
+                  Hub
                 </h3>
-                <Badge className="bg-teal-500/20 text-teal-300 border-teal-400/30 text-[10px] uppercase font-bold">
+                <Badge className="bg-[#22d3ee]/18 text-[#a5f3fc] border-[#67e8f9]/35 text-[10px] uppercase font-bold">
                   Sales &amp; Marketing
                 </Badge>
               </div>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <p className="text-xs text-[#bae6fd]/85 mt-0.5">
                 Target: ₹50 Lakhs (FY 2026-27) • Daily KRA Checklist • Client Pipeline &amp;
                 Collections
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
             <Button
               asChild
               size="sm"
               variant="outline"
-              className="h-8 text-xs bg-white/10 hover:bg-white/20 text-white border-white/20 gap-1.5"
+              className="h-8 text-xs bg-white/10 hover:bg-white/20 text-white border-cyan-300/30 gap-1.5"
             >
               <Link to="/enquiries">
                 <Plus className="h-3.5 w-3.5" />
@@ -457,7 +458,7 @@ export function MySalesPerformanceCard({
             <Button
               asChild
               size="sm"
-              className="h-8 text-xs bg-teal-600 hover:bg-teal-500 text-white gap-1.5 shadow-sm"
+              className="h-8 text-xs bg-[#06b6d4] hover:bg-[#0891b2] text-white gap-1.5 shadow-sm"
             >
               <Link to="/quotes">
                 <FileCheck className="h-3.5 w-3.5" />
@@ -467,76 +468,81 @@ export function MySalesPerformanceCard({
           </div>
         </div>
 
-        {/* 4 Core Sales KPI Pulse Tiles */}
+        {/* 4 Core Sales KPI Pulse Tiles — Harmonized Turquoise */}
         <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {/* 1. Active Leads */}
-          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
-            <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
-              <span>Active Leads</span>
-              <Users className="h-3.5 w-3.5 text-teal-400" />
+          <div className="rounded-xl bg-white/8 border border-cyan-300/20 p-3 min-w-0">
+            <div className="flex items-center justify-between text-[#bae6fd] text-[11px] font-semibold gap-1">
+              <span className="truncate">Active Leads</span>
+              <Users className="h-3.5 w-3.5 text-[#38bdf8] shrink-0" />
             </div>
-            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white">
+            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white tabular-nums">
               {toIndicDigits(activeLeadsCount, i18n.language)}
             </div>
-            <div className="text-[10px] text-teal-300/90 mt-0.5">In follow-up pipeline</div>
+            <div className="text-[10px] text-[#67e8f9] mt-0.5">In follow-up pipeline</div>
           </div>
 
           {/* 2. Quotation Value */}
-          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
-            <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
-              <span>Quotation Pipeline</span>
-              <FileCheck className="h-3.5 w-3.5 text-blue-400" />
+          <div className="rounded-xl bg-white/8 border border-cyan-300/20 p-3 min-w-0">
+            <div className="flex items-center justify-between text-[#bae6fd] text-[11px] font-semibold gap-1">
+              <span className="truncate">Quotation Pipeline</span>
+              <FileCheck className="h-3.5 w-3.5 text-[#22d3ee] shrink-0" />
             </div>
-            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white">
+            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white tabular-nums">
               {formatInr(quotePipelineVal)}
             </div>
-            <div className="text-[10px] text-blue-300/90 mt-0.5">
-              {quotes.length} quotes submitted
+            <div className="text-[10px] text-[#a5f3fc] mt-0.5">
+              {quotes.length} {quotes.length === 1 ? "quote" : "quotes"} submitted
             </div>
           </div>
 
           {/* 3. Confirmed Orders */}
-          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
-            <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
-              <span>Confirmed Orders</span>
-              <PackageCheck className="h-3.5 w-3.5 text-amber-400" />
+          <div className="rounded-xl bg-white/8 border border-cyan-300/20 p-3 min-w-0">
+            <div className="flex items-center justify-between text-[#bae6fd] text-[11px] font-semibold gap-1">
+              <span className="truncate">Confirmed Orders</span>
+              <PackageCheck className="h-3.5 w-3.5 text-[#14b8a6] shrink-0" />
             </div>
-            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white">
+            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white tabular-nums">
               {formatInr(confirmedOrdersVal)}
             </div>
-            <div className="text-[10px] text-amber-300/90 mt-0.5">
-              {orders.length} orders booked
+            <div className="text-[10px] text-[#5eead4] mt-0.5">
+              {orders.length} {orders.length === 1 ? "order" : "orders"} booked
             </div>
           </div>
 
           {/* 4. Fulfilment & Dispatch */}
-          <div className="rounded-xl bg-white/8 border border-white/15 p-3">
-            <div className="flex items-center justify-between text-slate-300 text-[11px] font-semibold">
-              <span>Works in Fulfilment</span>
-              <Truck className="h-3.5 w-3.5 text-emerald-400" />
+          <div className="rounded-xl bg-white/8 border border-cyan-300/20 p-3 min-w-0">
+            <div className="flex items-center justify-between text-[#bae6fd] text-[11px] font-semibold gap-1">
+              <span className="truncate">Works in Fulfilment</span>
+              <Truck className="h-3.5 w-3.5 text-[#67e8f9] shrink-0" />
             </div>
-            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white">
+            <div className="mt-1 font-display text-xl sm:text-2xl font-black text-white tabular-nums">
               {toIndicDigits(ordersInFulfilment, i18n.language)}
             </div>
-            <div className="text-[10px] text-emerald-300/90 mt-0.5">Production &amp; Dispatch</div>
+            <div className="text-[10px] text-[#bae6fd] mt-0.5">Production &amp; Dispatch</div>
           </div>
         </div>
       </div>
 
-      {/* Subtab Selection Bar */}
-      <div className="flex items-center justify-between border-b border-border/80 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 overflow-x-auto uppercase tracking-[0.02em]">
-        <div className="flex items-center gap-1">
+      {/* Subtab Selection Bar — Clean Wrapping Without Right-Edge Clipping */}
+      <div className="border-b border-[#c9d1d4]/70 dark:border-cyan-900/50 bg-[#eef8fa]/70 dark:bg-[#02202c] px-3 py-2 uppercase tracking-[0.02em]">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           <button
             type="button"
             onClick={() => setActiveSubTab("target")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "target"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <Target className="h-3.5 w-3.5 text-rose-500" />
+            <Target
+              className={cn(
+                "h-3.5 w-3.5 shrink-0",
+                activeSubTab === "target" ? "text-[#67e8f9]" : "text-[#006788]",
+              )}
+            />
             <span>₹50L Target &amp; Strategy</span>
           </button>
 
@@ -544,13 +550,18 @@ export function MySalesPerformanceCard({
             type="button"
             onClick={() => setActiveSubTab("checklist")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "checklist"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <CheckSquare className="h-3.5 w-3.5 text-emerald-600" />
+            <CheckSquare
+              className={cn(
+                "h-3.5 w-3.5 shrink-0",
+                activeSubTab === "checklist" ? "text-[#67e8f9]" : "text-[#006788]",
+              )}
+            />
             <span>
               Daily KRA Checklist ({completedTaskCount}/{DEFAULT_DAILY_TASKS.length})
             </span>
@@ -560,13 +571,18 @@ export function MySalesPerformanceCard({
             type="button"
             onClick={() => setActiveSubTab("reminders")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "reminders"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <BellRing className="h-3.5 w-3.5 text-amber-500" />
+            <BellRing
+              className={cn(
+                "h-3.5 w-3.5 shrink-0",
+                activeSubTab === "reminders" ? "text-[#67e8f9]" : "text-[#006788]",
+              )}
+            />
             <span>Reminders</span>
           </button>
 
@@ -574,13 +590,13 @@ export function MySalesPerformanceCard({
             type="button"
             onClick={() => setActiveSubTab("leads")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "leads"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <Users className="h-3.5 w-3.5" />
+            <Users className="h-3.5 w-3.5 shrink-0" />
             <span>Leads ({leads.length})</span>
           </button>
 
@@ -588,13 +604,13 @@ export function MySalesPerformanceCard({
             type="button"
             onClick={() => setActiveSubTab("quotes")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "quotes"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <FileCheck className="h-3.5 w-3.5" />
+            <FileCheck className="h-3.5 w-3.5 shrink-0" />
             <span>Quotes ({quotes.length})</span>
           </button>
 
@@ -602,13 +618,13 @@ export function MySalesPerformanceCard({
             type="button"
             onClick={() => setActiveSubTab("works")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "works"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <Truck className="h-3.5 w-3.5" />
+            <Truck className="h-3.5 w-3.5 shrink-0" />
             <span>Works &amp; Dispatch ({orders.length})</span>
           </button>
 
@@ -616,45 +632,42 @@ export function MySalesPerformanceCard({
             type="button"
             onClick={() => setActiveSubTab("collections")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
+              "px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5",
               activeSubTab === "collections"
-                ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-200 shadow-xs border border-border/60"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-[#015474] text-white shadow-xs"
+                : "text-[#015474] dark:text-cyan-200 hover:bg-white/80 dark:hover:bg-cyan-950/60",
             )}
           >
-            <IndianRupee className="h-3.5 w-3.5" />
+            <IndianRupee className="h-3.5 w-3.5 shrink-0" />
             <span>Collections</span>
           </button>
-        </div>
-
-        <div className="hidden sm:flex items-center gap-2 text-[11px] text-muted-foreground font-medium">
-          <span>{transliterateName(userName, i18n.language)}</span>
         </div>
       </div>
 
       {/* Content Area */}
       <div className="p-3 sm:p-4">
-        {/* SUBTAB 0: TARGET & STRATEGY (Vijay's ₹50 Lakh Sales Goal) */}
+        {/* SUBTAB 0: TARGET & STRATEGY (₹50 Lakh Sales Goal) */}
         {activeSubTab === "target" && (
           <div className="space-y-4">
             {/* Target Banner Card */}
-            <div className="p-4 rounded-xl border border-teal-200 bg-linear-to-br from-teal-50/80 via-white to-emerald-50/80 dark:from-teal-950/30 dark:via-slate-900 dark:to-emerald-950/30">
+            <div className="p-4 rounded-xl border border-[#c9d1d4] dark:border-cyan-900/50 bg-gradient-to-br from-[#e0f1f5]/65 via-white to-[#eef8fa]/75 dark:from-[#042431] dark:via-[#031c26] dark:to-[#042938]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#e0f1f5] text-[#015474] dark:bg-cyan-950 dark:text-cyan-300 border border-[#c9d1d4] dark:border-cyan-800">
                       <Target className="h-3.5 w-3.5" />
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h4 className="text-sm font-bold text-[#015474] dark:text-cyan-100">
                       FY 2026-27 Sales Target: ₹50,00,000 (₹50 Lakhs)
                     </h4>
-                    <Badge className="bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950 dark:text-rose-300 text-[10px]">
+                    <Badge className="bg-[#e0f1f5] text-[#015474] border-[#006788]/30 dark:bg-cyan-950 dark:text-cyan-200 text-[10px] font-bold">
                       Mandatory KRA
                     </Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Assigned marketing &amp; sales goal for {userName}. Tracked across confirmed
-                    orders, quotations won, and client payment settlements.
+                    Assigned marketing &amp; sales goal for{" "}
+                    {transliterateName(userName, i18n.language)}. Tracked across confirmed orders,
+                    quotations won, and client payment settlements.
                   </p>
                 </div>
 
@@ -663,14 +676,14 @@ export function MySalesPerformanceCard({
                     <div className="text-xs text-muted-foreground font-medium">
                       Remaining Target
                     </div>
-                    <div className="text-lg font-black text-rose-600 dark:text-rose-400 font-display">
+                    <div className="text-lg font-black text-[#015474] dark:text-cyan-200 font-display tabular-nums">
                       {formatInr(remainingTargetVal)}
                     </div>
                   </div>
-                  <div className="h-10 w-px bg-border/70 hidden sm:block" />
+                  <div className="h-10 w-px bg-[#c9d1d4] dark:bg-cyan-900/50 hidden sm:block" />
                   <div className="text-right">
                     <div className="text-xs text-muted-foreground font-medium">Target Progress</div>
-                    <div className="text-lg font-black text-teal-700 dark:text-teal-400 font-display">
+                    <div className="text-lg font-black text-[#006788] dark:text-cyan-300 font-display tabular-nums">
                       {targetAchievedPct}%
                     </div>
                   </div>
@@ -679,40 +692,43 @@ export function MySalesPerformanceCard({
 
               {/* Progress Indicator */}
               <div className="mt-3 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#015474] dark:text-cyan-200">
                   <span>Achieved: {formatInr(achievedTargetVal)}</span>
                   <span>Goal: {formatInr(SALES_TARGET_INR)}</span>
                 </div>
-                <Progress value={Math.max(2, targetAchievedPct)} className="h-2.5 bg-slate-200" />
+                <Progress
+                  value={Math.max(2, targetAchievedPct)}
+                  className="h-2.5 bg-[#d5e9ef] dark:bg-cyan-950 [&>div]:bg-[#006788]"
+                />
               </div>
 
               {/* Run Rates Bar */}
-              <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-teal-200/60 dark:border-teal-900/40 text-xs">
-                <div className="flex items-center gap-2 p-2 rounded-lg bg-white/70 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
-                  <Calendar className="h-4 w-4 text-teal-600 shrink-0" />
+              <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[#c9d1d4]/70 dark:border-cyan-900/40 text-xs">
+                <div className="flex items-center gap-2 p-2 rounded-lg bg-white/80 dark:bg-[#02202c]/70 border border-[#c9d1d4]/80 dark:border-cyan-900/50">
+                  <Calendar className="h-4 w-4 text-[#015474] dark:text-cyan-400 shrink-0" />
                   <div>
                     <div className="text-[10px] text-muted-foreground">Monthly Run Rate</div>
-                    <div className="font-bold text-slate-900 dark:text-white">
+                    <div className="font-bold text-[#012b3c] dark:text-white">
                       {formatInr(monthlyRunRate)} / month
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 p-2 rounded-lg bg-white/70 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
-                  <Zap className="h-4 w-4 text-amber-500 shrink-0" />
+                <div className="flex items-center gap-2 p-2 rounded-lg bg-white/80 dark:bg-[#02202c]/70 border border-[#c9d1d4]/80 dark:border-cyan-900/50">
+                  <Zap className="h-4 w-4 text-[#006788] dark:text-cyan-400 shrink-0" />
                   <div>
                     <div className="text-[10px] text-muted-foreground">Weekly Run Rate</div>
-                    <div className="font-bold text-slate-900 dark:text-white">
+                    <div className="font-bold text-[#012b3c] dark:text-white">
                       {formatInr(weeklyRunRate)} / week
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 p-2 rounded-lg bg-white/70 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
-                  <Flame className="h-4 w-4 text-rose-500 shrink-0" />
+                <div className="flex items-center gap-2 p-2 rounded-lg bg-white/80 dark:bg-[#02202c]/70 border border-[#c9d1d4]/80 dark:border-cyan-900/50">
+                  <Flame className="h-4 w-4 text-[#0891b2] dark:text-cyan-300 shrink-0" />
                   <div>
                     <div className="text-[10px] text-muted-foreground">Current Active Pipeline</div>
-                    <div className="font-bold text-slate-900 dark:text-white">
+                    <div className="font-bold text-[#012b3c] dark:text-white">
                       {formatInr(quotePipelineVal)}
                     </div>
                   </div>
@@ -721,58 +737,59 @@ export function MySalesPerformanceCard({
             </div>
 
             {/* Strategic Action Blueprint: How to Achieve ₹50L Target */}
-            <div className="p-4 rounded-xl border border-slate-200 bg-white dark:bg-slate-900 space-y-3">
+            <div className="p-4 rounded-xl border border-[#c9d1d4] dark:border-cyan-900/50 bg-white dark:bg-[#031c26] space-y-3">
               <div className="flex items-center gap-2">
-                <Compass className="h-4 w-4 text-indigo-600" />
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Strategy Blueprint: How Vijay Can Achieve the ₹50L Target
+                <Compass className="h-4 w-4 text-[#006788] dark:text-cyan-400" />
+                <h4 className="text-sm font-bold text-[#015474] dark:text-cyan-100">
+                  Strategy Blueprint: How {transliterateName(userName, i18n.language)} Can Achieve
+                  the ₹50L Target
                 </h4>
               </div>
 
               {/* 3 Deal Volume Mathematical Scenarios */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="p-3 rounded-lg border border-teal-200 bg-teal-50/50 dark:bg-teal-950/30">
-                  <Badge className="bg-teal-600 text-white text-[10px]">Primary Route</Badge>
-                  <div className="mt-2 font-display font-black text-sm text-slate-900 dark:text-white">
+                <div className="p-3 rounded-lg border border-[#c9d1d4] dark:border-cyan-900/50 bg-[#e0f1f5]/50 dark:bg-[#02202c]/70">
+                  <Badge className="bg-[#015474] text-white text-[10px]">Primary Route</Badge>
+                  <div className="mt-2 font-display font-black text-sm text-[#012b3c] dark:text-white">
                     33 Projects @ ₹1.50 Lakhs
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
+                  <p className="text-[11px] text-[#355563] dark:text-cyan-100/80 mt-1">
                     Mid-size residential bungalows, stone veneer feature walls, exterior cladding
                     &amp; pebbles.
                   </p>
-                  <div className="mt-2 text-[10px] font-semibold text-teal-800 dark:text-teal-300">
+                  <div className="mt-2 text-[10px] font-semibold text-[#015474] dark:text-cyan-300">
                     Target: ~3 deals closed per month
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg border border-indigo-200 bg-indigo-50/50 dark:bg-indigo-950/30">
-                  <Badge className="bg-indigo-600 text-white text-[10px]">
+                <div className="p-3 rounded-lg border border-[#9fd4e3] dark:border-cyan-900/50 bg-[#d4ecf2]/45 dark:bg-[#02202c]/70">
+                  <Badge className="bg-[#006788] text-white text-[10px]">
                     Commercial &amp; Facades
                   </Badge>
-                  <div className="mt-2 font-display font-black text-sm text-slate-900 dark:text-white">
+                  <div className="mt-2 font-display font-black text-sm text-[#012b3c] dark:text-white">
                     17 Projects @ ₹3.00 Lakhs
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
+                  <p className="text-[11px] text-[#355563] dark:text-cyan-100/80 mt-1">
                     Large villa elevations, commercial showrooms, hotel lobbies &amp; boundary
                     walls.
                   </p>
-                  <div className="mt-2 text-[10px] font-semibold text-indigo-800 dark:text-indigo-300">
+                  <div className="mt-2 text-[10px] font-semibold text-[#006788] dark:text-cyan-300">
                     Target: ~1.5 deals closed per month
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg border border-amber-200 bg-amber-50/50 dark:bg-amber-950/30">
-                  <Badge className="bg-amber-600 text-white text-[10px]">
+                <div className="p-3 rounded-lg border border-[#a5e3ef] dark:border-cyan-900/50 bg-[#cffafe]/40 dark:bg-[#02202c]/70">
+                  <Badge className="bg-[#0891b2] text-white text-[10px]">
                     High Velocity Retail
                   </Badge>
-                  <div className="mt-2 font-display font-black text-sm text-slate-900 dark:text-white">
+                  <div className="mt-2 font-display font-black text-sm text-[#012b3c] dark:text-white">
                     50 Projects @ ₹1.00 Lakh
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
+                  <p className="text-[11px] text-[#355563] dark:text-cyan-100/80 mt-1">
                     Quick-turnaround landscaping pebbles, flexible stone veneer sheets, TV unit
                     backdrops.
                   </p>
-                  <div className="mt-2 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                  <div className="mt-2 text-[10px] font-semibold text-[#0e7490] dark:text-cyan-300">
                     Target: ~4 deals closed per month
                   </div>
                 </div>
@@ -780,12 +797,12 @@ export function MySalesPerformanceCard({
 
               {/* 4 Execution Pillars */}
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 bg-slate-50 dark:bg-slate-800/50">
-                  <div className="h-6 w-6 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[#c9d1d4]/70 bg-[#f4fafb] dark:bg-[#02202c]/60">
+                  <div className="h-6 w-6 rounded-full bg-[#015474] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     1
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                    <h5 className="text-xs font-bold text-[#012b3c] dark:text-white">
                       Architect &amp; Interior Designer Network
                     </h5>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -795,12 +812,12 @@ export function MySalesPerformanceCard({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 bg-slate-50 dark:bg-slate-800/50">
-                  <div className="h-6 w-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[#c9d1d4]/70 bg-[#f4fafb] dark:bg-[#02202c]/60">
+                  <div className="h-6 w-6 rounded-full bg-[#006788] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     2
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                    <h5 className="text-xs font-bold text-[#012b3c] dark:text-white">
                       24-Hour Quotation Turnaround
                     </h5>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -810,12 +827,12 @@ export function MySalesPerformanceCard({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 bg-slate-50 dark:bg-slate-800/50">
-                  <div className="h-6 w-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[#c9d1d4]/70 bg-[#f4fafb] dark:bg-[#02202c]/60">
+                  <div className="h-6 w-6 rounded-full bg-[#0891b2] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     3
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                    <h5 className="text-xs font-bold text-[#012b3c] dark:text-white">
                       Rapid Sample Swatches to Site
                     </h5>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -825,12 +842,12 @@ export function MySalesPerformanceCard({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 bg-slate-50 dark:bg-slate-800/50">
-                  <div className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                <div className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[#c9d1d4]/70 bg-[#f4fafb] dark:bg-[#02202c]/60">
+                  <div className="h-6 w-6 rounded-full bg-[#0e7490] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     4
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                    <h5 className="text-xs font-bold text-[#012b3c] dark:text-white">
                       Strict 50% Advance &amp; Dispatch Cadence
                     </h5>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -847,11 +864,11 @@ export function MySalesPerformanceCard({
         {/* SUBTAB 1: DAILY KRA CHECKLIST */}
         {activeSubTab === "checklist" && (
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/60 dark:bg-emerald-950/30">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#c9d1d4] dark:border-cyan-900/50 bg-[#e0f1f5]/60 dark:bg-cyan-950/30">
               <div>
                 <div className="flex items-center gap-2">
-                  <CheckSquare className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <CheckSquare className="h-4 w-4 text-[#015474] dark:text-cyan-400" />
+                  <h4 className="text-sm font-bold text-[#015474] dark:text-white">
                     Daily Role KRA Checklist — {formatDate(todayStr)}
                   </h4>
                 </div>
@@ -864,13 +881,13 @@ export function MySalesPerformanceCard({
               <div className="flex items-center gap-3">
                 <div className="text-right">
                   <div className="text-[10px] uppercase font-bold text-muted-foreground">
-                    Today's Score
+                    Today&apos;s Score
                   </div>
-                  <div className="text-lg font-black text-emerald-700 dark:text-emerald-400 font-display">
+                  <div className="text-lg font-black text-[#015474] dark:text-cyan-300 font-display">
                     {checklistScorePct}%
                   </div>
                 </div>
-                <div className="h-8 w-8 rounded-full bg-emerald-100 dark:bg-emerald-900/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 font-bold text-xs">
+                <div className="h-8 w-8 rounded-full bg-[#015474] text-white flex items-center justify-center font-bold text-xs">
                   {completedTaskCount}/{DEFAULT_DAILY_TASKS.length}
                 </div>
               </div>
@@ -886,7 +903,7 @@ export function MySalesPerformanceCard({
                     className={cn(
                       "flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer select-none",
                       isChecked
-                        ? "border-emerald-300 bg-emerald-50/40 dark:bg-emerald-950/20"
+                        ? "border-[#06b6d4] bg-[#e0f1f5]/50 dark:bg-cyan-950/25"
                         : "border-border/80 bg-card hover:bg-accent/40",
                     )}
                   >
@@ -910,7 +927,7 @@ export function MySalesPerformanceCard({
                         </span>
                         <Badge
                           variant="outline"
-                          className="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800"
+                          className="text-[10px] font-semibold bg-[#e0f1f5]/70 text-[#015474] border-[#c9d1d4] dark:bg-cyan-950 dark:text-cyan-200"
                         >
                           {task.tag}
                         </Badge>
@@ -922,7 +939,7 @@ export function MySalesPerformanceCard({
                     </div>
 
                     {isChecked && (
-                      <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                      <span className="text-xs font-bold text-[#006788] dark:text-cyan-400 shrink-0">
                         Done ✓
                       </span>
                     )}
@@ -938,7 +955,7 @@ export function MySalesPerformanceCard({
           <div className="space-y-4">
             {/* Quick Action Reminders Generated From Live Data */}
             <div className="space-y-2">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <h5 className="text-xs font-bold uppercase tracking-wider text-[#015474] dark:text-cyan-300">
                 Priority System Reminders
               </h5>
 
@@ -949,15 +966,15 @@ export function MySalesPerformanceCard({
                 .map((quote) => (
                   <div
                     key={`rem-q-${quote.id}`}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-amber-200 bg-amber-50/50 dark:bg-amber-950/20"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-[#9fd4e3] bg-[#d9eef4]/60 dark:bg-cyan-950/25"
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <Clock className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                      <Clock className="h-4 w-4 text-[#015474] dark:text-cyan-400 shrink-0 mt-0.5" />
                       <div>
-                        <div className="text-xs font-bold text-amber-950 dark:text-amber-200">
+                        <div className="text-xs font-bold text-[#012b3c] dark:text-cyan-100">
                           Follow up on Quote {quote.quote_no} for {quote.customer?.name || "Client"}
                         </div>
-                        <div className="text-[11px] text-amber-800 dark:text-amber-300">
+                        <div className="text-[11px] text-[#00597b] dark:text-cyan-300">
                           Amount: {formatInr(quote.total)} • Sent on {formatDate(quote.issue_date)}
                         </div>
                       </div>
@@ -967,9 +984,9 @@ export function MySalesPerformanceCard({
                       size="sm"
                       variant="outline"
                       onClick={() => handleWhatsappQuote(quote)}
-                      className="h-7 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 gap-1 self-end sm:self-auto"
+                      className="h-7 text-xs bg-[#e0f1f5] hover:bg-[#cde8ef] text-[#015474] border-[#c9d1d4] gap-1 self-end sm:self-auto"
                     >
-                      <MessageCircle className="h-3 w-3 text-emerald-600" />
+                      <MessageCircle className="h-3 w-3 text-[#006788]" />
                       <span>WhatsApp Follow-up</span>
                     </Button>
                   </div>
@@ -982,15 +999,15 @@ export function MySalesPerformanceCard({
                 .map((lead) => (
                   <div
                     key={`rem-l-${lead.id}`}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-teal-200 bg-teal-50/50 dark:bg-teal-950/20"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-[#c9d1d4] bg-[#eef8fa]/70 dark:bg-cyan-950/20"
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <Sparkles className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+                      <Sparkles className="h-4 w-4 text-[#006788] shrink-0 mt-0.5" />
                       <div>
-                        <div className="text-xs font-bold text-teal-950 dark:text-teal-200">
+                        <div className="text-xs font-bold text-[#015474] dark:text-cyan-200">
                           Fresh Lead {lead.enquiry_no} • {lead.customer?.name || "Client"}
                         </div>
-                        <div className="text-[11px] text-teal-800 dark:text-teal-300">
+                        <div className="text-[11px] text-[#00597b] dark:text-cyan-300">
                           {lead.requirement || "Stone requirement details pending"} • Received{" "}
                           {formatDate(lead.created_at)}
                         </div>
@@ -1001,9 +1018,9 @@ export function MySalesPerformanceCard({
                       size="sm"
                       variant="outline"
                       onClick={() => handleWhatsappLead(lead)}
-                      className="h-7 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 gap-1 self-end sm:self-auto"
+                      className="h-7 text-xs bg-[#e0f1f5] hover:bg-[#cde8ef] text-[#015474] border-[#c9d1d4] gap-1 self-end sm:self-auto"
                     >
-                      <MessageCircle className="h-3 w-3 text-emerald-600" />
+                      <MessageCircle className="h-3 w-3 text-[#006788]" />
                       <span>Call &amp; Message</span>
                     </Button>
                   </div>
@@ -1026,7 +1043,7 @@ export function MySalesPerformanceCard({
                 <Button
                   type="submit"
                   size="sm"
-                  className="h-8 text-xs bg-teal-600 text-white gap-1"
+                  className="h-8 text-xs bg-[#015474] hover:bg-[#006788] text-white gap-1"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Reminder</span>
@@ -1041,13 +1058,13 @@ export function MySalesPerformanceCard({
                       className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-border/80 bg-card text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <Circle className="h-3 w-3 text-teal-600 shrink-0" />
+                        <Circle className="h-3 w-3 text-[#006788] shrink-0" />
                         <span className="truncate">{rem.text}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeCustomReminder(rem.id)}
-                        className="text-muted-foreground hover:text-rose-600 p-1 rounded-md"
+                        className="text-muted-foreground hover:text-[#015474] p-1 rounded-md"
                         title="Delete reminder"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -1094,7 +1111,7 @@ export function MySalesPerformanceCard({
                             {lead.stage.replace(/_/g, " ")}
                           </Badge>
                           {lead.budget_inr && (
-                            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                            <span className="text-xs font-semibold text-[#006788] dark:text-cyan-400">
                               Budget: {formatInr(lead.budget_inr)}
                             </span>
                           )}
@@ -1124,10 +1141,10 @@ export function MySalesPerformanceCard({
                           size="sm"
                           variant="outline"
                           onClick={() => handleWhatsappLead(lead)}
-                          className="h-7 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 gap-1"
+                          className="h-7 text-xs bg-[#e0f1f5] hover:bg-[#cde8ef] text-[#015474] border-[#c9d1d4] gap-1"
                           title="Open WhatsApp chat with client"
                         >
-                          <MessageCircle className="h-3 w-3 text-emerald-600" />
+                          <MessageCircle className="h-3 w-3 text-[#006788]" />
                           <span>WhatsApp</span>
                         </Button>
                       )}
@@ -1150,7 +1167,7 @@ export function MySalesPerformanceCard({
           <div className="space-y-2.5">
             {quotes.length === 0 ? (
               <div className="py-8 text-center text-sm text-muted-foreground">
-                No quotations submitted yet. Click "Create Quote" to generate an estimate!
+                No quotations submitted yet. Click &quot;Create Quote&quot; to generate an estimate!
               </div>
             ) : (
               quotes.slice(0, 10).map((quote) => (
@@ -1159,7 +1176,7 @@ export function MySalesPerformanceCard({
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-border/70 bg-card hover:bg-accent/40 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="h-8 w-8 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <div className="h-8 w-8 rounded-lg bg-[#e0f1f5] dark:bg-cyan-950/60 text-[#015474] dark:text-cyan-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                       <FileCheck className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
@@ -1175,8 +1192,8 @@ export function MySalesPerformanceCard({
                           className={cn(
                             "text-[10px] font-bold uppercase",
                             quote.status === "approved" || quote.status === "won"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                              : "bg-blue-50 text-blue-700 border-blue-300",
+                              ? "bg-[#015474] text-white border-[#015474]"
+                              : "bg-[#e0f1f5] text-[#015474] border-[#c9d1d4]",
                           )}
                         >
                           {quote.status}
@@ -1223,7 +1240,7 @@ export function MySalesPerformanceCard({
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-border/70 bg-card hover:bg-accent/40 transition-colors"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="h-8 w-8 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                      <div className="h-8 w-8 rounded-lg bg-[#e0f1f5] dark:bg-cyan-950/60 text-[#015474] dark:text-cyan-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         <Truck className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
@@ -1236,20 +1253,20 @@ export function MySalesPerformanceCard({
                           </span>
                           <Badge
                             variant="outline"
-                            className="text-[10px] font-bold uppercase bg-amber-50 text-amber-800 border-amber-300"
+                            className="text-[10px] font-bold uppercase bg-[#e0f1f5] text-[#015474] border-[#c9d1d4]"
                           >
                             {order.status.replace(/_/g, " ")}
                           </Badge>
                         </div>
                         <div className="flex items-center gap-2.5 text-[11px] text-muted-foreground mt-1 flex-wrap">
                           {latestDispatch ? (
-                            <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
+                            <span className="flex items-center gap-1 text-[#006788] dark:text-cyan-400 font-semibold">
                               <CheckCircle2 className="h-3 w-3" />
                               Dispatch: {latestDispatch.dispatch_no || "Challan Created"} (
                               {latestDispatch.status})
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1 text-amber-600 font-medium">
+                            <span className="flex items-center gap-1 text-[#015474] dark:text-cyan-300 font-medium">
                               <Clock className="h-3 w-3" /> Production / Fulfilment in progress
                             </span>
                           )}
@@ -1294,7 +1311,7 @@ export function MySalesPerformanceCard({
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border border-border/70 bg-card hover:bg-accent/40 transition-colors"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                      <div className="h-8 w-8 rounded-lg bg-[#e0f1f5] dark:bg-cyan-950/60 text-[#015474] dark:text-cyan-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         <IndianRupee className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
@@ -1320,10 +1337,10 @@ export function MySalesPerformanceCard({
                           size="sm"
                           variant="outline"
                           onClick={() => handleWhatsappBalance(order)}
-                          className="h-7 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 gap-1.5"
+                          className="h-7 text-xs bg-[#e0f1f5] hover:bg-[#cde8ef] text-[#015474] border-[#c9d1d4] gap-1.5"
                           title="Send polite balance payment request via WhatsApp"
                         >
-                          <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
+                          <MessageCircle className="h-3.5 w-3.5 text-[#006788]" />
                           <span>Request Balance</span>
                         </Button>
                       )}
