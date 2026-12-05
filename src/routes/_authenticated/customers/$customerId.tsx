@@ -96,7 +96,7 @@ import {
   getCustomerResponseStatus,
   getCustomerSalesperson,
 } from "@/lib/customers/crm-status";
-import { buildWhatsappUrl } from "@/lib/whatsapp";
+import { buildWhatsappUrl, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
 
 /** Payment and dispatch due dates for this customer, glanceable right on
  *  Overview (Sales dashboard, 2026-09) — renders nothing when there's
@@ -761,8 +761,8 @@ function CustomerHub() {
   if (!q.data) return <ErrorBlock message="Customer not found." />;
   const c = normalizeCustomerRow(q.data);
 
-  const phone = c.primary_phone ?? "";
-  const wa = c.whatsapp ?? c.primary_phone ?? "";
+  const phone = pickCustomerWhatsappPhone(c.primary_phone, c.whatsapp) || c.primary_phone || "";
+  const wa = pickCustomerWhatsappPhone(c.whatsapp, c.primary_phone);
   const email = c.primary_email ?? "";
   const waDigits = wa.replace(/[^0-9]/g, "");
 
@@ -813,8 +813,8 @@ function CustomerHub() {
                     | string
                     | undefined)
                 }
-                phone={c.primary_phone || c.whatsapp}
-                whatsapp={c.whatsapp || c.primary_phone}
+                phone={phone || c.primary_phone || c.whatsapp}
+                whatsapp={wa || c.whatsapp || c.primary_phone}
                 salesperson={getCustomerSalesperson(c)}
                 companyName={c.company_name}
                 balanceDue={ledgerSummaryQ.data?.balance}

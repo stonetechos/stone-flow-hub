@@ -7,6 +7,7 @@ import {
   getWhatsappModePreference,
   normalizeWhatsappPhone,
   openWhatsappToContact,
+  pickCustomerWhatsappPhone,
   setWhatsappModePreference,
 } from "./whatsapp";
 
@@ -107,5 +108,11 @@ describe("WhatsApp utilities", () => {
     });
     expect(res).toBe(true);
     expect(mockWindow.location.href).toContain("https://wa.me/919876543210?text=Hello");
+  });
+
+  it("pickCustomerWhatsappPhone skips empty values and bare dial prefixes", () => {
+    expect(pickCustomerWhatsappPhone("", "   ", "+91 ", "9876543210")).toBe("9876543210");
+    expect(pickCustomerWhatsappPhone("+91 98765 43210", "9123456789")).toBe("+91 98765 43210");
+    expect(pickCustomerWhatsappPhone(null, "+91", undefined)).toBe("");
   });
 });

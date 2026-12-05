@@ -192,8 +192,8 @@ export function ShareCustomerDialog({
       saveRecentRecipient(recipientPhone, recipientName);
     }
 
-    // Open WhatsApp directly to recipient or to WhatsApp contact picker
-    openWhatsappToContact(recipientPhone, textToSend);
+    // Open WhatsApp directly to recipient or to WhatsApp contact picker via wa.me
+    openWhatsappToContact(recipientPhone, textToSend, null, { mode: "wa.me" });
 
     toast.success(
       cleanRecipient

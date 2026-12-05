@@ -25,7 +25,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
-import { openWhatsappToContact } from "@/lib/whatsapp";
+import { openWhatsappToContact, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
 import {
   CUSTOMER_RESPONSE_STATUS_CONFIG,
   buildCustomerStatusWhatsappMessage,
@@ -74,7 +74,7 @@ export function StatusWhatsappNotificationDialog({
 
   useEffect(() => {
     if (open) {
-      const initialPhone = whatsapp || phone || "";
+      const initialPhone = pickCustomerWhatsappPhone(whatsapp, phone) || whatsapp || phone || "";
       setRecipientPhone(initialPhone);
       const generated = buildCustomerStatusWhatsappMessage({
         customerName,
@@ -100,21 +100,7 @@ export function StatusWhatsappNotificationDialog({
   ]);
 
   const markSentMutation = useMutation({
-    mutationFn: async ({ shouldOpenWhatsapp }: { shouldOpenWhatsapp: boolean }) => {
-      if (shouldOpenWhatsapp) {
-        if (!recipientPhone.trim()) {
-          throw new Error("Please enter or verify the customer's phone / WhatsApp number.");
-        }
-        const opened = openWhatsappToContact(recipientPhone, message);
-        if (!opened && typeof window !== "undefined") {
-          // If popup blocked or protocol unhandled, wa.me fallback
-          window.open(
-            `https://wa.me/${recipientPhone.replace(/\\D/g, "")}?text=${encodeURIComponent(message)}`,
-            "_blank",
-          );
-        }
-      }
-
+    mutationFn: async (_vars: { openedWhatsapp: boolean }) => {
       return updateCustomerCrmStatus({
         customerId,
         response_status: status,
@@ -131,7 +117,7 @@ export function StatusWhatsappNotificationDialog({
       void qc.invalidateQueries({ queryKey: ["customer-followups-history", customerId] });
 
       toast.success(
-        variables.shouldOpenWhatsapp
+        variables.openedWhatsapp
           ? "WhatsApp opened & status marked as notified to customer!"
           : "Status marked as notified to customer.",
       );
@@ -142,6 +128,19 @@ export function StatusWhatsappNotificationDialog({
       toast.error(toUserMessage(err));
     },
   });
+
+  const handleSendOnWhatsapp = () => {
+    const targetPhone = pickCustomerWhatsappPhone(recipientPhone, whatsapp, phone);
+    if (!targetPhone) {
+      toast.error("Please enter or verify a valid customer phone / WhatsApp number.");
+      return;
+    }
+
+    // Launch WhatsApp synchronously inside the direct user click handler so Safari/WebKit
+    // never blocks the chat window, using wa.me for direct handoff to desktop or web chat.
+    openWhatsappToContact(targetPhone, message, null, { mode: "wa.me" });
+    markSentMutation.mutate({ openedWhatsapp: true });
+  };
 
   const handleCopy = async () => {
     try {
@@ -288,7 +287,7 @@ export function StatusWhatsappNotificationDialog({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => markSentMutation.mutate({ shouldOpenWhatsapp: false })}
+              onClick={() => markSentMutation.mutate({ openedWhatsapp: false })}
               disabled={markSentMutation.isPending}
               className="text-xs h-8 gap-1.5"
               title="Record status as notified without opening WhatsApp"
@@ -300,7 +299,7 @@ export function StatusWhatsappNotificationDialog({
             <Button
               type="button"
               size="sm"
-              onClick={() => markSentMutation.mutate({ shouldOpenWhatsapp: true })}
+              onClick={handleSendOnWhatsapp}
               disabled={markSentMutation.isPending || !recipientPhone.trim()}
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs h-8 gap-1.5 shadow-2xs"
             >

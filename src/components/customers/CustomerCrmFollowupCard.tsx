@@ -57,7 +57,7 @@ import {
   getCustomerResponseStatusLabel,
   type CustomerResponseStatus,
 } from "@/lib/customers/crm-status";
-import { buildWhatsappUrl } from "@/lib/whatsapp";
+import { buildWhatsappUrl, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
 import { updateCustomerCrmStatus, type CustomerRow } from "@/lib/customers/api";
 import { listFollowups, completeFollowup, type FollowupWithEnquiry } from "@/lib/followups/api";
 import { FOLLOWUP_CHANNELS } from "@/lib/followups/schema";
@@ -107,8 +107,11 @@ export function CustomerCrmFollowupCard({ customer, balanceDue }: CustomerCrmFol
   const crmState = getCustomerCrmState(customer);
   const paymentReminder = getCustomerPaymentReminderInfo(customer);
   const statusNotification = getCustomerStatusNotificationInfo(customer);
-  const phone = customer.primary_phone ?? "";
-  const wa = customer.whatsapp ?? customer.primary_phone ?? "";
+  const phone =
+    pickCustomerWhatsappPhone(customer.primary_phone, customer.whatsapp) ||
+    customer.primary_phone ||
+    "";
+  const wa = pickCustomerWhatsappPhone(customer.whatsapp, customer.primary_phone);
   const waDigits = wa.replace(/[^0-9]/g, "");
 
   // Query pending follow-up
@@ -343,8 +346,8 @@ export function CustomerCrmFollowupCard({ customer, balanceDue }: CustomerCrmFol
                 | string
                 | undefined)
             }
-            phone={customer.primary_phone || customer.whatsapp}
-            whatsapp={customer.whatsapp || customer.primary_phone}
+            phone={phone || customer.primary_phone || customer.whatsapp}
+            whatsapp={wa || customer.whatsapp || customer.primary_phone}
             salesperson={getCustomerSalesperson(customer)}
             companyName={customer.company_name}
             balanceDue={balanceDue}

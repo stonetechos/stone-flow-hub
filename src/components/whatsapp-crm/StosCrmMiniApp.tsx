@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatInr } from "@/lib/format";
 import { supabase } from "@/integrations/supabase/client";
-import { openWhatsappToContact } from "@/lib/whatsapp";
+import { openWhatsappToContact, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
 import { StoneCatalogPicker } from "./StoneCatalogPicker";
 import { CreateLeadFromWhatsappDialog } from "./CreateLeadFromWhatsappDialog";
 import type { MatchedCustomerContext } from "./useWhatsappCrmContext";
@@ -336,7 +336,10 @@ export function StosCrmMiniApp({
                 variant="outline"
                 className="flex-1 h-7 text-[11px] gap-1"
                 onClick={() => {
-                  openWhatsappToContact(phone, "");
+                  const targetPhone =
+                    pickCustomerWhatsappPhone(customer.whatsapp, customer.primary_phone, phone) ||
+                    phone;
+                  openWhatsappToContact(targetPhone, "", null, { mode: "wa.me" });
                 }}
               >
                 <Phone className="h-3 w-3" /> Direct Call/App

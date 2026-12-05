@@ -43,7 +43,7 @@ import {
   type CustomerResponseStatus,
 } from "@/lib/customers/crm-status";
 import { transliterateName } from "@/lib/i18n/transliterate";
-import { buildWhatsappUrl } from "@/lib/whatsapp";
+import { buildWhatsappUrl, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
 import {
   CUSTOMER_PAYMENT_STATUS_CONFIG,
   getCustomerPaymentStatus,
@@ -898,9 +898,10 @@ function CustomersPage() {
                 {pageRows.map((c, i) => {
                   const norm = normalizeCustomerRow(c);
                   const isLastContacted = lastContacted?.customerId === c.id;
-                  const phone =
+                  const rawPhone =
                     c.primary_phone || (c as unknown as { mobile?: string | null }).mobile || "";
-                  const waPhone = c.whatsapp || phone;
+                  const phone = pickCustomerWhatsappPhone(rawPhone, c.whatsapp);
+                  const waPhone = pickCustomerWhatsappPhone(c.whatsapp, rawPhone);
                   const cleanPhone = phone.replace(/[^0-9]/g, "");
                   const cleanWaPhone = waPhone.replace(/[^0-9]/g, "");
                   const serial = extractCustomerSerialNumber(c.customer_code);
@@ -1071,8 +1072,8 @@ function CustomersPage() {
                                 ((c.external_ref as Record<string, unknown> | null)
                                   ?.contact_person as string | undefined)
                               }
-                              phone={c.primary_phone || c.whatsapp}
-                              whatsapp={c.whatsapp || c.primary_phone}
+                              phone={phone || c.primary_phone || c.whatsapp}
+                              whatsapp={waPhone || c.whatsapp || c.primary_phone}
                               salesperson={getCustomerSalesperson(c)}
                               companyName={c.company_name}
                               balanceDue={ledgerSummary?.balance}
@@ -1190,11 +1191,12 @@ function CustomersPage() {
                       const norm = normalizeCustomerRow(c);
                       const stats = getCustomerFollowupStats(c);
                       const isLastContacted = lastContacted?.customerId === c.id;
-                      const phone =
+                      const rawPhone =
                         c.primary_phone ||
                         (c as unknown as { mobile?: string | null }).mobile ||
                         "";
-                      const waPhone = c.whatsapp || phone;
+                      const phone = pickCustomerWhatsappPhone(rawPhone, c.whatsapp);
+                      const waPhone = pickCustomerWhatsappPhone(c.whatsapp, rawPhone);
                       const cleanPhone = phone.replace(/[^0-9]/g, "");
                       const cleanWaPhone = waPhone.replace(/[^0-9]/g, "");
                       const serial = extractCustomerSerialNumber(c.customer_code);
@@ -1368,8 +1370,8 @@ function CustomersPage() {
                                   ((c.external_ref as Record<string, unknown> | null)
                                     ?.contact_person as string | undefined)
                                 }
-                                phone={c.primary_phone || c.whatsapp}
-                                whatsapp={c.whatsapp || c.primary_phone}
+                                phone={phone || c.primary_phone || c.whatsapp}
+                                whatsapp={waPhone || c.whatsapp || c.primary_phone}
                                 salesperson={getCustomerSalesperson(c)}
                                 companyName={c.company_name}
                                 balanceDue={rowLedgerSummary?.balance}

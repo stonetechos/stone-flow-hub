@@ -36,6 +36,24 @@ export function normalizeWhatsappPhone(phone?: string | null): string {
 }
 
 /**
+ * Picks the first candidate phone string that normalizes to a real dialable
+ * phone number (>= 7 digits), preventing blank strings or bare dial prefixes
+ * like "+91 " from shadowing a valid saved primary_phone/whatsapp number.
+ */
+export function pickCustomerWhatsappPhone(...candidates: Array<string | null | undefined>): string {
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    const digitsOnly = trimmed.replace(/\D+/g, "");
+    if (digitsOnly.length >= 7) {
+      return trimmed;
+    }
+  }
+  return "";
+}
+
+/**
  * Builds the native WhatsApp desktop/mobile app protocol link.
  * On macOS and Windows, this directly launches the installed WhatsApp or
  * WhatsApp for Business desktop app into the contact's chat with text pre-filled.
