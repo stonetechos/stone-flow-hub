@@ -657,30 +657,30 @@ function HomePage() {
     <div className="min-h-screen paper-texture dark:bg-slate-950 text-foreground antialiased pb-20 sm:pb-12 w-full max-w-full overflow-x-clip">
       {/* 1. STOS ENTERPRISE NAVBAR (TURQUOISE & PAPER WHITE) */}
       <header className="sticky top-0 z-40 border-b border-[#006788]/20 bg-background/95 backdrop-blur-md shadow-2xs pt-[max(env(safe-area-inset-top),0px)]">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-4 lg:px-5 h-14 sm:h-16 flex items-center justify-between gap-2 lg:gap-3">
           {/* Brand Logo & Name — HD Logo & Never Truncated */}
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-            <div className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-sm shadow-cyan-950/15 border border-cyan-200/70 ring-1 ring-cyan-500/20 transition-transform group-hover:scale-105">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-sm shadow-cyan-950/15 border border-cyan-200/70 ring-1 ring-cyan-500/20 transition-transform group-hover:scale-105">
               <img
                 src="/branding/stone-tech-logo.png"
                 alt="Stone Tech"
                 className="h-full w-full object-contain"
-                width={44}
-                height={44}
+                width={40}
+                height={40}
               />
             </div>
             <div className="flex flex-col shrink-0">
-              <span className="text-base sm:text-xl font-black tracking-tight uppercase text-[#015474] dark:text-[#67e8f9] leading-tight whitespace-nowrap">
+              <span className="text-base lg:text-lg xl:text-xl font-black tracking-tight uppercase text-[#015474] dark:text-[#67e8f9] leading-tight whitespace-nowrap">
                 {texts.brandName || "STONE TECH"}
               </span>
-              <span className="text-[9px] sm:text-[10px] font-bold text-[#006788]/80 dark:text-[#67e8f9]/70 uppercase tracking-wider sm:tracking-widest leading-none mt-0.5 whitespace-nowrap">
+              <span className="text-[9px] font-bold text-[#006788]/80 dark:text-[#67e8f9]/70 uppercase tracking-wider leading-none mt-0.5 whitespace-nowrap">
                 {texts.brandSubtitle}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links — Signature Turquoise Architectural Theme */}
-          <nav className="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-bold uppercase tracking-[0.02em] text-[#015474] dark:text-[#67e8f9]">
+          <nav className="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-xs xl:text-[13px] font-bold uppercase tracking-[0.02em] text-[#015474] dark:text-[#67e8f9]">
             <a
               href="#wall-cladding-catalogue"
               onClick={(e) => navigateToSection(e, "wall-cladding-catalogue", { tab: "cladding" })}
@@ -703,9 +703,9 @@ function HomePage() {
             <button
               type="button"
               onClick={() => setIsEstimateOpen(true)}
-              className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1.5 cursor-pointer font-bold text-sm uppercase"
+              className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1 cursor-pointer font-bold text-xs xl:text-[13px] uppercase"
             >
-              <Calculator className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
+              <Calculator className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8] shrink-0" />
               <span className="uppercase">{texts.nav.requestEstimate || "Request a quote"}</span>
             </button>
             <a
@@ -719,11 +719,11 @@ function HomePage() {
               trigger={
                 <button
                   type="button"
-                  className="group text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1.5 cursor-pointer font-bold uppercase"
+                  className="group text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1 cursor-pointer font-bold text-xs xl:text-[13px] uppercase"
                 >
-                  <Briefcase className="h-4 w-4 text-[#006788] dark:text-[#38bdf8] transition-transform group-hover:scale-110" />
+                  <Briefcase className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8] transition-transform group-hover:scale-110 shrink-0" />
                   <span className="uppercase">{texts.nav.jobOpenings || "Hirings"}</span>
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#015474] text-white text-[9.5px] font-black uppercase tracking-wider border border-[#006788]/40 shadow-xs animate-attention-badge select-none ml-0.5">
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#015474] text-white text-[9px] font-black uppercase tracking-wider border border-[#006788]/40 shadow-xs animate-attention-badge select-none ml-0.5">
                     <span className="relative flex h-1.5 w-1.5 mr-1">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#67e8f9] opacity-90" />
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#67e8f9]" />
@@ -743,7 +743,7 @@ function HomePage() {
           </nav>
 
           {/* Action CTAs */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 lg:gap-2 shrink-0">
             {/* Mobile Navigation Menu Drawer */}
             <div className="md:hidden">
               <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -948,9 +948,6 @@ function HomePage() {
               </Sheet>
             </div>
 
-            {/* Language Switcher — visible on sm+ (mobile already has it fixed in bottom bar) */}
-            <LanguageToggle className="hidden sm:inline-flex h-8 sm:h-9 px-2 sm:px-2.5 text-xs font-bold uppercase rounded-lg border border-[#006788]/30 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788]/60" />
-
             {/* Customer Tracking Dialog — visible on sm+ */}
             <div className="hidden sm:block">
               <CustomerInquiryLookupDialog
@@ -958,7 +955,7 @@ function HomePage() {
                   <Button
                     variant="outline"
                     size="default"
-                    className="h-8 sm:h-9 px-2 sm:px-3.5 gap-1 sm:gap-1.5 text-xs font-bold uppercase shadow-2xs border-[#006788]/40 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788] hover:text-[#004863] shrink-0 rounded-lg cursor-pointer"
+                    className="h-8 sm:h-9 px-2 sm:px-3 gap-1 text-[11px] xl:text-xs font-bold uppercase shadow-2xs border-[#006788]/40 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788] hover:text-[#004863] shrink-0 rounded-lg cursor-pointer"
                   >
                     <Search className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8] shrink-0" />
                     <span className="whitespace-nowrap uppercase">{texts.nav.trackInquiry}</span>
@@ -972,13 +969,16 @@ function HomePage() {
               asChild
               variant="outline"
               size="default"
-              className="hidden lg:inline-flex h-8 sm:h-9 px-2.5 sm:px-3 gap-1.5 text-xs font-bold uppercase shadow-2xs border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500 rounded-lg cursor-pointer transition-all"
+              className="hidden lg:inline-flex h-8 sm:h-9 px-2.5 gap-1 text-[11px] xl:text-xs font-bold uppercase shadow-2xs border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500 rounded-lg cursor-pointer transition-all"
             >
               <Link to="/demo">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0 animate-pulse" />
                 <span className="whitespace-nowrap uppercase">DEMO</span>
               </Link>
             </Button>
+
+            {/* Language Switcher — placed right before the Employees Login icon */}
+            <LanguageToggle className="hidden sm:inline-flex h-8 sm:h-9 px-2 text-[11px] xl:text-xs font-bold uppercase rounded-lg border border-[#006788]/30 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788]/60" />
 
             {/* Employees Login CTA — circled lock icon to save navbar space (desktop only; mobile in drawer menu) */}
             <Button
