@@ -915,37 +915,44 @@ function UserMenu({
         >
           {/* Solid Dark Turquoise header with identity */}
           <div className="material-sapphire relative">
-            <div className="relative z-10 flex items-start gap-3 px-3.5 py-2.5">
-              <Avatar className="h-10 w-10 border border-white/25 shadow-md">
-                <AvatarFallback className="bg-sidebar-primary text-[13px] font-bold text-sidebar-primary-foreground">
+            <div className="relative z-10 flex items-center gap-3 px-3.5 py-3">
+              <Avatar className="h-10 w-10 border border-cyan-300/35 ring-2 ring-cyan-400/15 shadow-md shrink-0">
+                <AvatarFallback className="bg-[#006788] text-[13px] font-bold text-white">
                   {initials}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-display text-[13px] font-bold text-white">
+                <div className="truncate font-display text-[13px] font-bold text-white leading-tight">
                   {isDemoActive ? "DEMO SUPER ADMIN" : email || "ACCOUNT"}
                 </div>
-                <div className="mt-0.5 flex items-center gap-1.5">
+                <div className="mt-1.5 flex items-center gap-2">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-sm px-1.5 py-px font-mono text-[10px] uppercase tracking-wider",
+                      "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] leading-none",
                       isSuperAdmin
-                        ? "bg-white/20 text-white border border-white/40 font-bold"
+                        ? "bg-gradient-to-r from-[#22d3ee]/25 to-[#06b6d4]/18 text-white border border-[#67e8f9]/45 shadow-[0_1px_8px_rgba(34,211,238,0.22)]"
                         : isAdmin
-                          ? "bg-sidebar-primary/25 text-sidebar-ring border border-sidebar-ring/40 font-semibold"
-                          : "bg-white/10 text-white/90",
+                          ? "bg-[#06b6d4]/20 text-cyan-100 border border-cyan-300/35"
+                          : "bg-white/10 text-white/90 border border-white/20",
                     )}
                   >
-                    {isSuperAdmin || isAdmin ? (
-                      <Shield className="h-2.5 w-2.5" aria-hidden />
+                    {isSuperAdmin ? (
+                      <ShieldCheck className="h-3 w-3 text-[#67e8f9] shrink-0" aria-hidden />
+                    ) : isAdmin ? (
+                      <Shield className="h-3 w-3 text-cyan-200 shrink-0" aria-hidden />
                     ) : null}
-                    {isSuperAdmin
-                      ? t("user.role.superAdmin", "Super Admin")
-                      : isAdmin
-                        ? t("user.role.admin", "Admin")
-                        : t("user.role.member", "Member")}
+                    <span>
+                      {isSuperAdmin
+                        ? t("user.role.superAdmin", "Super Admin")
+                        : isAdmin
+                          ? t("user.role.admin", "Admin")
+                          : t("user.role.member", "Member")}
+                    </span>
                   </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-200">
+                  <span className="text-white/35 text-[10px]" aria-hidden>
+                    •
+                  </span>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-cyan-200/90">
                     {t("brand.name", "STOS")}
                   </span>
                 </div>
