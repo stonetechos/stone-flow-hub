@@ -83,9 +83,9 @@ export const DEFAULT_LANDING_CONTENT: WebsiteLandingContent = {
   heroBenefit3: "Pan India Delivery",
   heroBenefit4: "Design-to-Installation Support",
 
-  showcaseSectionTitle: "Architectural Products & Live Executed Works",
+  showcaseSectionTitle: "Architectural Products & Executed Works",
   showcaseSectionSubtitle:
-    "Explore our precision-crafted stone cladding, mosaics, slabs, and real-world installations for luxury homes, hotels & temples.",
+    "Explore our precision-crafted stone cladding, mosaics, slabs, and real-world installations.",
   productsTabTitle: "Natural Stone Products & Catalogue",
   installationsTabTitle: "Live Installations & Executed Works (Instagram)",
 

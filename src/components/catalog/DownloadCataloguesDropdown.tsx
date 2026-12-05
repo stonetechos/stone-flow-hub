@@ -157,7 +157,7 @@ export function DownloadCataloguesDropdown({
         size="sm"
         variant="outline"
         onClick={handleShareWhatsapp}
-        className="h-9 px-2.5 sm:px-3 text-xs font-bold text-[#015474] dark:text-[#67e8f9] border-[#006788]/30 hover:bg-[#e0f1f5]/60 dark:hover:bg-[#015474]/30 hover:border-[#006788] gap-1.5 cursor-pointer shadow-xs rounded-xl bg-card/90 backdrop-blur-xs transition-all"
+        className="h-9 px-2.5 sm:px-3 text-xs font-bold uppercase text-[#015474] dark:text-[#67e8f9] border-[#006788]/30 hover:bg-[#e0f1f5]/60 dark:hover:bg-[#015474]/30 hover:border-[#006788] gap-1.5 cursor-pointer shadow-xs rounded-xl bg-card/90 backdrop-blur-xs transition-all"
         title={
           lang === "gu"
             ? "વોટ્સએપ પર કેટલોગ લિંક શેર કરો"
@@ -168,10 +168,10 @@ export function DownloadCataloguesDropdown({
       >
         <MessageCircle className="h-4 w-4 text-[#006788] fill-[#006788]/20 shrink-0" />
         <span className="hidden sm:inline">
-          {lang === "gu" ? "વોટ્સએપ લિંક" : lang === "hi" ? "व्हाट्सएप लिंक" : "WhatsApp Link"}
+          {lang === "gu" ? "વોટ્સએપ લિંક" : lang === "hi" ? "व्हाट्सएप लिंक" : "WHATSAPP LINK"}
         </span>
         <span className="sm:hidden">
-          {lang === "gu" ? "શેર" : lang === "hi" ? "शेयर" : "Share"}
+          {lang === "gu" ? "શેર" : lang === "hi" ? "शेयर" : "SHARE"}
         </span>
       </Button>
 
@@ -182,7 +182,7 @@ export function DownloadCataloguesDropdown({
             size="sm"
             variant="outline"
             className={cn(
-              "h-9 px-3 text-xs font-bold text-[#015474] dark:text-[#67e8f9] border-[#006788]/30 hover:bg-[#e0f1f5]/60 dark:hover:bg-[#015474]/30 hover:border-[#006788] gap-2 cursor-pointer shadow-xs rounded-xl bg-card/90 backdrop-blur-xs transition-all",
+              "h-9 px-3 text-xs font-bold uppercase text-[#015474] dark:text-[#67e8f9] border-[#006788]/30 hover:bg-[#e0f1f5]/60 dark:hover:bg-[#015474]/30 hover:border-[#006788] gap-2 cursor-pointer shadow-xs rounded-xl bg-card/90 backdrop-blur-xs transition-all",
               className,
             )}
             title="Download verified architectural catalogues (PDF)"
@@ -193,7 +193,7 @@ export function DownloadCataloguesDropdown({
                 ? "કેટલોગ ડાઉનલોડ (PDF)"
                 : lang === "hi"
                   ? "कैटलॉग डाउनलोड (PDF)"
-                  : "Download Catalogues (PDF)"}
+                  : "DOWNLOAD CATALOGUES (PDF)"}
             </span>
             {/* Subtle Indian Flag Tri-Color Accent Dots */}
             <span className="flex items-center gap-0.5 ml-0.5" aria-hidden="true">

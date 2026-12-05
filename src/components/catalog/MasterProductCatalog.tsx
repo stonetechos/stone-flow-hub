@@ -25,12 +25,6 @@ import { useState, useMemo, useEffect, useRef, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Layers,
-  Sparkles,
-  Gem,
-  Compass,
-  CircleDot,
-  Camera,
-  Landmark,
   X,
   ChevronDown,
   ChevronUp,
@@ -907,19 +901,18 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("cladding")}
           className={cn(
-            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
             currentTab === "cladding"
               ? "bg-[#015474] text-white shadow-xs"
               : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
           )}
         >
-          <Layers className="h-4 w-4" />
           <span>
             {lang === "gu"
               ? "કુદરતી પાષાણ ક્લેડિંગ (૨૭૫)"
               : lang === "hi"
                 ? "प्राकृतिक पाषाण क्लैडिंग (२७५)"
-                : "Natural Stone Cladding (275)"}
+                : "NATURAL STONE CLADDING (275)"}
           </span>
         </button>
 
@@ -927,19 +920,18 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("stone-veneer")}
           className={cn(
-            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
             currentTab === "stone-veneer"
               ? "bg-[#015474] text-white shadow-xs"
               : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
           )}
         >
-          <Sparkles className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
           <span>
             {lang === "gu"
               ? "અત્યંત પાતળી સ્ટોન વિનિયર (૯૮)"
               : lang === "hi"
                 ? "अत्यंत पतली स्टोन विनियर (९८)"
-                : "Stone Veneer (98)"}
+                : "STONE VENEER (98)"}
           </span>
         </button>
 
@@ -947,19 +939,18 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("glass-bricks")}
           className={cn(
-            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
             currentTab === "glass-bricks"
               ? "bg-[#015474] text-white shadow-xs"
               : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
           )}
         >
-          <Gem className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
           <span>
             {lang === "gu"
               ? "કાચની ઈંટો (૬૭)"
               : lang === "hi"
                 ? "कांच की ईंटें (६७)"
-                : "Glass Bricks (67)"}
+                : "GLASS BRICKS (67)"}
           </span>
         </button>
 
@@ -967,19 +958,18 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("clay-veneers")}
           className={cn(
-            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
             currentTab === "clay-veneers"
               ? "bg-[#015474] text-white shadow-xs"
               : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
           )}
         >
-          <Compass className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
           <span>
             {lang === "gu"
               ? "અત્યંત પાતળી લચીલી ક્લે વિનિયર્સ (૪૦)"
               : lang === "hi"
                 ? "अत्यंत पतली लचीली क्ले विनियर्स (४०)"
-                : "Clay Veneers (40)"}
+                : "CLAY VENEERS (40)"}
           </span>
         </button>
 
@@ -987,19 +977,18 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("pebbles")}
           className={cn(
-            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
             currentTab === "pebbles"
               ? "bg-[#015474] text-white shadow-xs"
               : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
           )}
         >
-          <CircleDot className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
           <span>
             {lang === "gu"
               ? "પાષાણ કાંકરા (૭૫)"
               : lang === "hi"
                 ? "पाषाण कंकड़ (पेबल्स) (७५)"
-                : "Stone Pebbles (75)"}
+                : "STONE PEBBLES (75)"}
           </span>
         </button>
 
@@ -1007,19 +996,18 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("sculptures")}
           className={cn(
-            "shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer",
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
             currentTab === "sculptures"
               ? "bg-[#015474] text-white shadow-xs"
               : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
           )}
         >
-          <Landmark className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
           <span>
             {lang === "gu"
               ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૭૦)"
               : lang === "hi"
                 ? "पाषाण मूर्तियां एवं कलाकृतियां (७०)"
-                : "Stone Sculptures & Articles (70)"}
+                : "STONE SCULPTURES & ARTICLES (70)"}
           </span>
         </button>
 
@@ -1028,7 +1016,7 @@ export function MasterProductCatalog({
           type="button"
           onClick={() => handleTabChange("installations")}
           className={cn(
-            "shrink-0 relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 whitespace-nowrap cursor-pointer border overflow-hidden",
+            "shrink-0 relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all duration-300 whitespace-nowrap cursor-pointer border overflow-hidden",
             "animate-works-glow",
             currentTab === "installations"
               ? "bg-gradient-to-r from-[#006788] via-[#015474] to-[#006788] text-white border-[#006788] shadow-[0_0_20px_rgba(1,84,116,0.35)]"
@@ -1039,13 +1027,12 @@ export function MasterProductCatalog({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006788] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006788]" />
           </span>
-          <Camera className="h-4 w-4 text-[#006788] dark:text-[#38bdf8] shrink-0" />
           <span className="tracking-wide">
             {lang === "gu"
               ? "અમારા કેટલાક કાર્યો"
               : lang === "hi"
                 ? "हमारे कुछ कार्य"
-                : "Few of Our Works"}
+                : "FEW OF OUR WORKS"}
           </span>
         </button>
       </div>

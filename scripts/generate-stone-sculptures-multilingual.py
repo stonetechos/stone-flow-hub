@@ -28,7 +28,15 @@ import time
 REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(os.path.join(REPO_DIR, "scripts"))
 
-from catalogue_translations import COMMON_I18N, get_fonts_css, to_indic
+from catalogue_translations import (
+    COMMON_I18N,
+    GU_BOLD_B64,
+    GU_REG_B64,
+    HI_BOLD_B64,
+    HI_REG_B64,
+    get_fonts_css,
+    to_indic,
+)
 
 CATALOG_JSON = os.path.join(REPO_DIR, "src/data/stone-sculptures-catalog.json")
 I18N_JSON = os.path.join(REPO_DIR, "src/data/stone-sculptures-i18n.json")
@@ -88,8 +96,40 @@ def localize_sizes(text, lang="en"):
     return s
 
 
+def get_sculptures_fonts_css(lang="en"):
+    if lang == "hi":
+        reg = HI_REG_B64
+        bold = HI_BOLD_B64
+        fam = "CatalogHindiFont"
+        fallback = "'Kohinoor Devanagari', -apple-system, sans-serif"
+    elif lang == "gu":
+        reg = GU_REG_B64
+        bold = GU_BOLD_B64
+        fam = "CatalogGujaratiFont"
+        fallback = "'Kohinoor Gujarati', -apple-system, sans-serif"
+    else:
+        return get_fonts_css("en")
+
+    rules = []
+    for w in ["100", "200", "300", "400", "500", "normal"]:
+        rules.append(
+            f"@font-face {{ font-family: '{fam}'; src: url('data:font/ttf;base64,{reg}') format('truetype'); font-weight: {w}; font-style: normal; }}"
+        )
+    for w in ["600", "700", "800", "900", "bold"]:
+        rules.append(
+            f"@font-face {{ font-family: '{fam}'; src: url('data:font/ttf;base64,{bold}') format('truetype'); font-weight: {w}; font-style: normal; }}"
+        )
+    rules.append(
+        f"body {{ font-family: '{fam}', {fallback} !important; }}"
+    )
+    rules.append(
+        "html[lang='hi'], html[lang='hi'] *, html[lang='gu'], html[lang='gu'] * { letter-spacing: 0 !important; font-kerning: normal; font-variant-ligatures: normal; text-transform: none !important; }"
+    )
+    return "\n".join(rules)
+
+
 def generate_css(lang="en"):
-    font_css = get_fonts_css(lang)
+    font_css = get_sculptures_fonts_css(lang)
     base_css = """
 @page {
   size: 297mm 210mm;
@@ -596,7 +636,7 @@ def generate_html(lang="en"):
 
     if lang == "hi":
         cover_brand = "स्टोन टेक एटेलियर"
-        cover_subbrand = "बेस्पोक पाषाण मूर्तियां एवं वास्तुशिल्पीय कलाकृतियां · २०२६-२०२७ संस्करण"
+        cover_subbrand = "विशिष्ट हस्तनिर्मित पाषाण मूर्तियां एवं वास्तुशिल्पीय कलाकृतियां · २०२६-२०२७ संस्करण"
         c_title = "पाषाण मूर्तियां एवं<br><span>सजावटी कलाकृतियां</span>"
         c_sub = "हस्त-नक्काशीदार मकराना संगमरमर मूर्तियां, अमूर्त समकालीन कलाकृतियां, पवित्र देवालय प्रतिमाएं, बलुआ पत्थर जल फव्वारे, जालीदार आसन, उद्यान लालटेन एवं मोनोलिथ प्लांटर्स"
         pills = [
@@ -611,7 +651,7 @@ def generate_html(lang="en"):
         prod_contact_footer = "WWW.STONETECH.IN · प्रत्यक्ष पूछताछ: +91 97844 52998 / +91 77420 90866"
     elif lang == "gu":
         cover_brand = "સ્ટોન ટેક એટેલિયર"
-        cover_subbrand = "બેસ્પોક પાષાણ મૂર્તિઓ અને સુશોભન કલાકૃતિઓ · ૨૦૨૬-૨૦૨૭ આવૃત્તિ"
+        cover_subbrand = "વિશિષ્ટ હસ્તનિર્મિત પાષાણ મૂર્તિઓ અને સુશોભન કલાકૃતિઓ · ૨૦૨૬-૨૦૨૭ આવૃત્તિ"
         c_title = "પથ્થરની મૂર્તિઓ અને<br><span>સુશોભન કલાકૃતિઓ</span>"
         c_sub = "હાથ-કોતરણીદાર મકરાણા આરસ શિલ્પો, અમૂર્ત આધુનિક કલાકૃતિઓ, પવિત્ર મૂર્તિઓ, સેન્ડસ્ટોન જળ ફુવારા, જાળીદાર બેઠકો, બગીચાના ફાનસ અને મોનોલિથ પ્લાન્ટર્સ"
         pills = [
@@ -1118,7 +1158,7 @@ def generate_html(lang="en"):
     elif lang == "gu":
         end_code = to_indic(f"ST-SC-{total_products:03d}", "gu")
         b_sub = "હાથ-કોતરણીદાર પાષાણ મૂર્તિઓ, ફુવારા અને સુશોભન કલાકૃતિઓ"
-        b_c2_title = "બેસ્પોક ઓર્ડર અને આર્કિટેક્ટ પૂછપરછ"
+        b_c2_title = "વિશિષ્ટ ઓર્ડર અને આર્કિટેક્ટ પૂછપરછ"
         b_c2_body = f"""<strong>કસ્ટમ ક્વોટેશન અને ઓર્ડર માટે:</strong><br>
         • પસંદ કરેલ પ્રોડક્ટ કોડ (દા.ત. ST-SC-૦૦૧ થી {end_code}) અને જરૂરી ઊંચાઈ/માપ અમને WhatsApp પર મોકલો.<br>
         • પ્રોજેક્ટ આર્કિટેક્ટ્સ અને ઇન્ટિરિયર ડિઝાઇનર્સ માટે ખાસ ટ્રેડ પ્રાઇસિંગ અને સાઇઝ કન્સલ્ટેશન ઉપલબ્ધ છે.<br><br>
@@ -1140,6 +1180,28 @@ def generate_html(lang="en"):
         • Official Portal: www.stonetech.in"""
         b_disc = "Direct Manufacturer &amp; Exporter of Hand-Carved Natural Stone Sculptures, Sacred Murtis &amp; Architectural Articles.<br>All rights reserved © 2026-2027 Stone Tech Private Limited. Natural stone veining and tone variations are hallmarks of genuine quarried stone."
 
+    if lang == "hi":
+        b_c1_body = f"""<strong>स्टोन टेक प्राइवेट लिमिटेड</strong><br>
+        {studio_addr}<br><br>
+        <strong>प्रत्यक्ष WhatsApp एवं सेल्स हॉटलाइन:</strong> +91 97844 52998 / +91 77420 90866<br>
+        <strong>ईमेल:</strong> info@stonetech.in · sales@stonetech.in<br>
+        <strong>आधिकारिक वेबसाइट:</strong> www.stonetech.in<br>
+        <em>स्टूडियो समय: सोमवार – शनिवार, प्रातः १०:०० – सायं ७:३० IST</em>"""
+    elif lang == "gu":
+        b_c1_body = f"""<strong>સ્ટોન ટેક પ્રાઇવેટ લિમિટેડ</strong><br>
+        {studio_addr}<br><br>
+        <strong>સીધી WhatsApp અને સેલ્સ હોટલાઇન:</strong> +91 97844 52998 / +91 77420 90866<br>
+        <strong>ઈમેલ:</strong> info@stonetech.in · sales@stonetech.in<br>
+        <strong>અધિકૃત વેબસાઇટ:</strong> www.stonetech.in<br>
+        <em>સ્ટુડિયો સમય: સોમવાર – શનિવાર, સવારે ૧૦:૦૦ – સાંજે ૭:૩૦ IST</em>"""
+    else:
+        b_c1_body = f"""<strong>STONE TECH PRIVATE LIMITED</strong><br>
+        {studio_addr}<br><br>
+        <strong>Direct WhatsApp &amp; Sales Hotline:</strong> +91 97844 52998 / +91 77420 90866<br>
+        <strong>Email:</strong> info@stonetech.in · sales@stonetech.in<br>
+        <strong>Official Website:</strong> www.stonetech.in<br>
+        <em>Atelier Hours: Monday – Saturday, 10:00 AM – 7:30 PM IST</em>"""
+
     parts.append(f"""
 <div class="page back-page">
   <div class="back-border">
@@ -1156,12 +1218,7 @@ def generate_html(lang="en"):
     <div class="studio-grid">
       <div class="studio-card">
         <div class="studio-card-title">{studio_title}</div>
-        <strong>STONE TECH PRIVATE LIMITED</strong><br>
-        {studio_addr}<br><br>
-        <strong>Direct WhatsApp &amp; Sales Hotline:</strong> +91 97844 52998 / +91 77420 90866<br>
-        <strong>Email:</strong> info@stonetech.in · sales@stonetech.in<br>
-        <strong>Official Website:</strong> www.stonetech.in<br>
-        <em>Atelier Hours: Monday – Saturday, 10:00 AM – 7:30 PM IST</em>
+        {b_c1_body}
       </div>
 
       <div class="studio-card">

@@ -1212,15 +1212,18 @@ function HomePage() {
           {/* Section Header */}
           <div className="text-center space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#015474] dark:text-[#67e8f9]">
-              {isEn
+              {(isEn
                 ? cmsContent.showcaseSectionTitle || texts.showcase.sectionTitle
-                : texts.showcase.sectionTitle}
+                : texts.showcase.sectionTitle
+              ).replace(/\blive\s+/gi, "")}
             </h2>
             <p className="text-base sm:text-lg text-[#015474]/80 dark:text-[#67e8f9]/80 max-w-2xl mx-auto font-medium">
               {isEn
                 ? (cmsContent.showcaseSectionSubtitle || texts.showcase.sectionSubtitle)
                     .replace(/with transparent factory rates attached,?\s*/gi, "")
                     .replace(/with transparent factory rates,?\s*/gi, "")
+                    .replace(/luxury villa,\s*hotel\s*(?:&|and)\s*mandir\s*/gi, "")
+                    .replace(/\s*for luxury homes,\s*hotels\s*(?:&|and)\s*temples/gi, "")
                 : texts.showcase.sectionSubtitle}
             </p>
           </div>
@@ -1228,22 +1231,9 @@ function HomePage() {
           {/* TOP-RIGHT CATALOGUE PDF DOWNLOAD CONTROL (ABOVE THE BOX) */}
           <div
             id="download-catalogues"
-            className="relative z-30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-2 sm:mb-3 pt-1 scroll-mt-28"
+            className="relative z-30 flex items-center justify-end gap-3 mb-2 sm:mb-3 pt-1 scroll-mt-28"
           >
             <div id="catalogues" className="scroll-mt-28" />
-            <div className="hidden sm:flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006788] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006788]" />
-              </span>
-              <span>
-                {currentLang === "gu"
-                  ? "વાસ્તુશિલ્પીય કેટલોગ્સ અને સ્પેસિફિકેશન્સ"
-                  : currentLang === "hi"
-                    ? "वास्तुशिल्पीय कैटलॉग एवं विनिर्देश"
-                    : "Architectural Catalogues & Specifications"}
-              </span>
-            </div>
 
             <div className="w-full sm:w-auto flex items-center justify-end">
               <DownloadCataloguesDropdown />
