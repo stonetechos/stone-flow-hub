@@ -918,7 +918,7 @@ function UserMenu({
               </Avatar>
               <div className="min-w-0 flex-1">
                 <div className="truncate font-display text-[13px] font-bold text-white">
-                  {isDemoActive ? "Demo Super Admin" : email || "Account"}
+                  {isDemoActive ? "DEMO SUPER ADMIN" : email || "ACCOUNT"}
                 </div>
                 <div className="mt-0.5 flex items-center gap-1.5">
                   <span
@@ -954,7 +954,7 @@ function UserMenu({
             </div>
           </div>
 
-          <div className="bg-surface-card py-1">
+          <div className="bg-surface-card py-1 uppercase tracking-[0.02em]">
             {(isSuperAdmin || isAdmin || isDemoActive) && (
               <>
                 <div className="px-2.5 py-1.5">
@@ -973,33 +973,33 @@ function UserMenu({
                       onClick={() => void setMode(false)}
                       disabled={!isDemoActive}
                       className={cn(
-                        "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all border cursor-pointer",
+                        "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold uppercase transition-all border cursor-pointer",
                         !isDemoActive
                           ? "bg-[#015474] text-white border-[#015474] shadow-xs"
                           : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
                       )}
                     >
                       <Radio className="h-3 w-3 shrink-0" aria-hidden />
-                      <span className="truncate">Stone Tech</span>
+                      <span className="truncate uppercase">Stone Tech</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => void setMode(true)}
                       disabled={isDemoActive}
                       className={cn(
-                        "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all border cursor-pointer",
+                        "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold uppercase transition-all border cursor-pointer",
                         isDemoActive
                           ? "bg-amber-50 text-amber-900 border-amber-300 shadow-xs dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700"
                           : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
                       )}
                     >
                       <FlaskConical className="h-3 w-3 shrink-0" aria-hidden />
-                      <span className="truncate">{t("common.demo", "Demo")}</span>
+                      <span className="truncate uppercase">{t("common.demo", "Demo")}</span>
                     </button>
                   </div>
                 </div>
                 {isDemoActive && (isAdmin || isSuperAdmin) && (
-                  <DropdownMenuItem onSelect={() => setConfirmReset(true)}>
+                  <DropdownMenuItem className="uppercase" onSelect={() => setConfirmReset(true)}>
                     <RefreshCw className="mr-2 h-4 w-4 text-amber-600" aria-hidden />
                     {t("common.resetDemoData", "Reset Demo Data")}
                   </DropdownMenuItem>
@@ -1008,26 +1008,29 @@ function UserMenu({
               </>
             )}
 
-            <DropdownMenuItem asChild>
+            <DropdownMenuItem asChild className="uppercase">
               <a
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center w-full cursor-pointer text-xs"
+                className="flex items-center w-full cursor-pointer text-xs uppercase"
               >
                 <Globe className="mr-2 h-4 w-4 text-[#006788] dark:text-[#38bdf8]" aria-hidden />
-                <span className="flex-1 font-medium">
+                <span className="flex-1 font-medium uppercase">
                   {t("user.visitWebsite", "Visit Public Website")}
                 </span>
                 <ExternalLink className="ml-auto h-3.5 w-3.5 text-muted-foreground" aria-hidden />
               </a>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => void navigate({ to: "/communication" })}>
+            <DropdownMenuItem
+              className="uppercase"
+              onClick={() => void navigate({ to: "/communication" })}
+            >
               <MessageSquare
                 className="mr-2 h-4 w-4 text-[#006788] dark:text-[#38bdf8]"
                 aria-hidden
               />
-              <span className="flex-1 font-medium">
+              <span className="flex-1 font-medium uppercase">
                 {t("user.whatsappCrm", "WhatsApp Web & CRM")}
               </span>
               <span className="relative flex h-2 w-2 ml-2">
@@ -1036,30 +1039,40 @@ function UserMenu({
               </span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => void navigate({ to: "/settings" })}>
+            <DropdownMenuItem
+              className="uppercase"
+              onClick={() => void navigate({ to: "/settings" })}
+            >
               <UserIcon className="mr-2 h-4 w-4" aria-hidden />
               {t("user.profile", "Profile")}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => void navigate({ to: "/settings" })}>
+            <DropdownMenuItem
+              className="uppercase"
+              onClick={() => void navigate({ to: "/settings" })}
+            >
               <SettingsIcon className="mr-2 h-4 w-4" aria-hidden />
               {t("user.preferences", "Preferences")}
             </DropdownMenuItem>
             {(isAdmin || isSuperAdmin) && (
-              <DropdownMenuItem onClick={() => void navigate({ to: "/admin/users" })}>
+              <DropdownMenuItem
+                className="uppercase"
+                onClick={() => void navigate({ to: "/admin/users" })}
+              >
                 <ShieldCheck
                   className="mr-2 h-4 w-4 text-[#006788] dark:text-[#38bdf8]"
                   aria-hidden
                 />
-                <span>{t("admin.usersTitle", "User & Role Management")}</span>
+                <span className="uppercase">{t("admin.usersTitle", "User & Role Management")}</span>
               </DropdownMenuItem>
             )}
             {onOpenCustomizeNav && (
-              <DropdownMenuItem onClick={onOpenCustomizeNav}>
+              <DropdownMenuItem className="uppercase" onClick={onOpenCustomizeNav}>
                 <Sliders className="mr-2 h-4 w-4" aria-hidden />
                 {t("user.customizeNav", "Customize Tabs & Width")}
               </DropdownMenuItem>
             )}
             <DropdownMenuItem
+              className="uppercase"
               onSelect={(e) => {
                 e.preventDefault();
                 onOpenShortcuts();
@@ -1074,7 +1087,7 @@ function UserMenu({
             <DropdownMenuSeparator />
             {/* Quick Language switcher */}
             <div className="px-2.5 py-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-text-muted mb-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-text-muted mb-1.5 uppercase">
                 <Languages className="h-3.5 w-3.5 text-primary" />
                 <span>{t("common.language", "Language / भाषा")}</span>
               </div>
@@ -1093,7 +1106,7 @@ function UserMenu({
                       void changeAppLanguage(lang.code);
                     }}
                     className={cn(
-                      "py-1 px-1.5 rounded text-[11px] font-bold text-center transition-all border notranslate",
+                      "py-1 px-1.5 rounded text-[11px] font-bold uppercase text-center transition-all border notranslate",
                       currentLang === lang.code
                         ? "bg-primary text-primary-foreground border-primary shadow-xs"
                         : "bg-surface-panel text-text-primary border-border-default hover:bg-surface-elevated",
@@ -1107,7 +1120,7 @@ function UserMenu({
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={onSignOut}
-              className="text-intent-destructive focus:text-intent-destructive"
+              className="text-intent-destructive focus:text-intent-destructive uppercase"
             >
               <LogOut className="mr-2 h-4 w-4" aria-hidden />
               {t("user.signOut", "Sign out")}

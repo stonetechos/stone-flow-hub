@@ -46,7 +46,7 @@ export function LanguageToggle({ className }: { className?: string }) {
           <span
             data-no-translate="true"
             translate="no"
-            className="font-bold text-text-primary text-[11px] sm:text-xs tracking-tight notranslate"
+            className="font-bold uppercase text-text-primary text-[11px] sm:text-xs tracking-tight notranslate"
           >
             {activeLangDef.short}
           </span>
@@ -56,20 +56,20 @@ export function LanguageToggle({ className }: { className?: string }) {
         align="end"
         data-no-translate="true"
         translate="no"
-        className="w-[140px] z-50 notranslate"
+        className="w-[140px] z-50 uppercase notranslate"
       >
         {SUPPORTED_LANGUAGES.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             data-no-translate="true"
             translate="no"
-            className="flex items-center justify-between cursor-pointer py-2 text-xs font-semibold notranslate"
+            className="flex items-center justify-between cursor-pointer py-2 text-xs font-semibold uppercase notranslate"
             onSelect={() => handleLanguageChange(lang.code)}
           >
             <span
               data-no-translate="true"
               translate="no"
-              className="font-semibold text-foreground notranslate"
+              className="font-semibold uppercase text-foreground notranslate"
             >
               {LANGUAGE_DISPLAY_NAMES[lang.code] || lang.nativeLabel}
             </span>

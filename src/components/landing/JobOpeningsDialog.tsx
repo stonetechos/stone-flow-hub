@@ -71,9 +71,9 @@ export function JobOpeningsDialog({ trigger }: JobOpeningsDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {trigger || (
-          <button className="group hover:text-[#006788] dark:hover:text-[#38bdf8] transition-colors cursor-pointer flex items-center gap-1.5 text-sm font-semibold text-foreground/80 py-1 whitespace-nowrap">
+          <button className="group hover:text-[#006788] dark:hover:text-[#38bdf8] transition-colors cursor-pointer flex items-center gap-1.5 text-sm font-semibold uppercase text-foreground/80 py-1 whitespace-nowrap">
             <Briefcase className="h-4 w-4 text-[#006788] dark:text-[#38bdf8] transition-transform group-hover:scale-110" />
-            <span>Hirings</span>
+            <span className="uppercase">Hirings</span>
             <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#015474] text-white font-bold border border-[#006788]/40 shadow-xs animate-attention-badge select-none ml-0.5">
               <span className="relative flex h-1.5 w-1.5 mr-1">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#67e8f9] opacity-90" />

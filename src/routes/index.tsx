@@ -703,15 +703,15 @@ function HomePage() {
             <button
               type="button"
               onClick={() => setIsEstimateOpen(true)}
-              className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1.5 cursor-pointer font-bold text-sm"
+              className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1.5 cursor-pointer font-bold text-sm uppercase"
             >
               <Calculator className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
-              <span>{texts.nav.requestEstimate || "Request a quote"}</span>
+              <span className="uppercase">{texts.nav.requestEstimate || "Request a quote"}</span>
             </button>
             <a
               href="#why-us"
               onClick={(e) => navigateToSection(e, "why-us")}
-              className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold"
+              className="text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 font-bold uppercase"
             >
               {texts.nav.whyUs || "Why us"}
             </a>
@@ -719,10 +719,10 @@ function HomePage() {
               trigger={
                 <button
                   type="button"
-                  className="group text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1.5 cursor-pointer font-bold"
+                  className="group text-[#015474] hover:text-[#004863] dark:text-[#67e8f9] dark:hover:text-white transition-colors whitespace-nowrap py-1 flex items-center gap-1.5 cursor-pointer font-bold uppercase"
                 >
                   <Briefcase className="h-4 w-4 text-[#006788] dark:text-[#38bdf8] transition-transform group-hover:scale-110" />
-                  <span>{texts.nav.jobOpenings || "Hirings"}</span>
+                  <span className="uppercase">{texts.nav.jobOpenings || "Hirings"}</span>
                   <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#015474] text-white text-[9.5px] font-black uppercase tracking-wider border border-[#006788]/40 shadow-xs animate-attention-badge select-none ml-0.5">
                     <span className="relative flex h-1.5 w-1.5 mr-1">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#67e8f9] opacity-90" />
@@ -805,7 +805,7 @@ function HomePage() {
                           fromMobileDrawer: true,
                         })
                       }
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <Layers className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
                       <span>{texts.nav.ourProducts || "Products"}</span>
@@ -821,7 +821,7 @@ function HomePage() {
                           fallbackId: "wall-cladding-catalogue",
                         })
                       }
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <Gem className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
                       <span>{texts.nav.ourWork || "Works"}</span>
@@ -834,17 +834,19 @@ function HomePage() {
                         setMobileMenuOpen(false);
                         setIsEstimateOpen(true);
                       }}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all cursor-pointer text-left"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all cursor-pointer text-left"
                     >
                       <Calculator className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
-                      <span>{texts.nav.requestEstimate || "Request a quote"}</span>
+                      <span className="uppercase">
+                        {texts.nav.requestEstimate || "Request a quote"}
+                      </span>
                     </button>
 
                     {/* Why us */}
                     <a
                       href="#why-us"
                       onClick={(e) => navigateToSection(e, "why-us", { fromMobileDrawer: true })}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <ShieldCheck className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
                       <span>{texts.nav.whyUs || "Why us"}</span>
@@ -856,11 +858,13 @@ function HomePage() {
                         trigger={
                           <button
                             type="button"
-                            className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all cursor-pointer text-left"
+                            className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all cursor-pointer text-left"
                           >
                             <div className="flex items-center gap-3">
                               <Briefcase className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
-                              <span>{texts.nav.jobOpenings || "Hirings"}</span>
+                              <span className="uppercase">
+                                {texts.nav.jobOpenings || "Hirings"}
+                              </span>
                             </div>
                             <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#015474] text-white font-bold text-[9px] uppercase tracking-wider border border-[#006788]/40 shadow-xs animate-attention-badge">
                               <span className="relative flex h-1.5 w-1.5 mr-1">
@@ -880,10 +884,10 @@ function HomePage() {
                         trigger={
                           <button
                             type="button"
-                            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all cursor-pointer text-left"
+                            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all cursor-pointer text-left"
                           >
                             <Search className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
-                            <span>{texts.nav.trackInquiry}</span>
+                            <span className="uppercase">{texts.nav.trackInquiry}</span>
                           </button>
                         }
                       />
@@ -895,13 +899,13 @@ function HomePage() {
                       onClick={(e) =>
                         navigateToSection(e, "contact-us", { fromMobileDrawer: true })
                       }
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-[#015474] dark:text-[#67e8f9] hover:bg-[#e0f1f5] hover:text-[#004863] dark:hover:bg-[#015474]/30 dark:hover:text-white transition-all"
                     >
                       <Phone className="h-4 w-4 text-[#006788] dark:text-[#38bdf8]" />
                       <span>{texts.nav.contact}</span>
                     </a>
 
-                    <div className="pt-3 border-t border-[#006788]/20 mt-3 space-y-2">
+                    <div className="pt-3 border-t border-[#006788]/20 mt-3 space-y-2 uppercase">
                       <div className="text-[10px] font-bold text-[#006788] uppercase tracking-wider px-2 py-1">
                         Privilege & Staff
                       </div>
@@ -909,10 +913,10 @@ function HomePage() {
                       <Link
                         to="/demo"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-amber-700 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all"
                       >
                         <Sparkles className="h-4 w-4 text-amber-500" />
-                        <span>Live ERP Demo Profile</span>
+                        <span>DEMO</span>
                       </Link>
 
                       <Link
@@ -945,7 +949,7 @@ function HomePage() {
             </div>
 
             {/* Language Switcher — visible on sm+ (mobile already has it fixed in bottom bar) */}
-            <LanguageToggle className="hidden sm:inline-flex h-8 sm:h-9 px-2 sm:px-2.5 text-xs font-bold rounded-lg border border-[#006788]/30 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788]/60" />
+            <LanguageToggle className="hidden sm:inline-flex h-8 sm:h-9 px-2 sm:px-2.5 text-xs font-bold uppercase rounded-lg border border-[#006788]/30 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788]/60" />
 
             {/* Customer Tracking Dialog — visible on sm+ */}
             <div className="hidden sm:block">
@@ -954,25 +958,25 @@ function HomePage() {
                   <Button
                     variant="outline"
                     size="default"
-                    className="h-8 sm:h-9 px-2 sm:px-3.5 gap-1 sm:gap-1.5 text-xs font-bold shadow-2xs border-[#006788]/40 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788] hover:text-[#004863] shrink-0 rounded-lg cursor-pointer"
+                    className="h-8 sm:h-9 px-2 sm:px-3.5 gap-1 sm:gap-1.5 text-xs font-bold uppercase shadow-2xs border-[#006788]/40 bg-[#e0f1f5]/50 text-[#015474] hover:bg-[#e0f1f5] hover:border-[#006788] hover:text-[#004863] shrink-0 rounded-lg cursor-pointer"
                   >
                     <Search className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8] shrink-0" />
-                    <span className="whitespace-nowrap">{texts.nav.trackInquiry}</span>
+                    <span className="whitespace-nowrap uppercase">{texts.nav.trackInquiry}</span>
                   </Button>
                 }
               />
             </div>
 
-            {/* Live ERP Demo CTA — public 1-click access for anyone / recruiters / clients */}
+            {/* Demo CTA — public 1-click access for anyone / recruiters / clients */}
             <Button
               asChild
               variant="outline"
               size="default"
-              className="hidden lg:inline-flex h-8 sm:h-9 px-2.5 sm:px-3 gap-1.5 text-xs font-bold shadow-2xs border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500 rounded-lg cursor-pointer transition-all"
+              className="hidden lg:inline-flex h-8 sm:h-9 px-2.5 sm:px-3 gap-1.5 text-xs font-bold uppercase shadow-2xs border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500 rounded-lg cursor-pointer transition-all"
             >
               <Link to="/demo">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0 animate-pulse" />
-                <span className="whitespace-nowrap">Live ERP Demo</span>
+                <span className="whitespace-nowrap uppercase">DEMO</span>
               </Link>
             </Button>
 
