@@ -1001,9 +1001,9 @@ function HomePage() {
       </header>
 
       {/* 2. ARCHITECTURAL HERO SECTION */}
-      <section className="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 border-b border-[#E9E6E1] dark:border-stone-800 bg-[#FAF8F4] dark:bg-slate-950">
+      <section className="relative overflow-hidden pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20 border-b border-[#E9E6E1] dark:border-stone-800 bg-[#FAF8F4] dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* LEFT COLUMN: Authority, Brand Prestige, Metrics & Value Checklist */}
             <div className="lg:col-span-6 space-y-5 sm:space-y-6 pt-1 lg:pt-2 flex flex-col justify-between animate-in fade-in-50 duration-300">
               {/* Main Heading & MAIN HIGHLIGHT: Standing Stoneman AI Feature */}
@@ -1182,7 +1182,7 @@ function HomePage() {
             {/* RIGHT COLUMN: Scaled Sacred Shree Yantra & Prepayment Privilege Showcase */}
             <div
               id="lead-form"
-              className="lg:col-span-6 scroll-mt-24 flex flex-col justify-center animate-in fade-in-50 duration-300"
+              className="lg:col-span-6 scroll-mt-24 flex flex-col justify-start lg:pt-2 animate-in fade-in-50 duration-300"
             >
               <ShreeYantraHeroShowcase
                 lang={currentLang as "en" | "hi" | "gu"}
