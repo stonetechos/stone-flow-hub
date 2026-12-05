@@ -916,7 +916,7 @@ function HomePage() {
                         className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-amber-700 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all"
                       >
                         <Sparkles className="h-4 w-4 text-amber-500" />
-                        <span>DEMO</span>
+                        <span>STOS DEMO</span>
                       </Link>
 
                       <Link
@@ -973,7 +973,7 @@ function HomePage() {
             >
               <Link to="/demo">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0 animate-pulse" />
-                <span className="whitespace-nowrap uppercase">DEMO</span>
+                <span className="whitespace-nowrap uppercase">STOS DEMO</span>
               </Link>
             </Button>
 
