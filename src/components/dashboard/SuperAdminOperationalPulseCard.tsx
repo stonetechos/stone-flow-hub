@@ -28,8 +28,6 @@ interface SuperAdminOperationalPulseCardProps {
   dueLiabilities?: Array<{ name: string; amount: number; due_day_of_month?: number | null }>;
 }
 
-type PulseFilter = "all" | "strength" | "attention";
-
 const PULSE_ICONS: Record<PulseIconKey, typeof TrendingUp> = {
   trending: TrendingUp,
   truck: Truck,
@@ -169,8 +167,6 @@ export function SuperAdminOperationalPulseCard({
   const isHindi = lang === "hi";
   const isGujarati = lang === "gu";
 
-  const [filter, setFilter] = useState<PulseFilter>("all");
-  const [expandAll, setExpandAll] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     "profit-goal": true,
     "overdue-receivables": true,
@@ -182,15 +178,10 @@ export function SuperAdminOperationalPulseCard({
   );
 
   const toggleItem = (id: string) => {
-    setExpandAll(false);
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleToggleExpandAll = () => {
-    setExpandAll((prev) => !prev);
-  };
-
-  const isRowExpanded = (id: string) => expandAll || Boolean(expandedIds[id]);
+  const isRowExpanded = (id: string) => Boolean(expandedIds[id]);
 
   // SVG dual-ring geometry for the turquoise telemetry header pod
   const outerR = 23;
@@ -206,15 +197,12 @@ export function SuperAdminOperationalPulseCard({
       : isGujarati
         ? "એક્ઝિક્યુટિવ ઇન્ટેલિજન્સ · ઓપરેશનલ સ્વાસ્થ્ય"
         : "Executive Intelligence · Operational Health & Bottlenecks",
-    all: isHindi ? "सभी" : isGujarati ? "બધા" : "All",
     goingGood: isHindi ? "मजबूत प्रदर्शन" : isGujarati ? "મજબૂત પ્રદર્શન" : "Going Strong",
     attention: isHindi
       ? "ध्यान देने योग्य"
       : isGujarati
         ? "ધ્યાન આપવા યોગ્ય"
         : "Requiring Attention",
-    expandAll: isHindi ? "सभी खोलें" : isGujarati ? "બધું ખોલો" : "Expand All",
-    compact: isHindi ? "संक्षिप्त" : isGujarati ? "ટૂંકું" : "Compact",
     pulseScore: isHindi ? "पल्स" : isGujarati ? "પલ્સ" : "Pulse",
     profitChip: isHindi ? "लाभ लक्ष्य" : isGujarati ? "નફા લક્ષ્ય" : "Profit Goal",
     dispatchChip: isHindi ? "समय प्रेषण" : isGujarati ? "સમય ડિસ્પેચ" : "On-Time",
@@ -231,63 +219,14 @@ export function SuperAdminOperationalPulseCard({
       )}
       aria-label="Super Admin Operational Pulse"
     >
-      {/* Top Header + Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#c9d1d4]/70 dark:border-cyan-900/50 pb-3.5 mb-4">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white shadow-xs">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <h2 className="font-display text-sm sm:text-base lg:text-lg font-black uppercase tracking-tight text-engraved-title break-words">
-            {labels.heading}
-          </h2>
+      {/* Top Header */}
+      <div className="flex items-center gap-2.5 border-b border-[#c9d1d4]/70 dark:border-cyan-900/50 pb-3.5 mb-4 min-w-0">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#015474] to-[#006788] text-white shadow-xs">
+          <ShieldCheck className="h-5 w-5" />
         </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {/* Segmented Filter Pills */}
-          <div className="inline-flex items-center rounded-xl bg-[#e0f1f5]/85 dark:bg-[#012b3c] p-0.5 border border-[#c9d1d4] dark:border-cyan-900/60">
-            {(
-              [
-                {
-                  id: "all" as const,
-                  label: `${labels.all} (${toIndicDigits(pulse.strengths.length + pulse.attentions.length, lang)})`,
-                },
-                {
-                  id: "strength" as const,
-                  label: `${labels.goingGood} (${toIndicDigits(pulse.strengths.length, lang)})`,
-                },
-                {
-                  id: "attention" as const,
-                  label: `${labels.attention} (${toIndicDigits(pulse.attentions.length, lang)})`,
-                },
-              ] as const
-            ).map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className={cn(
-                    "px-2.5 py-1 rounded-lg font-mono text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer",
-                    active
-                      ? "bg-[#015474] text-white shadow-xs dark:bg-cyan-600"
-                      : "text-[#015474] dark:text-cyan-300 hover:bg-white/60 dark:hover:bg-cyan-950/60",
-                  )}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleToggleExpandAll}
-            className="px-2.5 py-1.5 rounded-xl border border-[#c9d1d4] dark:border-cyan-900/60 bg-white/80 dark:bg-[#012b3c] font-mono text-[10px] font-bold uppercase tracking-wider text-[#015474] dark:text-cyan-200 hover:bg-[#e0f1f5] dark:hover:bg-cyan-950 transition-colors cursor-pointer"
-          >
-            {expandAll ? labels.compact : labels.expandAll}
-          </button>
-        </div>
+        <h2 className="font-display text-sm sm:text-base lg:text-lg font-black uppercase tracking-tight text-engraved-title break-words">
+          {labels.heading}
+        </h2>
       </div>
 
       {/* Deep Turquoise Telemetry Strip */}
@@ -360,28 +299,24 @@ export function SuperAdminOperationalPulseCard({
                 key: "profit",
                 label: labels.profitChip,
                 value: `${toIndicDigits(pulse.targetAchievedPct, lang)}%`,
-                targetFilter: "strength" as const,
                 targetId: "profit-goal",
               },
               {
                 key: "dispatch",
                 label: labels.dispatchChip,
                 value: `${toIndicDigits(pulse.onTimeDispatchRate, lang)}%`,
-                targetFilter: "strength" as const,
                 targetId: "dispatch-velocity",
               },
               {
                 key: "margin",
                 label: labels.marginChip,
                 value: `${toIndicDigits(pulse.grossMarginPct, lang)}%`,
-                targetFilter: "strength" as const,
                 targetId: "gross-margin",
               },
               {
                 key: "alerts",
                 label: labels.alertsChip,
                 value: `${toIndicDigits(pulse.attentions.length, lang)}`,
-                targetFilter: "attention" as const,
                 targetId: "overdue-receivables",
               },
             ].map((chip) => (
@@ -389,12 +324,11 @@ export function SuperAdminOperationalPulseCard({
                 key={chip.key}
                 type="button"
                 onClick={() => {
-                  setFilter(chip.targetFilter);
                   setExpandedIds((prev) => ({ ...prev, [chip.targetId]: true }));
                 }}
                 className="rounded-lg bg-white/8 hover:bg-white/14 border border-cyan-300/20 px-2.5 py-1.5 text-left transition-colors cursor-pointer"
               >
-                <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#a5f3fc]/80 truncate">
+                <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#a5f3fc]/85 whitespace-nowrap">
                   {chip.label}
                 </div>
                 <div className="font-display text-sm font-black text-white tabular-nums">
@@ -407,71 +341,62 @@ export function SuperAdminOperationalPulseCard({
       </div>
 
       {/* Main Interactive Columns */}
-      <div
-        className={cn(
-          "grid gap-4 sm:gap-5 items-start",
-          filter === "all" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1",
-        )}
-      >
-        {(filter === "all" || filter === "strength") && (
-          <div className="rounded-xl p-3.5 sm:p-4 bg-[#e0f1f5]/50 dark:bg-[#02202c]/70 border border-[#c9d1d4] dark:border-cyan-900/50">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full bg-[#06b6d4] shadow-[0_0_8px_#06b6d4]"
-                />
-                <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-[#015474] dark:text-cyan-200">
-                  {labels.goingGood}
-                </h3>
-              </div>
-              <span className="rounded-full bg-[#cffafe] dark:bg-cyan-900/70 px-2 py-0.5 font-mono text-[10px] font-black text-[#006788] dark:text-cyan-200 tabular-nums">
-                {toIndicDigits(pulse.strengths.length, lang)}
-              </span>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+        <div className="rounded-xl p-3.5 sm:p-4 bg-[#e0f1f5]/50 dark:bg-[#02202c]/70 border border-[#c9d1d4] dark:border-cyan-900/50">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 rounded-full bg-[#06b6d4] shadow-[0_0_8px_#06b6d4]"
+              />
+              <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-[#015474] dark:text-cyan-200">
+                {labels.goingGood}
+              </h3>
             </div>
-
-            <div className="space-y-2">
-              {pulse.strengths.map((item) => (
-                <PulseSignalRow
-                  key={item.id}
-                  item={item}
-                  isExpanded={isRowExpanded(item.id)}
-                  onToggle={() => toggleItem(item.id)}
-                />
-              ))}
-            </div>
+            <span className="rounded-full bg-[#cffafe] dark:bg-cyan-900/70 px-2 py-0.5 font-mono text-[10px] font-black text-[#006788] dark:text-cyan-200 tabular-nums">
+              {toIndicDigits(pulse.strengths.length, lang)}
+            </span>
           </div>
-        )}
 
-        {(filter === "all" || filter === "attention") && (
-          <div className="rounded-xl p-3.5 sm:p-4 bg-[#d9eef4]/65 dark:bg-[#011c26]/85 border border-[#9fd4e3] dark:border-cyan-800/60">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full bg-[#015474] dark:bg-cyan-400 shadow-[0_0_8px_#0891b2]"
-                />
-                <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-[#013b52] dark:text-cyan-100">
-                  {labels.attention}
-                </h3>
-              </div>
-              <span className="rounded-full bg-[#015474] dark:bg-cyan-600 px-2 py-0.5 font-mono text-[10px] font-black text-white tabular-nums">
-                {toIndicDigits(pulse.attentions.length, lang)}
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              {pulse.attentions.map((item) => (
-                <PulseSignalRow
-                  key={item.id}
-                  item={item}
-                  isExpanded={isRowExpanded(item.id)}
-                  onToggle={() => toggleItem(item.id)}
-                />
-              ))}
-            </div>
+          <div className="space-y-2">
+            {pulse.strengths.map((item) => (
+              <PulseSignalRow
+                key={item.id}
+                item={item}
+                isExpanded={isRowExpanded(item.id)}
+                onToggle={() => toggleItem(item.id)}
+              />
+            ))}
           </div>
-        )}
+        </div>
+
+        <div className="rounded-xl p-3.5 sm:p-4 bg-[#d9eef4]/65 dark:bg-[#011c26]/85 border border-[#9fd4e3] dark:border-cyan-800/60">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 rounded-full bg-[#015474] dark:bg-cyan-400 shadow-[0_0_8px_#0891b2]"
+              />
+              <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-[#013b52] dark:text-cyan-100">
+                {labels.attention}
+              </h3>
+            </div>
+            <span className="rounded-full bg-[#015474] dark:bg-cyan-600 px-2 py-0.5 font-mono text-[10px] font-black text-white tabular-nums">
+              {toIndicDigits(pulse.attentions.length, lang)}
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {pulse.attentions.map((item) => (
+              <PulseSignalRow
+                key={item.id}
+                item={item}
+                isExpanded={isRowExpanded(item.id)}
+                onToggle={() => toggleItem(item.id)}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

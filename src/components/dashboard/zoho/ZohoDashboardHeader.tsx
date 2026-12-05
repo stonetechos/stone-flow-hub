@@ -59,11 +59,11 @@ export function ZohoDashboardHeader({
             size="sm"
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="engraved-well h-8 sm:h-9 gap-1.5 rounded-xl px-2.5 sm:px-3 text-xs font-bold text-engraved-blue shadow-xs transition-all hover:scale-[1.02] hover:border-primary/60 cursor-pointer"
+            className="engraved-well h-8 sm:h-9 gap-1.5 rounded-xl px-2.5 sm:px-3 text-xs font-bold uppercase tracking-[0.03em] text-engraved-blue shadow-xs transition-all hover:scale-[1.02] hover:border-primary/60 cursor-pointer"
             title={t("common.refresh", "Refresh")}
           >
             <RefreshCw className={cn("h-3.5 w-3.5", isRefreshing && "animate-spin text-primary")} />
-            <span>
+            <span className="uppercase">
               {isRefreshing
                 ? t("common.refreshing", "Refreshing...")
                 : t("common.refresh", "Refresh")}
@@ -78,28 +78,30 @@ export function ZohoDashboardHeader({
           type="button"
           onClick={() => onTabChange("operations")}
           className={cn(
-            "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 font-bold transition-all shrink-0",
+            "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 font-bold uppercase tracking-[0.02em] transition-all shrink-0 cursor-pointer",
             activeTab === "operations"
               ? "bg-primary text-primary-foreground shadow-md shadow-primary/30 border-t border-white/30"
               : "text-slate-600 hover:bg-white hover:text-primary",
           )}
         >
           <Gauge className="h-4 w-4" />
-          <span>{t("dashboard.zoho.operationsTab", "Operations Cockpit")}</span>
+          <span className="uppercase">
+            {t("dashboard.zoho.operationsTab", "Operations Cockpit")}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => onTabChange("announcements")}
           className={cn(
-            "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 font-bold transition-all shrink-0",
+            "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 font-bold uppercase tracking-[0.02em] transition-all shrink-0 cursor-pointer",
             activeTab === "announcements"
               ? "bg-primary text-primary-foreground shadow-md shadow-primary/30 border-t border-white/30"
               : "text-slate-600 hover:bg-white hover:text-primary",
           )}
         >
           <Megaphone className="h-4 w-4" />
-          <span>{t("dashboard.zoho.announcementsTab", "Announcements")}</span>
+          <span className="uppercase">{t("dashboard.zoho.announcementsTab", "Announcements")}</span>
           {hasUnread && <span className="h-1.5 w-1.5 rounded-full bg-sidebar-ring" />}
         </button>
 
@@ -107,14 +109,14 @@ export function ZohoDashboardHeader({
           type="button"
           onClick={() => onTabChange("help")}
           className={cn(
-            "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 font-bold transition-all shrink-0",
+            "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 font-bold uppercase tracking-[0.02em] transition-all shrink-0 cursor-pointer",
             activeTab === "help"
               ? "bg-primary text-primary-foreground shadow-md shadow-primary/30 border-t border-white/30"
               : "text-slate-600 hover:bg-white hover:text-primary",
           )}
         >
           <HelpCircle className="h-4 w-4" />
-          <span>{t("dashboard.zoho.helpTab", "Help")}</span>
+          <span className="uppercase">{t("dashboard.zoho.helpTab", "Help")}</span>
         </button>
       </div>
     </div>
