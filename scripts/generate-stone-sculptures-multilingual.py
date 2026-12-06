@@ -908,24 +908,20 @@ def generate_html(lang="en"):
             color = loc.get("color", item["color"])
             apps = loc.get("applications", ", ".join(item.get("applications", [])))
             desc = loc.get("desc", item["desc"])
-            sizes = localize_sizes(item["sizes"], lang)
 
             if lang == "hi":
                 lbl_stone = "पाषाण"
                 lbl_base = "आधार"
-                lbl_size = "उपलब्ध माप"
                 lbl_color = "रंग"
                 lbl_app = "उपयोग"
             elif lang == "gu":
                 lbl_stone = "પથ્થર"
                 lbl_base = "આધાર"
-                lbl_size = "ઉપલબ્ધ માપ"
                 lbl_color = "રંગ"
                 lbl_app = "ઉપયોગ"
             else:
                 lbl_stone = "Stone"
                 lbl_base = "Plinth / Base"
-                lbl_size = "Scale"
                 lbl_color = "Tone"
                 lbl_app = "Placement"
 
@@ -943,7 +939,6 @@ def generate_html(lang="en"):
         <div class="product-finish">{finish}</div>
         <div class="product-spec-line"><strong>{lbl_stone}:</strong> {stone_type}</div>
         <div class="product-spec-line"><strong>{lbl_base}:</strong> {base_mat}</div>
-        <div class="product-spec-line"><strong>{lbl_size}:</strong> {sizes}</div>
         <div class="product-spec-line"><strong>{lbl_color}:</strong> {color}</div>
         <div class="product-spec-line"><strong>{lbl_app}:</strong> {apps}</div>
         <div class="product-desc">{desc}</div>

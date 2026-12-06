@@ -688,14 +688,13 @@ export function MasterProductCatalog({
             image: String(s.image || ""),
             price: null,
             unit: null,
-            sizes: toIndicDigits(String(s.sizes || "Custom Dimensions"), lang),
+            sizes: "",
             details: stoneType,
             desc,
             specs: [
               { label: "Category", val: category },
               { label: "Stone Material", val: stoneType },
               { label: "Plinth / Base", val: baseMaterial },
-              { label: "Available Sizes", val: toIndicDigits(String(s.sizes || ""), lang) },
               { label: "Color Tone", val: color },
               { label: "Packaging", val: String(s.packaging || "") },
             ],
@@ -836,7 +835,9 @@ export function MasterProductCatalog({
     const desc =
       currentTab === "cladding"
         ? `Wall Cladding: ${item.code} - ${item.category}`.trim()
-        : `${item.name} (${item.code}) - ${item.category} [${item.sizes || "Standard"}]`.trim();
+        : currentTab === "sculptures"
+          ? `${item.name} (${item.code}) - ${item.category}`.trim()
+          : `${item.name} (${item.code}) - ${item.category} [${item.sizes || "Standard"}]`.trim();
     if (onSelectProduct) {
       onSelectProduct(desc);
     } else {
@@ -1122,7 +1123,7 @@ export function MasterProductCatalog({
                         <p className="text-[10px] sm:text-[11px] text-amber-600 dark:text-amber-400 font-medium line-clamp-1">
                           {item.details}
                         </p>
-                        {currentTab !== "cladding" && item.sizes ? (
+                        {currentTab !== "cladding" && currentTab !== "sculptures" && item.sizes ? (
                           <p className="mt-0.5 text-[10px] text-muted-foreground line-clamp-1">
                             <span className="font-semibold">
                               {lang === "gu" ? "માપ:" : lang === "hi" ? "साइज़:" : "Size:"}

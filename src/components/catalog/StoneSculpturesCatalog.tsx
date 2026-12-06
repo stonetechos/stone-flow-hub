@@ -118,7 +118,6 @@ const TEXTS: Record<
     requestEstimate: string;
     quickEstimate: string;
     viewDetails: string;
-    availableSizes: string;
     stoneMaterial: string;
     basePlinth: string;
     surfaceFinish: string;
@@ -147,7 +146,6 @@ const TEXTS: Record<
     requestEstimate: "Request Quotation for this Sculpture",
     quickEstimate: "Estimate",
     viewDetails: "View Details & Specs",
-    availableSizes: "Available Dimensions",
     stoneMaterial: "Natural Stone Material",
     basePlinth: "Plinth / Base Construction",
     surfaceFinish: "Surface Finish",
@@ -175,7 +173,6 @@ const TEXTS: Record<
     requestEstimate: "इस कलाकृति हेतु कोटेशन अनुरोध करें",
     quickEstimate: "अनुमान",
     viewDetails: "विवरण एवं विशेषताएं",
-    availableSizes: "उपलब्ध माप",
     stoneMaterial: "प्राकृतिक पाषाण सामग्री",
     basePlinth: "आधार / प्लिंथ निर्माण",
     surfaceFinish: "सतह फिनिश",
@@ -203,7 +200,6 @@ const TEXTS: Record<
     requestEstimate: "આ કલાકૃતિ માટે અંદાજ મેળવો",
     quickEstimate: "અંદાજ",
     viewDetails: "વિગતો અને વિશિષ્ટતાઓ",
-    availableSizes: "ઉપલબ્ધ માપ",
     stoneMaterial: "કુદરતી પથ્થર સામગ્રી",
     basePlinth: "આધાર / પ્લિન્થ રચના",
     surfaceFinish: "સપાટી ફિનિશ",
@@ -304,7 +300,7 @@ export function StoneSculpturesCatalog({
   const handleSelectProduct = (item: StoneSculptureItem, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     setLightboxTarget(null);
-    const desc = `${item.name} (${item.code}) - ${item.category} [${item.sizes}]`;
+    const desc = `${item.name} (${item.code}) - ${item.category}`;
     if (onSelectProduct) {
       onSelectProduct(desc);
     } else {
@@ -634,12 +630,6 @@ export function StoneSculpturesCatalog({
                       <span className="text-muted-foreground">{t.basePlinth}:</span>
                       <span className="font-semibold text-foreground text-right">
                         {lightboxTarget.baseMaterial}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-2 py-1 border-b border-border/20">
-                      <span className="text-muted-foreground">{t.availableSizes}:</span>
-                      <span className="font-semibold text-foreground text-right">
-                        {lightboxTarget.sizes}
                       </span>
                     </div>
                     <div className="flex justify-between gap-2 py-1 border-b border-border/20">
