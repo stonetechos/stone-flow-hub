@@ -1030,8 +1030,8 @@ function HomePage() {
                   </span>
                 </h1>
 
-                {/* Standing StoneMan Mascot — Static & Grounded */}
-                <div className="pt-2 flex items-center">
+                {/* Standing StoneMan Mascot + 4 Trust Metrics Side-by-Side */}
+                <div className="pt-2 flex items-center gap-3 sm:gap-3.5">
                   <div
                     onClick={() => {
                       setStonemanDefaultTab("faqs");
@@ -1041,74 +1041,76 @@ function HomePage() {
                     title="Tap StoneMan to solve queries or track order"
                   >
                     {/* Grounded shadow */}
-                    <div className="absolute -bottom-1 w-16 sm:w-20 h-2 bg-stone-900/10 dark:bg-black/30 rounded-full blur-[2px]" />
+                    <div className="absolute -bottom-1 w-14 sm:w-16 h-2 bg-stone-900/10 dark:bg-black/30 rounded-full blur-[2px]" />
 
-                    <div className="relative w-[72px] sm:w-[84px] md:w-[92px] h-[92px] sm:h-[108px] md:h-[120px] flex items-center justify-center transition-transform duration-200 group-hover/mascot:scale-105">
+                    <div className="relative w-[68px] sm:w-[78px] md:w-[84px] h-[88px] sm:h-[100px] md:h-[108px] flex items-center justify-center transition-transform duration-200 group-hover/mascot:scale-105">
                       <picture>
                         <source srcSet="/stoneman.webp" type="image/webp" />
                         <img
                           src="/stoneman.png"
                           alt="Standing StoneMan Mascot"
-                          width={92}
-                          height={120}
+                          width={84}
+                          height={108}
                           fetchPriority="high"
                           className="h-full w-auto object-contain select-none pointer-events-none drop-shadow-[0_4px_12px_rgba(0,103,136,0.18)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
                         />
                       </picture>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* 4 Trust Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-1">
-                <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default">
-                  <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-stone-100">
-                    {toIndicDigits(cmsContent.heroCustomersServed || "1500+", currentLang)}
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-[#5F6368] dark:text-stone-400 font-medium mt-1">
-                    {texts.hero.customersServed}
-                  </div>
-                </div>
+                  {/* 4 Trust Metrics — Positioned Beside Mascot */}
+                  <div className="flex-1 min-w-0 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+                    <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default flex flex-col justify-center">
+                      <div className="text-lg sm:text-xl font-bold tracking-tight leading-tight text-[#111111] dark:text-stone-100">
+                        {toIndicDigits(cmsContent.heroCustomersServed || "1500+", currentLang)}
+                      </div>
+                      <div className="text-[10.5px] sm:text-[11px] leading-snug text-[#5F6368] dark:text-stone-400 font-medium mt-1">
+                        {texts.hero.customersServed}
+                      </div>
+                    </div>
 
-                <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default">
-                  <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-stone-100">
-                    {toIndicDigits(
-                      isEn
-                        ? cmsContent.heroWarranty || texts.hero.yearsWarranty
-                        : texts.hero.yearsWarranty,
-                      currentLang,
-                    )}
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-[#5F6368] dark:text-stone-400 font-medium mt-1">
-                    {texts.hero.installationWarranty}
-                  </div>
-                </div>
+                    <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default flex flex-col justify-center">
+                      <div className="text-lg sm:text-xl font-bold tracking-tight leading-tight text-[#111111] dark:text-stone-100">
+                        {toIndicDigits(
+                          isEn
+                            ? cmsContent.heroWarranty || texts.hero.yearsWarranty
+                            : texts.hero.yearsWarranty,
+                          currentLang,
+                        )}
+                      </div>
+                      <div className="text-[10.5px] sm:text-[11px] leading-snug text-[#5F6368] dark:text-stone-400 font-medium mt-1">
+                        {texts.hero.installationWarranty}
+                      </div>
+                    </div>
 
-                <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default">
-                  <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-stone-100">
-                    {isEn
-                      ? cmsContent.heroPricingBadge &&
-                        !cmsContent.heroPricingBadge.toLowerCase().includes("direct") &&
-                        !cmsContent.heroPricingBadge.toLowerCase().includes("quarry")
-                        ? cmsContent.heroPricingBadge
-                        : texts.hero.direct
-                      : texts.hero.direct}
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-[#5F6368] dark:text-stone-400 font-medium mt-1">
-                    {texts.hero.quarryPricing}
-                  </div>
-                </div>
+                    <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default flex flex-col justify-center">
+                      <div className="text-lg sm:text-xl font-bold tracking-tight leading-tight text-[#111111] dark:text-stone-100">
+                        {isEn
+                          ? cmsContent.heroPricingBadge &&
+                            !cmsContent.heroPricingBadge.toLowerCase().includes("direct") &&
+                            !cmsContent.heroPricingBadge.toLowerCase().includes("quarry")
+                            ? cmsContent.heroPricingBadge
+                            : texts.hero.direct
+                          : texts.hero.direct}
+                      </div>
+                      <div className="text-[10.5px] sm:text-[11px] leading-snug text-[#5F6368] dark:text-stone-400 font-medium mt-1">
+                        {texts.hero.quarryPricing}
+                      </div>
+                    </div>
 
-                <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default">
-                  <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-stone-100 flex items-center gap-1">
-                    <span>{toIndicDigits(cmsContent.heroGoogleRating || "4.6", currentLang)}</span>
-                    <span className="text-[#006788] dark:text-[#38bdf8] text-base sm:text-lg">
-                      ★
-                    </span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-[#5F6368] dark:text-stone-400 font-medium mt-1">
-                    {texts.hero.googleRating}
+                    <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[#E9E6E1] dark:border-stone-800 bg-white dark:bg-stone-900/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:shadow-sm cursor-default flex flex-col justify-center">
+                      <div className="text-lg sm:text-xl font-bold tracking-tight leading-tight text-[#111111] dark:text-stone-100 flex items-center gap-1">
+                        <span>
+                          {toIndicDigits(cmsContent.heroGoogleRating || "4.6", currentLang)}
+                        </span>
+                        <span className="text-[#006788] dark:text-[#38bdf8] text-sm sm:text-base">
+                          ★
+                        </span>
+                      </div>
+                      <div className="text-[10.5px] sm:text-[11px] leading-snug text-[#5F6368] dark:text-stone-400 font-medium mt-1">
+                        {texts.hero.googleRating}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
