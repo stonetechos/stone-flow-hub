@@ -49,6 +49,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { toIndicDigits } from "@/lib/format";
+import { DwellZoomPreview, useDwellHoverZoom } from "@/components/catalog/ImageDwellZoom";
 
 // Dynamic per-tab JSON loaders & lazy Indic catalog dictionary to keep initial website bundle tiny
 type RawCatalogRecord = Array<Record<string, unknown>>;
@@ -402,6 +403,7 @@ export function MasterProductCatalog({
   const currentTab = selectedTab;
 
   const handleTabChange = (tab: ProductTab) => {
+    cancelZoom();
     setSelectedTab(tab);
     onTabChange?.(tab);
     if (scrollContainerRef.current) {
@@ -410,6 +412,7 @@ export function MasterProductCatalog({
   };
 
   const [lightboxItem, setLightboxItem] = useState<CatalogItem | null>(null);
+  const { activeItem: dwellZoomItem, cancelZoom, getImageHoverProps } = useDwellHoverZoom();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const tabStripRef = useRef<HTMLDivElement>(null);
   const worksTabRef = useRef<HTMLButtonElement>(null);
@@ -860,6 +863,264 @@ export function MasterProductCatalog({
     }
   };
 
+  // Concise tab-wise architectural descriptions shown at the start of each tab
+  const TAB_OVERVIEW: Record<
+    ProductTab,
+    {
+      subtitle: string;
+      summary: string;
+      highlights: string[];
+    }
+  > = {
+    cladding: {
+      subtitle:
+        lang === "gu"
+          ? "કુદરતી સેન્ડસ્ટોન, લાઇમસ્ટોન, સ્લેટ અને ક્વાર્ટ્ઝાઇટ મેસનરી · ઝેડ-લોક અને 3D મ્યુરલ્સ"
+          : lang === "hi"
+            ? "प्राकृतिक सैंडस्टोन, लाइमस्टोन, स्लेट और क्वार्ट्ज़ाइट मेसनरी · जेड-लॉक और 3D म्यूरल्स"
+            : "Calibrated Sandstone, Limestone, Slate & Quartzite · Custom Cladding, Z-Lock & CNC Murals",
+      summary:
+        lang === "gu"
+          ? "આંતરિક ફીચર વોલ અને બાહ્ય ફસાડ માટે પ્રિસિઝન કટ એશલર પેનલ્સ, મોર્ટાર-લેસ ઇન્ટરલોકિંગ ઝેડ-પેનલ્સ, ડીપ રિલીફ સ્પ્લિટ-ફેસ ટેક્સચર અને CNC કોતરણીવાળા મંદિર મ્યુરલ્સ."
+          : lang === "hi"
+            ? "इंटीरियर फीचर वॉल और बाहरी फसाड के लिए सटीक एशलर पैनेल्स, बिना मोर्टार वाले जेड-लॉक इंटरलॉकिंग स्टोन पैनल, 3D स्प्लिट-फेस टेक्सचर और CNC नक्काशीदार म्यूरल्स।"
+            : "Includes calibrated wall cladding blocks, mortarless Z-lock interlocking stone strips, 3D split-face relief textures, and CNC-carved temple/wall murals engineered for all-weather UV & thermal durability.",
+      highlights:
+        lang === "gu"
+          ? [
+              "ઝીરો થર્મલ ફેડિંગ અને UV પ્રતિરોધક",
+              "મોર્ટાર-લેસ ઝેડ-લોક ઇન્ટરલોકિંગ",
+              "ડ્રાય અને વેટ મેકેનિકલ ફિક્સિંગ",
+              "સમગ્ર ભારતમાં સપ્લાય",
+            ]
+          : lang === "hi"
+            ? [
+                "शून्य थर्मल फेडिंग और UV प्रतिरोधी",
+                "जेड-लॉक इंटरलॉकिंग व 3D रिफ्लेक्शन",
+                "ड्राई और वेट मैकेनिकल एंकरिंग",
+                "अखिल भारतीय सप्लाई",
+              ]
+            : [
+                "Zero thermal fading & UV impervious",
+                "Mortarless Z-lock & deep relief panels",
+                "Dry or wet mechanical anchoring",
+                "Pre-graded vein & tone batches",
+              ],
+    },
+    "stone-veneer": {
+      subtitle:
+        lang === "gu"
+          ? "અત્યંત પાતળી ૧–૨ mm લચીલી અસલી પથ્થરની શીટ્સ · સ્ટાન્ડર્ડ, ફેબ્રિક અને ટ્રાન્સલ્યુસન્ટ"
+          : lang === "hi"
+            ? "अत्यंत पतली १–२ mm लचीली असली पत्थर शीट्स · स्टैंडर्ड, फैब्रिक और ट्रांसल्यूसेंट"
+            : "Ultra-Thin 1–2 mm Flexible Real Stone Sheets · Standard, Fabric & Translucent Backlit",
+      summary:
+        lang === "gu"
+          ? "ફાઇબરગ્લાસ અથવા ટ્રાન્સલ્યુસન્ટ બેકિંગ પર અસલી સ્લેટ, ક્વાર્ટ્ઝાઇટ અને માર્બલની પાતળી સપાટી—ગોળાકાર થાંભલા, ફર્નિચર શટર્સ, લિફ્ટ અને LED બેકલિટ દિવાલો માટે આદર્શ."
+          : lang === "hi"
+            ? "फाइबरग्लास या ट्रांसल्यूसेंट बैकिंग पर असली स्लेट, क्वार्ट्ज़ाइट और मार्बल की परत—गोलाकार पिलर, फर्नीचर शटर्स, लिफ्ट और LED बैकलिट दीवारों के लिए उपयुक्त।"
+            : "Genuine laminated slate, quartzite, and marble skin peeled directly from natural quarry blocks—lightweight enough to wrap curved columns, doors, cabinetry, ceilings, and LED-backlit feature walls.",
+      highlights:
+        lang === "gu"
+          ? [
+              "માત્ર ૧.૫–૨.૨ kg/sq.m વજન",
+              "LED બેકલિટ ટ્રાન્સલ્યુસન્ટ શ્રેણી",
+              "વળાંકવાળી સપાટી પર સરળ ફિટિંગ",
+              "હાઈ-રાઇઝ ઇન્ટિરિયર માટે શ્રેષ્ઠ",
+            ]
+          : lang === "hi"
+            ? [
+                "मात्र १.५–२.२ kg/sq.m भार",
+                "LED बैकलिट ट्रांसल्यूसेंट विकल्प",
+                "गोलाकार पिलर व फर्नीचर पर फिट",
+                "हाई-राइज़ और लिफ्ट इंटीरियर के लिए",
+              ]
+            : [
+                "1.5–2.2 kg/sq.m structural weight",
+                "Translucent LED-backlit options",
+                "Cold-bends onto pillars & curves",
+                "Ideal for walls, doors & cabinetry",
+              ],
+    },
+    pebbles: {
+      subtitle:
+        lang === "gu"
+          ? "કુદરતી નદીના કાંકરા, ટમ્બલ્ડ ચિપ્સ અને અર્ધ-કિંમતી એગ્રીગેટ્સ · ૧૦–૧૫૦ mm"
+          : lang === "hi"
+            ? "प्राकृतिक नदी कंकड़, टम्बल्ड चिप्स और अर्ध-कीमती एग्रीगेट्स · १०–१૫० mm"
+            : "Hand-Sorted River Pebbles, Tumbled Cobbles & Semi-Precious Aggregates · 10–150 mm",
+      summary:
+        lang === "gu"
+          ? "બગીચા, સ્વિમિંગ પૂલ ડેક, ઝેન કોર્ટયાર્ડ, વોટર બોડીઝ અને ફ્લોરિંગ એક્સેન્ટ્સ માટે રોઝ ક્વાર્ટ્ઝ, ઓનિક્સ, સ્નો વ્હાઇટ, રિવર બ્લેક અને મેઘધનુષી સેન્ડસ્ટોન કાંકરા."
+          : lang === "hi"
+            ? "बगीचों, स्विमिंग पूल डेक, ज़ेन कोर्टयार्ड, वाटर फीचर्स और लैंडस्केपिंग के लिए रोज़ क्वार्ट्ज़, ओनिक्स, स्नो व्हाइट, रिवर ब्लैक और रेनबो सैंडस्टोन पेबल्स।"
+            : "Washed river cobbles, tumbled garden flagstones, onyx, and rose quartz aggregates prepared for koi ponds, pool surrounds, Zen courtyards, planters, and architectural landscape pathways.",
+      highlights:
+        lang === "gu"
+          ? [
+              "પાણી અને તડકા સામે સંપૂર્ણ ટકાઉ",
+              "R11/R12 કુદરતી એન્ટી-સ્કિડ ગ્રિપ",
+              "પોલીશ્ડ, મેટ અને રો ફિનિશ",
+              "દરેક પ્રોજેક્ટ મુજબ ગ્રેડેડ પેકિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "क्लोरीन और मौसम के प्रति टिकाऊ",
+                "प्राकृतिक R11/R12 एंटी-स्किड ग्रिप",
+                "पॉलिश्ड, मैट और रॉ फिनिश",
+                "प्रोजेक्ट के अनुसार ग्रेडेड बैग्स",
+              ]
+            : [
+                "Chlorine & sun-impervious patio & pool life",
+                "High-polished, satin matte & raw river textures",
+                "Zero dye bleaching — 100% mineral color",
+                "Graded 20 kg / bulk project packaging",
+              ],
+    },
+    sculptures: {
+      subtitle:
+        lang === "gu"
+          ? "હાથથી કોતરેલી પવિત્ર મૂર્તિઓ, અમૂર્ત મોનોલિથ્સ અને વાસ્તુ કલાકૃતિઓ"
+          : lang === "hi"
+            ? "हस्तनिर्मित पाषाण मूर्तियां, अमूर्त मोनोलिथ्स एवं वास्तु कलाकृतियां"
+            : "Artisan-Carved Deities, Abstract Monoliths, Courtyard Bowls & Sacred Stone Articles",
+      summary:
+        lang === "gu"
+          ? "મકરાણા વ્હાઇટ માર્બલ, ટીક સેન્ડસ્ટોન, ગ્રેનાઇટ અને કૃષ્ણ બ્લેક સ્ટોનમાં મંદિર, લોબી અને લક્ઝરી બંગલા માટે કસ્ટમ સ્કેલ મુજબ ઘડેલી પ્રતિમાઓ અને કલાત્મક સ્ટેટમેન્ટ પીસ."
+          : lang === "hi"
+            ? "मकराना सफेद मार्बल, टीक सैंडस्टोन, ग्रेनाइट और कृष्ण ब्लैक स्टोन में मंदिर, लॉबी और विला के लिए कस्टम अनुपात में तराशी गई मूर्तियां व कलात्मक स्टेटमेंट पीस।"
+            : "CNC-roughed and master artisan hand-finished sculptures crafted in Makrana marble, teak sandstone, granite, and Krishna black stone for foyers, temples, courtyard lawns, and reception atriums.",
+      highlights:
+        lang === "gu"
+          ? [
+              "માસ્ટર શિલ્પકારો દ્વારા ફિનિશિંગ",
+              "મકરાણા માર્બલ અને સેન્ડસ્ટોન",
+              "ઇન્ડોર મંદિર અને આઉટડોર લોન માટે",
+              "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "कुशल शिल्पकारों द्वारा सूक्ष्म नक्काशी",
+                "मकराना मार्बल, सैंडस्टोन व ब्लैक स्टोन",
+                "इनडोर गर्भगृह व आउटडोर लॉन हेतु",
+                "सुरक्षित वुडन क्रेट पैकिंग",
+              ]
+            : [
+                "5-axis precision + hand chisel detailing",
+                "Makrana marble, sandstone & black stone",
+                "Weather-sealed for indoor & garden display",
+                "Bespoke crated pan-India dispatch",
+              ],
+    },
+    "clay-veneers": {
+      subtitle:
+        lang === "gu"
+          ? "અત્યંત હળવી અને લચીલી મોડિફાઇડ ક્લે (MCM) · ૨–૩ mm બ્રેથેબલ સ્કિન"
+          : lang === "hi"
+            ? "अत्यंत हल्की और लचीली मॉडिफाइड क्ले (MCM) · २–३ mm ब्रीदेबल आर्किटेक्चरल स्किन"
+            : "Flexible Modified Clay Material (MCM) · 2–3 mm Breathable Curved Architectural Skin",
+      summary:
+        lang === "gu"
+          ? "રેમ્ડ અર્થ, ટ્રાવર્ટાઇન, ઈંટ, કોંક્રિટ અને લાકડાની રચનાની આબેહૂબ નકલ કરતી પર્યાવરણ-મૈત્રીપૂર્ણ ક્લે વિનિયર્સ—માત્ર ~૪ kg/sq.m વજન સાથે થાંભલા, કમાનો અને ઊંચા ફસાડ પર સરળતાથી લાગે છે."
+          : lang === "hi"
+            ? "रैम्ड अर्थ, ट्रावर्टाइन, ईंट, कंक्रीट और लकड़ी की प्राकृतिक बनावट वाली इको-फ्रेंडली क्ले विनियर्स—लगभग ४ kg/sq.m भार के साथ गोल खंभों व ऊंचे फसाड पर आसानी से लगती हैं।"
+            : "Lightweight inorganic clay veneers reproducing rammed earth, travertine, kiln brick, slate, and board-formed concrete—flexible for wrapping arches and round columns with fast adhesive application.",
+      highlights:
+        lang === "gu"
+          ? [
+              "Class-A1 ફાયર-રિટાર્ડન્ટ અને હવા-પસાર",
+              "ગોળાકાર કોલમ અને કમાન પર વળી શકે",
+              "ખારાશ કે તિરાડ વગર લાંબુ આયુષ્ય",
+              "માત્ર ~૪ kg/sq.m હલકું વજન",
+            ]
+          : lang === "hi"
+            ? [
+                "Class-A1 फायर-रिटार्डेंट व नमी-रोधी",
+                "गोल स्तंभों और मेहराबों पर मोड़ने योग्य",
+                "क्षार-रहित और क्रैक-प्रतिरोधी सतह",
+                "लगभग ४ kg/sq.m हल्का वजन",
+              ]
+            : [
+                "Class-A1 fire rated & breathable skin",
+                "Bends cleanly around pillars & arches",
+                "Efflorescence-free outdoor longevity",
+                "~4 kg/sq.m ultra-low facade load",
+              ],
+    },
+    "glass-bricks": {
+      subtitle:
+        lang === "gu"
+          ? "હોલો ડેલાઇટિંગ બ્લોક્સ અને સોલિડ ક્રિસ્ટલ ગ્લાસ બ્રિક્સ · પાર્ટિશન અને ફસાડ"
+          : lang === "hi"
+            ? "होलो डेलाइटिंग ब्लॉक्स और सॉलिड क्रिस्टल ग्लास ब्रिक्स · पार्टीशन व फसाड सीरीज"
+            : "Hollow Thermal/Acoustic Blocks & Solid Crystal Masonry · Partitions, Bars & Facades",
+      summary:
+        lang === "gu"
+          ? "કુદરતી પ્રકાશ અને ગોપનીયતા આપતા હોલો આર્કિટેક્ચરલ ગ્લાસ બ્લોક્સ તેમજ લક્ઝરી બાર, લોબી અને બેકલિટ ફીચર વોલ માટે પ્રિસિઝન-કાસ્ટ સોલિડ ક્રિસ્ટલ ગ્લાસ બ્રિક્સ."
+          : lang === "hi"
+            ? "प्राकृतिक रोशनी और गोपनीयता प्रदान करने वाले होलो ग्लास ब्लॉक्स, साथ ही लग्जरी बार, लॉबी और बैकलिट फीचर वॉल के लिए उच्च स्पष्टता वाले सॉलिड क्रिस्टल ग्लास ब्रिक्स।"
+            : "Precision-annealed hollow blocks for thermal and acoustic daylight partitions alongside optical-grade solid crystal bricks crafted for backlit bar counters, hotel lobbies, and bespoke feature walls.",
+      highlights:
+        lang === "gu"
+          ? [
+              "ઉચ્ચ પ્રકાશ પારદર્શિતા અને ગોપનીયતા",
+              "ધ્વનિ અને ગરમી પ્રતિરોધક (હોલો)",
+              "LED બેકલાઇટિંગ માટે સોલિડ ક્રિસ્ટલ",
+              "ક્લિયર, ફ્રોસ્ટેડ અને ફ્લૂટેડ વિકલ્પો",
+            ]
+          : lang === "hi"
+            ? [
+                "उत्कृष्ट डेलाइट व प्राइवेसी ऑप्टिक्स",
+                "ध्वनि और ताप अवरोधन (होलो सीरीज)",
+                "LED बैकलिट बार के लिए सॉलिड क्रिस्टल",
+                "क्लियर, फ्रॉस्टेड व फ्लूटेड फिनिश",
+              ]
+            : [
+                "High daylight transmission & privacy optics",
+                "Acoustic & thermal hollow block performance",
+                "Optical solid crystal clarity for LED lighting",
+                "Clear, frosted, fluted & tinted patterns",
+              ],
+    },
+    installations: {
+      subtitle:
+        lang === "gu"
+          ? "સંપૂર્ણ થયેલા આર્કિટેક્ચરલ પ્રોજેક્ટ્સ · ફ્લોરિંગ, કાઉન્ટરટોપ્સ, એગેટ, લેન્ડસ્કેપ અને PU પેનલ્સ"
+          : lang === "hi"
+            ? "पूर्ण वास्तुशिल्प प्रोजेक्ट्स · कस्टम फ्लोरिंग, काउंटरटॉप्स, एगेट स्लैब्स, लैंडस्केप और PU पैनेल्स"
+            : "Live Executed Works · Custom Flooring, Table Tops, Agate Backlit Slabs, Landscape & PU Panels",
+      summary:
+        lang === "gu"
+          ? "વિલા, હોટેલ, મંદિર અને કોર્પોરેટ સ્પેસમાં અમલમાં મુકાયેલા અમારા લાઇવ કાર્યો જુઓ—બુકમેચ્ડ ફ્લોરિંગ, ૪૫° મિટર્ડ કાઉન્ટરટોપ્સ, બેકલિટ એગેટ સ્લેબ્સ, પગથિયાંના પથ્થરો અને હલકી PU પેનલ્સ સહિત."
+          : lang === "hi"
+            ? "विला, होटल, मंदिर और कॉर्पोरेट स्पेस में किए गए हमारे लाइव प्रोजेक्ट्स देखें—बुकमैच्ड फ्लोरिंग, ४५° मिटर्ड काउंटरटॉप्स, बैकलिट एगेट स्लैब्स, लैंडस्केप स्टेपिंग स्टोन और हल्के PU पैनल्स सहित।"
+            : "Explore executed villas, hotels, and sacred architecture alongside our custom divisions: dry-lay bookmatched stone flooring, 45° mitred kitchen/dining counters, backlit agate slabs, R11/R12 landscape pavers, and featherweight PU panels.",
+      highlights:
+        lang === "gu"
+          ? [
+              "બુકમેચ્ડ ફ્લોરિંગ અને ૪૫° કાઉન્ટરટોપ્સ",
+              "બેકલિટ એગેટ અને સેમી-પ્રેશિયસ સ્લેબ્સ",
+              "એન્ટી-સ્કિડ R11/R12 લેન્ડસ્કેપ સ્ટોન",
+              "માત્ર ૩.૫ kg/sq.m PU પેનલ્સ",
+            ]
+          : lang === "hi"
+            ? [
+                "बुकमैच्ड फ्लोरिंग व ४५° काउंटरटॉप्स",
+                "बैकलिट एगेट व सेमी-प्रेशियस स्लैब्स",
+                "R11/R12 एंटी-स्किड लैंडस्केप पेवर्स",
+                "३.५ kg/sq.m हल्के PU पैनेल्स",
+              ]
+            : [
+                "Dry-lay bookmatched flooring & inlay",
+                "45° mitred countertops & nanoseal protection",
+                "Backlit agate slabs & R11/R12 garden pavers",
+                "3.5 kg/sq.m rapid-mount PU rock panels",
+              ],
+    },
+  };
+
+  const currentOverview = TAB_OVERVIEW[currentTab];
+
   // Count label metadata per tab for the bottom status bar
   const tabMetadata = {
     cladding: {
@@ -938,44 +1199,6 @@ export function MasterProductCatalog({
 
         <button
           type="button"
-          onClick={() => handleTabChange("glass-bricks")}
-          className={cn(
-            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
-            currentTab === "glass-bricks"
-              ? "bg-[#015474] text-white shadow-xs"
-              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
-          )}
-        >
-          <span>
-            {lang === "gu"
-              ? "કાચની ઈંટો (૬૭)"
-              : lang === "hi"
-                ? "कांच की ईंटें (६७)"
-                : "GLASS BRICKS (67)"}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleTabChange("clay-veneers")}
-          className={cn(
-            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
-            currentTab === "clay-veneers"
-              ? "bg-[#015474] text-white shadow-xs"
-              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
-          )}
-        >
-          <span>
-            {lang === "gu"
-              ? "અત્યંત પાતળી લચીલી ક્લે વિનિયર્સ (૪૦)"
-              : lang === "hi"
-                ? "अत्यंत पतली लचीली क्ले विनियर्स (४०)"
-                : "CLAY VENEERS (40)"}
-          </span>
-        </button>
-
-        <button
-          type="button"
           onClick={() => handleTabChange("pebbles")}
           className={cn(
             "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
@@ -1013,6 +1236,44 @@ export function MasterProductCatalog({
         </button>
 
         <button
+          type="button"
+          onClick={() => handleTabChange("clay-veneers")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "clay-veneers"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "અત્યંત પાતળી લચીલી ક્લે વિનિયર્સ (૪૦)"
+              : lang === "hi"
+                ? "अत्यंत पतली लचीली क्ले विनियर्स (४०)"
+                : "CLAY VENEERS (40)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("glass-bricks")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "glass-bricks"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "કાચની ઈંટો (૬૭)"
+              : lang === "hi"
+                ? "कांच की ईंटें (६७)"
+                : "GLASS BRICKS (67)"}
+          </span>
+        </button>
+
+        <button
           ref={worksTabRef}
           type="button"
           onClick={() => handleTabChange("installations")}
@@ -1036,6 +1297,27 @@ export function MasterProductCatalog({
                 : "FEW OF OUR WORKS"}
           </span>
         </button>
+      </div>
+
+      {/* 1a. COMPACT TAB-WISE ARCHITECTURAL OVERVIEW STRIP */}
+      <div className="rounded-2xl border border-[#006788]/20 bg-[#f4f9fb]/80 dark:bg-[#011923]/60 px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-1.5">
+        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#015474] dark:text-[#67e8f9]">
+          {currentOverview.subtitle}
+        </p>
+        <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
+          {currentOverview.summary}
+        </p>
+        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          {currentOverview.highlights.map((chip) => (
+            <span
+              key={chip}
+              className="inline-flex items-center gap-1 rounded-full border border-[#006788]/20 bg-background/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-foreground/85"
+            >
+              <Check className="h-3 w-3 text-[#006788] dark:text-[#38bdf8] shrink-0" />
+              <span>{chip}</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* 1b. LIVE INSTAGRAM FEED OVER "FEW OF OUR WORKS" (WHEN INSTALLATIONS ACTIVE) */}
@@ -1072,6 +1354,7 @@ export function MasterProductCatalog({
             {/* 2-Row 8-Product Catalog Box with Smooth In-Box Scroll */}
             <div
               ref={scrollContainerRef}
+              onScroll={cancelZoom}
               aria-label="Architectural Products 8-Item Frame"
               className={cn(
                 "relative w-full rounded-2xl border border-border/80 bg-card/40 p-2 sm:p-3",
@@ -1087,12 +1370,22 @@ export function MasterProductCatalog({
                   <div
                     key={item.code}
                     onClick={() => {
+                      cancelZoom();
                       setLightboxItem(item);
                     }}
                     className="group relative flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card hover:border-amber-500/60 transition-colors duration-150 cursor-pointer"
                   >
                     {/* Architectural Product Image Frame — Matching PDF photo-box presentation */}
-                    <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#f8fafc] dark:bg-stone-900/60 border border-slate-100 dark:border-slate-800 flex items-center justify-center p-2">
+                    <div
+                      {...getImageHoverProps({
+                        src: item.image,
+                        alt: item.name,
+                        title: item.name,
+                        subtitle: item.details,
+                        code: item.code,
+                      })}
+                      className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#f8fafc] dark:bg-stone-900/60 border border-slate-100 dark:border-slate-800 flex items-center justify-center p-2"
+                    >
                       <img
                         src={item.image}
                         alt={item.name}
@@ -1326,6 +1619,8 @@ export function MasterProductCatalog({
           )}
         </DialogContent>
       </Dialog>
+
+      <DwellZoomPreview item={dwellZoomItem} />
     </div>
   );
 }

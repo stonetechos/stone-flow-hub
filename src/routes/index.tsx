@@ -91,11 +91,6 @@ const MasterProductCatalog = lazy(() =>
     default: m.MasterProductCatalog,
   })),
 );
-const LuxuryProductShowcase = lazy(() =>
-  import("@/components/landing/LuxuryProductShowcase").then((m) => ({
-    default: m.LuxuryProductShowcase,
-  })),
-);
 const ContactCenter = lazy(() =>
   import("@/components/landing/ContactCenter").then((m) => ({
     default: m.ContactCenter,
@@ -1163,13 +1158,8 @@ function HomePage() {
               {/* CTA */}
               <div className="pt-1 flex flex-wrap items-center gap-4">
                 <a
-                  href="#our-works"
-                  onClick={(e) =>
-                    navigateToSection(e, "our-works", {
-                      tab: "installations",
-                      fallbackId: "gallery-feed",
-                    })
-                  }
+                  href="#wall-cladding-catalogue"
+                  onClick={(e) => navigateToSection(e, "wall-cladding-catalogue")}
                   className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#006788] dark:text-[#38bdf8] transition-colors relative cursor-pointer"
                 >
                   <span className="relative pb-0.5">
@@ -1267,18 +1257,6 @@ function HomePage() {
               />
             </Suspense>
           </DeferredViewport>
-
-          {/* LUXURY ARCHITECTURAL SHOWCASE (WHEN INSTALLATIONS TAB ACTIVE) */}
-          {showcaseTab === "installations" && (
-            <Suspense fallback={null}>
-              <div id="gallery-feed" className="animate-in fade-in duration-300 space-y-12 pt-6">
-                <LuxuryProductShowcase
-                  onSelectProduct={scrollToForm}
-                  selectedProducts={selectedProducts}
-                />
-              </div>
-            </Suspense>
-          )}
         </div>
       </section>
 

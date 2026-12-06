@@ -35,6 +35,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { getLandingTexts } from "@/lib/i18n/landing-i18n";
+import { DwellZoomPreview, useDwellHoverZoom } from "@/components/catalog/ImageDwellZoom";
 
 interface StoneGalleryFeedProps {
   onSelectProduct?: (productName: string) => void;
@@ -55,6 +56,7 @@ export function StoneGalleryFeed({ onSelectProduct, className }: StoneGalleryFee
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH);
   const [activeModalPost, setActiveModalPost] = useState<InstagramPost | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
+  const { activeItem: dwellZoomItem, cancelZoom, getImageHoverProps } = useDwellHoverZoom();
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -113,6 +115,7 @@ export function StoneGalleryFeed({ onSelectProduct, className }: StoneGalleryFee
   }, [allPosts, visibleCount]);
 
   const handleOpenPost = (post: InstagramPost) => {
+    cancelZoom();
     setActiveModalPost(post);
     setActiveImageIdx(post.currentCarouselIndex ?? 0);
   };
@@ -148,6 +151,7 @@ export function StoneGalleryFeed({ onSelectProduct, className }: StoneGalleryFee
         {/* 2-Row Bounded Instagram Feed Box with Smooth In-Box Scroll */}
         <div
           ref={scrollContainerRef}
+          onScroll={cancelZoom}
           aria-label="Instagram Live Feed Scrollable Box"
           className={cn(
             "relative w-full rounded-2xl border border-border/80 bg-card/40 p-2 sm:p-3 shadow-inner",
@@ -172,6 +176,14 @@ export function StoneGalleryFeed({ onSelectProduct, className }: StoneGalleryFee
                 <div
                   key={`${post.id}-${idx}`}
                   onClick={() => handleOpenPost(post)}
+                  {...(!isVideo
+                    ? getImageHoverProps({
+                        src: post.mediaUrl,
+                        alt: post.caption || post.productName,
+                        title: post.productName,
+                        subtitle: post.location || undefined,
+                      })
+                    : {})}
                   style={{
                     contentVisibility: idx >= INITIAL_BATCH ? "auto" : undefined,
                     containIntrinsicSize: idx >= INITIAL_BATCH ? "auto 120px" : undefined,
@@ -431,6 +443,8 @@ export function StoneGalleryFeed({ onSelectProduct, className }: StoneGalleryFee
             </Dialog>
           );
         })()}
+
+      <DwellZoomPreview item={dwellZoomItem} />
     </>
   );
 }

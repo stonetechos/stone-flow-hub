@@ -85,7 +85,7 @@ export const LANDING_UI_TRANSLATIONS = {
         panIndia: "Pan India Delivery",
         support: "Design-to-Installation Support",
       },
-      exploreProjects: "Explore a few of our completed projects",
+      exploreProjects: "Explore our range of products and some executed projects",
     },
     form: {
       title: "Request for estimate",
@@ -323,7 +323,7 @@ export const LANDING_UI_TRANSLATIONS = {
         panIndia: "अखिल भारतीय डिलीवरी",
         support: "डिजाइन से इंस्टॉलेशन तक संपूर्ण सहयोग",
       },
-      exploreProjects: "हमारे कुछ पूर्ण प्रोजेक्ट्स देखें",
+      exploreProjects: "हमारे उत्पादों की श्रृंखला और कुछ पूर्ण कार्य देखें",
     },
     form: {
       title: "अनुमान व कोटेशन का अनुरोध",
@@ -561,7 +561,7 @@ export const LANDING_UI_TRANSLATIONS = {
         panIndia: "સમગ્ર ભારતમાં ડિલિવરી",
         support: "ડિઝાઇનથી ઇન્સ્ટોલેશન સુધી સંપૂર્ણ સહાય",
       },
-      exploreProjects: "અમારા કેટલાક પૂર્ણ થયેલા પ્રોજેક્ટ્સ જુઓ",
+      exploreProjects: "અમારા ઉત્પાદનોની શ્રેણી અને કેટલાક પૂર્ણ થયેલા કાર્યો જુઓ",
     },
     form: {
       title: "અંદાજ / ક્વોટેશન માટે વિનંતી",

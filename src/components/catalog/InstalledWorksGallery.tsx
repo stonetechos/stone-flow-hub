@@ -295,19 +295,6 @@ export function InstalledWorksGallery({
 
           <button
             type="button"
-            onClick={() => setSelectedCategory("glass-bricks")}
-            className={cn(
-              "px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer",
-              selectedCategory === "glass-bricks"
-                ? "bg-primary text-primary-foreground shadow-xs"
-                : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            <span>{t.glassCategory}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => setSelectedCategory("clay-veneers")}
             className={cn(
               "px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer",
@@ -317,6 +304,19 @@ export function InstalledWorksGallery({
             )}
           >
             <span>{t.clayCategory}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("glass-bricks")}
+            className={cn(
+              "px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer",
+              selectedCategory === "glass-bricks"
+                ? "bg-primary text-primary-foreground shadow-xs"
+                : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            <span>{t.glassCategory}</span>
           </button>
         </div>
       </div>

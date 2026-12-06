@@ -26,6 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { DwellZoomPreview, useDwellHoverZoom } from "@/components/catalog/ImageDwellZoom";
 import {
   Dialog,
   DialogContent,
@@ -221,6 +222,7 @@ export function StoneSculpturesCatalog({
   const rawLang = i18n.language?.substring(0, 2) || "en";
   const lang: Lang = rawLang === "hi" ? "hi" : rawLang === "gu" ? "gu" : "en";
   const t = TEXTS[lang];
+  const { activeItem: dwellZoomItem, cancelZoom, getImageHoverProps } = useDwellHoverZoom();
 
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
@@ -487,10 +489,22 @@ export function StoneSculpturesCatalog({
           {filteredItems.map((item) => (
             <div
               key={item.code}
-              onClick={() => setLightboxTarget(item)}
+              onClick={() => {
+                cancelZoom();
+                setLightboxTarget(item);
+              }}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#c9d1d4]/80 dark:border-[#00597b]/50 bg-card hover:border-[#006788] transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer"
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-[#011923] flex items-center justify-center p-2">
+              <div
+                {...getImageHoverProps({
+                  src: item.image,
+                  alt: item.name,
+                  title: item.name,
+                  subtitle: item.stoneType,
+                  code: item.code,
+                })}
+                className="relative aspect-square w-full overflow-hidden bg-[#011923] flex items-center justify-center p-2"
+              >
                 <img
                   src={item.image}
                   alt={item.name}
@@ -711,6 +725,8 @@ export function StoneSculpturesCatalog({
           )}
         </DialogContent>
       </Dialog>
+
+      <DwellZoomPreview item={dwellZoomItem} />
     </div>
   );
 }

@@ -248,20 +248,6 @@ function ProductsPage() {
               <span>Stone Veneer (98)</span>
             </TabsTrigger>
             <TabsTrigger
-              value="glass-bricks"
-              className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
-            >
-              <Globe className="h-3.5 w-3.5 text-cyan-500" />
-              <span>Glass Bricks (67)</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="clay-veneers"
-              className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
-            >
-              <PanelLeft className="h-3.5 w-3.5 text-orange-500" />
-              <span>Clay Veneers (40)</span>
-            </TabsTrigger>
-            <TabsTrigger
               value="pebbles"
               className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
             >
@@ -274,6 +260,20 @@ function ProductsPage() {
             >
               <Landmark className="h-3.5 w-3.5 text-[#0891b2]" />
               <span>Stone Sculptures (70)</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="clay-veneers"
+              className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
+            >
+              <PanelLeft className="h-3.5 w-3.5 text-orange-500" />
+              <span>Clay Veneers (40)</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="glass-bricks"
+              className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
+            >
+              <Globe className="h-3.5 w-3.5 text-cyan-500" />
+              <span>Glass Bricks (67)</span>
             </TabsTrigger>
             <TabsTrigger
               value="installations"
