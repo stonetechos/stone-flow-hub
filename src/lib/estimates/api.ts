@@ -34,17 +34,20 @@ export type EstimateListItem = EstimateRow & {
 const SELECT_JOINS =
   "*, customer:customers!estimates_customer_id_fkey(id,name,customer_code,primary_phone), project:projects!estimates_project_id_fkey(id,name,project_code)";
 
+const SELECT_LIST_FIELDS =
+  "id,estimate_no,customer_id,project_id,enquiry_id,status,title,total_area_sqft,material_total,wastage_total,labour_total,logistics_total,overhead_total,subtotal,tax_amount,total,valid_until,notes,created_at,updated_at, customer:customers!estimates_customer_id_fkey(id,name,customer_code,primary_phone), project:projects!estimates_project_id_fkey(id,name,project_code)";
+
 export async function listEstimates(query = ""): Promise<EstimateListItem[]> {
   let q = supabase
     .from("estimates")
-    .select(SELECT_JOINS)
+    .select(SELECT_LIST_FIELDS)
     .order("created_at", { ascending: false })
-    .limit(200);
+    .limit(100);
   const s = sanitizeSearch(query);
   if (s) q = q.or(`estimate_no.ilike.%${s}%,notes.ilike.%${s}%`);
   const { data, error } = await q;
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as EstimateListItem[];
+  return (data ?? []) as unknown as EstimateListItem[];
 }
 
 export async function getEstimate(id: string): Promise<EstimateListItem | null> {

@@ -37,7 +37,7 @@ export type SalesOrderListItem = SalesOrderRow & {
 };
 
 const SELECT =
-  "*, customer:customers!sales_orders_customer_id_fkey(id,name,customer_code,primary_phone,whatsapp), project:projects!sales_orders_project_id_fkey(id,name,project_code), quote:quotes!sales_orders_quote_id_fkey(id,quote_no,status,enquiry_id,workflow_state), items:sales_order_items(id,fulfilment,product_name), dispatches:dispatches!dispatches_sales_order_id_fkey(id,status,dispatch_no,delivered_by)";
+  "*, customer:customers!sales_orders_customer_id_fkey(id,name,customer_code,primary_phone,whatsapp), project:projects!sales_orders_project_id_fkey(id,name,project_code), quote:quotes!sales_orders_quote_id_fkey(id,quote_no,status,enquiry_id,wf_fulfilment_type:workflow_state->>fulfilment_type,wf_assigned_vendor_id:workflow_state->>assigned_vendor_id), items:sales_order_items(id,fulfilment,product_name), dispatches:dispatches!dispatches_sales_order_id_fkey(id,status,dispatch_no,delivered_by)";
 
 export function resolveSalesOrderFulfilment(so: {
   status?: string | null;
@@ -159,18 +159,36 @@ export function resolveSalesOrderFulfilment(so: {
   };
 }
 
+function hydrateSalesOrderRow(row: SalesOrderListItem): SalesOrderListItem {
+  const q = row.quote as
+    | (NonNullable<SalesOrderListItem["quote"]> & {
+        wf_fulfilment_type?: string | null;
+        wf_assigned_vendor_id?: string | null;
+      })
+    | null;
+  if (q && !q.workflow_state && (q.wf_fulfilment_type || q.wf_assigned_vendor_id)) {
+    q.workflow_state = {
+      ...(q.wf_fulfilment_type ? { fulfilment_type: q.wf_fulfilment_type } : {}),
+      ...(q.wf_assigned_vendor_id ? { assigned_vendor_id: q.wf_assigned_vendor_id } : {}),
+    };
+    delete q.wf_fulfilment_type;
+    delete q.wf_assigned_vendor_id;
+  }
+  return row;
+}
+
 export async function listSalesOrders(query = "", status = ""): Promise<SalesOrderListItem[]> {
+  const s = sanitizeSearch(query);
   let q = getDb()
     .from("sales_orders")
     .select(SELECT)
     .order("created_at", { ascending: false })
-    .limit(200);
-  const s = sanitizeSearch(query);
+    .limit(s || status ? 150 : 100);
   if (s) q = q.or(`so_no.ilike.%${s}%,notes.ilike.%${s}%`);
   if (status) q = q.eq("status", status as SalesOrderStatus);
   const { data, error } = await q;
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as SalesOrderListItem[];
+  return ((data ?? []) as unknown as SalesOrderListItem[]).map(hydrateSalesOrderRow);
 }
 
 export async function getSalesOrder(id: string): Promise<SalesOrderListItem | null> {
@@ -180,7 +198,7 @@ export async function getSalesOrder(id: string): Promise<SalesOrderListItem | nu
     .eq("id", id)
     .maybeSingle();
   if (error) throw new AppError(mapDbError(error));
-  return (data as SalesOrderListItem | null) ?? null;
+  return data ? hydrateSalesOrderRow(data as unknown as SalesOrderListItem) : null;
 }
 
 export async function createSalesOrder(input: SalesOrderCreateInput): Promise<SalesOrderRow> {

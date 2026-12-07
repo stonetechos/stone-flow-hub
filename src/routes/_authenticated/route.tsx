@@ -224,8 +224,6 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 // Route-level CatchBoundary around Outlet inside AppShell to keep navigation mounted on error.
-let hasSyncedOrgData = false;
-
 function AuthenticatedLayout() {
   const router = useRouter();
   const pathname = router.state.location.pathname;
@@ -239,17 +237,6 @@ function AuthenticatedLayout() {
       if (typeof window !== "undefined") {
         window.location.replace("/auth?flow=signin");
       }
-    } else if (
-      activeUser &&
-      !hasSyncedOrgData &&
-      activeUser.email?.toLowerCase() !== "demo@stonetech.in"
-    ) {
-      hasSyncedOrgData = true;
-      import("@/lib/admin/users.functions")
-        .then(({ syncOrganizationDataServerFn }) => {
-          void syncOrganizationDataServerFn().catch(() => {});
-        })
-        .catch(() => {});
     }
   }, [isReady, activeUser]);
 

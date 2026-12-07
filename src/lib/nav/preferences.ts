@@ -7,6 +7,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getStoredAuthSessionSync } from "@/lib/auth/stored-session";
 import { LayoutDashboard, type LucideIcon } from "lucide-react";
 import {
   NAV_GROUPS,
@@ -149,6 +150,14 @@ let cachedUid: string | null = null;
 let cachedEmail: string | null = null;
 const uidListeners = new Set<() => void>();
 
+function syncUidFromLocalStorage(): void {
+  const stored = getStoredAuthSessionSync();
+  if (stored?.user?.id) {
+    cachedUid = stored.user.id;
+    cachedEmail = stored.user.email ?? null;
+  }
+}
+
 function subscribeUid(cb: () => void): () => void {
   uidListeners.add(cb);
   return () => uidListeners.delete(cb);
@@ -156,14 +165,19 @@ function subscribeUid(cb: () => void): () => void {
 
 function ensureUidSubscription(): void {
   if (typeof window === "undefined") return;
+  if (!cachedUid) {
+    syncUidFromLocalStorage();
+  }
   if ((ensureUidSubscription as unknown as { _started?: boolean })._started) return;
   (ensureUidSubscription as unknown as { _started?: boolean })._started = true;
 
-  void supabase.auth.getUser().then(({ data }) => {
-    cachedUid = data.user?.id ?? null;
-    cachedEmail = data.user?.email ?? null;
-    uidListeners.forEach((cb) => cb());
-  });
+  if (!cachedUid) {
+    void supabase.auth.getSession().then(({ data }) => {
+      cachedUid = data.session?.user?.id ?? null;
+      cachedEmail = data.session?.user?.email ?? null;
+      uidListeners.forEach((cb) => cb());
+    });
+  }
   supabase.auth.onAuthStateChange((_event, session) => {
     cachedUid = session?.user?.id ?? null;
     cachedEmail = session?.user?.email ?? null;

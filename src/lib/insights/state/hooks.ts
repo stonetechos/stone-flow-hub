@@ -82,13 +82,18 @@ export interface UseInsightLifecycleResult {
 
 /** Merge shared lifecycle state onto a processed insight list, and expose
  *  the one mutation every surface should use to change it. */
-export function useInsightLifecycle(insights: ProcessedInsight[]): UseInsightLifecycleResult {
+export function useInsightLifecycle(
+  insights: ProcessedInsight[],
+  options?: { enabled?: boolean },
+): UseInsightLifecycleResult {
   const qc = useQueryClient();
+  const enabled = options?.enabled ?? true;
 
   const statesQ = useQuery({
     queryKey: qk.insightStates.all,
     queryFn: listMyInsightStates,
-    staleTime: 30_000,
+    staleTime: 60_000,
+    enabled,
   });
 
   const stateMap = useMemo(() => {

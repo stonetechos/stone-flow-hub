@@ -38,21 +38,25 @@ export function NotificationBanner() {
       setActiveBanner(payload);
     });
 
-    // 2. Listen to Supabase Realtime broadcast (for other team members' devices)
-    const channel = supabase
-      .channel("notifications_banner_feed")
-      .on("broadcast", { event: "stos_banner" }, (evt: { payload: ActiveBanner }) => {
-        if (!evt?.payload) return;
-        if (evt.payload.targetRole === "admin" && !isAdmin && !isSuperAdmin) {
-          return;
-        }
-        setActiveBanner(evt.payload);
-      })
-      .subscribe();
+    // 2. Listen to Supabase Realtime broadcast (deferred slightly so core page data loads first)
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    const timer = setTimeout(() => {
+      channel = supabase
+        .channel("notifications_banner_feed")
+        .on("broadcast", { event: "stos_banner" }, (evt: { payload: ActiveBanner }) => {
+          if (!evt?.payload) return;
+          if (evt.payload.targetRole === "admin" && !isAdmin && !isSuperAdmin) {
+            return;
+          }
+          setActiveBanner(evt.payload);
+        })
+        .subscribe();
+    }, 1500);
 
     return () => {
       unsubLocal();
-      void supabase.removeChannel(channel);
+      clearTimeout(timer);
+      if (channel) void supabase.removeChannel(channel);
     };
   }, [isAdmin, isSuperAdmin]);
 

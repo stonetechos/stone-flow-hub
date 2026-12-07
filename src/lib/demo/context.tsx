@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { getStoredAuthSessionSync } from "@/lib/auth/stored-session";
 import { toast } from "sonner";
 
 type DemoState = {
@@ -13,14 +14,19 @@ type DemoState = {
 const DemoCtx = createContext<DemoState | undefined>(undefined);
 
 async function fetchMode(): Promise<boolean> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) {
+  const stored = getStoredAuthSessionSync();
+  let user = stored?.user ?? null;
+  if (!user?.id) {
+    const { data } = await supabase.auth.getSession();
+    user = (data.session?.user as typeof user) ?? null;
+  }
+  if (!user?.id) {
     if (typeof window !== "undefined") {
       localStorage.removeItem("stos_demo_mode");
     }
     return false;
   }
-  const isDemoEmail = auth.user.email?.toLowerCase() === "demo@stonetech.in";
+  const isDemoEmail = user.email?.toLowerCase() === "demo@stonetech.in";
   if (isDemoEmail) {
     if (typeof window !== "undefined") {
       localStorage.setItem("stos_last_auth_email", "demo@stonetech.in");
@@ -31,7 +37,7 @@ async function fetchMode(): Promise<boolean> {
   const { data } = await supabase
     .from("profiles")
     .select("is_demo_mode")
-    .eq("id", auth.user.id)
+    .eq("id", user.id)
     .maybeSingle();
   const active = Boolean((data as { is_demo_mode?: boolean } | null)?.is_demo_mode);
   if (typeof window !== "undefined") {
@@ -60,7 +66,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         return false;
       }
     },
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const setModeMut = useMutation({

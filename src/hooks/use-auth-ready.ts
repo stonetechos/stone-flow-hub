@@ -6,14 +6,23 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { getStoredAuthSessionSync, isStoredSessionValid } from "@/lib/auth/stored-session";
 
 export interface AuthReadyState {
   isReady: boolean;
   user: User | null;
 }
 
+function getInitialAuthState(): AuthReadyState {
+  const stored = getStoredAuthSessionSync();
+  if (stored && isStoredSessionValid(stored) && stored.user) {
+    return { isReady: true, user: stored.user as unknown as User };
+  }
+  return { isReady: false, user: null };
+}
+
 export function useAuthReady(): AuthReadyState {
-  const [state, setState] = useState<AuthReadyState>({ isReady: false, user: null });
+  const [state, setState] = useState<AuthReadyState>(getInitialAuthState);
 
   useEffect(() => {
     let cancelled = false;

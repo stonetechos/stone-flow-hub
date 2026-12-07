@@ -361,7 +361,9 @@ export function DangerNotifications() {
       (localStorage.getItem("stos_demo_mode") === "true" ||
         localStorage.getItem("stos_last_auth_email")?.toLowerCase() === "demo@stonetech.in"));
   const { processedInsights } = useExecutiveInsights({ enabled: isDashboard });
-  const { withLifecycle, setStatus } = useInsightLifecycle(processedInsights);
+  const { withLifecycle, setStatus } = useInsightLifecycle(processedInsights, {
+    enabled: isDashboard,
+  });
   const [dismissedKeys, setDismissedKeys] = useState<Set<string>>(() => getDismissedSet());
   const navigate = useNavigate();
 

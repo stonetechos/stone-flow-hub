@@ -27,27 +27,46 @@ export type InvoiceListItem = InvoiceRow & {
 const SELECT_WITH_JOINS =
   "*, customer:customers!invoices_customer_id_fkey(id,name,customer_code), project:projects!invoices_project_id_fkey(id,name,project_code)";
 
+const SELECT_LIST_FIELDS =
+  "id,invoice_no,quote_id,project_id,customer_id,status,issue_date,due_date,subtotal,tax_amount,total,amount_paid,balance_due,currency_code,notes,created_at,wf_write_off_amount:workflow_state->>write_off_amount,wf_sale_mode:workflow_state->>sale_mode, customer:customers!invoices_customer_id_fkey(id,name,customer_code), project:projects!invoices_project_id_fkey(id,name,project_code)";
+
+function hydrateInvoiceListRow(row: Record<string, unknown>): InvoiceListItem {
+  if (!row.workflow_state) {
+    const wf: Record<string, unknown> = {};
+    if (row.wf_write_off_amount != null && row.wf_write_off_amount !== "") {
+      wf.write_off_amount = Number(row.wf_write_off_amount);
+    }
+    if (row.wf_sale_mode != null && row.wf_sale_mode !== "") {
+      wf.sale_mode = row.wf_sale_mode;
+    }
+    if (Object.keys(wf).length > 0) row.workflow_state = wf;
+  }
+  delete row.wf_write_off_amount;
+  delete row.wf_sale_mode;
+  return row as unknown as InvoiceListItem;
+}
+
 export async function listInvoices(query = ""): Promise<InvoiceListItem[]> {
+  const s = sanitizeSearch(query);
   let q = getDb()
     .from("invoices")
-    .select(SELECT_WITH_JOINS)
+    .select(SELECT_LIST_FIELDS)
     .order("created_at", { ascending: false })
-    .limit(100);
-  const s = sanitizeSearch(query);
+    .limit(s ? 100 : 75);
   if (s) q = q.or(`invoice_no.ilike.%${s}%,notes.ilike.%${s}%`);
   const { data, error } = await q;
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as InvoiceListItem[];
+  return ((data ?? []) as unknown as Array<Record<string, unknown>>).map(hydrateInvoiceListRow);
 }
 
 export async function listInvoicesForProject(projectId: string): Promise<InvoiceListItem[]> {
   const { data, error } = await getDb()
     .from("invoices")
-    .select(SELECT_WITH_JOINS)
+    .select(SELECT_LIST_FIELDS)
     .eq("project_id", projectId)
     .order("created_at", { ascending: false });
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as InvoiceListItem[];
+  return ((data ?? []) as unknown as Array<Record<string, unknown>>).map(hydrateInvoiceListRow);
 }
 
 export type InvoicePaymentRecord = {

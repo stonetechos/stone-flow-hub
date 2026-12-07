@@ -25,13 +25,13 @@ const SELECT_WITH_JOINS =
   "*, customer:customers!enquiries_customer_id_fkey(id,name,customer_code), project:projects!enquiries_project_id_fkey(id,name,project_code,city)";
 
 export async function listEnquiries(query = ""): Promise<EnquiryListItem[]> {
+  const s = sanitizeSearch(query);
   let q = getDb()
     .from("enquiries")
     .select(SELECT_WITH_JOINS)
     .order("created_at", { ascending: false })
-    .limit(200);
+    .limit(s ? 150 : 100);
 
-  const s = sanitizeSearch(query);
   if (s) q = q.or(`enquiry_no.ilike.%${s}%,notes.ilike.%${s}%,requirement.ilike.%${s}%`);
 
   const { data, error } = await q;

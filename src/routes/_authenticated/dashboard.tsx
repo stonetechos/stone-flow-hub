@@ -126,9 +126,11 @@ function DashboardPage() {
       (localStorage.getItem("stos_demo_mode") === "true" ||
         localStorage.getItem("stos_last_auth_email")?.toLowerCase() === "demo@stonetech.in"));
 
-  // Self-heal demo database records and profile when landing on dashboard in demo mode
+  // Self-heal demo database records and profile once per browser session when landing on dashboard
   useEffect(() => {
-    if (!isDemoSession) return;
+    if (!isDemoSession || typeof window === "undefined") return;
+    if (window.sessionStorage.getItem("stos_demo_provisioned_v1") === "1") return;
+    window.sessionStorage.setItem("stos_demo_provisioned_v1", "1");
     let cancelled = false;
     void provisionDemoUserServerFn()
       .then(() => {
@@ -136,30 +138,14 @@ function DashboardPage() {
         void qc.invalidateQueries({
           predicate: (query) => {
             const k = String(query.queryKey[0] ?? "");
-            return [
-              "demo-mode",
-              "dashboard",
-              "executive",
-              "insights",
-              "tasks",
-              "activity",
-              "followups",
-              "dispatch",
-              "vendors",
-              "liabilities",
-              "customers",
-              "customer-ledger-summaries",
-              "customer-order-pipeline",
-              "quotes",
-              "invoices",
-              "sales_orders",
-              "receipts",
-              "payments",
-            ].includes(k);
+            return ["demo-mode", "dashboard", "executive", "insights"].includes(k);
           },
         });
       })
-      .catch((err) => console.warn("[dashboard] Demo auto-heal note:", err));
+      .catch((err) => {
+        window.sessionStorage.removeItem("stos_demo_provisioned_v1");
+        console.warn("[dashboard] Demo auto-heal note:", err);
+      });
     return () => {
       cancelled = true;
     };

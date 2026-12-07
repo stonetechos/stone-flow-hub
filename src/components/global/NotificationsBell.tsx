@@ -528,25 +528,34 @@ export function NotificationsBell() {
 
   const { data: items = [] } = useQuery({
     queryKey: qk.notifications.all,
-    queryFn: () => listNotifications(),
+    queryFn: () => listNotifications(40),
+    staleTime: 60_000,
     // Realtime pushes new rows in via invalidation below; this keeps the
     // popover reasonably fresh even if a realtime event is missed (e.g.
     // the tab was backgrounded when it fired).
-    refetchInterval: 60_000,
+    refetchInterval: 90_000,
   });
 
   useEffect(() => {
-    return subscribeToNotifications((n) => {
-      void qc.invalidateQueries({ queryKey: qk.notifications.all });
-      void dispatchToChannels({
-        tier: n.tier,
-        title: n.title,
-        body: n.body,
-        linkPath: n.linkPath,
-        entityType: n.entityType,
-        entityId: n.entityId,
+    let unsub: (() => void) | null = null;
+    // Defer Realtime WebSocket setup slightly so initial page queries get priority.
+    const timer = setTimeout(() => {
+      unsub = subscribeToNotifications((n) => {
+        void qc.invalidateQueries({ queryKey: qk.notifications.all });
+        void dispatchToChannels({
+          tier: n.tier,
+          title: n.title,
+          body: n.body,
+          linkPath: n.linkPath,
+          entityType: n.entityType,
+          entityId: n.entityId,
+        });
       });
-    });
+    }, 1500);
+    return () => {
+      clearTimeout(timer);
+      unsub?.();
+    };
   }, [qc]);
 
   const [tab, setTab] = useState<BucketKey>("all");

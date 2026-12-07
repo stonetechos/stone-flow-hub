@@ -36,8 +36,33 @@ export type DispatchListItem = DispatchRow & {
   project: { id: string; name: string } | null;
 };
 
-const SELECT =
-  "*, sales_order:sales_orders!dispatches_sales_order_id_fkey(id,so_no,delivery_date,quote_id), customer:customers!dispatches_customer_id_fkey(id,name,primary_phone,whatsapp), project:projects!dispatches_project_id_fkey(id,name)";
+const DISPATCH_LIST_COLUMNS = [
+  "id",
+  "dispatch_no",
+  "sales_order_id",
+  "customer_id",
+  "project_id",
+  "quote_id",
+  "status",
+  "dispatch_date",
+  "carrier",
+  "tracking_no",
+  "site_address",
+  "vehicle_no",
+  "driver_name",
+  "driver_phone",
+  "lr_no",
+  "delivered_by",
+  "received_by",
+  "carting_charge",
+  "remarks",
+  "notes",
+  "delivered_at",
+  "created_at",
+  "updated_at",
+].join(",");
+
+const SELECT = `${DISPATCH_LIST_COLUMNS}, sales_order:sales_orders!dispatches_sales_order_id_fkey(id,so_no,delivery_date,quote_id), customer:customers!dispatches_customer_id_fkey(id,name,primary_phone,whatsapp), project:projects!dispatches_project_id_fkey(id,name)`;
 
 type DispatchInsert = Database["public"]["Tables"]["dispatches"]["Insert"];
 type DispatchUpdate = Database["public"]["Tables"]["dispatches"]["Update"];
@@ -66,12 +91,12 @@ function toPayload(p: DispatchCreateInput): DispatchUpdate {
 }
 
 export async function listDispatches(query = "", status = ""): Promise<DispatchListItem[]> {
+  const s = sanitizeSearch(query);
   let q = getDb()
     .from("dispatches")
     .select(SELECT)
     .order("created_at", { ascending: false })
-    .limit(200);
-  const s = sanitizeSearch(query);
+    .limit(s || status ? 150 : 100);
   if (s)
     q = q.or(
       `dispatch_no.ilike.%${s}%,carrier.ilike.%${s}%,tracking_no.ilike.%${s}%,vehicle_no.ilike.%${s}%,lr_no.ilike.%${s}%,notes.ilike.%${s}%,remarks.ilike.%${s}%`,
@@ -79,7 +104,7 @@ export async function listDispatches(query = "", status = ""): Promise<DispatchL
   if (status) q = q.eq("status", status as DispatchStatus);
   const { data, error } = await q;
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as DispatchListItem[];
+  return (data ?? []) as unknown as DispatchListItem[];
 }
 
 export async function listDispatchesBySalesOrder(soId: string): Promise<DispatchListItem[]> {
@@ -89,7 +114,7 @@ export async function listDispatchesBySalesOrder(soId: string): Promise<Dispatch
     .eq("sales_order_id", soId)
     .order("dispatch_date", { ascending: false });
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as DispatchListItem[];
+  return (data ?? []) as unknown as DispatchListItem[];
 }
 
 export async function listDispatchesByCustomer(customerId: string): Promise<DispatchListItem[]> {
@@ -99,7 +124,7 @@ export async function listDispatchesByCustomer(customerId: string): Promise<Disp
     .eq("customer_id", customerId)
     .order("dispatch_date", { ascending: false });
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as DispatchListItem[];
+  return (data ?? []) as unknown as DispatchListItem[];
 }
 
 export async function listDispatchesByProject(projectId: string): Promise<DispatchListItem[]> {
@@ -109,7 +134,7 @@ export async function listDispatchesByProject(projectId: string): Promise<Dispat
     .eq("project_id", projectId)
     .order("dispatch_date", { ascending: false });
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as DispatchListItem[];
+  return (data ?? []) as unknown as DispatchListItem[];
 }
 
 export async function getDispatch(id: string): Promise<DispatchListItem | null> {
@@ -119,7 +144,7 @@ export async function getDispatch(id: string): Promise<DispatchListItem | null> 
     .eq("id", id)
     .maybeSingle();
   if (error) throw new AppError(mapDbError(error));
-  return (data as DispatchListItem | null) ?? null;
+  return (data as unknown as DispatchListItem | null) ?? null;
 }
 
 export async function createDispatch(input: DispatchCreateInput): Promise<DispatchRow> {

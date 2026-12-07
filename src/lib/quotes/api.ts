@@ -280,12 +280,12 @@ async function hydrateQuotesRelationsSplit(
 }
 
 export async function listQuotes(query = ""): Promise<QuoteListItem[]> {
+  const s = sanitizeSearch(query);
   let q = getDb()
     .from("quotes")
     .select(SELECT_LIST_FIELDS)
     .order("created_at", { ascending: false })
-    .limit(100);
-  const s = sanitizeSearch(query);
+    .limit(s ? 100 : 60);
   if (s) q = q.or(`quote_no.ilike.%${s}%,notes.ilike.%${s}%`);
   const { data, error } = await q;
 
@@ -319,7 +319,7 @@ export async function listAcceptedQuotesForDispatch(): Promise<QuoteListItem[]> 
     .select(SELECT_LIST_FIELDS)
     .in("status", ["accepted", "converted", "sent"])
     .order("created_at", { ascending: false })
-    .limit(100);
+    .limit(60);
 
   if (!error) {
     return ((data ?? []) as unknown as QuoteListItem[]).map((item) =>
