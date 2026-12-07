@@ -824,7 +824,7 @@ def generate_html(lang="en"):
         p2_c3_body = """<strong>• Velvet Satin Honed:</strong> Silky low-sheen finish highlighting subtle sedimentary veining and hand-sculpted contours.<br><br>
         <strong>• Mirror High-Gloss Polish:</strong> Multi-stage diamond buffing creating porcelain-smooth reflective elegance.<br><br>
         <strong>• Hand-Chiseled Antique &amp; Split-Face:</strong> Textured chisel toolmarks and raw quarry cleft surfaces lending organic depth for exteriors.<br><br>
-        <strong>• Custom Signage &amp; Hardware Integration:</strong> Boulder monolith planters (ST-SC-025) include bespoke laser-cut metal script typography, unit numbers, and concealed sub-drainage."""
+        <strong>• Custom Signage &amp; Hardware Integration:</strong> Boulder monolith planters (ST-SC-048) include bespoke laser-cut metal script typography, unit numbers, and concealed sub-drainage."""
 
     rows_html = "\n".join(
         f"<tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>"
