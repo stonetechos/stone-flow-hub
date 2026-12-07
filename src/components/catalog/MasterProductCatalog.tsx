@@ -1228,10 +1228,10 @@ export function MasterProductCatalog({
         >
           <span>
             {lang === "gu"
-              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૭૦)"
+              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૯૬)"
               : lang === "hi"
-                ? "पाषाण मूर्तियां एवं कलाकृतियां (७०)"
-                : "STONE SCULPTURES & ARTICLES (70)"}
+                ? "पाषाण मूर्तियां एवं कलाकृतियां (९६)"
+                : "STONE SCULPTURES & ARTICLES (96)"}
           </span>
         </button>
 

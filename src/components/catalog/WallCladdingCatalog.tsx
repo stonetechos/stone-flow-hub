@@ -819,7 +819,7 @@ export function WallCladdingCatalog({
                       variant="outline"
                       className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/40 text-[#015474] dark:text-[#67e8f9]"
                     >
-                      22 Pgs
+                      28 Pgs
                     </Badge>
                   </div>
                   <div className="grid grid-cols-3 gap-1">

@@ -50,6 +50,29 @@ with open(CATALOG_JSON, "r", encoding="utf-8") as f:
 with open(I18N_JSON, "r", encoding="utf-8") as f:
     SCULPTURES_I18N = json.load(f).get("items", {})
 
+PDF_IMG_CACHE = "/tmp/stone_sculptures_pdf_imgs"
+
+
+def get_pdf_img_src(idx_num):
+    """Return a print-resolution (max 760px, quality=84) JPEG path so 96+ page PDFs stay well under Cloudflare 25 MiB limit."""
+    orig_path = os.path.join(ASSETS_DIR, f"sculpture_{idx_num:03d}.jpg")
+    os.makedirs(PDF_IMG_CACHE, exist_ok=True)
+    cached_path = os.path.join(PDF_IMG_CACHE, f"sculpture_{idx_num:03d}.jpg")
+    if (
+        not os.path.exists(cached_path)
+        or os.path.getmtime(cached_path) < os.path.getmtime(orig_path)
+    ):
+        try:
+            from PIL import Image, ImageOps
+
+            with Image.open(orig_path) as im:
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                im.thumbnail((760, 760), Image.Resampling.LANCZOS)
+                im.save(cached_path, format="JPEG", quality=84, optimize=True)
+        except Exception:
+            return f"file://{orig_path}"
+    return f"file://{cached_path}"
+
 
 def get_chrome_executable():
     paths = [
@@ -895,8 +918,7 @@ def generate_html(lang="en"):
         for item in page_items:
             idx_num = item["index"]
             code = item["code"]
-            img_path = os.path.join(ASSETS_DIR, f"sculpture_{idx_num:03d}.jpg")
-            img_src = f"file://{img_path}"
+            img_src = get_pdf_img_src(idx_num)
 
             loc = SCULPTURES_I18N.get(code, {}).get(lang, {}) if lang != "en" else {}
 

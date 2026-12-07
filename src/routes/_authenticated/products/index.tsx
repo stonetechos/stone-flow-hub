@@ -259,7 +259,7 @@ function ProductsPage() {
               className="text-xs gap-1.5 data-[state=active]:bg-cyan-600 data-[state=active]:text-white font-semibold"
             >
               <Landmark className="h-3.5 w-3.5 text-[#0891b2]" />
-              <span>Stone Sculptures (70)</span>
+              <span>Stone Sculptures (96)</span>
             </TabsTrigger>
             <TabsTrigger
               value="clay-veneers"
