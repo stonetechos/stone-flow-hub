@@ -3,7 +3,7 @@
   "short_name": "STOS",
   "description": "Stone Tech-Architectural Stone Atelier — by Vedora Vision.",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/dashboard?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",

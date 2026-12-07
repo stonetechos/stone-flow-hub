@@ -1027,7 +1027,7 @@ function UserMenu({
 
             <DropdownMenuItem asChild className={menuItemClass}>
               <a
-                href="/"
+                href="/?website=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center w-full"

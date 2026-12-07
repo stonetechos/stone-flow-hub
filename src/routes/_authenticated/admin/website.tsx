@@ -101,7 +101,7 @@ function WebsiteAdminPage() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="inline-flex">
+          <a href="/?website=1" target="_blank" rel="noopener noreferrer" className="inline-flex">
             <Button variant="outline" size="sm" className="h-9 text-xs gap-1.5">
               <span>{t.viewPublic}</span>
               <ExternalLink className="h-3.5 w-3.5" />

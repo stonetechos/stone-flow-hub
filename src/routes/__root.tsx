@@ -138,7 +138,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "Stone Tech" },
+      { name: "apple-mobile-web-app-title", content: "STOS" },
       {
         property: "og:title",
         content: "Stone Tech - Architectural Stone Atelier & Catalogues",
@@ -243,6 +243,38 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
+              try {
+                if (window.location.pathname === '/') {
+                  var p = new URLSearchParams(window.location.search);
+                  if (p.get('website') !== '1') {
+                    var cap = window.location.protocol === 'capacitor:' || (window.location.protocol === 'https:' && window.location.hostname === 'localhost' && !window.location.port);
+                    var pwa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true || p.get('source') === 'pwa';
+                    if (cap || pwa) {
+                      var target = '/auth?flow=signin';
+                      var now = Math.floor(Date.now() / 1000);
+                      for (var i = 0; i < window.localStorage.length; i++) {
+                        var k = window.localStorage.key(i);
+                        if (k && k.indexOf('sb-') === 0 && k.slice(-11) === '-auth-token') {
+                          var raw = JSON.parse(window.localStorage.getItem(k) || 'null');
+                          var s = raw && (raw.user ? raw : raw.currentSession);
+                          if (s && s.user && s.user.id && (!s.expires_at || s.expires_at > now)) {
+                            target = '/dashboard';
+                            break;
+                          }
+                        }
+                      }
+                      window.location.replace(target);
+                      return;
+                    }
+                  }
+                }
+              } catch(e) {}
+            })();`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){

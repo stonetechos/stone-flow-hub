@@ -19,7 +19,11 @@
  * - Separate Staff / Employee ERP portal login in footer
  * - Sticky mobile bottom action bar
  */
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import {
+  getInstalledAppEntryDestination,
+  isInstalledAppContext,
+} from "@/lib/app/installed-app-entry";
 import {
   useState,
   useRef,
@@ -126,6 +130,15 @@ import {
 } from "@/lib/i18n/landing-i18n";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    if (typeof window === "undefined") return;
+    if (!isInstalledAppContext(window)) return;
+    const dest = getInstalledAppEntryDestination();
+    if (dest === "/dashboard") {
+      throw redirect({ to: "/dashboard" });
+    }
+    throw redirect({ to: "/auth", search: { flow: "signin" } });
+  },
   loader: async ({ context }) => {
     try {
       const fetchPromise = context.queryClient.ensureQueryData({
