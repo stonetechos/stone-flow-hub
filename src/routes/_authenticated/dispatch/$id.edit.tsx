@@ -21,6 +21,7 @@ import { qk } from "@/lib/query-keys";
 import { toUserMessage } from "@/lib/errors";
 import {
   getDispatch,
+  getQuoteDeliveryStatus,
   listDispatchItems,
   replaceDispatchItems,
   updateDispatch,
@@ -36,7 +37,14 @@ import { allowedNextDispatchStatuses } from "@/lib/status-transitions";
 import { DispatchItemsEditor } from "@/components/dispatch/DispatchItemsEditor";
 import { CartingAgencySelect } from "@/components/dispatch/CartingAgencySelect";
 
-import { getQuote, getQuoteItems, listQuotes } from "@/lib/quotes/api";
+import {
+  getQuote,
+  getQuoteItems,
+  listQuotes,
+  listAcceptedQuotesForDispatch,
+} from "@/lib/quotes/api";
+import { findBestQuoteForCustomer } from "@/lib/dispatch/matching";
+import { mapQuoteItemsToDispatchRows, mergeQuoteLists } from "@/lib/dispatch/quote-items";
 import { formatInr } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { EntityPicker } from "@/components/forms/EntityPicker";
@@ -65,22 +73,31 @@ function EditDispatchPage() {
   const quotesList = useQuery({
     queryKey: qk.quotes.list(""),
     queryFn: () => listQuotes(""),
+    staleTime: 60_000,
   });
+  const approvedQuotesList = useQuery({
+    queryKey: ["quotes", "accepted-for-dispatch"],
+    queryFn: listAcceptedQuotesForDispatch,
+    staleTime: 60_000,
+  });
+  const allQuotes = useMemo(
+    () => mergeQuoteLists(quotesList.data, approvedQuotesList.data),
+    [quotesList.data, approvedQuotesList.data],
+  );
 
   const [form, setForm] = useState<DispatchCreateInput | null>(null);
   const [items, setItems] = useState<DispatchItemInput[]>([]);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | null>(null);
 
   const customerQuotes = useMemo(() => {
-    if (!form?.customer_id || !quotesList.data) return [];
-    return quotesList.data.filter((q) => q.customer_id === form.customer_id);
-  }, [form?.customer_id, quotesList.data]);
+    if (!form?.customer_id) return [];
+    return allQuotes.filter((q) => q.customer_id === form.customer_id);
+  }, [form?.customer_id, allQuotes]);
 
   const otherQuotes = useMemo(() => {
-    if (!quotesList.data) return [];
-    if (!form?.customer_id) return quotesList.data;
-    return quotesList.data.filter((q) => q.customer_id !== form.customer_id);
-  }, [form?.customer_id, quotesList.data]);
+    if (!form?.customer_id) return allQuotes;
+    return allQuotes.filter((q) => q.customer_id !== form.customer_id);
+  }, [form?.customer_id, allQuotes]);
 
   useEffect(() => {
     if (query.data) {
@@ -107,26 +124,41 @@ function EditDispatchPage() {
     }
   }, [query.data]);
 
-  // Auto-detect linked quote from notes or customer
+  // Auto-detect linked quote from explicit quote_id, notes, or customer
   useEffect(() => {
-    if (quotesList.data && query.data && !selectedQuoteId) {
-      const notes = query.data.notes || "";
-      const matched = quotesList.data.find(
-        (q) =>
-          notes.includes(q.quote_no) ||
-          (query.data?.customer_id && q.customer_id === query.data.customer_id),
-      );
-      if (matched) {
-        setSelectedQuoteId(matched.id);
+    if (query.data && !selectedQuoteId) {
+      if (query.data.quote_id) {
+        setSelectedQuoteId(query.data.quote_id);
+        return;
+      }
+      if (allQuotes.length > 0) {
+        const notes = query.data.notes || "";
+        const byNote = allQuotes.find((q) => notes.includes(q.quote_no) || notes.includes(q.id));
+        if (byNote) {
+          setSelectedQuoteId(byNote.id);
+          return;
+        }
+        if (query.data.customer_id) {
+          const best = findBestQuoteForCustomer(
+            query.data.customer_id,
+            allQuotes,
+            query.data.project_id,
+          );
+          if (best) setSelectedQuoteId(best.id);
+        }
       }
     }
-  }, [quotesList.data, query.data, selectedQuoteId]);
+  }, [allQuotes, query.data, selectedQuoteId]);
 
   const handleQuoteSelect = async (quoteId: string | null) => {
     setSelectedQuoteId(quoteId);
     if (!quoteId) return;
     try {
-      const [quote, quoteItems] = await Promise.all([getQuote(quoteId), getQuoteItems(quoteId)]);
+      const [quote, quoteItems, deliveryStatus] = await Promise.all([
+        getQuote(quoteId),
+        getQuoteItems(quoteId),
+        getQuoteDeliveryStatus(quoteId, id),
+      ]);
       if (quote) {
         setForm((f) =>
           f
@@ -142,18 +174,10 @@ function EditDispatchPage() {
               }
             : f,
         );
-        if (quoteItems && quoteItems.length > 0) {
-          setItems(
-            quoteItems.map((qi, idx) => ({
-              product_id: qi.product_id,
-              product_name: qi.description || null,
-              description: qi.description || "Stone item",
-              unit: qi.unit || "sqft",
-              quantity: Number(qi.quantity) || 1,
-              sort_order: idx + 1,
-            })),
-          );
-          toast.success(`Loaded ${quoteItems.length} items from Quote #${quote.quote_no}`);
+        const mapped = mapQuoteItemsToDispatchRows(quoteItems, deliveryStatus, "material");
+        if (mapped.length > 0) {
+          setItems(mapped);
+          toast.success(`Loaded ${mapped.length} item(s) from Quote #${quote.quote_no}`);
         } else {
           toast.info(`Linked Quote #${quote.quote_no}`);
         }
@@ -255,9 +279,10 @@ function EditDispatchPage() {
   const set = <K extends keyof DispatchCreateInput>(k: K, v: DispatchCreateInput[K]) =>
     setForm((f) => (f ? { ...f, [k]: v } : f));
 
-  const linkedQuote = (quotesList.data ?? []).find(
+  const linkedQuote = allQuotes.find(
     (q) =>
       q.id === selectedQuoteId ||
+      q.id === query.data?.quote_id ||
       (form?.notes && form.notes.includes(q.quote_no)) ||
       (query.data?.notes && query.data.notes.includes(q.quote_no)),
   );

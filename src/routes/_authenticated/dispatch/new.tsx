@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2, Truck, FileText, CheckCircle2, Check, ShieldCheck } from "lucide-react";
+import { Loader2, Truck, FileText, CheckCircle2, Check, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -26,7 +26,12 @@ import {
   type DispatchItemInput,
 } from "@/lib/dispatch/schema";
 import { getSalesOrder, listSalesOrdersForPicker } from "@/lib/sales-orders/api";
-import { getQuote, getQuoteItems, listQuotes } from "@/lib/quotes/api";
+import {
+  getQuote,
+  getQuoteItems,
+  listQuotes,
+  listAcceptedQuotesForDispatch,
+} from "@/lib/quotes/api";
 import { getInvoice, getInvoiceItems } from "@/lib/invoices/api";
 import { formatInr } from "@/lib/format";
 import { invalidateDispatch } from "@/lib/query-invalidation";
@@ -37,6 +42,12 @@ import { recordConversion } from "@/lib/lineage/api";
 import { dispatchSystemNotification } from "@/lib/notifications/systemNotifications.functions";
 import { compareQuoteAndDispatchItems } from "@/lib/dispatch/variance";
 import { findBestQuoteForCustomer } from "@/lib/dispatch/matching";
+import {
+  hasMeaningfulDispatchItems,
+  isApprovedQuoteStatus,
+  mapQuoteItemsToDispatchRows,
+  mergeQuoteLists,
+} from "@/lib/dispatch/quote-items";
 import { cn } from "@/lib/utils";
 
 const search = z.object({
@@ -74,7 +85,21 @@ function NewDispatchPage() {
   const quotesList = useQuery({
     queryKey: qk.quotes.list(""),
     queryFn: () => listQuotes(""),
+    staleTime: 60_000,
   });
+
+  const approvedQuotesList = useQuery({
+    queryKey: ["quotes", "accepted-for-dispatch"],
+    queryFn: listAcceptedQuotesForDispatch,
+    staleTime: 60_000,
+  });
+
+  const allQuotes = useMemo(
+    () => mergeQuoteLists(quotesList.data, approvedQuotesList.data),
+    [quotesList.data, approvedQuotesList.data],
+  );
+  const autoLinkedCustomerRef = useRef<string | null>(null);
+  const seededFromQuoteParamRef = useRef<string | null>(null);
 
   const [form, setForm] = useState<DispatchCreateInput>({
     sales_order_id: params.so ?? null,
@@ -133,35 +158,60 @@ function NewDispatchPage() {
     }
   };
 
+  const approvedQuotes = useMemo(
+    () => allQuotes.filter((q) => isApprovedQuoteStatus(q.status)),
+    [allQuotes],
+  );
+
   const customerQuotes = useMemo(() => {
-    if (!form.customer_id || !quotesList.data) return [];
-    return quotesList.data.filter((q) => q.customer_id === form.customer_id);
-  }, [form.customer_id, quotesList.data]);
+    if (!form.customer_id) return [];
+    return allQuotes
+      .filter((q) => q.customer_id === form.customer_id)
+      .sort((a, b) => {
+        const aApp = isApprovedQuoteStatus(a.status) ? 0 : 1;
+        const bApp = isApprovedQuoteStatus(b.status) ? 0 : 1;
+        return aApp - bApp;
+      });
+  }, [form.customer_id, allQuotes]);
 
   const otherQuotes = useMemo(() => {
-    if (!quotesList.data) return [];
-    if (!form.customer_id) return quotesList.data;
-    return quotesList.data.filter((q) => q.customer_id !== form.customer_id);
-  }, [form.customer_id, quotesList.data]);
+    const pool = !form.customer_id
+      ? allQuotes
+      : allQuotes.filter((q) => q.customer_id !== form.customer_id);
+    return pool.slice().sort((a, b) => {
+      const aApp = isApprovedQuoteStatus(a.status) ? 0 : 1;
+      const bApp = isApprovedQuoteStatus(b.status) ? 0 : 1;
+      return aApp - bApp;
+    });
+  }, [form.customer_id, allQuotes]);
 
   const handleCustomerSelect = (customerId: string | null) => {
     set("customer_id", customerId);
+    autoLinkedCustomerRef.current = null;
     if (!customerId) return;
 
-    if (!selectedQuoteId && quotesList.data) {
-      const best = findBestQuoteForCustomer(customerId, quotesList.data, form.project_id);
+    if (!selectedQuoteId && allQuotes.length > 0) {
+      const best = findBestQuoteForCustomer(customerId, allQuotes, form.project_id);
       if (best) {
-        handleQuoteSelect(best.id);
+        autoLinkedCustomerRef.current = customerId;
+        void handleQuoteSelect(best.id);
         toast.info(
-          `Auto-linked open Quotation #${best.quote_no} (${formatInr(best.total)}) for this customer`,
+          `Auto-linked ${isApprovedQuoteStatus(best.status) ? "approved " : ""}Quotation #${best.quote_no} (${formatInr(best.total)}) for this customer`,
         );
       }
     }
   };
 
-  const handleQuoteSelect = async (quoteId: string | null) => {
+  const handleQuoteSelect = async (
+    quoteId: string | null,
+    overrideChallanType?: "material" | "work_completion",
+  ) => {
     setSelectedQuoteId(quoteId);
-    if (!quoteId) return;
+    if (!quoteId) {
+      setItems([]);
+      return;
+    }
+    const activeType = overrideChallanType ?? challanType;
     try {
       const [quote, quoteItems, deliveryStatus] = await Promise.all([
         getQuote(quoteId),
@@ -169,7 +219,7 @@ function NewDispatchPage() {
         getQuoteDeliveryStatus(quoteId),
       ]);
       if (quote) {
-        const isWorkComp = challanType === "work_completion";
+        const isWorkComp = activeType === "work_completion";
         setForm((f) => ({
           ...f,
           customer_id: f.customer_id ?? quote.customer_id,
@@ -185,96 +235,65 @@ function NewDispatchPage() {
               ? `[Work Completion Challan] Work completion and handover challan for Quote #${quote.quote_no}`
               : `Delivery challan for Quote #${quote.quote_no}`),
         }));
-        if (quoteItems && quoteItems.length > 0) {
-          const remainingMap = new Map(
-            (deliveryStatus?.lines ?? []).map((l) => [l.sales_order_item_id, l.remaining]),
-          );
-          const remainingByName = new Map(
-            (deliveryStatus?.lines ?? []).map((l) => [
-              (l.product_name || l.description || "").trim().toLowerCase(),
-              l.remaining,
-            ]),
-          );
-
-          setItems(
-            quoteItems.map((qi, idx) => {
-              const nameKey = (qi.description || "").trim().toLowerCase();
-              const rem = remainingMap.has(qi.id)
-                ? remainingMap.get(qi.id)!
-                : remainingByName.has(nameKey)
-                  ? remainingByName.get(nameKey)!
-                  : Number(qi.quantity) || 1;
-
-              const isLabour =
-                (qi.description || "").toLowerCase().includes("install") ||
-                (qi.description || "").toLowerCase().includes("labour") ||
-                (qi.description || "").toLowerCase().includes("labor") ||
-                (qi.description || "").toLowerCase().includes("fixing") ||
-                (qi.description || "").toLowerCase().includes("handover");
-
-              let initQty = rem;
-              if (isWorkComp) {
-                const hasLabourItems = quoteItems.some(
-                  (item) =>
-                    (item.description || "").toLowerCase().includes("install") ||
-                    (item.description || "").toLowerCase().includes("labour") ||
-                    (item.description || "").toLowerCase().includes("labor") ||
-                    (item.description || "").toLowerCase().includes("fixing"),
-                );
-                initQty = hasLabourItems ? (isLabour ? rem : 0) : rem;
-              } else {
-                const hasMaterialItems = quoteItems.some(
-                  (item) =>
-                    !(item.description || "").toLowerCase().includes("install") &&
-                    !(item.description || "").toLowerCase().includes("labour") &&
-                    !(item.description || "").toLowerCase().includes("fixing"),
-                );
-                initQty = hasMaterialItems ? (isLabour ? 0 : rem) : rem;
-              }
-
-              return {
-                sales_order_item_id: qi.id,
-                product_id: qi.product_id,
-                product_name: qi.description || null,
-                description: qi.description || "Stone item",
-                unit: qi.unit || "sqft",
-                quantity: initQty,
-                sort_order: idx + 1,
-              };
-            }),
-          );
-          toast.success(`Loaded items from Quote #${quote.quote_no}`);
+        const mapped = mapQuoteItemsToDispatchRows(quoteItems, deliveryStatus, activeType);
+        if (mapped.length > 0) {
+          setItems(mapped);
+          toast.success(`Loaded ${mapped.length} item(s) from Quote #${quote.quote_no}`);
+        } else {
+          toast.info(`Quote #${quote.quote_no} has no line items yet`);
         }
       }
-    } catch (e) {
+    } catch {
       toast.error("Failed to load quotation line items");
     }
   };
 
-  // Preload carting default + customer/project when SO chosen
-  useQuery({
+  // Auto-link best approved quotation if customer was picked (or passed in URL) before quotes finished loading
+  useEffect(() => {
+    if (!form.customer_id || selectedQuoteId || form.sales_order_id || params.invoice) return;
+    if (hasMeaningfulDispatchItems(items) || allQuotes.length === 0) return;
+    if (autoLinkedCustomerRef.current === form.customer_id) return;
+
+    const best = findBestQuoteForCustomer(form.customer_id, allQuotes, form.project_id);
+    if (best) {
+      autoLinkedCustomerRef.current = form.customer_id;
+      void handleQuoteSelect(best.id);
+      toast.info(
+        `Auto-linked ${isApprovedQuoteStatus(best.status) ? "approved " : ""}Quotation #${best.quote_no} (${formatInr(best.total)})`,
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.customer_id, allQuotes, selectedQuoteId, form.sales_order_id, params.invoice]);
+
+  // Preload carting default + customer/project + quote link when SO chosen
+  const soQuery = useQuery({
     queryKey: ["dispatch", "new", "so-defaults", form.sales_order_id ?? ""],
     queryFn: async () => {
       if (!form.sales_order_id) return null;
-      const so = await getSalesOrder(form.sales_order_id);
-      if (so) {
-        const soDefault = (so as unknown as { default_carting_charge?: number })
-          .default_carting_charge;
-        setForm((f) => ({
-          ...f,
-          customer_id: f.customer_id ?? so.customer_id,
-          project_id: f.project_id ?? so.project_id,
-          carting_charge: f.carting_charge > 0 ? f.carting_charge : Number(soDefault ?? 0),
-        }));
-      }
-      return so;
+      return getSalesOrder(form.sales_order_id);
     },
     enabled: !!form.sales_order_id,
   });
 
-  // Preload customer/project/items when Quote chosen (Cash delivery challan before invoice)
+  useEffect(() => {
+    const so = soQuery.data;
+    if (!so) return;
+    const soDefault = (so as unknown as { default_carting_charge?: number }).default_carting_charge;
+    setForm((f) => ({
+      ...f,
+      customer_id: f.customer_id ?? so.customer_id,
+      project_id: f.project_id ?? so.project_id,
+      carting_charge: f.carting_charge > 0 ? f.carting_charge : Number(soDefault ?? 0),
+    }));
+    if (so.quote_id && !selectedQuoteId) {
+      setSelectedQuoteId(so.quote_id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [soQuery.data]);
+
+  // Preload customer/project/items when Quote chosen via URL (?quote=...)
   const quoteQuery = useQuery({
-    queryKey: ["dispatch", "new", "quote-defaults", params.quote ?? "", challanType],
+    queryKey: ["dispatch", "new", "quote-defaults", params.quote ?? ""],
     queryFn: async () => {
       if (!params.quote) return null;
       const [quote, quoteItems, deliveryStatus] = await Promise.all([
@@ -282,87 +301,47 @@ function NewDispatchPage() {
         getQuoteItems(params.quote),
         getQuoteDeliveryStatus(params.quote),
       ]);
-      if (quote) {
-        const isWorkComp = challanType === "work_completion";
-        setForm((f) => ({
-          ...f,
-          customer_id: f.customer_id ?? quote.customer_id,
-          project_id: f.project_id ?? quote.project_id,
-          remarks:
-            f.remarks ??
-            (isWorkComp
-              ? "Work is finished from our end. We request you to kindly verify and if you have any feedback regarding the same, do let us know."
-              : null),
-          notes:
-            f.notes ??
-            (isWorkComp
-              ? `[Work Completion Challan] Work completion and handover challan for Quote #${quote.quote_no}`
-              : `Cash deal delivery challan before invoice for Quote #${quote.quote_no}`),
-        }));
-        if (quoteItems && quoteItems.length > 0) {
-          const remainingMap = new Map(
-            (deliveryStatus?.lines ?? []).map((l) => [l.sales_order_item_id, l.remaining]),
-          );
-          const remainingByName = new Map(
-            (deliveryStatus?.lines ?? []).map((l) => [
-              (l.product_name || l.description || "").trim().toLowerCase(),
-              l.remaining,
-            ]),
-          );
-
-          setItems(
-            quoteItems.map((qi, idx) => {
-              const nameKey = (qi.description || "").trim().toLowerCase();
-              const rem = remainingMap.has(qi.id)
-                ? remainingMap.get(qi.id)!
-                : remainingByName.has(nameKey)
-                  ? remainingByName.get(nameKey)!
-                  : Number(qi.quantity) || 1;
-
-              const isLabour =
-                (qi.description || "").toLowerCase().includes("install") ||
-                (qi.description || "").toLowerCase().includes("labour") ||
-                (qi.description || "").toLowerCase().includes("labor") ||
-                (qi.description || "").toLowerCase().includes("fixing") ||
-                (qi.description || "").toLowerCase().includes("handover");
-
-              let initQty = rem;
-              if (isWorkComp) {
-                const hasLabourItems = quoteItems.some(
-                  (item) =>
-                    (item.description || "").toLowerCase().includes("install") ||
-                    (item.description || "").toLowerCase().includes("labour") ||
-                    (item.description || "").toLowerCase().includes("labor") ||
-                    (item.description || "").toLowerCase().includes("fixing"),
-                );
-                initQty = hasLabourItems ? (isLabour ? rem : 0) : rem;
-              } else {
-                const hasMaterialItems = quoteItems.some(
-                  (item) =>
-                    !(item.description || "").toLowerCase().includes("install") &&
-                    !(item.description || "").toLowerCase().includes("labour") &&
-                    !(item.description || "").toLowerCase().includes("fixing"),
-                );
-                initQty = hasMaterialItems ? (isLabour ? 0 : rem) : rem;
-              }
-
-              return {
-                sales_order_item_id: qi.id,
-                product_id: qi.product_id,
-                product_name: qi.description || null,
-                description: qi.description || "Stone item",
-                unit: qi.unit || "sqft",
-                quantity: initQty,
-                sort_order: idx + 1,
-              };
-            }),
-          );
-        }
-      }
       return { quote, quoteItems, deliveryStatus };
     },
     enabled: !!params.quote,
   });
+
+  useEffect(() => {
+    const data = quoteQuery.data;
+    if (!data?.quote || !params.quote) return;
+    const seedKey = `${params.quote}:${challanType}`;
+    if (seededFromQuoteParamRef.current === seedKey) return;
+
+    const { quote, quoteItems, deliveryStatus } = data;
+    const isWorkComp = challanType === "work_completion";
+    setForm((f) => ({
+      ...f,
+      customer_id: f.customer_id ?? quote.customer_id,
+      project_id: f.project_id ?? quote.project_id,
+      remarks:
+        f.remarks ??
+        (isWorkComp
+          ? "Work is finished from our end. We request you to kindly verify and if you have any feedback regarding the same, do let us know."
+          : null),
+      notes:
+        f.notes ??
+        (isWorkComp
+          ? `[Work Completion Challan] Work completion and handover challan for Quote #${quote.quote_no}`
+          : `Cash deal delivery challan before invoice for Quote #${quote.quote_no}`),
+    }));
+
+    if (
+      !hasMeaningfulDispatchItems(items) ||
+      seededFromQuoteParamRef.current?.startsWith(`${params.quote}:`)
+    ) {
+      const mapped = mapQuoteItemsToDispatchRows(quoteItems, deliveryStatus, challanType);
+      if (mapped.length > 0) {
+        setItems(mapped);
+      }
+    }
+    seededFromQuoteParamRef.current = seedKey;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteQuery.data, params.quote, challanType]);
 
   // Preload customer/project/items when Invoice chosen
   useQuery({
@@ -654,19 +633,16 @@ function NewDispatchPage() {
           </div>
           <div className="text-2xl font-bold font-mono text-primary flex items-baseline gap-2">
             {formatInr(
-              (quotesList.data ?? []).find((q) => q.id === selectedQuoteId)?.total
-                ? Number((quotesList.data ?? []).find((q) => q.id === selectedQuoteId)!.total) +
+              allQuotes.find((q) => q.id === selectedQuoteId)?.total
+                ? Number(allQuotes.find((q) => q.id === selectedQuoteId)!.total) +
                     Number(form.carting_charge ?? 0)
                 : Number(form.carting_charge ?? 0),
             )}
             {selectedQuoteId && (
               <span className="text-xs font-normal text-muted-foreground font-sans">
-                (Quotation #
-                {(quotesList.data ?? []).find((q) => q.id === selectedQuoteId)?.quote_no}:{" "}
-                {formatInr(
-                  (quotesList.data ?? []).find((q) => q.id === selectedQuoteId)?.total ?? 0,
-                )}{" "}
-                + Carting: {formatInr(Number(form.carting_charge ?? 0))})
+                (Quotation #{allQuotes.find((q) => q.id === selectedQuoteId)?.quote_no}:{" "}
+                {formatInr(allQuotes.find((q) => q.id === selectedQuoteId)?.total ?? 0)} + Carting:{" "}
+                {formatInr(Number(form.carting_charge ?? 0))})
               </span>
             )}
           </div>
@@ -724,7 +700,8 @@ function NewDispatchPage() {
                   )}
                   {otherQuotes.map((q) => (
                     <SelectItem key={q.id} value={q.id}>
-                      {q.quote_no} — {q.customer?.name ?? "Customer"} ({formatInr(q.total)})
+                      {q.quote_no} — {q.customer?.name ?? "Customer"} ({formatInr(q.total)} ·{" "}
+                      {q.status})
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -738,6 +715,51 @@ function NewDispatchPage() {
                 placeholder="Search customers…"
               />
             </Field>
+            {(quotesList.error || approvedQuotesList.error) && allQuotes.length === 0 && (
+              <div className="col-span-full rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                <span className="text-destructive font-medium">
+                  Could not load quotations (
+                  {toUserMessage(quotesList.error || approvedQuotesList.error)}).
+                </span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="h-7 text-xs"
+                  onClick={() => {
+                    void quotesList.refetch();
+                    void approvedQuotesList.refetch();
+                  }}
+                >
+                  <RefreshCw className="mr-1.5 h-3 w-3" /> Retry loading quotations
+                </Button>
+              </div>
+            )}
+            {!selectedQuoteId && !form.customer_id && approvedQuotes.length > 0 && (
+              <div className="col-span-full rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 text-xs flex flex-col gap-2 shadow-2xs">
+                <div className="flex items-center gap-2 font-medium text-emerald-900 dark:text-emerald-200">
+                  <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span>
+                    Approved quotations available — click any quotation to pull its items into this
+                    challan:
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {approvedQuotes.slice(0, 6).map((aq) => (
+                    <Button
+                      key={aq.id}
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-7 text-xs border-emerald-500/40 bg-background hover:bg-emerald-600 hover:text-white"
+                      onClick={() => void handleQuoteSelect(aq.id)}
+                    >
+                      {aq.quote_no} · {aq.customer?.name ?? "Customer"} ({formatInr(aq.total)})
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
             {form.customer_id && !selectedQuoteId && customerQuotes.length > 0 && (
               <div className="col-span-full rounded-lg border border-primary/30 bg-primary/5 p-3 text-xs flex flex-wrap items-center justify-between gap-2 shadow-2xs">
                 <div className="flex items-center gap-2">
@@ -755,9 +777,9 @@ function NewDispatchPage() {
                       variant="outline"
                       size="sm"
                       className="h-7 text-xs border-primary/40 hover:bg-primary hover:text-primary-foreground"
-                      onClick={() => handleQuoteSelect(cq.id)}
+                      onClick={() => void handleQuoteSelect(cq.id)}
                     >
-                      Link {cq.quote_no} ({formatInr(cq.total)})
+                      Link {cq.quote_no} ({formatInr(cq.total)} · {cq.status})
                     </Button>
                   ))}
                 </div>
@@ -905,6 +927,7 @@ function NewDispatchPage() {
           <DispatchItemsEditor
             salesOrderId={form.sales_order_id ?? null}
             quoteId={selectedQuoteId ?? null}
+            challanType={challanType}
             value={items}
             onChange={setItems}
           />

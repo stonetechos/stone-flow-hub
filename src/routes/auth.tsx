@@ -40,6 +40,7 @@ import { getSupabaseConfigStatus } from "@/lib/env/config-status";
 import { getStoredAuthSessionSync, isStoredSessionValid } from "@/lib/auth/stored-session";
 import { POWERED_BY_LINE } from "@/lib/platform/application";
 import { LoadingBlock } from "@/components/layout/States";
+import { AppDownloadCard } from "@/components/global/AppDownloadButton";
 
 /* ---------------------------------------------------------------
  * Auth route — Phase B redesign.
@@ -887,6 +888,8 @@ function SignInCard() {
             </Button>
           </>
         )}
+
+        <AppDownloadCard className="mt-2" />
       </form>
     </AuthCard>
   );

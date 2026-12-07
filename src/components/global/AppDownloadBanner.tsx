@@ -21,12 +21,12 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { STOS_ANDROID_APK_URL, STOS_ANDROID_APK_VERSION } from "@/lib/app/download";
 
 const STORAGE_KEY_DISMISSED = "stos_mobile_app_prompt_dismissed_until";
 
 // Public download URL for the Stone Tech OS Android APK
-const ANDROID_APK_DOWNLOAD_URL =
-  "https://elqsdgjlrygwryukqwjo.supabase.co/storage/v1/object/public/files/apps/stonetechos.apk";
+const ANDROID_APK_DOWNLOAD_URL = STOS_ANDROID_APK_URL;
 
 export function AppDownloadBanner() {
   const [platform, setPlatform] = useState<"android" | "ios" | "none">("none");
@@ -89,11 +89,16 @@ export function AppDownloadBanner() {
   };
 
   const handleAndroidDownload = () => {
-    toast.success("Downloading Stone Tech OS Android APK...", {
-      description: "Once downloaded, tap the notification to install the app.",
+    toast.success(`Downloading Stone Tech OS Android APK (${STOS_ANDROID_APK_VERSION})…`, {
+      description: "Once downloaded, tap stonetechos.apk to install the app.",
     });
-    // Open download link directly
-    window.location.href = ANDROID_APK_DOWNLOAD_URL;
+    const a = document.createElement("a");
+    a.href = ANDROID_APK_DOWNLOAD_URL;
+    a.download = "stonetechos.apk";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   };
 
   if (!visible || platform === "none") return null;

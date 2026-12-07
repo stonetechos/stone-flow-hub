@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { loginAsDemo } from "@/lib/auth/demo-client";
 import { LoadingBlock } from "@/components/layout/States";
+import { AppDownloadCard } from "@/components/global/AppDownloadButton";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
 
@@ -47,6 +48,7 @@ function DemoRedirectPage() {
         >
           Return to Sign In
         </a>
+        <AppDownloadCard className="mt-6 max-w-md w-full" />
       </div>
     );
   }
@@ -58,6 +60,7 @@ function DemoRedirectPage() {
         <span className="font-bold text-lg">Initializing STOS Demo Profile...</span>
       </div>
       <LoadingBlock />
+      <AppDownloadCard className="mt-6 max-w-md w-full" />
     </div>
   );
 }

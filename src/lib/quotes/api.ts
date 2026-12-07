@@ -41,13 +41,115 @@ const SELECT_WITH_JOINS =
 
 /**
  * Lightweight projection for list views and picker dropdowns — excludes heavy
- * JSONB payloads like `wall_estimate` and long `terms` text so list queries
- * transfer kilobytes instead of megabytes over the network.
+ * JSONB payloads like `wall_estimate`, `terms`, and base64 image blobs inside
+ * `workflow_state` by extracting only the scalar workflow keys needed by list
+ * badges, filters, discount calculation, and vendor assignment.
  */
-const SELECT_LIST_FIELDS =
-  "id,quote_no,customer_id,project_id,enquiry_id,status,category,valid_until,issue_date,created_at,subtotal,tax_amount,total,notes,workflow_state, customer:customers!quotes_customer_id_fkey(id,name,customer_code,primary_phone,whatsapp,workflow_state), project:projects!quotes_project_id_fkey(id,name,project_code), invoices:invoices!invoices_quote_id_fkey(id,invoice_no,status,total)";
+const QUOTE_CORE_LIST_COLUMNS = [
+  "id",
+  "quote_no",
+  "customer_id",
+  "project_id",
+  "enquiry_id",
+  "status",
+  "category",
+  "valid_until",
+  "issue_date",
+  "created_at",
+  "subtotal",
+  "tax_amount",
+  "total",
+  "notes",
+  "wf_sale_mode:workflow_state->>sale_mode",
+  "wf_discount_amount:workflow_state->>discount_amount",
+  "wf_discount:workflow_state->>discount",
+  "wf_hybrid_cash_amount:workflow_state->>hybrid_cash_amount",
+  "wf_hybrid_invoiced_amount:workflow_state->>hybrid_invoiced_amount",
+  "wf_assigned_vendor_id:workflow_state->>assigned_vendor_id",
+  "wf_assigned_vendor_name:workflow_state->>assigned_vendor_name",
+  "wf_fulfilment_type:workflow_state->>fulfilment_type",
+  "wf_stock_location:workflow_state->>stock_location",
+  "wf_promised_delivery_date:workflow_state->>promised_delivery_date",
+  "wf_quoted_rate_sqft:workflow_state->>quoted_rate_sqft",
+  "wf_lead_time_days:workflow_state->>lead_time_days",
+  "wf_rfq_not_required:workflow_state->>rfq_not_required",
+].join(",");
 
-function reconcileQuoteItem(quote: QuoteListItem, persistHeal = false): QuoteListItem {
+const CUSTOMER_LIST_COLUMNS = [
+  "id",
+  "name",
+  "customer_code",
+  "primary_phone",
+  "whatsapp",
+  "wf_response_status:workflow_state->>response_status",
+  "wf_assigned_to:workflow_state->>assigned_to",
+  "wf_assigned_salesperson:workflow_state->>assigned_salesperson",
+].join(",");
+
+const SELECT_LIST_FIELDS = `${QUOTE_CORE_LIST_COLUMNS}, customer:customers!quotes_customer_id_fkey(${CUSTOMER_LIST_COLUMNS}), project:projects!quotes_project_id_fkey(id,name,project_code), invoices:invoices!invoices_quote_id_fkey(id,invoice_no,status,total)`;
+
+function isQueryTimeoutError(err: { code?: string; message?: string } | null | undefined): boolean {
+  if (!err) return false;
+  return (
+    err.code === "57014" ||
+    /statement timeout|canceling statement|operation timed out/i.test(err.message ?? "")
+  );
+}
+
+export function hydrateLightweightWorkflowState(raw: Record<string, unknown>): QuoteListItem {
+  const quoteWfFromScalar: Record<string, unknown> = {};
+  const assignIfPresent = (alias: string, targetKey: string, parser?: (v: unknown) => unknown) => {
+    if (alias in raw) {
+      const val = raw[alias];
+      if (val !== null && val !== undefined && val !== "") {
+        quoteWfFromScalar[targetKey] = parser ? parser(val) : val;
+      }
+      delete raw[alias];
+    }
+  };
+
+  assignIfPresent("wf_sale_mode", "sale_mode");
+  assignIfPresent("wf_discount_amount", "discount_amount", (v) => Number(v));
+  assignIfPresent("wf_discount", "discount", (v) => Number(v));
+  assignIfPresent("wf_hybrid_cash_amount", "hybrid_cash_amount", (v) => Number(v));
+  assignIfPresent("wf_hybrid_invoiced_amount", "hybrid_invoiced_amount", (v) => Number(v));
+  assignIfPresent("wf_assigned_vendor_id", "assigned_vendor_id");
+  assignIfPresent("wf_assigned_vendor_name", "assigned_vendor_name");
+  assignIfPresent("wf_fulfilment_type", "fulfilment_type");
+  assignIfPresent("wf_stock_location", "stock_location");
+  assignIfPresent("wf_promised_delivery_date", "promised_delivery_date");
+  assignIfPresent("wf_quoted_rate_sqft", "quoted_rate_sqft", (v) => Number(v));
+  assignIfPresent("wf_lead_time_days", "lead_time_days", (v) => Number(v));
+  assignIfPresent("wf_rfq_not_required", "rfq_not_required", (v) => v === true || v === "true");
+
+  if (!raw.workflow_state && Object.keys(quoteWfFromScalar).length > 0) {
+    raw.workflow_state = quoteWfFromScalar;
+  }
+
+  const cust = raw.customer as Record<string, unknown> | null | undefined;
+  if (cust && typeof cust === "object") {
+    const custWf: Record<string, unknown> = {};
+    for (const [alias, key] of [
+      ["wf_response_status", "response_status"],
+      ["wf_assigned_to", "assigned_to"],
+      ["wf_assigned_salesperson", "assigned_salesperson"],
+    ] as const) {
+      if (alias in cust) {
+        const v = cust[alias];
+        if (v !== null && v !== undefined && v !== "") custWf[key] = v;
+        delete cust[alias];
+      }
+    }
+    if (!cust.workflow_state && Object.keys(custWf).length > 0) {
+      cust.workflow_state = custWf;
+    }
+  }
+
+  return raw as unknown as QuoteListItem;
+}
+
+function reconcileQuoteItem(rawQuote: QuoteListItem, persistHeal = false): QuoteListItem {
+  const quote = hydrateLightweightWorkflowState(rawQuote as unknown as Record<string, unknown>);
   if (quote.workflow_state && typeof quote.workflow_state === "object") {
     const rawLen = JSON.stringify(quote.workflow_state).length;
     if (rawLen > 100_000) {
@@ -109,6 +211,74 @@ function reconcileQuoteItem(quote: QuoteListItem, persistHeal = false): QuoteLis
   return quote;
 }
 
+async function hydrateQuotesRelationsSplit(
+  baseRows: Array<Record<string, unknown>>,
+): Promise<QuoteListItem[]> {
+  if (baseRows.length === 0) return [];
+  const db = getDb();
+  const quoteIds = Array.from(new Set(baseRows.map((r) => String(r.id)).filter(Boolean)));
+  const customerIds = Array.from(
+    new Set(baseRows.map((r) => (r.customer_id ? String(r.customer_id) : null)).filter(Boolean)),
+  ) as string[];
+  const projectIds = Array.from(
+    new Set(baseRows.map((r) => (r.project_id ? String(r.project_id) : null)).filter(Boolean)),
+  ) as string[];
+
+  const [custRes, projRes, invRes] = await Promise.all([
+    customerIds.length > 0
+      ? db.from("customers").select(CUSTOMER_LIST_COLUMNS).in("id", customerIds)
+      : Promise.resolve({ data: [], error: null }),
+    projectIds.length > 0
+      ? db.from("projects").select("id,name,project_code").in("id", projectIds)
+      : Promise.resolve({ data: [], error: null }),
+    quoteIds.length > 0
+      ? db.from("invoices").select("id,quote_id,invoice_no,status,total").in("quote_id", quoteIds)
+      : Promise.resolve({ data: [], error: null }),
+  ]);
+
+  const custMap = new Map<string, Record<string, unknown>>();
+  for (const c of (custRes.data ?? []) as unknown as Array<Record<string, unknown>>) {
+    custMap.set(String(c.id), c);
+  }
+  const projMap = new Map<string, { id: string; name: string; project_code: string }>();
+  for (const p of (projRes.data ?? []) as Array<{
+    id: string;
+    name: string;
+    project_code: string;
+  }>) {
+    projMap.set(p.id, p);
+  }
+  const invMap = new Map<
+    string,
+    Array<{ id: string; invoice_no: string; status: string; total: number }>
+  >();
+  for (const inv of (invRes.data ?? []) as Array<{
+    id: string;
+    quote_id?: string | null;
+    invoice_no: string;
+    status: string;
+    total: number;
+  }>) {
+    if (!inv.quote_id) continue;
+    const list = invMap.get(inv.quote_id) ?? [];
+    list.push({ id: inv.id, invoice_no: inv.invoice_no, status: inv.status, total: inv.total });
+    invMap.set(inv.quote_id, list);
+  }
+
+  return baseRows.map((r) => {
+    const id = String(r.id);
+    const cid = r.customer_id ? String(r.customer_id) : null;
+    const pid = r.project_id ? String(r.project_id) : null;
+    const hydrated = {
+      ...r,
+      customer: cid ? (custMap.get(cid) ?? null) : null,
+      project: pid ? (projMap.get(pid) ?? null) : null,
+      invoices: invMap.get(id) ?? [],
+    } as unknown as QuoteListItem;
+    return reconcileQuoteItem(hydrated, false);
+  });
+}
+
 export async function listQuotes(query = ""): Promise<QuoteListItem[]> {
   let q = getDb()
     .from("quotes")
@@ -118,8 +288,59 @@ export async function listQuotes(query = ""): Promise<QuoteListItem[]> {
   const s = sanitizeSearch(query);
   if (s) q = q.or(`quote_no.ilike.%${s}%,notes.ilike.%${s}%`);
   const { data, error } = await q;
-  if (error) throw new AppError(mapDbError(error));
-  return ((data ?? []) as QuoteListItem[]).map((item) => reconcileQuoteItem(item, false));
+
+  if (!error) {
+    return ((data ?? []) as unknown as QuoteListItem[]).map((item) =>
+      reconcileQuoteItem(item, false),
+    );
+  }
+
+  if (isQueryTimeoutError(error)) {
+    console.warn("[quotes] listQuotes hit statement timeout; using split hydration fallback");
+    let baseQ = getDb()
+      .from("quotes")
+      .select(QUOTE_CORE_LIST_COLUMNS)
+      .order("created_at", { ascending: false })
+      .limit(60);
+    if (s) baseQ = baseQ.or(`quote_no.ilike.%${s}%,notes.ilike.%${s}%`);
+    const { data: baseData, error: baseErr } = await baseQ;
+    if (baseErr) throw new AppError(mapDbError(baseErr));
+    return hydrateQuotesRelationsSplit(
+      (baseData ?? []) as unknown as Array<Record<string, unknown>>,
+    );
+  }
+
+  throw new AppError(mapDbError(error));
+}
+
+export async function listAcceptedQuotesForDispatch(): Promise<QuoteListItem[]> {
+  const { data, error } = await getDb()
+    .from("quotes")
+    .select(SELECT_LIST_FIELDS)
+    .in("status", ["accepted", "converted", "sent"])
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (!error) {
+    return ((data ?? []) as unknown as QuoteListItem[]).map((item) =>
+      reconcileQuoteItem(item, false),
+    );
+  }
+
+  if (isQueryTimeoutError(error)) {
+    const { data: baseData, error: baseErr } = await getDb()
+      .from("quotes")
+      .select(QUOTE_CORE_LIST_COLUMNS)
+      .in("status", ["accepted", "converted", "sent"])
+      .order("created_at", { ascending: false })
+      .limit(60);
+    if (baseErr) throw new AppError(mapDbError(baseErr));
+    return hydrateQuotesRelationsSplit(
+      (baseData ?? []) as unknown as Array<Record<string, unknown>>,
+    );
+  }
+
+  throw new AppError(mapDbError(error));
 }
 
 export async function listQuotesForProject(projectId: string): Promise<QuoteListItem[]> {
@@ -128,8 +349,26 @@ export async function listQuotesForProject(projectId: string): Promise<QuoteList
     .select(SELECT_LIST_FIELDS)
     .eq("project_id", projectId)
     .order("created_at", { ascending: false });
-  if (error) throw new AppError(mapDbError(error));
-  return ((data ?? []) as QuoteListItem[]).map((item) => reconcileQuoteItem(item, false));
+
+  if (!error) {
+    return ((data ?? []) as unknown as QuoteListItem[]).map((item) =>
+      reconcileQuoteItem(item, false),
+    );
+  }
+
+  if (isQueryTimeoutError(error)) {
+    const { data: baseData, error: baseErr } = await getDb()
+      .from("quotes")
+      .select(QUOTE_CORE_LIST_COLUMNS)
+      .eq("project_id", projectId)
+      .order("created_at", { ascending: false });
+    if (baseErr) throw new AppError(mapDbError(baseErr));
+    return hydrateQuotesRelationsSplit(
+      (baseData ?? []) as unknown as Array<Record<string, unknown>>,
+    );
+  }
+
+  throw new AppError(mapDbError(error));
 }
 
 export async function getQuote(id: string): Promise<QuoteListItem | null> {

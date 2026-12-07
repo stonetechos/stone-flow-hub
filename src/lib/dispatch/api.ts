@@ -258,6 +258,7 @@ export async function replaceDispatchItems(
 /* ------------------------------------------------------------------ */
 export type DeliveryLine = {
   sales_order_item_id: string;
+  product_id: string | null;
   product_name: string;
   description: string;
   unit: string | null;
@@ -277,7 +278,7 @@ export async function getSalesOrderDeliveryStatus(soId: string): Promise<Deliver
   const [{ data: items, error: iErr }, { data: dispatches, error: dErr }] = await Promise.all([
     getDb()
       .from("sales_order_items")
-      .select("id,product_name,description,unit,quantity")
+      .select("id,product_id,product_name,description,unit,quantity")
       .eq("sales_order_id", soId)
       .order("sort_order", { ascending: true }),
     getDb().from("dispatches").select("id,status").eq("sales_order_id", soId),
@@ -308,6 +309,7 @@ export async function getSalesOrderDeliveryStatus(soId: string): Promise<Deliver
     const d = delivered[it.id] ?? 0;
     return {
       sales_order_item_id: it.id,
+      product_id: it.product_id ?? null,
       product_name: it.product_name ?? it.description,
       description: it.description,
       unit: it.unit,
@@ -374,6 +376,7 @@ export async function getQuoteDeliveryStatus(
     const d = deliveredByKey[key] ?? 0;
     return {
       sales_order_item_id: it.id,
+      product_id: it.product_id ?? null,
       product_name: it.description || "Stone item",
       description: it.description || "Stone item",
       unit: it.unit,
@@ -777,23 +780,26 @@ export async function listQuoteChallanDiscrepancies(): Promise<FlaggedChallanDis
   const { data: quotesRows } = await db
     .from("quotes")
     .select(
-      "id, quote_no, workflow_state, customer_id, project_id, total, status, created_at, customer:customers(id, name)",
+      "id, quote_no, wf_sale_mode:workflow_state->>sale_mode, customer_id, project_id, total, status, created_at, customer:customers(id, name)",
     )
     .neq("status", "rejected")
     .order("created_at", { ascending: false })
     .limit(150);
 
-  const quotesList = (quotesRows ?? []).map((q) => ({
-    id: q.id,
-    quote_no: q.quote_no,
-    workflow_state: q.workflow_state,
-    customer_id: q.customer_id,
-    project_id: q.project_id,
-    total: q.total,
-    status: q.status,
-    created_at: q.created_at,
-    customer: q.customer,
-  }));
+  const quotesList = (quotesRows ?? []).map((q) => {
+    const raw = q as unknown as { wf_sale_mode?: string | null };
+    return {
+      id: q.id,
+      quote_no: q.quote_no,
+      workflow_state: raw.wf_sale_mode ? { sale_mode: raw.wf_sale_mode } : null,
+      customer_id: q.customer_id,
+      project_id: q.project_id,
+      total: q.total,
+      status: q.status,
+      created_at: q.created_at,
+      customer: q.customer,
+    };
+  });
 
   // Correlate dispatches to quotes
   const correlation = correlateDispatchesToQuotes(quotesList, dispatchList, {
@@ -816,7 +822,7 @@ export async function listQuoteChallanDiscrepancies(): Promise<FlaggedChallanDis
   const [quotesRes, quoteItemsRes, dispatchItemsRes] = await Promise.all([
     db
       .from("quotes")
-      .select("id, quote_no, workflow_state, customer:customers(id, name)")
+      .select("id, quote_no, wf_sale_mode:workflow_state->>sale_mode, customer:customers(id, name)")
       .in("id", quoteIdList),
     db
       .from("quote_items")
@@ -857,7 +863,11 @@ export async function listQuoteChallanDiscrepancies(): Promise<FlaggedChallanDis
 
   const quoteInfoById = new Map<string, QuoteInfoRow>();
   for (const q of (quotesRes.data ?? []) as unknown as QuoteInfoRow[]) {
-    quoteInfoById.set(q.id, q);
+    const raw = q as unknown as { wf_sale_mode?: string | null };
+    quoteInfoById.set(q.id, {
+      ...q,
+      workflow_state: raw.wf_sale_mode ? { sale_mode: raw.wf_sale_mode } : q.workflow_state,
+    });
   }
 
   const quoteItemsByQuoteId = new Map<string, DiscrepancyQuoteItem[]>();

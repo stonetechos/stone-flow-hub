@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -33,7 +33,9 @@ import { AttachmentsPanel, NotesPanel, TimelinePanel } from "@/components/entity
 import { qk } from "@/lib/query-keys";
 import { toUserMessage } from "@/lib/errors";
 import { getDispatch, listDispatchItems, updateDispatch } from "@/lib/dispatch/api";
-import { listQuotes } from "@/lib/quotes/api";
+import { getQuoteItems, listQuotes, listAcceptedQuotesForDispatch } from "@/lib/quotes/api";
+import { findBestQuoteForCustomer } from "@/lib/dispatch/matching";
+import { mergeQuoteLists } from "@/lib/dispatch/quote-items";
 import { invalidateDispatch } from "@/lib/query-invalidation";
 import { formatInr } from "@/lib/format";
 import { GuidedNextStep } from "@/components/guided-workflow/GuidedNextStep";
@@ -60,6 +62,39 @@ function DispatchDetailPage() {
   const quotesList = useQuery({
     queryKey: qk.quotes.list(""),
     queryFn: () => listQuotes(""),
+    staleTime: 60_000,
+  });
+  const approvedQuotesList = useQuery({
+    queryKey: ["quotes", "accepted-for-dispatch"],
+    queryFn: listAcceptedQuotesForDispatch,
+    staleTime: 60_000,
+  });
+  const allQuotes = useMemo(
+    () => mergeQuoteLists(quotesList.data, approvedQuotesList.data),
+    [quotesList.data, approvedQuotesList.data],
+  );
+
+  const resolvedQuote = useMemo(() => {
+    const r = query.data;
+    if (!r || allQuotes.length === 0) return null;
+    if (r.quote_id) {
+      const exact = allQuotes.find((q) => q.id === r.quote_id);
+      if (exact) return exact;
+    }
+    const byNotes = allQuotes.find(
+      (q) => r.notes && (r.notes.includes(q.quote_no) || r.notes.includes(q.id)),
+    );
+    if (byNotes) return byNotes;
+    if (r.customer_id) {
+      return findBestQuoteForCustomer(r.customer_id, allQuotes, r.project_id);
+    }
+    return null;
+  }, [query.data, allQuotes]);
+
+  const fallbackQuoteItemsQuery = useQuery({
+    queryKey: ["dispatch", "fallback-quote-items", resolvedQuote?.id ?? ""],
+    queryFn: () => getQuoteItems(resolvedQuote!.id),
+    enabled: !!resolvedQuote?.id && itemsQuery.isSuccess && (itemsQuery.data ?? []).length === 0,
   });
 
   const updateDateMut = useMutation({
@@ -99,11 +134,7 @@ function DispatchDetailPage() {
     return <ErrorBlock message={toUserMessage(query.error)} onRetry={() => query.refetch()} />;
   if (!query.data) return <ErrorBlock message="Delivery challan not found." />;
   const r = query.data;
-  const linkedQuote = (quotesList.data ?? []).find(
-    (q) =>
-      (r.notes && r.notes.includes(q.quote_no)) ||
-      (r.customer_id && q.customer_id === r.customer_id),
-  );
+  const linkedQuote = resolvedQuote;
   const quoteTotal = linkedQuote ? Number(linkedQuote.total) : 0;
   const cartingCharge = Number(r.carting_charge ?? 0);
   const totalAmount = quoteTotal + cartingCharge;
@@ -283,9 +314,56 @@ function DispatchDetailPage() {
               {itemsQuery.isLoading ? (
                 <p className="p-4 text-sm text-muted-foreground">Loading…</p>
               ) : (itemsQuery.data ?? []).length === 0 ? (
-                <p className="p-4 text-sm text-muted-foreground">
-                  No line items recorded on this challan.
-                </p>
+                (fallbackQuoteItemsQuery.data ?? []).length > 0 && linkedQuote ? (
+                  <div className="divide-y">
+                    <div className="flex flex-wrap items-center justify-between gap-2 bg-amber-50/70 dark:bg-amber-950/20 px-4 py-2.5 text-xs">
+                      <span className="font-medium text-amber-900 dark:text-amber-200">
+                        Showing items from linked Quotation #{linkedQuote.quote_no} (edit challan to
+                        save/adjust delivered quantities):
+                      </span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-xs"
+                        onClick={() => nav({ to: "/dispatch/$id/edit", params: { id } })}
+                      >
+                        <Pencil className="mr-1.5 h-3 w-3" /> Edit &amp; Save Items
+                      </Button>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead className="bg-muted/50 text-xs uppercase text-muted-foreground">
+                          <tr>
+                            <th className="px-3 py-2 text-left">#</th>
+                            <th className="px-3 py-2 text-left">Item</th>
+                            <th className="px-3 py-2 text-right">Qty</th>
+                            <th className="px-3 py-2 text-left">Unit</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(fallbackQuoteItemsQuery.data ?? []).map((it, idx) => (
+                            <tr key={it.id} className="border-t">
+                              <td className="px-3 py-2 align-top text-muted-foreground">
+                                {idx + 1}
+                              </td>
+                              <td className="px-3 py-2 align-top">
+                                <div className="font-medium">{it.description}</div>
+                              </td>
+                              <td className="px-3 py-2 text-right align-top font-medium">
+                                {Number(it.quantity)}
+                              </td>
+                              <td className="px-3 py-2 align-top">{it.unit ?? "—"}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="p-4 text-sm text-muted-foreground">
+                    No line items recorded on this challan.
+                  </p>
+                )
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">

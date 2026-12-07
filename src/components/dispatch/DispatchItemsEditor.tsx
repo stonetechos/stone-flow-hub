@@ -16,25 +16,17 @@ import {
 } from "@/components/ui/table";
 import { qk } from "@/lib/query-keys";
 import { listSalesOrderItems } from "@/lib/sales-orders/api";
-import { getSalesOrderDeliveryStatus, getQuoteDeliveryStatus } from "@/lib/dispatch/api";
+import {
+  getSalesOrderDeliveryStatus,
+  getQuoteDeliveryStatus,
+  type DeliveryLine,
+} from "@/lib/dispatch/api";
+import { hasMeaningfulDispatchItems, isInstallationOrLabourText } from "@/lib/dispatch/quote-items";
 import type { DispatchItemInput } from "@/lib/dispatch/schema";
 
 import { CatalogProductSelect } from "@/components/quotes/CatalogProductSelect";
 
-function isInstallationOrLabour(text?: string | null): boolean {
-  if (!text) return false;
-  const s = text.toLowerCase();
-  return (
-    s.includes("install") ||
-    s.includes("labour") ||
-    s.includes("labor") ||
-    s.includes("fitting") ||
-    s.includes("fixing") ||
-    s.includes("handover") ||
-    s.includes("work completion") ||
-    s.includes("service")
-  );
-}
+const isInstallationOrLabour = isInstallationOrLabourText;
 
 /**
  * Editor for delivery-challan line items. If a sales order or quotation is selected,
@@ -44,12 +36,14 @@ function isInstallationOrLabour(text?: string | null): boolean {
 export function DispatchItemsEditor({
   salesOrderId,
   quoteId,
+  challanType = "material",
   value,
   onChange,
   excludeDispatchId,
 }: {
   salesOrderId?: string | null;
   quoteId?: string | null;
+  challanType?: "material" | "work_completion";
   value: DispatchItemInput[];
   onChange: (rows: DispatchItemInput[]) => void;
   /** When editing, exclude this challan's own quantities from the "delivered" total */
@@ -69,15 +63,17 @@ export function DispatchItemsEditor({
   const quoteStatus = useQuery({
     queryKey: ["dispatch", "quote-delivery-status", quoteId ?? "none", excludeDispatchId ?? "none"],
     queryFn: () => getQuoteDeliveryStatus(quoteId!, excludeDispatchId),
-    enabled: !!quoteId && !salesOrderId,
+    enabled: !!quoteId && (!salesOrderId || (soItems.isSuccess && soItems.data.length === 0)),
   });
 
-  const activeStatus = salesOrderId ? soStatus.data : quoteStatus.data;
+  const activeStatus =
+    salesOrderId && (soItems.data?.length ?? 0) > 0 ? soStatus.data : quoteStatus.data;
 
-  // If the SO changed and we have no rows yet, seed from SO items.
+  // If the SO changed and we have no meaningful rows yet, seed from SO items.
   useEffect(() => {
     if (!salesOrderId || !soItems.data || !soStatus.data) return;
-    if (value.length > 0) return;
+    if (soItems.data.length === 0) return;
+    if (hasMeaningfulDispatchItems(value)) return;
     const alreadyDelivered = new Map(
       soStatus.data.lines.map((l) => [l.sales_order_item_id, l.delivered]),
     );
@@ -99,6 +95,50 @@ export function DispatchItemsEditor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [salesOrderId, soItems.data, soStatus.data]);
 
+  // If a Quotation is linked (or SO has no items) and there are no meaningful rows yet,
+  // auto-seed directly from the approved quotation's line items.
+  useEffect(() => {
+    if (!quoteId || !quoteStatus.data?.lines || quoteStatus.data.lines.length === 0) return;
+    if (salesOrderId && (soItems.data?.length ?? 0) > 0) return;
+    if (hasMeaningfulDispatchItems(value)) return;
+
+    const lines = quoteStatus.data.lines;
+    const isWorkComp = challanType === "work_completion";
+    const hasLabourItems = lines.some((l) =>
+      isInstallationOrLabour(l.product_name || l.description),
+    );
+    const hasMaterialItems = lines.some(
+      (l) => !isInstallationOrLabour(l.product_name || l.description),
+    );
+
+    const seeded: DispatchItemInput[] = lines.map((l, idx) => {
+      const rem = Math.max(0, l.remaining);
+      const isLabour = isInstallationOrLabour(l.product_name || l.description);
+      const qty = isWorkComp
+        ? hasLabourItems
+          ? isLabour
+            ? rem
+            : 0
+          : rem
+        : hasMaterialItems
+          ? isLabour
+            ? 0
+            : rem
+          : rem;
+      return {
+        sales_order_item_id: null,
+        product_id: l.product_id ?? null,
+        product_name: l.product_name || l.description,
+        description: l.description || l.product_name || "Stone item",
+        unit: l.unit || "sqft",
+        quantity: qty,
+        sort_order: idx + 1,
+      };
+    });
+    onChange(seeded);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteId, quoteStatus.data, salesOrderId, soItems.data, challanType]);
+
   const update = (idx: number, patch: Partial<DispatchItemInput>) => {
     onChange(value.map((r, i) => (i === idx ? { ...r, ...patch } : r)));
   };
@@ -118,6 +158,12 @@ export function DispatchItemsEditor({
     ]);
 
   const deliveredMap = new Map((activeStatus?.lines ?? []).map((l) => [l.sales_order_item_id, l]));
+  const deliveredByProductId = new Map<string, DeliveryLine>();
+  for (const l of activeStatus?.lines ?? []) {
+    if (l.product_id && !deliveredByProductId.has(l.product_id)) {
+      deliveredByProductId.set(l.product_id, l);
+    }
+  }
   const deliveredByName = new Map(
     (activeStatus?.lines ?? []).map((l) => [
       (l.product_name || l.description || "").trim().toLowerCase(),
@@ -128,6 +174,9 @@ export function DispatchItemsEditor({
   const getStatusLine = (r: DispatchItemInput) => {
     if (r.sales_order_item_id && deliveredMap.has(r.sales_order_item_id)) {
       return deliveredMap.get(r.sales_order_item_id);
+    }
+    if (r.product_id && deliveredByProductId.has(r.product_id)) {
+      return deliveredByProductId.get(r.product_id);
     }
     const nameKey = (r.product_name || r.description || "").trim().toLowerCase();
     return deliveredByName.get(nameKey);

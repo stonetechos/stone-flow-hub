@@ -21,7 +21,9 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
-import { RefreshCw, FlaskConical, Radio } from "lucide-react";
+import { RefreshCw, FlaskConical, Radio, Download } from "lucide-react";
+import { STOS_ANDROID_APK_URL, STOS_ANDROID_APK_VERSION } from "@/lib/app/download";
+import { DemoDownloadButton } from "@/components/global/AppDownloadButton";
 
 export function DemoBadge() {
   const { t } = useTranslation();
@@ -74,6 +76,21 @@ export function DemoBadge() {
           {isDemo && (
             <>
               <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onSelect={() => {
+                  const a = document.createElement("a");
+                  a.href = STOS_ANDROID_APK_URL;
+                  a.download = "stonetechos.apk";
+                  a.rel = "noopener noreferrer";
+                  document.body.appendChild(a);
+                  a.click();
+                  a.remove();
+                }}
+              >
+                <Download className="mr-2 h-4 w-4 text-emerald-600" />
+                {t("common.downloadStosApk", `Download Android APK (${STOS_ANDROID_APK_VERSION})`)}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => setConfirmReset(true)}>
                 <RefreshCw className="mr-2 h-4 w-4" />
                 {t("common.resetDemoData", "Reset Demo Data")}
@@ -113,11 +130,14 @@ export function DemoBanner() {
   const { isDemo } = useDemoMode();
   if (!isDemo) return null;
   return (
-    <div className="border-b border-status-info-border bg-status-info-bg px-4 py-1.5 text-center text-xs font-medium text-status-info-fg">
-      {t(
-        "common.demoBanner",
-        "You are currently using STOS Demo Mode — all changes are isolated from Live data.",
-      )}
+    <div className="border-b border-status-info-border bg-status-info-bg px-4 py-1.5 text-center text-xs font-medium text-status-info-fg flex flex-wrap items-center justify-center gap-2.5">
+      <span>
+        {t(
+          "common.demoBanner",
+          "You are currently using STOS Demo Mode — all changes are isolated from Live data.",
+        )}
+      </span>
+      <DemoDownloadButton />
     </div>
   );
 }
