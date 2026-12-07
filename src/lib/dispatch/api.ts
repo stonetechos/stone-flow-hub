@@ -42,7 +42,6 @@ const DISPATCH_LIST_COLUMNS = [
   "sales_order_id",
   "customer_id",
   "project_id",
-  "quote_id",
   "status",
   "dispatch_date",
   "carrier",
@@ -57,7 +56,6 @@ const DISPATCH_LIST_COLUMNS = [
   "carting_charge",
   "remarks",
   "notes",
-  "delivered_at",
   "created_at",
   "updated_at",
 ].join(",");
@@ -361,18 +359,79 @@ export async function getQuoteDeliveryStatus(
   quoteId: string,
   excludeDispatchId?: string,
 ): Promise<DeliveryStatus> {
-  const [{ data: items, error: iErr }, { data: dispatches, error: dErr }] = await Promise.all([
-    getDb()
+  const db = getDb();
+  const [{ data: items, error: iErr }, quoteMetaRes, directDispRes] = await Promise.all([
+    db
       .from("quote_items")
       .select("id,product_id,description,unit,quantity,sort_order")
       .eq("quote_id", quoteId)
       .order("sort_order", { ascending: true }),
-    getDb().from("dispatches").select("id,status").eq("quote_id", quoteId),
+    db.from("quotes").select("quote_no,customer_id").eq("id", quoteId).maybeSingle(),
+    db.from("dispatches").select("id,status").eq("quote_id", quoteId),
   ]);
   if (iErr) throw new AppError(mapDbError(iErr));
-  if (dErr) throw new AppError(mapDbError(dErr));
 
-  const activeDispatchIds = (dispatches ?? [])
+  let dispatches: Array<{ id: string; status: string }> =
+    (directDispRes.data as Array<{ id: string; status: string }> | null) ?? [];
+
+  // Fallback when dispatches.quote_id column has not been migrated in production yet:
+  // resolve dispatches via document_lineage, sales_orders, or quote tags in notes.
+  if (directDispRes.error) {
+    const isMissingQuoteCol =
+      directDispRes.error.code === "42703" || /quote_id/i.test(directDispRes.error.message ?? "");
+    if (!isMissingQuoteCol) {
+      throw new AppError(mapDbError(directDispRes.error));
+    }
+
+    const [lineageRes, soRes, taggedNotesRes] = await Promise.all([
+      db
+        .from("document_lineage")
+        .select("source_id,source_type,target_id,target_type")
+        .or(
+          `and(source_type.eq.quote,source_id.eq.${quoteId},target_type.eq.dispatch),and(target_type.eq.quote,target_id.eq.${quoteId},source_type.eq.dispatch)`,
+        ),
+      db.from("sales_orders").select("id").eq("quote_id", quoteId),
+      quoteMetaRes.data?.quote_no
+        ? db
+            .from("dispatches")
+            .select("id,status")
+            .or(`notes.ilike.%${quoteId}%,notes.ilike.%${quoteMetaRes.data.quote_no}%`)
+        : db.from("dispatches").select("id,status").ilike("notes", `%${quoteId}%`),
+    ]);
+
+    const fallbackIds = new Set<string>();
+    for (const l of lineageRes.data ?? []) {
+      if (l.source_type === "dispatch" && l.source_id) fallbackIds.add(l.source_id);
+      if (l.target_type === "dispatch" && l.target_id) fallbackIds.add(l.target_id);
+    }
+
+    const soIds = (soRes.data ?? []).map((s) => s.id).filter(Boolean);
+    const soDispRes =
+      soIds.length > 0
+        ? await db.from("dispatches").select("id,status").in("sales_order_id", soIds)
+        : { data: [] };
+
+    const mergedMap = new Map<string, { id: string; status: string }>();
+    for (const d of (taggedNotesRes.data ?? []) as Array<{ id: string; status: string }>) {
+      mergedMap.set(d.id, d);
+    }
+    for (const d of (soDispRes.data ?? []) as Array<{ id: string; status: string }>) {
+      mergedMap.set(d.id, d);
+    }
+    const missingLineageIds = Array.from(fallbackIds).filter((did) => !mergedMap.has(did));
+    if (missingLineageIds.length > 0) {
+      const { data: linDisp } = await db
+        .from("dispatches")
+        .select("id,status")
+        .in("id", missingLineageIds);
+      for (const d of (linDisp ?? []) as Array<{ id: string; status: string }>) {
+        mergedMap.set(d.id, d);
+      }
+    }
+    dispatches = Array.from(mergedMap.values());
+  }
+
+  const activeDispatchIds = dispatches
     .filter((d) => d.status !== "cancelled" && (!excludeDispatchId || d.id !== excludeDispatchId))
     .map((d) => d.id);
 

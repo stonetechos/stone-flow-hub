@@ -216,7 +216,7 @@ function NewDispatchPage() {
       const [quote, quoteItems, deliveryStatus] = await Promise.all([
         getQuote(quoteId),
         getQuoteItems(quoteId),
-        getQuoteDeliveryStatus(quoteId),
+        getQuoteDeliveryStatus(quoteId).catch(() => null),
       ]);
       if (quote) {
         const isWorkComp = activeType === "work_completion";
@@ -299,7 +299,7 @@ function NewDispatchPage() {
       const [quote, quoteItems, deliveryStatus] = await Promise.all([
         getQuote(params.quote),
         getQuoteItems(params.quote),
-        getQuoteDeliveryStatus(params.quote),
+        getQuoteDeliveryStatus(params.quote).catch(() => null),
       ]);
       return { quote, quoteItems, deliveryStatus };
     },

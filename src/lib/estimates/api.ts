@@ -35,7 +35,7 @@ const SELECT_JOINS =
   "*, customer:customers!estimates_customer_id_fkey(id,name,customer_code,primary_phone), project:projects!estimates_project_id_fkey(id,name,project_code)";
 
 const SELECT_LIST_FIELDS =
-  "id,estimate_no,customer_id,project_id,enquiry_id,status,title,total_area_sqft,material_total,wastage_total,labour_total,logistics_total,overhead_total,subtotal,tax_amount,total,valid_until,notes,created_at,updated_at, customer:customers!estimates_customer_id_fkey(id,name,customer_code,primary_phone), project:projects!estimates_project_id_fkey(id,name,project_code)";
+  "id,estimate_no,customer_id,project_id,enquiry_id,source_quote_id,status,template,payment_schedule_kind,material_cost,adhesives_cost,sealer_cost,chemicals_cost,installation_cost,manufacturing_cost,freight_cost,packing_cost,other_cost,margin_pct,margin_amount,subtotal,gst_pct,gst_amount,total,currency_code,valid_until,notes,created_at,updated_at, customer:customers!estimates_customer_id_fkey(id,name,customer_code,primary_phone), project:projects!estimates_project_id_fkey(id,name,project_code)";
 
 export async function listEstimates(query = ""): Promise<EstimateListItem[]> {
   let q = supabase

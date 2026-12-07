@@ -157,7 +157,7 @@ function EditDispatchPage() {
       const [quote, quoteItems, deliveryStatus] = await Promise.all([
         getQuote(quoteId),
         getQuoteItems(quoteId),
-        getQuoteDeliveryStatus(quoteId, id),
+        getQuoteDeliveryStatus(quoteId, id).catch(() => null),
       ]);
       if (quote) {
         setForm((f) =>
