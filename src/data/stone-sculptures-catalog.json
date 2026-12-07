@@ -2468,5 +2468,80 @@
     "leadTime": "Made to Order · 35–45 Days",
     "badge": "Heritage Derasar Masterwork",
     "desc": "Heirloom Makrana marble mandir distinguished by a central swirling Kalpavriksha tree-of-life relief flanked by star-lattice jaali panels, sculpted Dharmachakra parapet crest, and five temple shikhar domes."
+  },
+  {
+    "id": "ST-SC-097",
+    "index": 97,
+    "code": "ST-SC-097",
+    "name": "Spiral-Fluted Lotus White Marble Pedestal",
+    "fullName": "Classical Helical Barley-Twist White Marble Display Column with Lotus Base & Rope Collars",
+    "slug": "spiral-fluted-lotus-white-marble-pedestal",
+    "category": "Carved Stone Benches & Furniture",
+    "stoneType": "Hand-Carved Soft Grey-Veined White Makrana / Morwad Marble",
+    "baseMaterial": "Lotus-Petal Circular Plinth with Rope-Twist Astragal Collars",
+    "finish": "Architectural Satin Honed Matte",
+    "color": "Ivory Pearl White with Subtle Silver-Grey Veins",
+    "image": "/catalogues/stone-sculptures-assets/sculpture_097.jpg",
+    "images": ["/catalogues/stone-sculptures-assets/sculpture_097.jpg"],
+    "applications": [
+      "Villa Foyer Urn & Sculpture Display Stands",
+      "Mandir Sanctum Lamp & Kalash Pedestals",
+      "Five-Star Hotel Lobby Floral Columns",
+      "Formal Living Room Corner Statement Stands"
+    ],
+    "packaging": "Custom Foam-Lined Heavy Wooden Crate",
+    "leadTime": "Made to Order · 15–25 Days",
+    "badge": "Classical Spiral Column Pedestal",
+    "desc": "Classical architectural display pedestal hand-turned and spiral-fluted in white marble, crowned by a moulded round tray top and anchored on a lotus-petal foot with braided rope collars."
+  },
+  {
+    "id": "ST-SC-098",
+    "index": 98,
+    "code": "ST-SC-098",
+    "name": "Five-Tier Peach Sandstone Jaali Pagoda Lantern",
+    "fullName": "Towering Five-Roof Pierced Lattice Zen Garden Pagoda Lantern (Toro) in Pink Sandstone",
+    "slug": "five-tier-peach-sandstone-jaali-pagoda-lantern",
+    "category": "Garden Lanterns & Courtyard Lighting",
+    "stoneType": "Hand-Carved Natural Blush-Peach Bansi Paharpur Sandstone",
+    "baseMaterial": "Four-Legged Arched Temple Stand Pedestal",
+    "finish": "Natural Quarry Sanded Chisel Matte",
+    "color": "Warm Rose-Peach & Soft Salmon Pink Sandstone",
+    "image": "/catalogues/stone-sculptures-assets/sculpture_098.jpg",
+    "images": ["/catalogues/stone-sculptures-assets/sculpture_098.jpg"],
+    "applications": [
+      "Zen Courtyard & Japanese Landscape Gardens",
+      "Villa Lawn Pathways & Koi Pond Corners",
+      "Luxury Resort Entrance Groves & Verandahs",
+      "Night-Lit Ambient Stone Garden Lighting"
+    ],
+    "packaging": "Custom Foam-Lined Heavy Wooden Crate",
+    "leadTime": "Made to Order · 20–30 Days",
+    "badge": "Five-Tier Zen Pagoda Toro",
+    "desc": "Grand five-tiered courtyard pagoda lantern carved in warm peach sandstone, featuring five diamond-pierced jaali light boxes, shingled upturned eaves, a four-legged base, and nine-ringed spire finial."
+  },
+  {
+    "id": "ST-SC-099",
+    "index": 99,
+    "code": "ST-SC-099",
+    "name": "Dark Veined Marble & Honey Onyx Sphere Console",
+    "fullName": "Dual-Stone Radiused Deep Charcoal-Emerald Marble Console on Stacked Drum & Onyx Sphere Legs",
+    "slug": "dark-veined-marble-honey-onyx-sphere-console",
+    "category": "Carved Stone Benches & Furniture",
+    "stoneType": "Deep Charcoal-Emerald Veined Marble & Golden Honey Onyx",
+    "baseMaterial": "Twin Stacked Marble Cylinders Framing Dual Turned Honey Onyx Spheres",
+    "finish": "Rich Architectural Mirror Polish",
+    "color": "Dark Charcoal Forest-Green Veined Marble with Warm Golden Honey Onyx",
+    "image": "/catalogues/stone-sculptures-assets/sculpture_099.jpg",
+    "images": ["/catalogues/stone-sculptures-assets/sculpture_099.jpg"],
+    "applications": [
+      "Signature Residence Entry Foyers",
+      "Penthouse Living Room Statement Consoles",
+      "Boutique Hotel Concierge & Elevator Galleries",
+      "Luxury Jewelry & Design Salon Receptions"
+    ],
+    "packaging": "Custom Foam-Lined Heavy Wooden Crate",
+    "leadTime": "Made to Order · 20–25 Days",
+    "badge": "Dual-Stone Collectible Console",
+    "desc": "Sculptural two-tone console uniting a rounded-corner deep charcoal-green veined marble slab top over twin totem legs that cradle warm golden honey onyx spheres between stone drums."
   }
 ]
