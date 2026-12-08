@@ -1540,7 +1540,12 @@ export function MasterProductCatalog({
                         height={300}
                         loading="eager"
                         decoding="async"
-                        className="max-h-[92%] max-w-[92%] w-auto h-auto object-contain select-none pointer-events-none"
+                        className={cn(
+                          "select-none pointer-events-none",
+                          currentTab === "stone-veneer"
+                            ? "w-full h-full object-cover"
+                            : "max-h-[92%] max-w-[92%] w-auto h-auto object-contain",
+                        )}
                       />
 
                       {/* Quick Share */}
