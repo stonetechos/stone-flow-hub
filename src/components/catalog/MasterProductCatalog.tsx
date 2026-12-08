@@ -1455,6 +1455,25 @@ export function MasterProductCatalog({
 
         <button
           type="button"
+          onClick={() => handleTabChange("sculptures")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "sculptures"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૯૯)"
+              : lang === "hi"
+                ? "पाषाण मूर्तियां एवं कलाकृतियां (९९)"
+                : "STONE SCULPTURES & ARTICLES (99)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => handleTabChange("stone-veneer")}
           className={cn(
             "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
@@ -1507,25 +1526,6 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "स्टोन बेसिन (५०)"
                 : "STONE BASINS (50)"}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleTabChange("sculptures")}
-          className={cn(
-            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
-            currentTab === "sculptures"
-              ? "bg-[#015474] text-white shadow-xs"
-              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
-          )}
-        >
-          <span>
-            {lang === "gu"
-              ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૯૯)"
-              : lang === "hi"
-                ? "पाषाण मूर्तियां एवं कलाकृतियां (९९)"
-                : "STONE SCULPTURES & ARTICLES (99)"}
           </span>
         </button>
 
