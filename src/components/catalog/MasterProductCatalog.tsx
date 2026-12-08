@@ -82,6 +82,8 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/stone-sculptures-catalog.json")).default as RawCatalogRecord;
     case "stone-basins":
       return (await import("@/data/stone-basins-catalog.json")).default.items as RawCatalogRecord;
+    case "stone-murals":
+      return (await import("@/data/stone-murals-catalog.json")).default.items as RawCatalogRecord;
     case "installations":
       return (await import("@/data/installed-works-gallery.json")).default as RawCatalogRecord;
     case "cladding":
@@ -98,6 +100,7 @@ export type ProductTab =
   | "pebbles"
   | "sculptures"
   | "stone-basins"
+  | "stone-murals"
   | "installations";
 
 export interface CatalogItemSpec {
@@ -443,6 +446,9 @@ export function MasterProductCatalog({
     hi: Record<string, Record<string, string>>;
     gu: Record<string, Record<string, string>>;
   } | null>(null);
+  const [muralI18n, setMuralI18n] = useState<{
+    items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
+  } | null>(null);
 
   useEffect(() => {
     if (loadedCatalogs[currentTab]) return;
@@ -474,6 +480,23 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [lang, currentTab, basinI18n]);
+
+  useEffect(() => {
+    if (lang === "en" || currentTab !== "stone-murals" || muralI18n) return;
+    let cancelled = false;
+    void import("@/data/stone-murals-i18n.json").then((mod) => {
+      if (!cancelled) {
+        setMuralI18n(
+          mod.default as {
+            items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
+          },
+        );
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, currentTab, muralI18n]);
 
   useEffect(() => {
     if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
@@ -726,6 +749,37 @@ export function MasterProductCatalog({
               { label: "Finish", val: finish },
               { label: "Sizes", val: String(s.sizes || "") },
               { label: "Packaging", val: String(s.packaging || "") },
+            ],
+          };
+        });
+      case "stone-murals":
+        return activeRawRows.map((s) => {
+          const code = String(s.code || s.id);
+          const loc = lang !== "en" && muralI18n ? muralI18n.items?.[code]?.[lang] : undefined;
+          const name = loc?.name || String(s.name || "");
+          const category = loc?.category || String(s.category || "Stone Murals");
+          const stoneMaterial = loc?.stoneMaterial || String(s.stoneMaterial || "Natural Sandstone Relief");
+          const orientation = loc?.orientation || String(s.orientation || "Portrait");
+          const finish = loc?.finish || String(s.finish || "Hand-Carved Matte");
+          const application = loc?.application || String(s.application || "Feature Walls & Foyers");
+          return {
+            id: code,
+            code,
+            name,
+            category,
+            subCategory: orientation,
+            stoneType: stoneMaterial,
+            material: stoneMaterial,
+            sizes: loc?.dimensions || String(s.dimensions || "Custom Architectural Sizing"),
+            price: 0,
+            unit: "pc",
+            details: application,
+            desc: application,
+            badge: "3D Relief",
+            image: String(s.image || ""),
+            specs: [
+              { label: lang === "gu" ? "ઓરિએન્ટેશન" : lang === "hi" ? "ओरिएंटेशन" : "Orientation", val: orientation },
+              { label: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finish", val: finish },
             ],
           };
         });
@@ -1070,6 +1124,41 @@ export function MasterProductCatalog({
                 "Export-Grade Crate Packaging",
               ],
     },
+    "stone-murals": {
+      subtitle:
+        lang === "gu"
+          ? "હેન્ડ-કાર્વ્ડ ૩D નેચરલ સ્ટોન રिलीફ મ્યુરલ્સ, આધ્યાત્મિક, બોટનિકલ અને કન્ટેમ્પરરી વોલ આર્ટ"
+          : lang === "hi"
+            ? "हस्त-निर्मित 3D नेचुरल स्टोन रिलीफ म्यूरल्स, आध्यात्मिक, बॉटनिकल और समकालीन वॉल आर्ट"
+            : "Hand-Carved 3D Natural Stone Relief Murals — Spiritual, Botanical, Wildlife & Architectural Wall Art",
+      summary:
+        lang === "gu"
+          ? "કુદરતી સેન્ડસ્ટોન અને માર્બલમાંથી બનાવેલા ૫૫ અદભુત ૩D સ્ટોન મ્યુરલ્સ — ફીચર વોલ, પૂજા રૂમ અને લક્ઝરી લોબી માટે."
+          : lang === "hi"
+            ? "प्राकृतिक सैंडस्टोन व मार्बल से तराशे गए 55 विशिष्ट 3D स्टोन म्यूरल्स — फीचर वॉल, पूजा कक्ष व लॉबी के लिए।"
+            : "55 sculpted 3D natural stone relief murals carved in sandstone, limestone, and basalt for feature walls, foyers, and sanctuaries.",
+      highlights:
+        lang === "gu"
+          ? [
+              "૩D ડીપ રिलीફ કાર્વિંગ",
+              "૫૫ ક્યુરેટેડ ડિઝાઇન",
+              "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+              "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "3D डीप रिलीफ कार्विंग",
+                "55 क्यूरेटेड डिज़ाइन",
+                "कस्टम साइज़ उपलब्ध",
+                "सुरक्षित वुडन क्रेट पैकिंग",
+              ]
+            : [
+                "3D Deep Relief Carving",
+                "55 Curated Designs",
+                "Custom Architectural Sizing",
+                "Export-Grade Wooden Crating",
+              ],
+    },
     sculptures: {
       subtitle:
         lang === "gu"
@@ -1266,6 +1355,41 @@ export function MasterProductCatalog({
                 "Export-Grade Crate Packaging",
               ],
     },
+    "stone-murals": {
+      subtitle:
+        lang === "gu"
+          ? "હેન્ડ-કાર્વ્ડ ૩D નેચરલ સ્ટોન રिलीફ મ્યુરલ્સ, આધ્યાત્મિક, બોટનિકલ અને કન્ટેમ્પરરી વોલ આર્ટ"
+          : lang === "hi"
+            ? "हस्त-निर्मित 3D नेचुरल स्टोन रिलीफ म्यूरल्स, आध्यात्मिक, बॉटनिकल और समकालीन वॉल आर्ट"
+            : "Hand-Carved 3D Natural Stone Relief Murals — Spiritual, Botanical, Wildlife & Architectural Wall Art",
+      summary:
+        lang === "gu"
+          ? "કુદરતી સેન્ડસ્ટોન અને માર્બલમાંથી બનાવેલા ૫૫ અદભુત ૩D સ્ટોન મ્યુરલ્સ — ફીચર વોલ, પૂજા રૂમ અને લક્ઝરી લોબી માટે."
+          : lang === "hi"
+            ? "प्राकृतिक सैंडस्टोन व मार्बल से तराशे गए 55 विशिष्ट 3D स्टोन म्यूरल्स — फीचर वॉल, पूजा कक्ष व लॉबी के लिए।"
+            : "55 sculpted 3D natural stone relief murals carved in sandstone, limestone, and basalt for feature walls, foyers, and sanctuaries.",
+      highlights:
+        lang === "gu"
+          ? [
+              "૩D ડીપ રिलीફ કાર્વિંગ",
+              "૫૫ ક્યુરેટેડ ડિઝાઇન",
+              "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+              "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "3D डीप रिलीफ कार्विंग",
+                "55 क्यूरेटेड डिज़ाइन",
+                "कस्टम साइज़ उपलब्ध",
+                "सुरक्षित वुडन क्रेट पैकिंग",
+              ]
+            : [
+                "3D Deep Relief Carving",
+                "55 Curated Designs",
+                "Custom Architectural Sizing",
+                "Export-Grade Wooden Crating",
+              ],
+    },
     sculptures: {
       countLabel: lang === "gu" ? "કલાકૃતિઓ" : lang === "hi" ? "कलाकृतियां" : "Creations",
     },
@@ -1360,6 +1484,25 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "स्टोन बेसिन (५०)"
                 : "STONE BASINS (50)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("stone-murals")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "stone-murals"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "સ્ટોન મ્યુરલ્સ (૫૫)"
+              : lang === "hi"
+                ? "स्टोन म्यूरल्स (५५)"
+                : "STONE MURALS (55)"}
           </span>
         </button>
 

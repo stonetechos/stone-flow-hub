@@ -576,6 +576,45 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
+          {/* 4c. Stone Murals Catalogue */}
+          <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <Landmark className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                {lang === "gu"
+                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૫૫)"
+                  : lang === "hi"
+                    ? "स्टोन म्यूरल्स कलेक्शन (५५)"
+                    : "Stone Murals Collection (55)"}
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_Stone_Murals_Catalogue_English.pdf"
+                download="StoneTech_Stone_Murals_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Murals_Catalogue_Hindi.pdf"
+                download="StoneTech_Stone_Murals_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Murals_Catalogue_Gujarati.pdf"
+                download="StoneTech_Stone_Murals_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
           {/* 5. Flexible Clay Veneers Catalogue (Penultimate Product Catalogue) */}
           <div className="rounded-xl border border-orange-500/25 bg-orange-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
