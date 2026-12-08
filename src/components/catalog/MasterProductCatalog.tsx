@@ -991,16 +991,16 @@ export function MasterProductCatalog({
     cladding: {
       subtitle:
         lang === "gu"
-          ? "કુદરતી સેન્ડસ્ટોન, લાઇમસ્ટોન, સ્લેટ અને ક્વાર્ટ્ઝાઇટ મેસનરી · ઝેડ-લોક અને 3D મ્યુરલ્સ"
+          ? "કુદરતી સેન્ડસ્ટોન, લાઇમસ્ટોન, સ્લેટ અને ક્વાર્ટ્ઝાઇટ મેસનરી · કસ્ટમ ક્લેડિંગ અને ઝેડ-લોક"
           : lang === "hi"
-            ? "प्राकृतिक सैंडस्टोन, लाइमस्टोन, स्लेट और क्वार्ट्ज़ाइट मेसनरी · जेड-लॉक और 3D म्यूरल्स"
-            : "Calibrated Sandstone, Limestone, Slate & Quartzite · Custom Cladding, Z-Lock & CNC Murals",
+            ? "प्राकृतिक सैंडस्टोन, लाइमस्टोन, स्लेट और क्वार्ट्ज़ाइट मेसनरी · कस्टम क्लैडिंग व जेड-लॉक"
+            : "Calibrated Sandstone, Limestone, Slate & Quartzite · Custom Cladding & Z-Lock",
       summary:
         lang === "gu"
-          ? "આંતરિક ફીચર વોલ અને બાહ્ય ફસાડ માટે પ્રિસિઝન કટ એશલર પેનલ્સ, મોર્ટાર-લેસ ઇન્ટરલોકિંગ ઝેડ-પેનલ્સ, ડીપ રિલીફ સ્પ્લિટ-ફેસ ટેક્સચર અને CNC કોતરણીવાળા મંદિર મ્યુરલ્સ."
+          ? "આંતરિક ફીચર વોલ અને બાહ્ય ફસાડ માટે પ્રિસિઝન કટ એશલર પેનલ્સ, મોર્ટાર-લેસ ઇન્ટરલોકિંગ ઝેડ-પેનલ્સ અને ડીપ રિલીફ સ્પ્લિટ-ફેસ ટેક્સચર."
           : lang === "hi"
-            ? "इंटीरियर फीचर वॉल और बाहरी फसाड के लिए सटीक एशलर पैनेल्स, बिना मोर्टार वाले जेड-लॉक इंटरलॉकिंग स्टोन पैनल, 3D स्प्लिट-फेस टेक्सचर और CNC नक्काशीदार म्यूरल्स।"
-            : "Includes calibrated wall cladding blocks, mortarless Z-lock interlocking stone strips, 3D split-face relief textures, and CNC-carved temple/wall murals engineered for all-weather UV & thermal durability.",
+            ? "इंटीरियर फीचर वॉल और बाहरी फसाड के लिए सटीक एशलर पैनेल्स, बिना मोर्टार वाले जेड-लॉक इंटरलॉकिंग स्टोन पैनल और 3D स्प्लिट-फेस टेक्सचर।"
+            : "Includes calibrated wall cladding blocks, mortarless Z-lock interlocking stone strips, and 3D split-face relief textures.",
       highlights:
         lang === "gu"
           ? [
