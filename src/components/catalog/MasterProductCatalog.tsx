@@ -758,7 +758,8 @@ export function MasterProductCatalog({
           const loc = lang !== "en" && muralI18n ? muralI18n.items?.[code]?.[lang] : undefined;
           const name = loc?.name || String(s.name || "");
           const category = loc?.category || String(s.category || "Stone Murals");
-          const stoneMaterial = loc?.stoneMaterial || String(s.stoneMaterial || "Natural Sandstone Relief");
+          const stoneMaterial =
+            loc?.stoneMaterial || String(s.stoneMaterial || "Natural Sandstone Relief");
           const orientation = loc?.orientation || String(s.orientation || "Portrait");
           const finish = loc?.finish || String(s.finish || "Hand-Carved Matte");
           const application = loc?.application || String(s.application || "Feature Walls & Foyers");
@@ -778,7 +779,10 @@ export function MasterProductCatalog({
             badge: "3D Relief",
             image: String(s.image || ""),
             specs: [
-              { label: lang === "gu" ? "ઓરિએન્ટેશન" : lang === "hi" ? "ओरिएंटेशन" : "Orientation", val: orientation },
+              {
+                label: lang === "gu" ? "ઓરિએન્ટેશન" : lang === "hi" ? "ओरिएंटेशन" : "Orientation",
+                val: orientation,
+              },
               { label: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finish", val: finish },
             ],
           };
