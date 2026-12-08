@@ -84,7 +84,7 @@ export function CustomerPaymentStatusSelect({
   });
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu modal={true} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild disabled={disabled || mutation.isPending}>
         <Button
           variant="outline"

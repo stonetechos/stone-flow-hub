@@ -78,7 +78,7 @@ export function CustomerAssigneeSelect({
   });
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu modal={true} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         {variant === "badge" ? (
           <button
@@ -167,7 +167,6 @@ export function CustomerAssigneeSelect({
             <DropdownMenuItem
               key={key}
               onSelect={() => mutation.mutate(key)}
-              onClick={() => mutation.mutate(key)}
               className={cn(
                 "flex items-center justify-between rounded-md p-2 text-xs cursor-pointer min-h-[38px] touch-manipulation",
                 isSelected && "bg-cyan-50/90 font-bold text-cyan-950",
@@ -199,7 +198,6 @@ export function CustomerAssigneeSelect({
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onSelect={() => mutation.mutate(null)}
-              onClick={() => mutation.mutate(null)}
               className="flex items-center gap-2 rounded-md p-2 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer min-h-[38px] touch-manipulation"
             >
               <X className="h-3.5 w-3.5" />

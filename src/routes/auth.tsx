@@ -1,6 +1,7 @@
 import { createFileRoute, redirect, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { toast } from "sonner";
 import { completeUserPasswordActivation } from "@/lib/admin/users.functions";
@@ -365,6 +366,79 @@ function FormArea({ flow }: { flow: string }) {
   }
 }
 
+const AUTH_COPY = {
+  en: {
+    welcomeBack: "Welcome back",
+    signInTitle: "Sign in to STOS",
+    signInDesc: "Sign in using your company credentials or phone fingerprint.",
+    workEmail: "Work email",
+    password: "Password",
+    capsLock: "Caps Lock is on",
+    forgotPassword: "Forgot password?",
+    signIn: "Sign in",
+    signingIn: "Signing in…",
+    guestDemo: "Guest & Recruiter Demo",
+    enteringDemo: "Entering Demo Profile…",
+    exploreDemo: "Explore Demo Profile (1-Click Access)",
+    orBiometric: "or biometric sign in",
+    biometricBtn: "Sign in with Fingerprint",
+    needHelp: "Need help?",
+    contactSupport: "Contact support",
+    adminNote: "Accounts are provisioned by an administrator. Contact your admin for access.",
+    privacyPolicy: "Privacy Policy",
+  },
+  hi: {
+    welcomeBack: "पुनः स्वागत है",
+    signInTitle: "STOS में साइन इन करें",
+    signInDesc: "अपने कंपनी ईमेल व पासवर्ड या फ़ोन फ़िंगरप्रिंट से साइन इन करें।",
+    workEmail: "कार्य ईमेल",
+    password: "पासवर्ड",
+    capsLock: "कैप्स लॉक चालू है",
+    forgotPassword: "पासवर्ड भूल गए?",
+    signIn: "साइन इन करें",
+    signingIn: "साइन इन हो रहा है…",
+    guestDemo: "गेस्ट और रिक्रूटर डेमो",
+    enteringDemo: "डेमो प्रोफ़ाइल खुल रही है…",
+    exploreDemo: "डेमो प्रोफ़ाइल देखें (1-क्लिक एक्सेस)",
+    orBiometric: "या बायोमेट्रिक साइन इन",
+    biometricBtn: "फ़िंगरप्रिंट से साइन इन करें",
+    needHelp: "सहायता चाहिए?",
+    contactSupport: "सपोर्ट से संपर्क करें",
+    adminNote: "खाते एडमिन द्वारा बनाए जाते हैं। एक्सेस के लिए अपने एडमिन से संपर्क करें।",
+    privacyPolicy: "गोपनीयता नीति",
+  },
+  gu: {
+    welcomeBack: "ફરી સ્વાગત છે",
+    signInTitle: "STOS માં સાઇન ઇન કરો",
+    signInDesc: "તમારા કંપની ઈમેલ અને પાસવર્ડ અથવા ફોન ફિંગરપ્રिન્ટથી સાઇન ઇન કરો.",
+    workEmail: "કાર્ય ઈમેલ",
+    password: "પાસવર્ડ",
+    capsLock: "કેપ્સ લોક ચાલુ છે",
+    forgotPassword: "પાસવર્ડ ભૂલી ગયા?",
+    signIn: "સાઇન ઇન કરો",
+    signingIn: "સાઇન ઇન થઈ રહ્યું છે…",
+    guestDemo: "ગેસ્ટ અને રિક્રૂટર ડેમો",
+    enteringDemo: "ડેમો પ્રોફાઇલ ખૂલી રહી છે…",
+    exploreDemo: "ડેમો પ્રોફાઇલ જુઓ (1-ક્લિક એક્સેસ)",
+    orBiometric: "અથવા બાયોમેટ્રિક સાઇન ઇન",
+    biometricBtn: "ફિંગરપ્રिન્ટથી સાઇન ઇન કરો",
+    needHelp: "મદદ જોઈએ છે?",
+    contactSupport: "સપોર્ટનો સંપર્ક કરો",
+    adminNote: "ખાતા એડમિન દ્વારા બનાવવામાં આવે છે. એક્સેસ માટે તમારા એડમિનનો સંપર્ક કરો.",
+    privacyPolicy: "ગોપનીયતા નીતિ",
+  },
+} as const;
+
+function useAuthCopy() {
+  const { i18n } = useTranslation();
+  const lang = i18n.language?.startsWith("hi")
+    ? "hi"
+    : i18n.language?.startsWith("gu")
+      ? "gu"
+      : "en";
+  return { copy: AUTH_COPY[lang], lang, i18n };
+}
+
 /* ============================================================
  * Card scaffolding — reused across every flow
  * ============================================================ */
@@ -381,20 +455,38 @@ function AuthCard({
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
+  const { copy, lang, i18n } = useAuthCopy();
   return (
     <div className="w-full">
-      {/* Mobile-only compact wordmark */}
-      <div className="mb-8 flex items-center justify-center gap-2.5 md:hidden">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/95 p-0.5 shadow-xs ring-1 ring-slate-200">
-          <img
-            src="/branding/stone-tech-logo.png"
-            alt="Stone Tech"
-            className="h-full w-full object-contain"
-          />
-        </span>
-        <span className="font-display text-lg font-bold tracking-tight text-text-primary">
-          STONE TECH
-        </span>
+      {/* Mobile-only compact wordmark + language toggle */}
+      <div className="mb-6 flex items-center justify-between gap-2 md:hidden">
+        <div className="flex items-center gap-2.5">
+          <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/95 p-0.5 shadow-xs ring-1 ring-slate-200">
+            <img
+              src="/branding/stone-tech-logo.png"
+              alt="Stone Tech"
+              className="h-full w-full object-contain"
+            />
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight text-text-primary">
+            STONE TECH
+          </span>
+        </div>
+        <div className="inline-flex items-center rounded-full border border-border bg-surface-card p-0.5 text-[11px] font-semibold">
+          {(["en", "hi", "gu"] as const).map((code) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => void i18n.changeLanguage(code)}
+              className={cn(
+                "rounded-full px-2 py-1 transition-colors",
+                lang === code ? "bg-primary text-primary-foreground" : "text-muted-foreground",
+              )}
+            >
+              {code === "en" ? "EN" : code === "hi" ? "हिं" : "ગુજ"}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="rounded-xl border border-border-subtle bg-surface-card px-6 py-8 shadow-e1 sm:px-8 sm:py-10">
@@ -423,7 +515,7 @@ function AuthCard({
       </div>
 
       <p className="mt-6 text-center text-[11.5px] leading-relaxed text-text-muted">
-        Accounts are provisioned by an administrator. Contact your admin for access.
+        {copy.adminNote}
       </p>
       <p className="mt-2 text-center text-[11px] text-text-muted">
         {POWERED_BY_LINE} ·{" "}
@@ -433,7 +525,7 @@ function AuthCard({
           rel="noopener noreferrer"
           className="underline hover:text-text-secondary"
         >
-          Privacy Policy
+          {copy.privacyPolicy}
         </a>
       </p>
     </div>
@@ -505,6 +597,7 @@ function AuthDemoCard() {
  * ============================================================ */
 function SignInCard() {
   const navigate = useNavigate();
+  const { copy } = useAuthCopy();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -702,17 +795,17 @@ function SignInCard() {
 
   return (
     <AuthCard
-      eyebrow="Welcome back"
-      title="Sign in to STOS"
-      description="Sign in using your company credentials or phone fingerprint."
+      eyebrow={copy.welcomeBack}
+      title={copy.signInTitle}
+      description={copy.signInDesc}
       footer={
         <span>
-          Need help?{" "}
+          {copy.needHelp}{" "}
           <a
             className="font-medium text-text-link underline-offset-4 hover:underline"
             href="mailto:support@stonetech.in"
           >
-            Contact support
+            {copy.contactSupport}
           </a>
         </span>
       }
@@ -756,7 +849,7 @@ function SignInCard() {
           </div>
         )}
 
-        <Field label="Work email" htmlFor="signin-email" icon={<Mail className="h-4 w-4" />}>
+        <Field label={copy.workEmail} htmlFor="signin-email" icon={<Mail className="h-4 w-4" />}>
           <Input
             ref={emailRef}
             id="signin-email"
@@ -777,10 +870,10 @@ function SignInCard() {
         </Field>
 
         <Field
-          label="Password"
+          label={copy.password}
           htmlFor="signin-password"
           icon={<Lock className="h-4 w-4" />}
-          hint={capsOn ? <span className="text-status-warning-fg">Caps Lock is on</span> : null}
+          hint={capsOn ? <span className="text-status-warning-fg">{copy.capsLock}</span> : null}
         >
           <Input
             id="signin-password"
@@ -817,7 +910,7 @@ function SignInCard() {
             href="/auth?flow=reset"
             className="text-[12.5px] font-medium text-text-link underline-offset-4 hover:underline"
           >
-            Forgot password?
+            {copy.forgotPassword}
           </a>
         </div>
 
@@ -825,11 +918,11 @@ function SignInCard() {
           {busy ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Signing in…
+              {copy.signingIn}
             </>
           ) : (
             <>
-              Sign in
+              {copy.signIn}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
@@ -839,7 +932,7 @@ function SignInCard() {
         <div className="relative flex items-center py-1">
           <div className="flex-grow border-t border-border" />
           <span className="mx-3 shrink-0 text-[11px] font-bold uppercase tracking-wider text-amber-500 dark:text-amber-400">
-            Guest &amp; Recruiter Demo
+            {copy.guestDemo}
           </span>
           <div className="flex-grow border-t border-border" />
         </div>
@@ -855,12 +948,12 @@ function SignInCard() {
           {demoBusy ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
-              <span>Entering Demo Profile…</span>
+              <span>{copy.enteringDemo}</span>
             </>
           ) : (
             <>
               <Sparkles className="h-4 w-4 text-amber-500 shrink-0" />
-              <span>Explore Demo Profile (1-Click Access)</span>
+              <span>{copy.exploreDemo}</span>
             </>
           )}
         </Button>
@@ -870,7 +963,7 @@ function SignInCard() {
             <div className="relative flex items-center py-1">
               <div className="flex-grow border-t border-border" />
               <span className="mx-3 shrink-0 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                or biometric sign in
+                {copy.orBiometric}
               </span>
               <div className="flex-grow border-t border-border" />
             </div>
@@ -884,7 +977,7 @@ function SignInCard() {
               className="w-full h-11 gap-2 border-primary/30 hover:border-primary hover:bg-primary/5 text-foreground font-medium"
             >
               <Fingerprint className="h-5 w-5 text-primary" />
-              Sign in with Fingerprint
+              {copy.biometricBtn}
             </Button>
           </>
         )}

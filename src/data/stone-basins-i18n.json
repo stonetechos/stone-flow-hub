@@ -1,0 +1,906 @@
+{
+  "hi": {
+    "ST-SB-001": {
+      "name": "Fluted White Marble Urn Vessel Basin with Loop Handle",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Grey Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Grey Veined Natural Marble से निर्मित Fluted White Marble Urn Vessel Basin with Loop Handle।"
+    },
+    "ST-SB-002": {
+      "name": "Split-Face Black Veined Marble Square Slab Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Black Veined Marble (Split-Face Chiseled Front & Polished Interior)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Black Veined Marble (Split-Face Chiseled Front & Polished Interior) से निर्मित Split-Face Black Veined Marble Square Slab Basin।"
+    },
+    "ST-SB-003": {
+      "name": "Contour-Inlaid White Marble Torus Vessel Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White Marble with Dark Contour Vein Inlay & Matching Stone Drain Cap",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White Marble with Dark Contour Vein Inlay & Matching Stone Drain Cap से निर्मित Contour-Inlaid White Marble Torus Vessel Basin।"
+    },
+    "ST-SB-004": {
+      "name": "Deep Hemispherical Black Lightning Marble Bowl Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Nero Marquina / Black Lightning-Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Nero Marquina / Black Lightning-Veined Natural Marble से निर्मित Deep Hemispherical Black Lightning Marble Bowl Basin।"
+    },
+    "ST-SB-005": {
+      "name": "Vertical Scalloped White Marble Fluted Drum Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Warm White Carrara-Tone Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Warm White Carrara-Tone Natural Marble से निर्मित Vertical Scalloped White Marble Fluted Drum Basin।"
+    },
+    "ST-SB-006": {
+      "name": "Fluted Tapered Blush-Veined White Marble Vessel Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Cream / Blush-Veined White Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Cream / Blush-Veined White Natural Marble से निर्मित Fluted Tapered Blush-Veined White Marble Vessel Basin।"
+    },
+    "ST-SB-007": {
+      "name": "Smooth Cylindrical White Carrara Marble Drum Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White Carrara-Style Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White Carrara-Style Natural Marble से निर्मित Smooth Cylindrical White Carrara Marble Drum Basin।"
+    },
+    "ST-SB-008": {
+      "name": "Cantilevered Slatted Architectural White Marble Wall Basin",
+      "category": "आर्किटेक्चरल स्लैब व वॉल बेसिन",
+      "stoneType": "White & Grey Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Grey Veined Natural Marble से निर्मित Cantilevered Slatted Architectural White Marble Wall Basin।"
+    },
+    "ST-SB-009": {
+      "name": "Chiseled Split-Face Exterior White Marble Round Bowl",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Blush-Veined Marble (Hand-Chiseled Exterior, Honed Interior)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Blush-Veined Marble (Hand-Chiseled Exterior, Honed Interior) से निर्मित Chiseled Split-Face Exterior White Marble Round Bowl।"
+    },
+    "ST-SB-010": {
+      "name": "Diagonal Spiral-Fluted White Blush Marble Round Bowl",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Blush-Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Blush-Veined Natural Marble से निर्मित Diagonal Spiral-Fluted White Blush Marble Round Bowl।"
+    },
+    "ST-SB-011": {
+      "name": "Layered Strata-Carved White Blush Marble Bowl Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Soft Blush-Veined Natural Marble (Horizontal Chiseled Ribs, Honed Rim)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Soft Blush-Veined Natural Marble (Horizontal Chiseled Ribs, Honed Rim) से निर्मित Layered Strata-Carved White Blush Marble Bowl Basin।"
+    },
+    "ST-SB-012": {
+      "name": "Grid-Carved Mosaic Relief White Marble Drum Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Blush-Veined Natural Marble (Geometric Grid Relief Exterior)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Blush-Veined Natural Marble (Geometric Grid Relief Exterior) से निर्मित Grid-Carved Mosaic Relief White Marble Drum Basin।"
+    },
+    "ST-SB-013": {
+      "name": "Rolled-Rim Translucent Blush White Marble Bowl Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Warm White / Blush Onyx-Tone Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Warm White / Blush Onyx-Tone Veined Natural Marble से निर्मित Rolled-Rim Translucent Blush White Marble Bowl Basin।"
+    },
+    "ST-SB-014": {
+      "name": "Half-Fluted Classic Cylindrical White Blush Marble Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Peach-Veined Natural Marble (Smooth Upper Band, Fluted Base)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Peach-Veined Natural Marble (Smooth Upper Band, Fluted Base) से निर्मित Half-Fluted Classic Cylindrical White Blush Marble Basin।"
+    },
+    "ST-SB-015": {
+      "name": "Raw Quarry Split-Edge Carrara Marble Boulder Bowl",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Cool Grey Veined Carrara Marble (Raw Split Rim & Exterior, Honed Interior)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Cool Grey Veined Carrara Marble (Raw Split Rim & Exterior, Honed Interior) से निर्मित Raw Quarry Split-Edge Carrara Marble Boulder Bowl।"
+    },
+    "ST-SB-016": {
+      "name": "Topographic Terraced Contour White Carrara Marble Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "White & Cool Grey Veined Carrara Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Cool Grey Veined Carrara Marble से निर्मित Topographic Terraced Contour White Carrara Marble Basin।"
+    },
+    "ST-SB-017": {
+      "name": "Sculpted Spiral Nautilus Ramp White Marble Vessel Basin",
+      "category": "आर्किटेक्चरल स्लैब व वॉल बेसिन",
+      "stoneType": "White Marble with Soft Grey Diagonal Veining",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White Marble with Soft Grey Diagonal Veining से निर्मित Sculpted Spiral Nautilus Ramp White Marble Vessel Basin।"
+    },
+    "ST-SB-018": {
+      "name": "Fluted Ribbed Cream Travertine Wave Boat Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Beige / Cream Natural Travertine (Hand-Chiseled Fluted Exterior)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Beige / Cream Natural Travertine (Hand-Chiseled Fluted Exterior) से निर्मित Fluted Ribbed Cream Travertine Wave Boat Basin।"
+    },
+    "ST-SB-019": {
+      "name": "Flared Conical Cream Travertine Vessel Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Warm Cream / Honey-Beige Travertine Stone",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Warm Cream / Honey-Beige Travertine Stone से निर्मित Flared Conical Cream Travertine Vessel Basin।"
+    },
+    "ST-SB-020": {
+      "name": "Geometric Diamond-Faceted Oval White Marble Basin",
+      "category": "काउंटरटॉप वेसल बेसिन",
+      "stoneType": "Warm White Cream-Toned Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Warm White Cream-Toned Natural Marble से निर्मित Geometric Diamond-Faceted Oval White Marble Basin।"
+    },
+    "ST-SB-021": {
+      "name": "Rectangular Black Marble Sloped Trough Basin (3-Hole Deck)",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Nero Marquina / Black & Gold-White Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Nero Marquina / Black & Gold-White Veined Natural Marble से निर्मित Rectangular Black Marble Sloped Trough Basin (3-Hole Deck)।"
+    },
+    "ST-SB-022": {
+      "name": "Deep Rectangular Black Veined Marble Counter Basin",
+      "category": "आर्किटेक्चरल स्लैब व वॉल बेसिन",
+      "stoneType": "Nero Marquina Black Marble with Crisp White & Bronze Veining",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Nero Marquina Black Marble with Crisp White & Bronze Veining से निर्मित Deep Rectangular Black Veined Marble Counter Basin।"
+    },
+    "ST-SB-023": {
+      "name": "Cantilevered Statuario Marble Floating Vanity Counter Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Italian Statuario / Calacatta Dramatic Grey-Veined White Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Italian Statuario / Calacatta Dramatic Grey-Veined White Marble से निर्मित Cantilevered Statuario Marble Floating Vanity Counter Basin।"
+    },
+    "ST-SB-024": {
+      "name": "Honed Black Basalt Cantilevered Ramp Basin with Slot Drain",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Honed Matte Black Basalt / Absolute Black Natural Stone",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Honed Matte Black Basalt / Absolute Black Natural Stone से निर्मित Honed Black Basalt Cantilevered Ramp Basin with Slot Drain।"
+    },
+    "ST-SB-025": {
+      "name": "Sculpted Tulip-Relief White Marble Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Warm White Statuario / Makrana-Tone Carved Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Warm White Statuario / Makrana-Tone Carved Natural Marble से निर्मित Sculpted Tulip-Relief White Marble Pedestal Basin।"
+    },
+    "ST-SB-026": {
+      "name": "Fine-Fluted Tapered White Marble Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Soft White & Pale Grey Veined Carrara Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Soft White & Pale Grey Veined Carrara Marble से निर्मित Fine-Fluted Tapered White Marble Pedestal Basin।"
+    },
+    "ST-SB-027": {
+      "name": "Fluted Crown & Smooth Column White Marble Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Grey-Veined White Statuario / Carrara Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Grey-Veined White Statuario / Carrara Natural Marble से निर्मित Fluted Crown & Smooth Column White Marble Pedestal Basin।"
+    },
+    "ST-SB-028": {
+      "name": "Bold-Veined Arabescato Fluted Cylinder Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Dramatic Grey-Veined Arabescato / Calacatta Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Dramatic Grey-Veined Arabescato / Calacatta Marble से निर्मित Bold-Veined Arabescato Fluted Cylinder Pedestal Basin।"
+    },
+    "ST-SB-029": {
+      "name": "Amber Crema Marble Dual-Ribbed Banded Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Golden Honey / Crema Marfil Veined Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Golden Honey / Crema Marfil Veined Marble से निर्मित Amber Crema Marble Dual-Ribbed Banded Pedestal Basin।"
+    },
+    "ST-SB-030": {
+      "name": "Bi-Color White Marble & Ribbed Travertine Column Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White Veined Marble Top/Base with Ribbed Taupe Travertine Center Bands",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White Veined Marble Top/Base with Ribbed Taupe Travertine Center Bands से निर्मित Bi-Color White Marble & Ribbed Travertine Column Pedestal।"
+    },
+    "ST-SB-031": {
+      "name": "Fluted Carrara Marble Pedestal with Brass Collar Inlay",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey Veined Carrara Marble with Recessed Brass Band",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey Veined Carrara Marble with Recessed Brass Band से निर्मित Fluted Carrara Marble Pedestal with Brass Collar Inlay।"
+    },
+    "ST-SB-032": {
+      "name": "Arabescato Square Monolith Ribbed-Base Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Dramatic Grey-Veined Arabescato Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Dramatic Grey-Veined Arabescato Marble से निर्मित Arabescato Square Monolith Ribbed-Base Pedestal Basin।"
+    },
+    "ST-SB-033": {
+      "name": "Bi-Texture Crema Veined & Bush-Hammered Cone Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Warm Beige Veined Marble Upper Cone & Bush-Hammered Rough Stone Taper",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Warm Beige Veined Marble Upper Cone & Bush-Hammered Rough Stone Taper से निर्मित Bi-Texture Crema Veined & Bush-Hammered Cone Pedestal।"
+    },
+    "ST-SB-034": {
+      "name": "Honed Carrara Cone Pedestal with Recessed Brass Collar",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Smooth Honed Grey-Veined White Carrara Marble with Brass Accent Ring",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Smooth Honed Grey-Veined White Carrara Marble with Brass Accent Ring से निर्मित Honed Carrara Cone Pedestal with Recessed Brass Collar।"
+    },
+    "ST-SB-035": {
+      "name": "Calacatta Viola & Bush-Hammered Pedestal with Brass Band",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Purple-Veined Calacatta Viola Marble Top with Textured White Base & Brass Collar",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Purple-Veined Calacatta Viola Marble Top with Textured White Base & Brass Collar से निर्मित Calacatta Viola & Bush-Hammered Pedestal with Brass Band।"
+    },
+    "ST-SB-036": {
+      "name": "Sculpted Hourglass White Carrara Marble Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble से निर्मित Sculpted Hourglass White Carrara Marble Pedestal Basin।"
+    },
+    "ST-SB-037": {
+      "name": "Flared Chalice Arabescato White Marble Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Dramatic Grey-Veined Arabescato Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Dramatic Grey-Veined Arabescato Natural Marble से निर्मित Flared Chalice Arabescato White Marble Pedestal Basin।"
+    },
+    "ST-SB-038": {
+      "name": "Wave-Split Honed & Raw Quarry Lilac Marble Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Lilac-Grey Veined White Marble (Honed Upper, Split-Face Wave Base)",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Lilac-Grey Veined White Marble (Honed Upper, Split-Face Wave Base) से निर्मित Wave-Split Honed & Raw Quarry Lilac Marble Pedestal।"
+    },
+    "ST-SB-039": {
+      "name": "Lilac-Veined Marble Hemispherical Bowl Column Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Soft Lilac & Grey Veined White Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Soft Lilac & Grey Veined White Natural Marble से निर्मित Lilac-Veined Marble Hemispherical Bowl Column Pedestal।"
+    },
+    "ST-SB-040": {
+      "name": "Full-Height Grid-Carved Mosaic White Marble Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey/Amber Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey/Amber Veined Natural Marble से निर्मित Full-Height Grid-Carved Mosaic White Marble Pedestal।"
+    },
+    "ST-SB-041": {
+      "name": "Natural Raw Boulder Monolith Stone Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Raw Natural Granite/Basalt Boulder Exterior with Honed Charcoal Interior",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Raw Natural Granite/Basalt Boulder Exterior with Honed Charcoal Interior से निर्मित Natural Raw Boulder Monolith Stone Pedestal Basin।"
+    },
+    "ST-SB-042": {
+      "name": "Espresso Brown Veined Marble Tapered Column Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Dark Espresso / Emperador-Tone White-Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Dark Espresso / Emperador-Tone White-Veined Natural Marble से निर्मित Espresso Brown Veined Marble Tapered Column Pedestal।"
+    },
+    "ST-SB-043": {
+      "name": "Horizontal Ring-Grooved Lilac White Marble Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Soft Lilac-Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Soft Lilac-Veined Natural Marble से निर्मित Horizontal Ring-Grooved Lilac White Marble Pedestal।"
+    },
+    "ST-SB-044": {
+      "name": "3D Petal-Diamond Relief White Marble Cylinder Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble से निर्मित 3D Petal-Diamond Relief White Marble Cylinder Pedestal।"
+    },
+    "ST-SB-045": {
+      "name": "Organic Wave-Rim Flared Trumpet Lilac Marble Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Lilac-Grey Veined White Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Lilac-Grey Veined White Natural Marble से निर्मित Organic Wave-Rim Flared Trumpet Lilac Marble Pedestal।"
+    },
+    "ST-SB-046": {
+      "name": "Undulating Stacked-Layer Cream Marble Pedestal Basin",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "Cream & Soft Grey Veined Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "Cream & Soft Grey Veined Natural Marble से निर्मित Undulating Stacked-Layer Cream Marble Pedestal Basin।"
+    },
+    "ST-SB-047": {
+      "name": "Undulating Wave-Ribbon Tapered Carrara Marble Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble से निर्मित Undulating Wave-Ribbon Tapered Carrara Marble Pedestal।"
+    },
+    "ST-SB-048": {
+      "name": "Three-Tier Stepped Smooth Carrara Marble Pedestal",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Soft Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Soft Grey Veined Carrara Natural Marble से निर्मित Three-Tier Stepped Smooth Carrara Marble Pedestal।"
+    },
+    "ST-SB-049": {
+      "name": "Fluted-Base Hourglass Carrara Marble Pedestal (Pre-Drilled Rim)",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble से निर्मित Fluted-Base Hourglass Carrara Marble Pedestal (Pre-Drilled Rim)।"
+    },
+    "ST-SB-050": {
+      "name": "Five-Tier Stacked Carrara Pedestal with Quad Brass Rings",
+      "category": "फ्रीस्टैंडिंग पेडेस्टल बेसिन",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble with 4 Recessed Brass Bands",
+      "baseMaterial": "100% प्राकृतिक सॉलिड मार्बल / स्टोन",
+      "finish": "होंड / हस्त-नक्काशीदार व पॉलिश इंटीरियर",
+      "applications": "लक्ज़री बाथरूम, पाउडर रूम, होटल व रिसॉर्ट, स्पा सुइट्स",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble with 4 Recessed Brass Bands से निर्मित Five-Tier Stacked Carrara Pedestal with Quad Brass Rings।"
+    }
+  },
+  "gu": {
+    "ST-SB-001": {
+      "name": "Fluted White Marble Urn Vessel Basin with Loop Handle",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Grey Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Grey Veined Natural Marble માંથી બનાવેલ Fluted White Marble Urn Vessel Basin with Loop Handle."
+    },
+    "ST-SB-002": {
+      "name": "Split-Face Black Veined Marble Square Slab Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Black Veined Marble (Split-Face Chiseled Front & Polished Interior)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Black Veined Marble (Split-Face Chiseled Front & Polished Interior) માંથી બનાવેલ Split-Face Black Veined Marble Square Slab Basin."
+    },
+    "ST-SB-003": {
+      "name": "Contour-Inlaid White Marble Torus Vessel Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White Marble with Dark Contour Vein Inlay & Matching Stone Drain Cap",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White Marble with Dark Contour Vein Inlay & Matching Stone Drain Cap માંથી બનાવેલ Contour-Inlaid White Marble Torus Vessel Basin."
+    },
+    "ST-SB-004": {
+      "name": "Deep Hemispherical Black Lightning Marble Bowl Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Nero Marquina / Black Lightning-Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Nero Marquina / Black Lightning-Veined Natural Marble માંથી બનાવેલ Deep Hemispherical Black Lightning Marble Bowl Basin."
+    },
+    "ST-SB-005": {
+      "name": "Vertical Scalloped White Marble Fluted Drum Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Warm White Carrara-Tone Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Warm White Carrara-Tone Natural Marble માંથી બનાવેલ Vertical Scalloped White Marble Fluted Drum Basin."
+    },
+    "ST-SB-006": {
+      "name": "Fluted Tapered Blush-Veined White Marble Vessel Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Cream / Blush-Veined White Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Cream / Blush-Veined White Natural Marble માંથી બનાવેલ Fluted Tapered Blush-Veined White Marble Vessel Basin."
+    },
+    "ST-SB-007": {
+      "name": "Smooth Cylindrical White Carrara Marble Drum Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White Carrara-Style Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White Carrara-Style Natural Marble માંથી બનાવેલ Smooth Cylindrical White Carrara Marble Drum Basin."
+    },
+    "ST-SB-008": {
+      "name": "Cantilevered Slatted Architectural White Marble Wall Basin",
+      "category": "આર્કિટેક્ચરલ સ્લેબ અને વોલ બેસિન",
+      "stoneType": "White & Grey Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Grey Veined Natural Marble માંથી બનાવેલ Cantilevered Slatted Architectural White Marble Wall Basin."
+    },
+    "ST-SB-009": {
+      "name": "Chiseled Split-Face Exterior White Marble Round Bowl",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Blush-Veined Marble (Hand-Chiseled Exterior, Honed Interior)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Blush-Veined Marble (Hand-Chiseled Exterior, Honed Interior) માંથી બનાવેલ Chiseled Split-Face Exterior White Marble Round Bowl."
+    },
+    "ST-SB-010": {
+      "name": "Diagonal Spiral-Fluted White Blush Marble Round Bowl",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Blush-Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Blush-Veined Natural Marble માંથી બનાવેલ Diagonal Spiral-Fluted White Blush Marble Round Bowl."
+    },
+    "ST-SB-011": {
+      "name": "Layered Strata-Carved White Blush Marble Bowl Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Soft Blush-Veined Natural Marble (Horizontal Chiseled Ribs, Honed Rim)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Soft Blush-Veined Natural Marble (Horizontal Chiseled Ribs, Honed Rim) માંથી બનાવેલ Layered Strata-Carved White Blush Marble Bowl Basin."
+    },
+    "ST-SB-012": {
+      "name": "Grid-Carved Mosaic Relief White Marble Drum Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Blush-Veined Natural Marble (Geometric Grid Relief Exterior)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Blush-Veined Natural Marble (Geometric Grid Relief Exterior) માંથી બનાવેલ Grid-Carved Mosaic Relief White Marble Drum Basin."
+    },
+    "ST-SB-013": {
+      "name": "Rolled-Rim Translucent Blush White Marble Bowl Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Warm White / Blush Onyx-Tone Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Warm White / Blush Onyx-Tone Veined Natural Marble માંથી બનાવેલ Rolled-Rim Translucent Blush White Marble Bowl Basin."
+    },
+    "ST-SB-014": {
+      "name": "Half-Fluted Classic Cylindrical White Blush Marble Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Peach-Veined Natural Marble (Smooth Upper Band, Fluted Base)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Peach-Veined Natural Marble (Smooth Upper Band, Fluted Base) માંથી બનાવેલ Half-Fluted Classic Cylindrical White Blush Marble Basin."
+    },
+    "ST-SB-015": {
+      "name": "Raw Quarry Split-Edge Carrara Marble Boulder Bowl",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Cool Grey Veined Carrara Marble (Raw Split Rim & Exterior, Honed Interior)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Cool Grey Veined Carrara Marble (Raw Split Rim & Exterior, Honed Interior) માંથી બનાવેલ Raw Quarry Split-Edge Carrara Marble Boulder Bowl."
+    },
+    "ST-SB-016": {
+      "name": "Topographic Terraced Contour White Carrara Marble Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "White & Cool Grey Veined Carrara Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Cool Grey Veined Carrara Marble માંથી બનાવેલ Topographic Terraced Contour White Carrara Marble Basin."
+    },
+    "ST-SB-017": {
+      "name": "Sculpted Spiral Nautilus Ramp White Marble Vessel Basin",
+      "category": "આર્કિટેક્ચરલ સ્લેબ અને વોલ બેસિન",
+      "stoneType": "White Marble with Soft Grey Diagonal Veining",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White Marble with Soft Grey Diagonal Veining માંથી બનાવેલ Sculpted Spiral Nautilus Ramp White Marble Vessel Basin."
+    },
+    "ST-SB-018": {
+      "name": "Fluted Ribbed Cream Travertine Wave Boat Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Beige / Cream Natural Travertine (Hand-Chiseled Fluted Exterior)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Beige / Cream Natural Travertine (Hand-Chiseled Fluted Exterior) માંથી બનાવેલ Fluted Ribbed Cream Travertine Wave Boat Basin."
+    },
+    "ST-SB-019": {
+      "name": "Flared Conical Cream Travertine Vessel Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Warm Cream / Honey-Beige Travertine Stone",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Warm Cream / Honey-Beige Travertine Stone માંથી બનાવેલ Flared Conical Cream Travertine Vessel Basin."
+    },
+    "ST-SB-020": {
+      "name": "Geometric Diamond-Faceted Oval White Marble Basin",
+      "category": "કાઉન્ટરટોપ વેસલ બેસિન",
+      "stoneType": "Warm White Cream-Toned Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Warm White Cream-Toned Natural Marble માંથી બનાવેલ Geometric Diamond-Faceted Oval White Marble Basin."
+    },
+    "ST-SB-021": {
+      "name": "Rectangular Black Marble Sloped Trough Basin (3-Hole Deck)",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Nero Marquina / Black & Gold-White Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Nero Marquina / Black & Gold-White Veined Natural Marble માંથી બનાવેલ Rectangular Black Marble Sloped Trough Basin (3-Hole Deck)."
+    },
+    "ST-SB-022": {
+      "name": "Deep Rectangular Black Veined Marble Counter Basin",
+      "category": "આર્કિટેક્ચરલ સ્લેબ અને વોલ બેસિન",
+      "stoneType": "Nero Marquina Black Marble with Crisp White & Bronze Veining",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Nero Marquina Black Marble with Crisp White & Bronze Veining માંથી બનાવેલ Deep Rectangular Black Veined Marble Counter Basin."
+    },
+    "ST-SB-023": {
+      "name": "Cantilevered Statuario Marble Floating Vanity Counter Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Italian Statuario / Calacatta Dramatic Grey-Veined White Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Italian Statuario / Calacatta Dramatic Grey-Veined White Marble માંથી બનાવેલ Cantilevered Statuario Marble Floating Vanity Counter Basin."
+    },
+    "ST-SB-024": {
+      "name": "Honed Black Basalt Cantilevered Ramp Basin with Slot Drain",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Honed Matte Black Basalt / Absolute Black Natural Stone",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Honed Matte Black Basalt / Absolute Black Natural Stone માંથી બનાવેલ Honed Black Basalt Cantilevered Ramp Basin with Slot Drain."
+    },
+    "ST-SB-025": {
+      "name": "Sculpted Tulip-Relief White Marble Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Warm White Statuario / Makrana-Tone Carved Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Warm White Statuario / Makrana-Tone Carved Natural Marble માંથી બનાવેલ Sculpted Tulip-Relief White Marble Pedestal Basin."
+    },
+    "ST-SB-026": {
+      "name": "Fine-Fluted Tapered White Marble Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Soft White & Pale Grey Veined Carrara Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Soft White & Pale Grey Veined Carrara Marble માંથી બનાવેલ Fine-Fluted Tapered White Marble Pedestal Basin."
+    },
+    "ST-SB-027": {
+      "name": "Fluted Crown & Smooth Column White Marble Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Grey-Veined White Statuario / Carrara Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Grey-Veined White Statuario / Carrara Natural Marble માંથી બનાવેલ Fluted Crown & Smooth Column White Marble Pedestal Basin."
+    },
+    "ST-SB-028": {
+      "name": "Bold-Veined Arabescato Fluted Cylinder Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Dramatic Grey-Veined Arabescato / Calacatta Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Dramatic Grey-Veined Arabescato / Calacatta Marble માંથી બનાવેલ Bold-Veined Arabescato Fluted Cylinder Pedestal Basin."
+    },
+    "ST-SB-029": {
+      "name": "Amber Crema Marble Dual-Ribbed Banded Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Golden Honey / Crema Marfil Veined Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Golden Honey / Crema Marfil Veined Marble માંથી બનાવેલ Amber Crema Marble Dual-Ribbed Banded Pedestal Basin."
+    },
+    "ST-SB-030": {
+      "name": "Bi-Color White Marble & Ribbed Travertine Column Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White Veined Marble Top/Base with Ribbed Taupe Travertine Center Bands",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White Veined Marble Top/Base with Ribbed Taupe Travertine Center Bands માંથી બનાવેલ Bi-Color White Marble & Ribbed Travertine Column Pedestal."
+    },
+    "ST-SB-031": {
+      "name": "Fluted Carrara Marble Pedestal with Brass Collar Inlay",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey Veined Carrara Marble with Recessed Brass Band",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey Veined Carrara Marble with Recessed Brass Band માંથી બનાવેલ Fluted Carrara Marble Pedestal with Brass Collar Inlay."
+    },
+    "ST-SB-032": {
+      "name": "Arabescato Square Monolith Ribbed-Base Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Dramatic Grey-Veined Arabescato Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Dramatic Grey-Veined Arabescato Marble માંથી બનાવેલ Arabescato Square Monolith Ribbed-Base Pedestal Basin."
+    },
+    "ST-SB-033": {
+      "name": "Bi-Texture Crema Veined & Bush-Hammered Cone Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Warm Beige Veined Marble Upper Cone & Bush-Hammered Rough Stone Taper",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Warm Beige Veined Marble Upper Cone & Bush-Hammered Rough Stone Taper માંથી બનાવેલ Bi-Texture Crema Veined & Bush-Hammered Cone Pedestal."
+    },
+    "ST-SB-034": {
+      "name": "Honed Carrara Cone Pedestal with Recessed Brass Collar",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Smooth Honed Grey-Veined White Carrara Marble with Brass Accent Ring",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Smooth Honed Grey-Veined White Carrara Marble with Brass Accent Ring માંથી બનાવેલ Honed Carrara Cone Pedestal with Recessed Brass Collar."
+    },
+    "ST-SB-035": {
+      "name": "Calacatta Viola & Bush-Hammered Pedestal with Brass Band",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Purple-Veined Calacatta Viola Marble Top with Textured White Base & Brass Collar",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Purple-Veined Calacatta Viola Marble Top with Textured White Base & Brass Collar માંથી બનાવેલ Calacatta Viola & Bush-Hammered Pedestal with Brass Band."
+    },
+    "ST-SB-036": {
+      "name": "Sculpted Hourglass White Carrara Marble Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble માંથી બનાવેલ Sculpted Hourglass White Carrara Marble Pedestal Basin."
+    },
+    "ST-SB-037": {
+      "name": "Flared Chalice Arabescato White Marble Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Dramatic Grey-Veined Arabescato Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Dramatic Grey-Veined Arabescato Natural Marble માંથી બનાવેલ Flared Chalice Arabescato White Marble Pedestal Basin."
+    },
+    "ST-SB-038": {
+      "name": "Wave-Split Honed & Raw Quarry Lilac Marble Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Lilac-Grey Veined White Marble (Honed Upper, Split-Face Wave Base)",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Lilac-Grey Veined White Marble (Honed Upper, Split-Face Wave Base) માંથી બનાવેલ Wave-Split Honed & Raw Quarry Lilac Marble Pedestal."
+    },
+    "ST-SB-039": {
+      "name": "Lilac-Veined Marble Hemispherical Bowl Column Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Soft Lilac & Grey Veined White Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Soft Lilac & Grey Veined White Natural Marble માંથી બનાવેલ Lilac-Veined Marble Hemispherical Bowl Column Pedestal."
+    },
+    "ST-SB-040": {
+      "name": "Full-Height Grid-Carved Mosaic White Marble Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey/Amber Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey/Amber Veined Natural Marble માંથી બનાવેલ Full-Height Grid-Carved Mosaic White Marble Pedestal."
+    },
+    "ST-SB-041": {
+      "name": "Natural Raw Boulder Monolith Stone Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Raw Natural Granite/Basalt Boulder Exterior with Honed Charcoal Interior",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Raw Natural Granite/Basalt Boulder Exterior with Honed Charcoal Interior માંથી બનાવેલ Natural Raw Boulder Monolith Stone Pedestal Basin."
+    },
+    "ST-SB-042": {
+      "name": "Espresso Brown Veined Marble Tapered Column Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Dark Espresso / Emperador-Tone White-Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Dark Espresso / Emperador-Tone White-Veined Natural Marble માંથી બનાવેલ Espresso Brown Veined Marble Tapered Column Pedestal."
+    },
+    "ST-SB-043": {
+      "name": "Horizontal Ring-Grooved Lilac White Marble Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Soft Lilac-Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Soft Lilac-Veined Natural Marble માંથી બનાવેલ Horizontal Ring-Grooved Lilac White Marble Pedestal."
+    },
+    "ST-SB-044": {
+      "name": "3D Petal-Diamond Relief White Marble Cylinder Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble માંથી બનાવેલ 3D Petal-Diamond Relief White Marble Cylinder Pedestal."
+    },
+    "ST-SB-045": {
+      "name": "Organic Wave-Rim Flared Trumpet Lilac Marble Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Lilac-Grey Veined White Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Lilac-Grey Veined White Natural Marble માંથી બનાવેલ Organic Wave-Rim Flared Trumpet Lilac Marble Pedestal."
+    },
+    "ST-SB-046": {
+      "name": "Undulating Stacked-Layer Cream Marble Pedestal Basin",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "Cream & Soft Grey Veined Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "Cream & Soft Grey Veined Natural Marble માંથી બનાવેલ Undulating Stacked-Layer Cream Marble Pedestal Basin."
+    },
+    "ST-SB-047": {
+      "name": "Undulating Wave-Ribbon Tapered Carrara Marble Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble માંથી બનાવેલ Undulating Wave-Ribbon Tapered Carrara Marble Pedestal."
+    },
+    "ST-SB-048": {
+      "name": "Three-Tier Stepped Smooth Carrara Marble Pedestal",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Soft Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Soft Grey Veined Carrara Natural Marble માંથી બનાવેલ Three-Tier Stepped Smooth Carrara Marble Pedestal."
+    },
+    "ST-SB-049": {
+      "name": "Fluted-Base Hourglass Carrara Marble Pedestal (Pre-Drilled Rim)",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble માંથી બનાવેલ Fluted-Base Hourglass Carrara Marble Pedestal (Pre-Drilled Rim)."
+    },
+    "ST-SB-050": {
+      "name": "Five-Tier Stacked Carrara Pedestal with Quad Brass Rings",
+      "category": "ફ્રીસ્ટેન્ડિંગ પેડેસ્ટલ બેસિન",
+      "stoneType": "White & Pale Grey Veined Carrara Natural Marble with 4 Recessed Brass Bands",
+      "baseMaterial": "100% કુદરતી સોલિડ માર્બલ / સ્ટોન",
+      "finish": "હોન્ડ / હાથથી કોતરેલ અને પોલિશ્ડ ઇન્ટિરિયર",
+      "applications": "લક્ઝરી બાથરૂમ, પાવડર રૂમ, હોટેલ અને રિસોર્ટ, સ્પા સ્યુટ્સ",
+      "desc": "White & Pale Grey Veined Carrara Natural Marble with 4 Recessed Brass Bands માંથી બનાવેલ Five-Tier Stacked Carrara Pedestal with Quad Brass Rings."
+    }
+  }
+}

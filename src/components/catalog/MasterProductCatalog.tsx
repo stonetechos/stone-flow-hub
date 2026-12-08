@@ -80,6 +80,8 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/stone-pebbles-catalog.json")).default as RawCatalogRecord;
     case "sculptures":
       return (await import("@/data/stone-sculptures-catalog.json")).default as RawCatalogRecord;
+    case "stone-basins":
+      return (await import("@/data/stone-basins-catalog.json")).default.items as RawCatalogRecord;
     case "installations":
       return (await import("@/data/installed-works-gallery.json")).default as RawCatalogRecord;
     case "cladding":
@@ -95,6 +97,7 @@ export type ProductTab =
   | "clay-veneers"
   | "pebbles"
   | "sculptures"
+  | "stone-basins"
   | "installations";
 
 export interface CatalogItemSpec {
@@ -436,6 +439,10 @@ export function MasterProductCatalog({
     string,
     Partial<Record<"hi" | "gu", Record<string, string>>>
   > | null>(null);
+  const [basinI18n, setBasinI18n] = useState<{
+    hi: Record<string, Record<string, string>>;
+    gu: Record<string, Record<string, string>>;
+  } | null>(null);
 
   useEffect(() => {
     if (loadedCatalogs[currentTab]) return;
@@ -449,6 +456,24 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [currentTab, loadedCatalogs]);
+
+  useEffect(() => {
+    if (lang === "en" || currentTab !== "stone-basins" || basinI18n) return;
+    let cancelled = false;
+    void import("@/data/stone-basins-i18n.json").then((mod) => {
+      if (!cancelled) {
+        setBasinI18n(
+          mod.default as {
+            hi: Record<string, Record<string, string>>;
+            gu: Record<string, Record<string, string>>;
+          },
+        );
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, currentTab, basinI18n]);
 
   useEffect(() => {
     if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
@@ -668,6 +693,39 @@ export function MasterProductCatalog({
               { label: "Color Tone", val: String(p.color || "") },
               { label: "Hardness", val: String(p.hardness || "") },
               { label: "Packaging", val: String(p.packaging || "") },
+            ],
+          };
+        });
+      case "stone-basins":
+        return activeRawRows.map((s) => {
+          const code = String(s.code || s.id);
+          const loc = lang !== "en" && basinI18n ? basinI18n[lang]?.[code] : undefined;
+          const name = loc?.name || String(s.name || "");
+          const category = loc?.category || String(s.category || "Stone Basins");
+          const stoneType = loc?.stoneType || String(s.stoneType || "Natural Marble");
+          const baseMaterial = loc?.baseMaterial || String(s.baseMaterial || "");
+          const finish = loc?.finish || String(s.finish || "Hand-Carved");
+          const desc = loc?.desc || String(s.desc || "");
+          return {
+            id: code,
+            code,
+            name,
+            category,
+            subCategory: finish,
+            stoneType,
+            material: baseMaterial,
+            sizes: String(s.sizes || "Custom Architectural Sizing"),
+            price: 0,
+            unit: "pc",
+            details: desc,
+            badge: String(s.badge || "Natural Stone"),
+            image: String(s.image || ""),
+            desc,
+            specs: [
+              { label: "Stone", val: stoneType },
+              { label: "Finish", val: finish },
+              { label: "Sizes", val: String(s.sizes || "") },
+              { label: "Packaging", val: String(s.packaging || "") },
             ],
           };
         });
@@ -977,6 +1035,41 @@ export function MasterProductCatalog({
                 "Graded 20 kg / bulk project packaging",
               ],
     },
+    "stone-basins": {
+      subtitle:
+        lang === "gu"
+          ? "હેન્ડ-કાર્વ્ડ નેચરલ માર્બલ વેસલ બેસિન, આર્કિટેક્ચરલ સ્લેબ સિંક અને મોનોલિથ પેડેસ્ટલ બેસિન"
+          : lang === "hi"
+            ? "हस्त-निर्मित नेचुरल मार्बल वेसल बेसिन, आर्किटेक्चरल स्लैब सिंक व मोनोलिथ पेडेस्टल बेसिन"
+            : "Hand-Carved Natural Marble Vessel Basins, Architectural Slabs & Monolith Pedestal Sinks",
+      summary:
+        lang === "gu"
+          ? "કુદરતી માર્બલ અને ટ્રેવર્ટાઇનમાંથી બનાવેલા ૫૦ અદભુત સ્ટોન બેસિન — લક્ઝરી બાથરૂમ, પાવડર રૂમ અને રિસોર્ટ્સ માટે."
+          : lang === "hi"
+            ? "प्राकृतिक मार्बल व ट्रैवर्टाइन से तराशे गए 50 विशिष्ट स्टोन बेसिन — लक्ज़री बाथरूम व होटल सुइट्स के लिए।"
+            : "50 sculpted natural stone basins carved from solid marble, travertine, and basalt — vessel bowls, cantilevered slabs, and freestanding pedestals.",
+      highlights:
+        lang === "gu"
+          ? [
+              "૧૦૦% સોલિડ નેચરલ સ્ટોન",
+              "૫૦ ક્યુરેટેડ ડિઝાઇન",
+              "વૈવિધ્યસભર લક્ઝરી ફિનિશ",
+              "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "100% सॉलिड नेचुरल स्टोन",
+                "50 क्यूरेटेड डिज़ाइन",
+                "लक्ज़री बाथरूम व स्पा हेतु",
+                "सुरक्षित वुडन क्रेट पैकिंग",
+              ]
+            : [
+                "100% Solid Natural Stone",
+                "50 Curated Designs",
+                "Vessel, Slab & Pedestal Styles",
+                "Export-Grade Crate Packaging",
+              ],
+    },
     sculptures: {
       subtitle:
         lang === "gu"
@@ -1138,6 +1231,41 @@ export function MasterProductCatalog({
     pebbles: {
       countLabel: lang === "gu" ? "જાતો" : lang === "hi" ? "किस्में" : "Varieties",
     },
+    "stone-basins": {
+      subtitle:
+        lang === "gu"
+          ? "હેન્ડ-કાર્વ્ડ નેચરલ માર્બલ વેસલ બેસિન, આર્કિટેક્ચરલ સ્લેબ સિંક અને મોનોલિથ પેડેસ્ટલ બેસિન"
+          : lang === "hi"
+            ? "हस्त-निर्मित नेचुरल मार्बल वेसल बेसिन, आर्किटेक्चरल स्लैब सिंक व मोनोलिथ पेडेस्टल बेसिन"
+            : "Hand-Carved Natural Marble Vessel Basins, Architectural Slabs & Monolith Pedestal Sinks",
+      summary:
+        lang === "gu"
+          ? "કુદરતી માર્બલ અને ટ્રેવર્ટાઇનમાંથી બનાવેલા ૫૦ અદભુત સ્ટોન બેસિન — લક્ઝરી બાથરૂમ, પાવડર રૂમ અને રિસોર્ટ્સ માટે."
+          : lang === "hi"
+            ? "प्राकृतिक मार्बल व ट्रैवर्टाइन से तराशे गए 50 विशिष्ट स्टोन बेसिन — लक्ज़री बाथरूम व होटल सुइट्स के लिए।"
+            : "50 sculpted natural stone basins carved from solid marble, travertine, and basalt — vessel bowls, cantilevered slabs, and freestanding pedestals.",
+      highlights:
+        lang === "gu"
+          ? [
+              "૧૦૦% સોલિડ નેચરલ સ્ટોન",
+              "૫૦ ક્યુરેટેડ ડિઝાઇન",
+              "વૈવિધ્યસભર લક્ઝરી ફિનિશ",
+              "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "100% सॉलिड नेचुरल स्टोन",
+                "50 क्यूरेटेड डिज़ाइन",
+                "लक्ज़री बाथरूम व स्पा हेतु",
+                "सुरक्षित वुडन क्रेट पैकिंग",
+              ]
+            : [
+                "100% Solid Natural Stone",
+                "50 Curated Designs",
+                "Vessel, Slab & Pedestal Styles",
+                "Export-Grade Crate Packaging",
+              ],
+    },
     sculptures: {
       countLabel: lang === "gu" ? "કલાકૃતિઓ" : lang === "hi" ? "कलाकृतियां" : "Creations",
     },
@@ -1213,6 +1341,25 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "पाषाण कंकड़ (पेबल्स) (७५)"
                 : "STONE PEBBLES (75)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("stone-basins")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "stone-basins"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "સ્ટોન બેસિન (૫૦)"
+              : lang === "hi"
+                ? "स्टोन बेसिन (५०)"
+                : "STONE BASINS (50)"}
           </span>
         </button>
 

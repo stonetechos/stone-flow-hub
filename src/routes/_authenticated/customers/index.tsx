@@ -58,7 +58,7 @@ import { CreditCard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState, ErrorBlock, SkeletonTable } from "@/components/layout/States";
-import { formatDate, toIndicDigits } from "@/lib/format";
+import { formatDate, formatInr, toIndicDigits } from "@/lib/format";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -957,15 +957,27 @@ function CustomersPage() {
                             <Link
                               to="/customers/$customerId"
                               params={{ customerId: c.id }}
-                              className="font-semibold text-sm text-foreground hover:underline truncate block"
+                              className="font-semibold text-sm text-foreground hover:underline line-clamp-2 leading-snug block"
                             >
                               {transliterateName(c.name, i18n.language)}
                             </Link>
-                            {c.customer_code && (
-                              <span className="font-mono text-[10px] text-muted-foreground">
-                                {toIndicDigits(c.customer_code, i18n.language)}
-                              </span>
-                            )}
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                              {c.customer_code && (
+                                <span className="font-mono text-[10px] text-muted-foreground">
+                                  {toIndicDigits(c.customer_code, i18n.language)}
+                                </span>
+                              )}
+                              {phone && (
+                                <span className="font-mono text-[11px] font-medium text-slate-700">
+                                  {phone}
+                                </span>
+                              )}
+                              {c.city && (
+                                <span className="text-[11px] text-muted-foreground">
+                                  · {transliterateName(c.city, i18n.language)}
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
@@ -1059,11 +1071,11 @@ function CustomersPage() {
 
                       {/* Selects: CRM Status & Assignee & Payment */}
                       <div className="grid grid-cols-1 gap-2 pt-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-medium text-muted-foreground shrink-0">
-                            CRM:
+                        <div className="grid grid-cols-[72px_1fr] items-center gap-2">
+                          <span className="text-[11px] font-medium text-muted-foreground">
+                            {t("customers.mobile.crm", "CRM")}:
                           </span>
-                          <div className="w-52 max-w-full">
+                          <div className="min-w-0">
                             <CustomerResponseStatusSelect
                               customerId={c.id}
                               customerName={c.name}
@@ -1083,11 +1095,11 @@ function CustomersPage() {
                             />
                           </div>
                         </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-medium text-muted-foreground shrink-0">
-                            Assigned:
+                        <div className="grid grid-cols-[72px_1fr] items-center gap-2">
+                          <span className="text-[11px] font-medium text-muted-foreground">
+                            {t("customers.mobile.assigned", "Assigned")}:
                           </span>
-                          <div className="w-52 max-w-full">
+                          <div className="min-w-0">
                             <CustomerAssigneeSelect
                               customerId={c.id}
                               customerName={c.name}
@@ -1097,11 +1109,11 @@ function CustomersPage() {
                           </div>
                         </div>
                         {hasCustomerPlacedOrder(c, orderInfo) && (
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-medium text-muted-foreground shrink-0">
-                              Payment:
+                          <div className="grid grid-cols-[72px_1fr] items-center gap-2">
+                            <span className="text-[11px] font-medium text-muted-foreground">
+                              {t("customers.mobile.payment", "Payment")}:
                             </span>
-                            <div className="w-52 max-w-full">
+                            <div className="min-w-0">
                               <CustomerPaymentStatusSelect
                                 customerId={c.id}
                                 customerName={c.name}
@@ -1110,6 +1122,16 @@ function CustomersPage() {
                                 ledgerSummary={ledgerQuery.data?.get(c.id)}
                               />
                             </div>
+                          </div>
+                        )}
+                        {ledgerSummary && ledgerSummary.balance > 0 && (
+                          <div className="flex items-center justify-between rounded-lg bg-rose-50/70 border border-rose-200/70 px-2.5 py-1 text-[11px]">
+                            <span className="font-medium text-rose-800">
+                              {t("customers.balanceDue", "Balance Due")}:
+                            </span>
+                            <span className="font-mono font-bold text-rose-700">
+                              {formatInr(ledgerSummary.balance)}
+                            </span>
                           </div>
                         )}
                       </div>
