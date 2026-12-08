@@ -1678,7 +1678,7 @@ export function MasterProductCatalog({
                         subtitle: item.details,
                         code: item.code,
                       })}
-                      className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#f8fafc] dark:bg-stone-900/60 border border-slate-100 dark:border-slate-800 flex items-center justify-center p-2"
+                      className="group/img relative aspect-square w-full overflow-hidden rounded-lg bg-[#f8fafc] dark:bg-stone-900/60 border border-slate-100 dark:border-slate-800 flex items-center justify-center p-2"
                     >
                       <img
                         src={item.image}
@@ -1688,7 +1688,7 @@ export function MasterProductCatalog({
                         loading="eager"
                         decoding="async"
                         className={cn(
-                          "select-none pointer-events-none",
+                          "select-none pointer-events-none transition-transform duration-[2000ms] ease-out group-hover/img:scale-125",
                           currentTab === "stone-veneer"
                             ? "w-full h-full object-cover"
                             : "max-h-[92%] max-w-[92%] w-auto h-auto object-contain",
@@ -1819,18 +1819,18 @@ export function MasterProductCatalog({
           if (!open) setLightboxItem(null);
         }}
       >
-        <DialogContent className="max-w-3xl p-0 overflow-hidden bg-card border-border/80 sm:rounded-2xl">
+        <DialogContent className="max-w-[94vw] sm:max-w-[92vw] lg:max-w-6xl w-full p-0 overflow-hidden bg-card border-border/80 sm:rounded-2xl">
           {lightboxItem && (
             <div className="flex flex-col md:flex-row">
-              <div className="relative aspect-square md:w-1/2 w-full bg-[#f8fafc] dark:bg-slate-950 flex items-center justify-center p-4 overflow-hidden border-b md:border-b-0 md:border-r border-border/60">
+              <div className="relative aspect-square md:w-3/5 w-full min-h-[360px] md:min-h-[600px] bg-[#f8fafc] dark:bg-slate-950 flex items-center justify-center p-4 overflow-hidden border-b md:border-b-0 md:border-r border-border/60">
                 <img
                   src={lightboxItem.image}
                   alt={lightboxItem.name}
-                  className="max-h-[92%] max-w-[92%] w-auto h-auto object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
+                  className="max-h-[94%] max-w-[94%] w-auto h-auto object-contain drop-shadow-md transition-transform duration-[2000ms] ease-out hover:scale-125"
                 />
               </div>
 
-              <div className="p-5 md:p-6 md:w-1/2 flex flex-col justify-between space-y-4 overflow-y-auto max-h-[80vh]">
+              <div className="p-5 md:p-6 md:w-2/5 flex flex-col justify-between space-y-4 overflow-y-auto max-h-[88vh]">
                 <div>
                   <DialogHeader className="p-0 text-left">
                     <DialogTitle className="text-xl font-bold text-foreground">
