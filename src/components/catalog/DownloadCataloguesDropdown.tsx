@@ -206,6 +206,8 @@ export function DownloadCataloguesDropdown({
         </DropdownMenuTrigger>
 
         <DropdownMenuContent
+          side="bottom"
+          avoidCollisions={false}
           align={align}
           collisionPadding={12}
           sideOffset={8}
@@ -272,10 +274,10 @@ export function DownloadCataloguesDropdown({
               <span className="flex items-center gap-1.5">
                 <BookOpen className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
                 {lang === "gu"
-                  ? "વાસ્તુશિલ્પીય કેટલોગ્સ (PDF · ૬ સંગ્રહ)"
+                  ? "વાસ્તુશિલ્પીય કેટલોગ્સ (PDF · ૮ સંગ્રહ)"
                   : lang === "hi"
-                    ? "वास्तुशिल्पीय कैटलॉग (PDF · ६ संग्रह)"
-                    : "Architectural Catalogues (PDF · 6 Collections)"}
+                    ? "वास्तुशिल्पीय कैटलॉग (PDF · ८ संग्रह)"
+                    : "Architectural Catalogues (PDF · 8 Collections)"}
               </span>
               <span className="text-[10px] font-semibold text-[#015474] dark:text-[#67e8f9] bg-[#e0f1f5] dark:bg-[#015474]/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
                 <span>↓</span>

@@ -367,26 +367,26 @@ body {{
     </div>
 
     <div class="collection-card">
-      <img src="{img2_b64}" class="thumb" alt="Stone Veneer" />
+      <img src="{img2_b64}" class="thumb" alt="Stone Murals & Sculptures" />
       <div class="card-info">
-        <div class="card-title">Ultra-Thin Stone Veneer</div>
-        <div class="card-desc">98+ Natural Slate &amp; Sandstone Types</div>
+        <div class="card-title">Stone Murals &amp; Sculptures</div>
+        <div class="card-desc">55+ 3D Relief Murals &amp; 99+ Stone Sculptures</div>
       </div>
     </div>
 
     <div class="collection-card">
-      <img src="{img3_b64}" class="thumb" alt="Glass Bricks" />
+      <img src="{img3_b64}" class="thumb" alt="Stone & Clay Veneers" />
       <div class="card-info">
-        <div class="card-title">Architectural Glass Bricks</div>
-        <div class="card-desc">Solid Crystal &amp; Hollow Designer Blocks</div>
+        <div class="card-title">Stone &amp; Flexible Clay Veneers</div>
+        <div class="card-desc">98+ Ultra-Thin Slate &amp; 37+ Clay Finishes</div>
       </div>
     </div>
 
     <div class="collection-card">
-      <img src="{img4_b64}" class="thumb" alt="Flexible Clay" />
+      <img src="{img4_b64}" class="thumb" alt="Basins, Glass Bricks & Pebbles" />
       <div class="card-info">
-        <div class="card-title">Clay Veneers &amp; Pebbles</div>
-        <div class="card-desc">Lightweight Eco Finishes &amp; Landscaping</div>
+        <div class="card-title">Basins, Glass Bricks &amp; Pebbles</div>
+        <div class="card-desc">50+ Basins, 103+ Glass Bricks &amp; 75+ Pebbles</div>
       </div>
     </div>
   </div>

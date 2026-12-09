@@ -173,7 +173,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content: "https://stonetech.in/branding/stone-tech-og-banner.png?v=5",
+        content: "https://stonetech.in/branding/stone-tech-og-banner.png?v=6",
       },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -186,7 +186,7 @@ export const Route = createFileRoute("/")({
       },
       {
         name: "twitter:image",
-        content: "https://stonetech.in/branding/stone-tech-og-banner.png?v=5",
+        content: "https://stonetech.in/branding/stone-tech-og-banner.png?v=6",
       },
     ],
     links: [
