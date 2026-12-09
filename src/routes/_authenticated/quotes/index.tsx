@@ -186,6 +186,7 @@ function QuotesPage() {
     queryFn: () => listQuotes(dq),
     staleTime: 60_000,
     gcTime: 10 * 60_000,
+    placeholderData: (prev) => prev,
   });
   const del = useMutation({
     mutationFn: (id: string) => deleteQuote(id),
