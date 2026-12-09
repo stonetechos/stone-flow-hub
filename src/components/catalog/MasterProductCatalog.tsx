@@ -1137,28 +1137,28 @@ export function MasterProductCatalog({
             : "Hand-Carved 3D Natural Stone Relief Murals — Spiritual, Botanical, Wildlife & Architectural Wall Art",
       summary:
         lang === "gu"
-          ? "કુદરતી સેન્ડસ્ટોન અને માર્બલમાંથી બનાવેલા ૭૦ અદભુત ૩D સ્ટોન મ્યુરલ્સ — ફીચર વોલ, પૂજા રૂમ અને લક્ઝરી લોબી માટે."
+          ? "કુદરતી સેન્ડસ્ટોન અને માર્બલમાંથી બનાવેલા ૭૧ અદભુત ૩D સ્ટોન મ્યુરલ્સ — ફીચર વોલ, પૂજા રૂમ અને લક્ઝરી લોબી માટે."
           : lang === "hi"
-            ? "प्राकृतिक सैंडस्टोन व मार्बल से तराशे गए 70 विशिष्ट 3D स्टोन म्यूरल्स — फीचर वॉल, पूजा कक्ष व लॉबी के लिए।"
-            : "70 sculpted 3D natural stone relief murals carved in sandstone, limestone, and basalt for feature walls, foyers, and sanctuaries.",
+            ? "प्राकृतिक सैंडस्टोन व मार्बल से तराशे गए 71 विशिष्ट 3D स्टोन म्यूरल्स — फीचर वॉल, पूजा कक्ष व लॉबी के लिए।"
+            : "71 sculpted 3D natural stone relief murals carved in sandstone, limestone, and basalt for feature walls, foyers, and sanctuaries.",
       highlights:
         lang === "gu"
           ? [
               "૩D ડીપ રिलीફ કાર્વિંગ",
-              "૭૦ ક્યુરેટેડ ડિઝાઇન",
+              "૭૧ ક્યુરેટેડ ડિઝાઇન",
               "કસ્ટમ સાઈઝ ઉપલબ્ધ",
               "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
             ]
           : lang === "hi"
             ? [
                 "3D डीप रिलीफ कार्विंग",
-                "70 क्यूरेटेड डिज़ाइन",
+                "71 क्यूरेटेड डिज़ाइन",
                 "कस्टम साइज़ उपलब्ध",
                 "सुरक्षित वुडन क्रेट पैकिंग",
               ]
             : [
                 "3D Deep Relief Carving",
-                "70 Curated Designs",
+                "71 Curated Designs",
                 "Custom Architectural Sizing",
                 "Export-Grade Wooden Crating",
               ],
@@ -1368,28 +1368,28 @@ export function MasterProductCatalog({
             : "Hand-Carved 3D Natural Stone Relief Murals — Spiritual, Botanical, Wildlife & Architectural Wall Art",
       summary:
         lang === "gu"
-          ? "કુદરતી સેન્ડસ્ટોન અને માર્બલમાંથી બનાવેલા ૭૦ અદભુત ૩D સ્ટોન મ્યુરલ્સ — ફીચર વોલ, પૂજા રૂમ અને લક્ઝરી લોબી માટે."
+          ? "કુદરતી સેન્ડસ્ટોન અને માર્બલમાંથી બનાવેલા ૭૧ અદભુત ૩D સ્ટોન મ્યુરલ્સ — ફીચર વોલ, પૂજા રૂમ અને લક્ઝરી લોબી માટે."
           : lang === "hi"
-            ? "प्राकृतिक सैंडस्टोन व मार्बल से तराशे गए 70 विशिष्ट 3D स्टोन म्यूरल्स — फीचर वॉल, पूजा कक्ष व लॉबी के लिए।"
-            : "70 sculpted 3D natural stone relief murals carved in sandstone, limestone, and basalt for feature walls, foyers, and sanctuaries.",
+            ? "प्राकृतिक सैंडस्टोन व मार्बल से तराशे गए 71 विशिष्ट 3D स्टोन म्यूरल्स — फीचर वॉल, पूजा कक्ष व लॉबी के लिए।"
+            : "71 sculpted 3D natural stone relief murals carved in sandstone, limestone, and basalt for feature walls, foyers, and sanctuaries.",
       highlights:
         lang === "gu"
           ? [
               "૩D ડીપ રिलीફ કાર્વિંગ",
-              "૭૦ ક્યુરેટેડ ડિઝાઇન",
+              "૭૧ ક્યુરેટેડ ડિઝાઇન",
               "કસ્ટમ સાઈઝ ઉપલબ્ધ",
               "સુરક્ષિત વુડન ક્રેટ પેકિંગ",
             ]
           : lang === "hi"
             ? [
                 "3D डीप रिलीफ कार्विंग",
-                "70 क्यूरेटेड डिज़ाइन",
+                "71 क्यूरेटेड डिज़ाइन",
                 "कस्टम साइज़ उपलब्ध",
                 "सुरक्षित वुडन क्रेट पैकिंग",
               ]
             : [
                 "3D Deep Relief Carving",
-                "70 Curated Designs",
+                "71 Curated Designs",
                 "Custom Architectural Sizing",
                 "Export-Grade Wooden Crating",
               ],
@@ -1446,10 +1446,10 @@ export function MasterProductCatalog({
         >
           <span>
             {lang === "gu"
-              ? "સ્ટોન મ્યુરલ્સ (૭૦)"
+              ? "સ્ટોન મ્યુરલ્સ (૭૧)"
               : lang === "hi"
-                ? "स्टोन म्यूरल्स (७०)"
-                : "STONE MURALS (70)"}
+                ? "स्टोन म्यूरल्स (७१)"
+                : "STONE MURALS (71)"}
           </span>
         </button>
 

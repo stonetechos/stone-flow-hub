@@ -1399,6 +1399,26 @@
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
+    },
+    "ST-SM-071": {
+      "hi": {
+        "name": "Palitana Shatrunjaya Hilltop Temples & Heritage Citadels Warm Sandstone Relief Mural (ST-SM-071)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Palitana Shatrunjaya Hilltop Temples & Heritage Citadels Warm Sandstone Relief Mural (ST-SM-071)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
     }
   }
 }
