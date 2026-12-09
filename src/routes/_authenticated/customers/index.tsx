@@ -716,9 +716,8 @@ function CustomersPage() {
                     ? "bg-rose-700 text-white shadow-2xs border-rose-800"
                     : "bg-rose-50 text-rose-800 border-rose-300 hover:bg-rose-100/90",
                 )}
-                title="Filter customers who haven't responded to 2 or more follow-ups"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
                 <span>⚠️ {t("customers.filter.unresponsiveChip", "Unresponsive (2+)")}</span>
                 <span className="rounded-full bg-rose-200/90 px-1 py-0 text-[10px] text-rose-900 font-bold">
                   {toIndicDigits(unresponsiveCount, i18n.language)}
