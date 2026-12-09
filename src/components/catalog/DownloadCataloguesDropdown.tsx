@@ -359,6 +359,101 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
+          {/* 4c. Stone Murals Catalogue */}
+          <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                {lang === "gu"
+                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૫૫)"
+                  : lang === "hi"
+                    ? "स्टोन म्यूरल्स कलेक्शन (५५)"
+                    : "Stone Murals Collection (55)"}
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_Stone_Murals_Catalogue_English.pdf"
+                download="StoneTech_Stone_Murals_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Murals_Catalogue_Hindi.pdf"
+                download="StoneTech_Stone_Murals_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Murals_Catalogue_Gujarati.pdf"
+                download="StoneTech_Stone_Murals_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
+          {/* 4. Stone Sculptures & Decorative Stone Articles */}
+          <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                {lang === "gu"
+                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૯ પાન)"
+                  : lang === "hi"
+                    ? "पाषाण मूर्तियां एवं कलाकृतियां (२९ पृष्ठ)"
+                    : "Stone Sculptures & Articles (29 Pgs)"}
+              </span>
+              <Badge
+                variant="outline"
+                className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/35 text-[#015474] dark:text-[#67e8f9]"
+              >
+                {lang === "gu" ? "૯૯ ડિઝાઇન્સ" : lang === "hi" ? "९९ डिज़ाइन्स" : "99 Designs"}
+              </Badge>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground pt-0.5">
+              <span className="flex items-center gap-1">
+                <Download className="h-3 w-3 text-[#006788] dark:text-[#38bdf8]" />
+                <span>
+                  {lang === "gu"
+                    ? "મૂર્તિઓ, મંદિર, ફુવારા, ટેબલ, બેન્ચ"
+                    : lang === "hi"
+                      ? "मूर्तियां, मंदिर, फव्वारे, टेबल, बेंच"
+                      : "Murtis, Mandirs, Tables, Benches"}
+                </span>
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">8.4 MB</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_English.pdf"
+                download="StoneTech_Stone_Sculptures_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
+                download="StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
+                download="StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
           {/* 2. Ultra-Thin Stone Veneer Catalogue */}
           <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
@@ -477,63 +572,6 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
-          {/* 4. Stone Sculptures & Decorative Stone Articles */}
-          <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                {lang === "gu"
-                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૯ પાન)"
-                  : lang === "hi"
-                    ? "पाषाण मूर्तियां एवं कलाकृतियां (२९ पृष्ठ)"
-                    : "Stone Sculptures & Articles (29 Pgs)"}
-              </span>
-              <Badge
-                variant="outline"
-                className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/35 text-[#015474] dark:text-[#67e8f9]"
-              >
-                {lang === "gu" ? "૯૯ ડિઝાઇન્સ" : lang === "hi" ? "९९ डिज़ाइन्स" : "99 Designs"}
-              </Badge>
-            </div>
-
-            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground pt-0.5">
-              <span className="flex items-center gap-1">
-                <Download className="h-3 w-3 text-[#006788] dark:text-[#38bdf8]" />
-                <span>
-                  {lang === "gu"
-                    ? "મૂર્તિઓ, મંદિર, ફુવારા, ટેબલ, બેન્ચ"
-                    : lang === "hi"
-                      ? "मूर्तियां, मंदिर, फव्वारे, टेबल, बेंच"
-                      : "Murtis, Mandirs, Tables, Benches"}
-                </span>
-              </span>
-              <span className="text-[10px] font-mono font-semibold text-foreground/80">8.4 MB</span>
-            </div>
-
-            <div className="flex items-center gap-1.5 pt-0.5">
-              <a
-                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_English.pdf"
-                download="StoneTech_Stone_Sculptures_Catalogue_English.pdf"
-                className={getTirangaLangBtnClass("en", lang)}
-              >
-                English
-              </a>
-              <a
-                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
-                download="StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf"
-                className={getTirangaLangBtnClass("hi", lang)}
-              >
-                हिंदी
-              </a>
-              <a
-                href="/catalogues/StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
-                download="StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf"
-                className={getTirangaLangBtnClass("gu", lang)}
-              >
-                ગુજરાતી
-              </a>
-            </div>
-          </div>
-
           {/* 4b. Stone Basins Catalogue */}
           <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
@@ -565,44 +603,6 @@ export function DownloadCataloguesDropdown({
               <a
                 href="/catalogues/StoneTech_Stone_Basins_Catalogue_Gujarati.pdf"
                 download="StoneTech_Stone_Basins_Catalogue_Gujarati.pdf"
-                className={getTirangaLangBtnClass("gu", lang)}
-              >
-                ગુજરાતી
-              </a>
-            </div>
-          </div>
-
-          {/* 4c. Stone Murals Catalogue */}
-          <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                {lang === "gu"
-                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૫૫)"
-                  : lang === "hi"
-                    ? "स्टोन म्यूरल्स कलेक्शन (५५)"
-                    : "Stone Murals Collection (55)"}
-              </span>
-              <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
-            </div>
-
-            <div className="flex items-center gap-1.5 pt-0.5">
-              <a
-                href="/catalogues/StoneTech_Stone_Murals_Catalogue_English.pdf"
-                download="StoneTech_Stone_Murals_Catalogue_English.pdf"
-                className={getTirangaLangBtnClass("en", lang)}
-              >
-                English
-              </a>
-              <a
-                href="/catalogues/StoneTech_Stone_Murals_Catalogue_Hindi.pdf"
-                download="StoneTech_Stone_Murals_Catalogue_Hindi.pdf"
-                className={getTirangaLangBtnClass("hi", lang)}
-              >
-                हिंदी
-              </a>
-              <a
-                href="/catalogues/StoneTech_Stone_Murals_Catalogue_Gujarati.pdf"
-                download="StoneTech_Stone_Murals_Catalogue_Gujarati.pdf"
                 className={getTirangaLangBtnClass("gu", lang)}
               >
                 ગુજરાતી
