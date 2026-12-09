@@ -305,10 +305,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "કુદરતી પથ્થર દીવાલ ક્લેડિંગ (૭૧ પાન)"
+                  ? "કુદરતી પથ્થર દીવાલ ક્લેડિંગ"
                   : lang === "hi"
                     ? "प्राकृतिक पत्थर दीवार क्लैडिंग (७१ पृष्ठ)"
-                    : "Natural Stone Cladding (71 Pgs)"}
+                    : "Natural Stone Cladding"}
               </span>
               <Badge
                 variant="outline"
@@ -364,10 +364,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૭૧)"
+                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન"
                   : lang === "hi"
-                    ? "स्टोन म्यूरल्स कलेक्शन (७१)"
-                    : "Stone Murals Collection (71)"}
+                    ? "स्टोन म्यूरल्स कलेक्शन"
+                    : "Stone Murals Collection"}
               </span>
               <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
             </div>
@@ -402,10 +402,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૯ પાન)"
+                  ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ"
                   : lang === "hi"
                     ? "पाषाण मूर्तियां एवं कलाकृतियां (२९ पृष्ठ)"
-                    : "Stone Sculptures & Articles (29 Pgs)"}
+                    : "Stone Sculptures & Articles"}
               </span>
               <Badge
                 variant="outline"
@@ -459,10 +459,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "અત્યંત પાતળી કુદરતી સ્ટોન વિનિયર (૧૦૬ પાન)"
+                  ? "અત્યંત પાતળી કુદરતી સ્ટોન વિનિયર"
                   : lang === "hi"
                     ? "अत्यंत पतली लचीली स्टोन विनियर (१०६ पृष्ठ)"
-                    : "Ultra-Thin Stone Veneer (106 Pgs)"}
+                    : "Ultra-Thin Stone Veneer"}
               </span>
               <Badge
                 variant="outline"
@@ -518,10 +518,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "પાષાણ કાંકરા અને અર્ધ-કિંમતી સંગ્રહ (૨૩ પાન)"
+                  ? "પાષાણ કાંકરા અને અર્ધ-કિંમતી સંગ્રહ"
                   : lang === "hi"
                     ? "पाषाण कंकड़ (पेबल्स) एवं अर्ध-कीमती संग्रह (२३ पृष्ठ)"
-                    : "Stone Pebbles & Aggregates (23 Pgs)"}
+                    : "Stone Pebbles & Aggregates"}
               </span>
               <Badge
                 variant="outline"
@@ -577,10 +577,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "સ્ટોન બેસિન કલેક્શન (૫૦)"
+                  ? "સ્ટોન બેસિન કલેક્શન"
                   : lang === "hi"
-                    ? "स्टोन बेसिन कलेक्शन (५०)"
-                    : "Stone Basins Collection (50)"}
+                    ? "स्टोन बेसिन कलेक्शन"
+                    : "Stone Basins Collection"}
               </span>
               <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
             </div>
@@ -615,10 +615,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "લચીલી ક્લે વિનિયર્સ (૩૭ પાન)"
+                  ? "લચીલી ક્લે વિનિયર્સ"
                   : lang === "hi"
                     ? "लचीली क्ले विनियर्स (३७ पृष्ठ)"
-                    : "Flexible Clay Veneers (37 Pgs)"}
+                    : "Flexible Clay Veneers"}
               </span>
               <Badge
                 variant="outline"
@@ -678,7 +678,7 @@ export function DownloadCataloguesDropdown({
                   ? "વાસ્તુશિલ્પીય કાચની ઈંટો (૬૭ ડિઝાઇન્સ)"
                   : lang === "hi"
                     ? "वास्तुशिल्पीय कांच की ईंटें (६७ डिज़ाइन्स)"
-                    : "Architectural Glass Bricks (67 Designs)"}
+                    : "Architectural Glass Bricks"}
               </span>
               <Badge
                 variant="outline"
@@ -695,10 +695,10 @@ export function DownloadCataloguesDropdown({
                   <Download className="h-3 w-3 text-sky-600 dark:text-sky-400" />
                   <span>
                     {lang === "gu"
-                      ? "નક્કર કાચની ઈંટો (૩૪ પાન)"
+                      ? "નક્કર કાચની ઈંટો"
                       : lang === "hi"
                         ? "ठोस कांच की ईंटें (३४ पृष्ठ)"
-                        : "Solid Glass Bricks (34 Pgs)"}
+                        : "Solid Glass Bricks"}
                   </span>
                 </span>
                 <span className="text-[10px] font-mono font-semibold text-foreground/80">
@@ -737,10 +737,10 @@ export function DownloadCataloguesDropdown({
                   <Download className="h-3 w-3 text-sky-600 dark:text-sky-400" />
                   <span>
                     {lang === "gu"
-                      ? "પોલી કાચની ઈંટો (૪૯ પાન)"
+                      ? "પોલી કાચની ઈંટો"
                       : lang === "hi"
                         ? "खोखली कांच की ईंटें (४९ पृष्ठ)"
-                        : "Hollow Glass Bricks (49 Pgs)"}
+                        : "Hollow Glass Bricks"}
                   </span>
                 </span>
                 <span className="text-[10px] font-mono font-semibold text-foreground/80">
