@@ -1020,7 +1020,7 @@ function HomePage() {
                   {isEn
                     ? cmsContent.heroTitlePart1 || texts.hero.titlePart1
                     : texts.hero.titlePart1}
-                  <span className="text-[#006788] dark:text-[#38bdf8] font-semibold italic sm:not-italic">
+                  <span className="text-[#006788] dark:text-[#38bdf8] font-bold not-italic">
                     {isEn
                       ? cmsContent.heroTitleHighlight || texts.hero.titleHighlight
                       : texts.hero.titleHighlight}
