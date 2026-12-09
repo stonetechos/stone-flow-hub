@@ -364,10 +364,10 @@ export function DownloadCataloguesDropdown({
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                 {lang === "gu"
-                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૫૫)"
+                  ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૭૦)"
                   : lang === "hi"
-                    ? "स्टोन म्यूरल्स कलेक्शन (५५)"
-                    : "Stone Murals Collection (55)"}
+                    ? "स्टोन म्यूरल्स कलेक्शन (७०)"
+                    : "Stone Murals Collection (70)"}
               </span>
               <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
             </div>
