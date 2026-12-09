@@ -272,7 +272,6 @@ export function DownloadCataloguesDropdown({
           <div className="space-y-0.5 px-1 pt-0.5">
             <DropdownMenuLabel className="p-0 text-xs font-bold text-foreground flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
                 {lang === "gu"
                   ? "વાસ્તુશિલ્પીય કેટલોગ્સ (PDF · ૮ સંગ્રહ)"
                   : lang === "hi"
@@ -305,7 +304,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-[#006788]/20 bg-[#e0f1f5]/30 dark:bg-[#015474]/15 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
                 {lang === "gu"
                   ? "કુદરતી પથ્થર દીવાલ ક્લેડિંગ (૭૧ પાન)"
                   : lang === "hi"
@@ -365,7 +363,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 {lang === "gu"
                   ? "અત્યંત પાતળી કુદરતી સ્ટોન વિનિયર (૧૦૬ પાન)"
                   : lang === "hi"
@@ -425,7 +422,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <CircleDot className="h-3.5 w-3.5 text-amber-500" />
                 {lang === "gu"
                   ? "પાષાણ કાંકરા અને અર્ધ-કિંમતી સંગ્રહ (૨૩ પાન)"
                   : lang === "hi"
@@ -485,7 +481,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <Landmark className="h-3.5 w-3.5 text-[#006788] dark:text-[#38bdf8]" />
                 {lang === "gu"
                   ? "પથ્થરની મૂર્તિઓ અને કલાકૃતિઓ (૨૯ પાન)"
                   : lang === "hi"
@@ -543,7 +538,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <Landmark className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
                 {lang === "gu"
                   ? "સ્ટોન બેસિન કલેક્શન (૫૦)"
                   : lang === "hi"
@@ -582,7 +576,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <Landmark className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 {lang === "gu"
                   ? "સ્ટોન મ્યુરલ્સ કલેક્શન (૫૫)"
                   : lang === "hi"
@@ -621,7 +614,6 @@ export function DownloadCataloguesDropdown({
           <div className="rounded-xl border border-orange-500/25 bg-orange-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                <Compass className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                 {lang === "gu"
                   ? "લચીલી ક્લે વિનિયર્સ (૩૭ પાન)"
                   : lang === "hi"
