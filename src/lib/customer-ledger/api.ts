@@ -27,6 +27,23 @@ export type LedgerSummary = {
   unallocatedAdvance: number;
 };
 
+export interface RawDispatchItemForLedger {
+  id?: string;
+  product_id?: string | null;
+  description?: string | null;
+  quantity: number | null;
+  unit_price: number | null;
+  line_total?: number | null;
+}
+
+export interface RawQuoteItemForLedger {
+  id?: string;
+  product_id?: string | null;
+  description?: string | null;
+  quantity: number | null;
+  unit_price: number | null;
+}
+
 export interface RawDispatchForLedger {
   id: string;
   dispatch_no: string;
@@ -38,6 +55,7 @@ export interface RawDispatchForLedger {
   customer_id: string | null;
   created_at?: string;
   sales_order?: { id: string; quote_id: string | null } | null;
+  items?: RawDispatchItemForLedger[] | null;
 }
 
 export interface RawInvoiceForLedger {
@@ -55,6 +73,7 @@ export interface RawQuoteForLedger {
   total: number;
   customer_id: string | null;
   status: string;
+  items?: RawQuoteItemForLedger[] | null;
 }
 
 /**
@@ -144,14 +163,40 @@ export function resolveUninvoicedDeliveryChallans(params: {
       continue;
     }
 
-    let quoteDebit = 0;
-    if (matchedQuote && !usedQuoteIds.has(matchedQuote.id)) {
-      quoteDebit = Number(matchedQuote.total) || 0;
+    let itemsDebit = 0;
+    const dispatchItems = Array.isArray(d.items) ? d.items : [];
+    if (dispatchItems.length > 0) {
+      const quoteItems = Array.isArray(matchedQuote?.items) ? matchedQuote.items : [];
+      for (const di of dispatchItems) {
+        const qty = Number(di.quantity) || 0;
+        if (qty <= 0) continue;
+        let unitPrice = Number(di.unit_price) || 0;
+        if (unitPrice <= 0 && quoteItems.length > 0) {
+          const normDesc = (di.description ?? "").trim().toLowerCase();
+          const matchedQi =
+            (di.product_id
+              ? quoteItems.find((qi) => qi.product_id === di.product_id)
+              : undefined) ||
+            (normDesc
+              ? quoteItems.find((qi) => (qi.description ?? "").trim().toLowerCase() === normDesc)
+              : undefined);
+          if (matchedQi) {
+            unitPrice = Number(matchedQi.unit_price) || 0;
+          }
+        }
+        const lineAmt = unitPrice > 0 ? qty * unitPrice : Number(di.line_total) || 0;
+        itemsDebit += lineAmt;
+      }
+      if (matchedQuote) {
+        usedQuoteIds.add(matchedQuote.id);
+      }
+    } else if (matchedQuote && !usedQuoteIds.has(matchedQuote.id)) {
+      itemsDebit = Number(matchedQuote.total) || 0;
       usedQuoteIds.add(matchedQuote.id);
     }
 
     const cartingDebit = Number(d.carting_charge) || 0;
-    const totalDebit = quoteDebit + cartingDebit;
+    const totalDebit = itemsDebit + cartingDebit;
 
     if (totalDebit > 0) {
       result.push({
@@ -191,7 +236,7 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
     supabase
       .from("dispatches")
       .select(
-        "id, dispatch_no, dispatch_date, status, carting_charge, notes, sales_order_id, customer_id, created_at, sales_order:sales_orders!dispatches_sales_order_id_fkey(id, quote_id)",
+        "id, dispatch_no, dispatch_date, status, carting_charge, notes, sales_order_id, customer_id, created_at, sales_order:sales_orders!dispatches_sales_order_id_fkey(id, quote_id), items:dispatch_items(id, product_id, description, quantity, unit_price, line_total)",
       )
       .eq("customer_id", customerId)
       .neq("status", "cancelled"),
@@ -202,7 +247,9 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
       .neq("status", "cancelled"),
     supabase
       .from("quotes")
-      .select("id, quote_no, total, status, customer_id")
+      .select(
+        "id, quote_no, total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit_price)",
+      )
       .eq("customer_id", customerId)
       .neq("status", "rejected"),
     supabase
