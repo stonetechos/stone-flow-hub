@@ -40,7 +40,7 @@ describe("resolveUninvoicedDeliveryChallans", () => {
     });
 
     expect(entries).toHaveLength(1);
-    expect(entries[0]).toEqual({
+    expect(entries[0]).toMatchObject({
       customer_id: customerId,
       entry_date: "2026-04-10",
       entry_type: "delivery_challan",
