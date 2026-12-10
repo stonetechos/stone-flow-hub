@@ -159,7 +159,20 @@ function DispatchDetailPage() {
     dispatchedMaterialTotal = quoteTotal;
   }
   const cartingCharge = Number(r.carting_charge ?? 0);
-  const totalAmount = dispatchedMaterialTotal + cartingCharge;
+  const quoteDiscount = linkedQuote
+    ? Number((linkedQuote as { discount_total?: number | null }).discount_total ?? 0) ||
+      Math.max(0, Number((linkedQuote as { subtotal?: number | null }).subtotal ?? 0) - quoteTotal)
+    : 0;
+  const quoteSubtotal = linkedQuote
+    ? Number((linkedQuote as { subtotal?: number | null }).subtotal ?? 0) ||
+      quoteTotal + quoteDiscount
+    : 0;
+  const appliedDiscount =
+    quoteDiscount > 0 && quoteSubtotal > 0
+      ? Math.round(dispatchedMaterialTotal * (quoteDiscount / quoteSubtotal))
+      : 0;
+  const netDispatchedMaterial = Math.max(0, dispatchedMaterialTotal - appliedDiscount);
+  const totalAmount = netDispatchedMaterial + cartingCharge;
 
   return (
     <div>
@@ -272,8 +285,9 @@ function DispatchDetailPage() {
                   </span>
                   {linkedQuote ? (
                     <span className="text-[11px] text-muted-foreground">
-                      Dispatched Material ({formatInr(dispatchedMaterialTotal)}) + Carting (
-                      {formatInr(cartingCharge)}) · Quote #{linkedQuote.quote_no}
+                      Dispatched Material ({formatInr(dispatchedMaterialTotal)})
+                      {appliedDiscount > 0 ? ` - Discount (${formatInr(appliedDiscount)})` : ""} +
+                      Carting ({formatInr(cartingCharge)}) · Quote #{linkedQuote.quote_no}
                     </span>
                   ) : cartingCharge > 0 ? (
                     <span className="text-[11px] text-muted-foreground">

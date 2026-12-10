@@ -72,6 +72,8 @@ export interface RawQuoteForLedger {
   id: string;
   quote_no: string;
   total: number;
+  subtotal?: number | null;
+  discount_total?: number | null;
   customer_id: string | null;
   status: string;
   items?: RawQuoteItemForLedger[] | null;
@@ -196,8 +198,21 @@ export function resolveUninvoicedDeliveryChallans(params: {
       usedQuoteIds.add(matchedQuote.id);
     }
 
+    const quoteDiscount = matchedQuote
+      ? Number(matchedQuote.discount_total ?? 0) ||
+        Math.max(0, Number(matchedQuote.subtotal ?? 0) - (Number(matchedQuote.total) || 0))
+      : 0;
+    const quoteSubtotal = matchedQuote
+      ? Number(matchedQuote.subtotal ?? 0) || (Number(matchedQuote.total) || 0) + quoteDiscount
+      : 0;
+    const appliedDiscount =
+      dispatchItems.length > 0 && quoteDiscount > 0 && quoteSubtotal > 0
+        ? Math.round(itemsDebit * (quoteDiscount / quoteSubtotal))
+        : 0;
+    const netItemsDebit = Math.max(0, itemsDebit - appliedDiscount);
+
     const cartingDebit = Number(d.carting_charge) || 0;
-    const totalDebit = itemsDebit + cartingDebit;
+    const totalDebit = netItemsDebit + cartingDebit;
 
     // Build descriptive breakdown note for statement (Quotation, Excess/Short, Carting)
     const noteParts: string[] = [];
@@ -280,7 +295,7 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
     supabase
       .from("quotes")
       .select(
-        "id, quote_no, total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit_price)",
+        "id, quote_no, total, subtotal, discount_total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit_price)",
       )
       .eq("customer_id", customerId)
       .neq("status", "rejected"),
