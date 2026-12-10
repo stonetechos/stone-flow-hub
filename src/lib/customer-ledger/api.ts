@@ -198,12 +198,16 @@ export function resolveUninvoicedDeliveryChallans(params: {
       usedQuoteIds.add(matchedQuote.id);
     }
 
+    const quoteItems = Array.isArray(matchedQuote?.items) ? matchedQuote.items : [];
+    const quoteSubtotal =
+      quoteItems.length > 0
+        ? quoteItems.reduce(
+            (sum, qi) => sum + (Number(qi.quantity) || 0) * (Number(qi.unit_price) || 0),
+            0,
+          )
+        : Number(matchedQuote?.subtotal ?? 0) || Number(matchedQuote?.total ?? 0);
     const quoteDiscount = matchedQuote
-      ? Number(matchedQuote.discount_total ?? 0) ||
-        Math.max(0, Number(matchedQuote.subtotal ?? 0) - (Number(matchedQuote.total) || 0))
-      : 0;
-    const quoteSubtotal = matchedQuote
-      ? Number(matchedQuote.subtotal ?? 0) || (Number(matchedQuote.total) || 0) + quoteDiscount
+      ? Math.max(0, quoteSubtotal - (Number(matchedQuote.total) || 0))
       : 0;
     const appliedDiscount =
       dispatchItems.length > 0 && quoteDiscount > 0 && quoteSubtotal > 0
@@ -295,7 +299,7 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
     supabase
       .from("quotes")
       .select(
-        "id, quote_no, total, subtotal, discount_total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit_price)",
+        "id, quote_no, total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit_price)",
       )
       .eq("customer_id", customerId)
       .neq("status", "rejected"),
