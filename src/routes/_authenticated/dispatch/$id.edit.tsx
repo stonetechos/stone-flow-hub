@@ -160,21 +160,26 @@ function EditDispatchPage() {
         getQuoteDeliveryStatus(quoteId, id).catch(() => null),
       ]);
       if (quote) {
-        setForm((f) =>
-          f
-            ? {
-                ...f,
-                customer_id: f.customer_id ?? quote.customer_id,
-                project_id: f.project_id ?? quote.project_id,
-                notes: f.notes
-                  ? f.notes.includes(quote.quote_no)
-                    ? f.notes
-                    : `${f.notes}\nLinked Quote: #${quote.quote_no}`
-                  : `Delivery challan for Quote #${quote.quote_no}`,
-              }
-            : f,
-        );
-        const mapped = mapQuoteItemsToDispatchRows(quoteItems, deliveryStatus, "material");
+        setForm((f) => {
+          if (!f) return f;
+          const cleanNotes = (f.notes ?? "")
+            .replace(/\[Quote:[^\]]*\]/g, "")
+            .replace(/Linked Quote:\s*#?\S+/gi, "")
+            .replace(/Delivery challan for Quote\s*#?\S+/gi, "")
+            .trim();
+          return {
+            ...f,
+            customer_id: f.customer_id ?? quote.customer_id,
+            project_id: f.project_id ?? quote.project_id,
+            notes: cleanNotes
+              ? `${cleanNotes}\nLinked Quote: #${quote.quote_no}`
+              : `Delivery challan for Quote #${quote.quote_no}`,
+          };
+        });
+        let mapped = mapQuoteItemsToDispatchRows(quoteItems, deliveryStatus, "material");
+        if (mapped.length === 0 && quoteItems.length > 0) {
+          mapped = mapQuoteItemsToDispatchRows(quoteItems, null, "material");
+        }
         if (mapped.length > 0) {
           setItems(mapped);
           toast.success(`Loaded ${mapped.length} item(s) from Quote #${quote.quote_no}`);
