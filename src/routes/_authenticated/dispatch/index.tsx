@@ -259,12 +259,19 @@ function DispatchPage() {
               {/* Mobile Cards View (< sm) */}
               <div className="sm:hidden divide-y divide-border/60">
                 {pageRows.map((r) => {
-                  const matchedQuote = quotesList.find(
-                    (q) =>
-                      (r.sales_order?.quote_id && q.id === r.sales_order.quote_id) ||
-                      (r.notes && r.notes.includes(q.quote_no)) ||
-                      (r.customer_id && q.customer_id === r.customer_id),
-                  );
+                  const matchedQuote =
+                    (r.quote_id ? quotesList.find((q) => q.id === r.quote_id) : undefined) ||
+                    (r.sales_order?.quote_id
+                      ? quotesList.find((q) => q.id === r.sales_order!.quote_id)
+                      : undefined) ||
+                    (r.notes
+                      ? quotesList.find(
+                          (q) => r.notes!.includes(q.id) || r.notes!.includes(q.quote_no),
+                        )
+                      : undefined) ||
+                    (r.customer_id
+                      ? quotesList.find((q) => q.customer_id === r.customer_id)
+                      : undefined);
                   const totalAmt =
                     (matchedQuote ? Number(matchedQuote.total) : 0) + Number(r.carting_charge ?? 0);
 
@@ -403,12 +410,19 @@ function DispatchPage() {
                   </TableHeader>
                   <TableBody>
                     {pageRows.map((r) => {
-                      const matchedQuote = quotesList.find(
-                        (q) =>
-                          (r.sales_order?.quote_id && q.id === r.sales_order.quote_id) ||
-                          (r.notes && r.notes.includes(q.quote_no)) ||
-                          (r.customer_id && q.customer_id === r.customer_id),
-                      );
+                      const matchedQuote =
+                        (r.quote_id ? quotesList.find((q) => q.id === r.quote_id) : undefined) ||
+                        (r.sales_order?.quote_id
+                          ? quotesList.find((q) => q.id === r.sales_order!.quote_id)
+                          : undefined) ||
+                        (r.notes
+                          ? quotesList.find(
+                              (q) => r.notes!.includes(q.id) || r.notes!.includes(q.quote_no),
+                            )
+                          : undefined) ||
+                        (r.customer_id
+                          ? quotesList.find((q) => q.customer_id === r.customer_id)
+                          : undefined);
                       const totalAmt =
                         (matchedQuote ? Number(matchedQuote.total) : 0) +
                         Number(r.carting_charge ?? 0);
