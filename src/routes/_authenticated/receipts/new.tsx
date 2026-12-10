@@ -90,6 +90,13 @@ function NewReceiptPage() {
   const [writeOffReason, setWriteOffReason] = useState<WriteOffReason>("quality_issue");
   const [writeOffRemarks, setWriteOffRemarks] = useState("");
 
+  const [paidToType, setPaidToType] = useState<"company" | "vendor" | "agency" | "other">(
+    "company",
+  );
+  const [paidToVendorId, setPaidToVendorId] = useState<string | null>(null);
+  const [paidToAgencyId, setPaidToAgencyId] = useState<string | null>(null);
+  const [paidToOtherName, setPaidToOtherName] = useState("");
+
   const invoicesQuery = useQuery({
     queryKey: customerId
       ? qk.receipts.openInvoices(customerId)
@@ -242,6 +249,16 @@ function NewReceiptPage() {
 
   const mut = useMutation({
     mutationFn: async () => {
+      let paidToTag = "";
+      if (paidToType === "vendor" && paidToVendorId) {
+        paidToTag = `[Paid To: Vendor | VENDOR_ID:${paidToVendorId}]`;
+      } else if (paidToType === "agency" && paidToAgencyId) {
+        paidToTag = `[Paid To: Agency | AGENCY_ID:${paidToAgencyId}]`;
+      } else if (paidToType === "other" && paidToOtherName.trim()) {
+        paidToTag = `[Paid To: Misc Ledger — ${paidToOtherName.trim()}]`;
+      }
+      const combinedRemarks = [remarks?.trim(), paidToTag].filter(Boolean).join(" · ") || null;
+
       const receipt = await createReceipt({
         customer_id: customerId!,
         received_at: receivedAt,
@@ -254,7 +271,7 @@ function NewReceiptPage() {
         cheque_date: chequeDate || null,
         tds_amount: tds,
         bank_charges: charges,
-        remarks: remarks || null,
+        remarks: combinedRemarks,
         allocations: allocations
           .map((a) => ({ invoice_id: a.invoice_id, amount: a.amount }))
           .filter((a) => a.amount > 0),
@@ -679,6 +696,49 @@ function NewReceiptPage() {
                     value={charges || ""}
                     onChange={(e) => setCharges(Number(e.target.value) || 0)}
                   />
+                </Field>
+                <Field label="Paid To (QR / GPay / Recipient)" className="md:col-span-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <Select
+                      value={paidToType}
+                      onValueChange={(v) =>
+                        setPaidToType(v as "company" | "vendor" | "agency" | "other")
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Paid To…" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="company">Company / Self Account</SelectItem>
+                        <SelectItem value="vendor">Vendor QR / Account</SelectItem>
+                        <SelectItem value="agency">Agency QR / Account</SelectItem>
+                        <SelectItem value="other">Other Person (Misc Ledger)</SelectItem>
+                      </SelectContent>
+                    </Select>
+
+                    {paidToType === "vendor" && (
+                      <EntityPicker
+                        type="vendor"
+                        value={paidToVendorId}
+                        onChange={(v) => setPaidToVendorId(v)}
+                        placeholder="Select vendor…"
+                      />
+                    )}
+                    {paidToType === "agency" && (
+                      <Input
+                        value={paidToOtherName}
+                        onChange={(e) => setPaidToOtherName(e.target.value)}
+                        placeholder="Enter installation agency name…"
+                      />
+                    )}
+                    {paidToType === "other" && (
+                      <Input
+                        value={paidToOtherName}
+                        onChange={(e) => setPaidToOtherName(e.target.value)}
+                        placeholder="Enter person's name (Misc Ledger)…"
+                      />
+                    )}
+                  </div>
                 </Field>
                 <Field label="Remarks" className="md:col-span-2">
                   <Textarea rows={2} value={remarks} onChange={(e) => setRemarks(e.target.value)} />

@@ -18,6 +18,7 @@ export type LedgerEntry = {
   debit: number;
   credit: number;
   status: string;
+  note?: string;
 };
 
 export type LedgerSummary = {
@@ -198,6 +199,36 @@ export function resolveUninvoicedDeliveryChallans(params: {
     const cartingDebit = Number(d.carting_charge) || 0;
     const totalDebit = itemsDebit + cartingDebit;
 
+    // Build descriptive breakdown note for statement (Quotation, Excess/Short, Carting)
+    const noteParts: string[] = [];
+    if (matchedQuote) {
+      noteParts.push(`Quote #${matchedQuote.quote_no}`);
+      const quoteItems = Array.isArray(matchedQuote.items) ? matchedQuote.items : [];
+      if (dispatchItems.length > 0 && quoteItems.length > 0) {
+        let quotedSubsetDebit = 0;
+        for (const di of dispatchItems) {
+          const normDesc = (di.description ?? "").trim().toLowerCase();
+          const matchedQi =
+            (di.product_id
+              ? quoteItems.find((qi) => qi.product_id === di.product_id)
+              : undefined) ||
+            (normDesc
+              ? quoteItems.find((qi) => (qi.description ?? "").trim().toLowerCase() === normDesc)
+              : undefined);
+          if (matchedQi) {
+            quotedSubsetDebit +=
+              (Number(matchedQi.quantity) || 0) * (Number(matchedQi.unit_price) || 0);
+          }
+        }
+        const diff = Math.round(itemsDebit - quotedSubsetDebit);
+        if (diff > 0) noteParts.push(`Excess: +₹${diff.toLocaleString("en-IN")}`);
+        else if (diff < 0) noteParts.push(`Short: -₹${Math.abs(diff).toLocaleString("en-IN")}`);
+      }
+    }
+    if (cartingDebit > 0) {
+      noteParts.push(`Carting: +₹${Math.round(cartingDebit).toLocaleString("en-IN")}`);
+    }
+
     if (totalDebit > 0) {
       result.push({
         customer_id: d.customer_id,
@@ -210,6 +241,7 @@ export function resolveUninvoicedDeliveryChallans(params: {
         debit: totalDebit,
         credit: 0,
         status: d.status,
+        note: noteParts.length > 0 ? noteParts.join(" · ") : undefined,
       });
     }
   }

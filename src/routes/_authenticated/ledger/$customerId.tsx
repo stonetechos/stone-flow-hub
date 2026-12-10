@@ -67,7 +67,7 @@ function LedgerPage() {
     return {
       date: r.entry_date,
       type: TYPE_LABEL[r.entry_type] ?? r.entry_type,
-      refNo: r.ref_no,
+      refNo: r.note ? `${r.ref_no} (${r.note})` : r.ref_no,
       debit: Number(r.debit) || 0,
       credit: Number(r.credit) || 0,
       runningBalance: running,
