@@ -136,8 +136,30 @@ function DispatchDetailPage() {
   const r = query.data;
   const linkedQuote = resolvedQuote;
   const quoteTotal = linkedQuote ? Number(linkedQuote.total) : 0;
+  const quoteItemsList = fallbackQuoteItemsQuery.data ?? [];
+  const dispatchItemsList = itemsQuery.data ?? [];
+  let dispatchedMaterialTotal = 0;
+  if (dispatchItemsList.length > 0 && quoteItemsList.length > 0) {
+    for (const di of dispatchItemsList) {
+      const qty = Number(di.quantity) || 0;
+      if (qty <= 0) continue;
+      const normDesc = (di.description ?? "").trim().toLowerCase();
+      const matchedQi =
+        (di.product_id
+          ? quoteItemsList.find((qi) => qi.product_id === di.product_id)
+          : undefined) ||
+        (normDesc
+          ? quoteItemsList.find((qi) => (qi.description ?? "").trim().toLowerCase() === normDesc)
+          : undefined);
+      if (matchedQi) {
+        dispatchedMaterialTotal += qty * (Number(matchedQi.unit_price) || 0);
+      }
+    }
+  } else {
+    dispatchedMaterialTotal = quoteTotal;
+  }
   const cartingCharge = Number(r.carting_charge ?? 0);
-  const totalAmount = quoteTotal + cartingCharge;
+  const totalAmount = dispatchedMaterialTotal + cartingCharge;
 
   return (
     <div>
@@ -250,8 +272,8 @@ function DispatchDetailPage() {
                   </span>
                   {linkedQuote ? (
                     <span className="text-[11px] text-muted-foreground">
-                      Quote #{linkedQuote.quote_no} ({formatInr(linkedQuote.total)}) + Carting (
-                      {formatInr(cartingCharge)})
+                      Dispatched Material ({formatInr(dispatchedMaterialTotal)}) + Carting (
+                      {formatInr(cartingCharge)}) · Quote #{linkedQuote.quote_no}
                     </span>
                   ) : cartingCharge > 0 ? (
                     <span className="text-[11px] text-muted-foreground">
