@@ -281,7 +281,9 @@ function DispatchDetailPage() {
               <Row label="Total Amount">
                 <div className="flex flex-col">
                   <span className="font-bold text-base font-mono text-emerald-600 dark:text-emerald-400">
-                    {formatInr(totalAmount)}
+                    {quotesList.isLoading || fallbackQuoteItemsQuery.isLoading
+                      ? "Calculating…"
+                      : formatInr(totalAmount)}
                   </span>
                   {linkedQuote ? (
                     <span className="text-[11px] text-muted-foreground">
