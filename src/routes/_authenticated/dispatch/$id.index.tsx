@@ -94,7 +94,7 @@ function DispatchDetailPage() {
   const fallbackQuoteItemsQuery = useQuery({
     queryKey: ["dispatch", "fallback-quote-items", resolvedQuote?.id ?? ""],
     queryFn: () => getQuoteItems(resolvedQuote!.id),
-    enabled: !!resolvedQuote?.id && itemsQuery.isSuccess && (itemsQuery.data ?? []).length === 0,
+    enabled: !!resolvedQuote?.id,
   });
 
   const updateDateMut = useMutation({
