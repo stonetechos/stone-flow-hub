@@ -42,47 +42,7 @@
     },
     "ST-SM-003": {
       "hi": {
-        "name": "Zen Concentric Spiral & Fluted Wave 3D CNC Mural (ST-SM-003)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Monochrome Cream Sandstone / Limestone (CNC 3D Carved)",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Zen Concentric Spiral & Fluted Wave 3D CNC Mural (ST-SM-003)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Monochrome Cream Sandstone / Limestone (CNC 3D Carved)",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-004": {
-      "hi": {
-        "name": "Carrara Marble Topographic Ripple Contour 3D Mural (ST-SM-004)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "White & Grey Veined Natural Marble (CNC 3D Carved)",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Carrara Marble Topographic Ripple Contour 3D Mural (ST-SM-004)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "White & Grey Veined Natural Marble (CNC 3D Carved)",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-005": {
-      "hi": {
-        "name": "Twin Cranes & Tropical Hibiscus Ivory Stone Relief Mural (ST-SM-005)",
+        "name": "Twin Cranes & Tropical Hibiscus Ivory Stone Relief Mural (ST-SM-003)",
         "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
@@ -91,7 +51,7 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Twin Cranes & Tropical Hibiscus Ivory Stone Relief Mural (ST-SM-005)",
+        "name": "Twin Cranes & Tropical Hibiscus Ivory Stone Relief Mural (ST-SM-003)",
         "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
@@ -100,21 +60,61 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-006": {
+    "ST-SM-004": {
       "hi": {
-        "name": "Architectural Stepped Geometric & Pebble Relief 3D Mural (ST-SM-006)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Cream Sandstone / Limestone (CNC 3D Carved)",
+        "name": "Tropical Palm Fan & Botanical Ivory Relief Mural (ST-SM-004)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Architectural Stepped Geometric & Pebble Relief 3D Mural (ST-SM-006)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Cream Sandstone / Limestone (CNC 3D Carved)",
+        "name": "Tropical Palm Fan & Botanical Ivory Relief Mural (ST-SM-004)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-005": {
+      "hi": {
+        "name": "Sculpted Tropical Banana Leaf Canopy Ivory Stone Relief Mural (ST-SM-005)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Sculpted Tropical Banana Leaf Canopy Ivory Stone Relief Mural (ST-SM-005)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-006": {
+      "hi": {
+        "name": "Fluted Calla Lily & Flowing Ribbon Foliage Ivory Relief Mural (ST-SM-006)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Fluted Calla Lily & Flowing Ribbon Foliage Ivory Relief Mural (ST-SM-006)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -122,18 +122,18 @@
     },
     "ST-SM-007": {
       "hi": {
-        "name": "Split-Face Black Basalt Monolith Feature Wall Panel (ST-SM-007)",
-        "category": "Architectural Texture Panels",
-        "stoneMaterial": "Natural Split-Face Black Basalt / Granite",
+        "name": "Flamingo Family Beneath Palm Canopy & Lotus Pond Ivory Relief Mural (ST-SM-007)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Split-Face Black Basalt Monolith Feature Wall Panel (ST-SM-007)",
-        "category": "Architectural Texture Panels",
-        "stoneMaterial": "Natural Split-Face Black Basalt / Granite",
+        "name": "Flamingo Family Beneath Palm Canopy & Lotus Pond Ivory Relief Mural (ST-SM-007)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -142,19 +142,19 @@
     },
     "ST-SM-008": {
       "hi": {
-        "name": "Tropical Palm Fan & Botanical Ivory Relief Mural (ST-SM-008)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Elephants, Antelopes & Leopard Amid Tropical Palms & Stepped Colonnade Ivory Relief Mural (ST-SM-008)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Tropical Palm Fan & Botanical Ivory Relief Mural (ST-SM-008)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Elephants, Antelopes & Leopard Amid Tropical Palms & Stepped Colonnade Ivory Relief Mural (ST-SM-008)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -162,19 +162,19 @@
     },
     "ST-SM-009": {
       "hi": {
-        "name": "Shri Venkateswara Balaji Shankh-Chakra Circular Stone Medallion (ST-SM-009)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Hand-Finished Carved White/Cream Stone Medallion",
-        "orientation": "चौकोर (वर्गाकार)",
+        "name": "Sculpted Botanical Palm & Chestnut Leaf Cluster Ivory Relief Mural (ST-SM-009)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shri Venkateswara Balaji Shankh-Chakra Circular Stone Medallion (ST-SM-009)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Hand-Finished Carved White/Cream Stone Medallion",
-        "orientation": "ચોરસ",
+        "name": "Sculpted Botanical Palm & Chestnut Leaf Cluster Ivory Relief Mural (ST-SM-009)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -182,18 +182,18 @@
     },
     "ST-SM-010": {
       "hi": {
-        "name": "Sacred Om Lotus Mandala with Brass Inlay & Geometric Stone Grid (ST-SM-010)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Grey-Veined White Marble with Brushed Brass Inlay",
+        "name": "Sculpted Overlapping Banana Leaf Ribbed Ivory Relief Mural (ST-SM-010)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Sacred Om Lotus Mandala with Brass Inlay & Geometric Stone Grid (ST-SM-010)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Grey-Veined White Marble with Brushed Brass Inlay",
+        "name": "Sculpted Overlapping Banana Leaf Ribbed Ivory Relief Mural (ST-SM-010)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -202,19 +202,19 @@
     },
     "ST-SM-011": {
       "hi": {
-        "name": "Auspicious Golden Om Starburst & Swastik Border Vastu Mural (ST-SM-011)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Cream Limestone / Sandstone with Gold-Leaf Om Accent",
-        "orientation": "चौकोर (वर्गाकार)",
+        "name": "Tropical Monstera, Palm Fronds & Ribbed Leaf Textured Ivory Relief Mural (ST-SM-011)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Auspicious Golden Om Starburst & Swastik Border Vastu Mural (ST-SM-011)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Cream Limestone / Sandstone with Gold-Leaf Om Accent",
-        "orientation": "ચોરસ",
+        "name": "Tropical Monstera, Palm Fronds & Ribbed Leaf Textured Ivory Relief Mural (ST-SM-011)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -222,19 +222,19 @@
     },
     "ST-SM-012": {
       "hi": {
-        "name": "Modernist Sculpted Abstract Geometry & Honeycomb 3D Mural (ST-SM-012)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Cream Sandstone / Limestone (Multi-Depth CNC Relief)",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Woodland Deer & Doe Beneath Berried Trees & Botanical Foliage Ivory Relief Mural (ST-SM-012)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Modernist Sculpted Abstract Geometry & Honeycomb 3D Mural (ST-SM-012)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Cream Sandstone / Limestone (Multi-Depth CNC Relief)",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Woodland Deer & Doe Beneath Berried Trees & Botanical Foliage Ivory Relief Mural (ST-SM-012)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -242,18 +242,18 @@
     },
     "ST-SM-013": {
       "hi": {
-        "name": "Illuminated Carrara Marble Ribbed Concentric Wave Mural with Sconces (ST-SM-013)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "White Veined Marble with Integrated Stone Wall Sconce Uplights",
+        "name": "Veined White Marble Floral Petals on Taupe & Nero Marquina Inlay Mural (ST-SM-013)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल इनले (सफेद, टौप और काला)",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Illuminated Carrara Marble Ribbed Concentric Wave Mural with Sconces (ST-SM-013)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "White Veined Marble with Integrated Stone Wall Sconce Uplights",
+        "name": "Veined White Marble Floral Petals on Taupe & Nero Marquina Inlay Mural (ST-SM-013)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "મલ્ટી-ટोन કુદરતી માર્બલ ઇનલે (સફેદ, ટોપ અને કાળો)",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -262,18 +262,18 @@
     },
     "ST-SM-014": {
       "hi": {
-        "name": "Shri Ram Darbar Temple Archway Carved Sandstone Mural (ST-SM-014)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Hand-Carved Teak / Golden Buff Sandstone",
+        "name": "Overlapping Fluted Ginkgo & Fan-Palm Leaf Warm Sandstone Relief Mural (ST-SM-014)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shri Ram Darbar Temple Archway Carved Sandstone Mural (ST-SM-014)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Hand-Carved Teak / Golden Buff Sandstone",
+        "name": "Overlapping Fluted Ginkgo & Fan-Palm Leaf Warm Sandstone Relief Mural (ST-SM-014)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -282,19 +282,19 @@
     },
     "ST-SM-015": {
       "hi": {
-        "name": "Shri Ram Darbar Surya-Torana Twisted-Pillar Sandstone Mural (ST-SM-015)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Hand-Carved Golden Teak Sandstone",
-        "orientation": "चौकोर (वर्गाकार)",
+        "name": "Blooming Lotus Flowers, Buds & Lily Pads Warm Taupe Sandstone Relief Mural (ST-SM-015)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म टौप सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shri Ram Darbar Surya-Torana Twisted-Pillar Sandstone Mural (ST-SM-015)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Hand-Carved Golden Teak Sandstone",
-        "orientation": "ચોરસ",
+        "name": "Blooming Lotus Flowers, Buds & Lily Pads Warm Taupe Sandstone Relief Mural (ST-SM-015)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ ટોપ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -302,19 +302,19 @@
     },
     "ST-SM-016": {
       "hi": {
-        "name": "Serene Buddha Face & Bodhi Leaf Flow Ivory Stone Relief Mural (ST-SM-016)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (Hand-Finished CNC Relief)",
-        "orientation": "चौकोर (वर्गाकार)",
+        "name": "Symmetrical Lotus Pond with Seed Pods, Buds & Lily Pads Ivory Relief Mural (ST-SM-016)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Serene Buddha Face & Bodhi Leaf Flow Ivory Stone Relief Mural (ST-SM-016)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (Hand-Finished CNC Relief)",
-        "orientation": "ચોરસ",
+        "name": "Symmetrical Lotus Pond with Seed Pods, Buds & Lily Pads Ivory Relief Mural (ST-SM-016)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -322,19 +322,19 @@
     },
     "ST-SM-017": {
       "hi": {
-        "name": "Meditating Buddha Beneath Bodhi Tree & Lotus Cranes Landscape Mural (ST-SM-017)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Multi-Tone Tropical Banana Leaf Emerald, Teak & White Marble Relief Mural (ST-SM-017)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Meditating Buddha Beneath Bodhi Tree & Lotus Cranes Landscape Mural (ST-SM-017)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Multi-Tone Tropical Banana Leaf Emerald, Teak & White Marble Relief Mural (ST-SM-017)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -342,19 +342,19 @@
     },
     "ST-SM-018": {
       "hi": {
-        "name": "Seamless 3D Interlocking Swirl Weave White Stone Panel (ST-SM-018)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Pure White Marble / Limestone (CNC 3D Parametric Relief)",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Cascading Golden-Ochre Bodhi Leaves on Ivory Sandstone Relief Mural (ST-SM-018)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Seamless 3D Interlocking Swirl Weave White Stone Panel (ST-SM-018)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Pure White Marble / Limestone (CNC 3D Parametric Relief)",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Cascading Golden-Ochre Bodhi Leaves on Ivory Sandstone Relief Mural (ST-SM-018)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -362,28 +362,8 @@
     },
     "ST-SM-019": {
       "hi": {
-        "name": "Sculpted Tropical Banana Leaf Canopy Ivory Stone Relief Mural (ST-SM-019)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Sculpted Tropical Banana Leaf Canopy Ivory Stone Relief Mural (ST-SM-019)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-020": {
-      "hi": {
-        "name": "Fluted Calla Lily & Flowing Ribbon Foliage Ivory Relief Mural (ST-SM-020)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Rajasthani Heritage Domes, Arches, Palms & Peacocks Ivory Relief Mural (ST-SM-019)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -391,8 +371,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Fluted Calla Lily & Flowing Ribbon Foliage Ivory Relief Mural (ST-SM-020)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Rajasthani Heritage Domes, Arches, Palms & Peacocks Ivory Relief Mural (ST-SM-019)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -400,21 +380,41 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-021": {
+    "ST-SM-020": {
       "hi": {
-        "name": "Abstract Sculpted Fluid Petal & Ribbon Swirl 3D Stone Mural (ST-SM-021)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (CNC 3D Carved)",
+        "name": "Sacred Tree of Life Symmetrical Canopy Ivory Sandstone Relief Mural (ST-SM-020)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Abstract Sculpted Fluid Petal & Ribbon Swirl 3D Stone Mural (ST-SM-021)",
-        "category": "Abstract & Geometric 3D Murals",
-        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (CNC 3D Carved)",
+        "name": "Sacred Tree of Life Symmetrical Canopy Ivory Sandstone Relief Mural (ST-SM-020)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-021": {
+      "hi": {
+        "name": "Cranes Amid Dense Blooming Lotus Pond Ivory Sandstone Relief Mural (ST-SM-021)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Cranes Amid Dense Blooming Lotus Pond Ivory Sandstone Relief Mural (ST-SM-021)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -422,18 +422,18 @@
     },
     "ST-SM-022": {
       "hi": {
-        "name": "Shri Siddhi Vinayak Ganesha with Om & Swastik Medallions Vastu Mural (ST-SM-022)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Ivory Cream Sandstone / White Marble Relief",
+        "name": "Overlapping Ribbed Tropical Leaf Canopy Ivory Sandstone Relief Mural (ST-SM-022)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shri Siddhi Vinayak Ganesha with Om & Swastik Medallions Vastu Mural (ST-SM-022)",
-        "category": "Sacred & Vastu Relief Murals",
-        "stoneMaterial": "Ivory Cream Sandstone / White Marble Relief",
+        "name": "Overlapping Ribbed Tropical Leaf Canopy Ivory Sandstone Relief Mural (ST-SM-022)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -442,19 +442,19 @@
     },
     "ST-SM-023": {
       "hi": {
-        "name": "Flamingo Family Beneath Palm Canopy & Lotus Pond Ivory Relief Mural (ST-SM-023)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Carrara White Marble with White & Gold-Leaf Maple Leaves Relief Mural (ST-SM-023)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Flamingo Family Beneath Palm Canopy & Lotus Pond Ivory Relief Mural (ST-SM-023)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Carrara White Marble with White & Gold-Leaf Maple Leaves Relief Mural (ST-SM-023)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -462,48 +462,8 @@
     },
     "ST-SM-024": {
       "hi": {
-        "name": "Elephants, Antelopes & Leopard Amid Tropical Palms & Stepped Colonnade Ivory Relief Mural (ST-SM-024)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Elephants, Antelopes & Leopard Amid Tropical Palms & Stepped Colonnade Ivory Relief Mural (ST-SM-024)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-025": {
-      "hi": {
-        "name": "Sculpted Abstract Layered Feather & Petal Swirl Ivory Relief Mural (ST-SM-025)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Sculpted Abstract Layered Feather & Petal Swirl Ivory Relief Mural (ST-SM-025)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-026": {
-      "hi": {
-        "name": "Scallop Shell & Raised Sphere Polka-Dot Ivory Relief Mural (ST-SM-026)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "name": "Scalloped Heritage Arch with Symmetrical Lotus Tree of Life Ivory Relief Mural (ST-SM-024)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -511,8 +471,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Scallop Shell & Raised Sphere Polka-Dot Ivory Relief Mural (ST-SM-026)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "name": "Scalloped Heritage Arch with Symmetrical Lotus Tree of Life Ivory Relief Mural (ST-SM-024)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -520,10 +480,50 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
+    "ST-SM-025": {
+      "hi": {
+        "name": "Twin Fluted Ginkgo Fan Leaves & Botanical Stems Textured Ivory Relief Mural (ST-SM-025)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Twin Fluted Ginkgo Fan Leaves & Botanical Stems Textured Ivory Relief Mural (ST-SM-025)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-026": {
+      "hi": {
+        "name": "Wildflower Meadow, Cosmos Blooms & Tall Grass Stalks Ivory Relief Mural (ST-SM-026)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Wildflower Meadow, Cosmos Blooms & Tall Grass Stalks Ivory Relief Mural (ST-SM-026)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
     "ST-SM-027": {
       "hi": {
-        "name": "Radha-Krishna on Floral Swing Beneath Tree with Peacock Ivory Relief Mural (ST-SM-027)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "name": "Raised & Engraved Veined Maple Leaves Ivory Sandstone Relief Mural (ST-SM-027)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -531,8 +531,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radha-Krishna on Floral Swing Beneath Tree with Peacock Ivory Relief Mural (ST-SM-027)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "name": "Raised & Engraved Veined Maple Leaves Ivory Sandstone Relief Mural (ST-SM-027)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -542,19 +542,19 @@
     },
     "ST-SM-028": {
       "hi": {
-        "name": "Sculpted Botanical Palm & Chestnut Leaf Cluster Ivory Relief Mural (ST-SM-028)",
+        "name": "Backlit & Carved Tall-Stemmed Lotus Flowers Warm Ivory Sandstone Relief Mural (ST-SM-028)",
         "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Sculpted Botanical Palm & Chestnut Leaf Cluster Ivory Relief Mural (ST-SM-028)",
+        "name": "Backlit & Carved Tall-Stemmed Lotus Flowers Warm Ivory Sandstone Relief Mural (ST-SM-028)",
         "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -562,8 +562,8 @@
     },
     "ST-SM-029": {
       "hi": {
-        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (ST-SM-029)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "name": "Five Backlit Domed Jharokha Niches & Floral Scrollwork Ivory Relief Mural (ST-SM-029)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -571,8 +571,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (ST-SM-029)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "name": "Five Backlit Domed Jharokha Niches & Floral Scrollwork Ivory Relief Mural (ST-SM-029)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -582,19 +582,19 @@
     },
     "ST-SM-030": {
       "hi": {
-        "name": "Sculpted Overlapping Banana Leaf Ribbed Ivory Relief Mural (ST-SM-030)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Scalloped Floral Arches, Chevron Waves & Gadrooned Cornice Ivory Relief Mural (ST-SM-030)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Sculpted Overlapping Banana Leaf Ribbed Ivory Relief Mural (ST-SM-030)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Scalloped Floral Arches, Chevron Waves & Gadrooned Cornice Ivory Relief Mural (ST-SM-030)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -602,8 +602,8 @@
     },
     "ST-SM-031": {
       "hi": {
-        "name": "Tropical Monstera, Palm Fronds & Ribbed Leaf Textured Ivory Relief Mural (ST-SM-031)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Baroque Floral Scrollwork & Twin Jharokha Niches Triptych Ivory Relief Mural (ST-SM-031)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -611,8 +611,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Tropical Monstera, Palm Fronds & Ribbed Leaf Textured Ivory Relief Mural (ST-SM-031)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Baroque Floral Scrollwork & Twin Jharokha Niches Triptych Ivory Relief Mural (ST-SM-031)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -622,19 +622,19 @@
     },
     "ST-SM-032": {
       "hi": {
-        "name": "Woodland Deer & Doe Beneath Berried Trees & Botanical Foliage Ivory Relief Mural (ST-SM-032)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Rajasthani Stepped Palace Architecture & Golden Palm Trees Ivory & Gold Relief Mural (ST-SM-032)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Woodland Deer & Doe Beneath Berried Trees & Botanical Foliage Ivory Relief Mural (ST-SM-032)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Rajasthani Stepped Palace Architecture & Golden Palm Trees Ivory & Gold Relief Mural (ST-SM-032)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -642,19 +642,19 @@
     },
     "ST-SM-033": {
       "hi": {
-        "name": "Parametric Flowing Stepped Wave Contours Ivory Relief Mural (ST-SM-033)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Arched Four Swans in Lotus Pond & Emerald Bamboo Multi-Tone Inlay Mural (ST-SM-033)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
+        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Parametric Flowing Stepped Wave Contours Ivory Relief Mural (ST-SM-033)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Arched Four Swans in Lotus Pond & Emerald Bamboo Multi-Tone Inlay Mural (ST-SM-033)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
+        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -662,18 +662,18 @@
     },
     "ST-SM-034": {
       "hi": {
-        "name": "Radha-Krishna Beneath Grand Radiating Peacock-Feather Halo Ivory & Gold Relief Mural (ST-SM-034)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "name": "Intertwining Botanical Vines, Blossoms & Seed Pods Ivory Sandstone Relief Mural (ST-SM-034)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radha-Krishna Beneath Grand Radiating Peacock-Feather Halo Ivory & Gold Relief Mural (ST-SM-034)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "name": "Intertwining Botanical Vines, Blossoms & Seed Pods Ivory Sandstone Relief Mural (ST-SM-034)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -682,19 +682,19 @@
     },
     "ST-SM-035": {
       "hi": {
-        "name": "Veined White Marble Floral Petals on Taupe & Nero Marquina Inlay Mural (ST-SM-035)",
+        "name": "Tropical Monstera Leaves & Hibiscus Blossoms Warm Sandstone Relief Mural (ST-SM-035)",
         "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल इनले (सफेद, टौप और काला)",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Veined White Marble Floral Petals on Taupe & Nero Marquina Inlay Mural (ST-SM-035)",
+        "name": "Tropical Monstera Leaves & Hibiscus Blossoms Warm Sandstone Relief Mural (ST-SM-035)",
         "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "મલ્ટી-ટोन કુદરતી માર્બલ ઇનલે (સફેદ, ટોપ અને કાળો)",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -702,18 +702,18 @@
     },
     "ST-SM-036": {
       "hi": {
-        "name": "Radha-Krishna Beneath Scalloped Heritage Arch & Scrollwork Sandstone Relief Mural (ST-SM-036)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Blooming Lotus Flowers, Buds & Veined Lily Pads Golden Sandstone Relief Mural (ST-SM-036)",
+        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्डन-टैन सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radha-Krishna Beneath Scalloped Heritage Arch & Scrollwork Sandstone Relief Mural (ST-SM-036)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Blooming Lotus Flowers, Buds & Veined Lily Pads Golden Sandstone Relief Mural (ST-SM-036)",
+        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડન-ટેન સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -722,19 +722,19 @@
     },
     "ST-SM-037": {
       "hi": {
-        "name": "Overlapping Fluted Ginkgo & Fan-Palm Leaf Warm Sandstone Relief Mural (ST-SM-037)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Shri Siddhi Vinayak Ganesha with Om & Swastik Medallions Vastu Mural (ST-SM-037)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Ivory Cream Sandstone / White Marble Relief",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Overlapping Fluted Ginkgo & Fan-Palm Leaf Warm Sandstone Relief Mural (ST-SM-037)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Shri Siddhi Vinayak Ganesha with Om & Swastik Medallions Vastu Mural (ST-SM-037)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Ivory Cream Sandstone / White Marble Relief",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -742,18 +742,18 @@
     },
     "ST-SM-038": {
       "hi": {
-        "name": "Meditating Buddha with Beaded Halo, Bodhi Tree & Elephant Ivory Relief Mural (ST-SM-038)",
+        "name": "Lord Ganesha Seated Beneath Draped Heritage Arch Warm Sandstone Relief Mural (ST-SM-038)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Meditating Buddha with Beaded Halo, Bodhi Tree & Elephant Ivory Relief Mural (ST-SM-038)",
+        "name": "Lord Ganesha Seated Beneath Draped Heritage Arch Warm Sandstone Relief Mural (ST-SM-038)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -762,18 +762,18 @@
     },
     "ST-SM-039": {
       "hi": {
-        "name": "Rajasthani Haveli, Jharokha & Stepped Dome Architecture Ivory Relief Mural (ST-SM-039)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Lord Ganesha Playing Veena with Om, Swastik & Golden Bells White & Gold Relief Mural (ST-SM-039)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Rajasthani Haveli, Jharokha & Stepped Dome Architecture Ivory Relief Mural (ST-SM-039)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Lord Ganesha Playing Veena with Om, Swastik & Golden Bells White & Gold Relief Mural (ST-SM-039)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -782,19 +782,19 @@
     },
     "ST-SM-040": {
       "hi": {
-        "name": "Blooming Lotus Flowers, Buds & Lily Pads Warm Taupe Sandstone Relief Mural (ST-SM-040)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म टौप सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Lord Ganesha Seated on Blooming Lotus Pedestal Ivory Sandstone Relief Mural (ST-SM-040)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Blooming Lotus Flowers, Buds & Lily Pads Warm Taupe Sandstone Relief Mural (ST-SM-040)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ ટોપ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Lord Ganesha Seated on Blooming Lotus Pedestal Ivory Sandstone Relief Mural (ST-SM-040)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -802,19 +802,19 @@
     },
     "ST-SM-041": {
       "hi": {
-        "name": "Sacred Kamdhenu Cow & Calf Beneath Flowering Tree Golden Teak Sandstone Relief Mural (ST-SM-041)",
+        "name": "Radha-Krishna on Floral Swing Beneath Tree with Peacock Ivory Relief Mural (ST-SM-041)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्डन टीक / गेरुआ सैंडस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Sacred Kamdhenu Cow & Calf Beneath Flowering Tree Golden Teak Sandstone Relief Mural (ST-SM-041)",
+        "name": "Radha-Krishna on Floral Swing Beneath Tree with Peacock Ivory Relief Mural (ST-SM-041)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડન ટીક / ગેરુઆ સેન્ડસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -822,18 +822,18 @@
     },
     "ST-SM-042": {
       "hi": {
-        "name": "Radiating Geometric Network & Raised Dot Constellation Golden Sandstone Relief Mural (ST-SM-042)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्डन-टैन सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Radha-Krishna Beneath Grand Radiating Peacock-Feather Halo Ivory & Gold Relief Mural (ST-SM-042)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radiating Geometric Network & Raised Dot Constellation Golden Sandstone Relief Mural (ST-SM-042)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડન-ટેન સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Radha-Krishna Beneath Grand Radiating Peacock-Feather Halo Ivory & Gold Relief Mural (ST-SM-042)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -842,18 +842,18 @@
     },
     "ST-SM-043": {
       "hi": {
-        "name": "Shrinathji Mukharvind with Peacock-Feather Crown on Split-Face Ivory Relief Mural (ST-SM-043)",
+        "name": "Radha-Krishna Beneath Scalloped Heritage Arch & Scrollwork Sandstone Relief Mural (ST-SM-043)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / स्प्लिट-फेस प्राकृतिक पत्थर",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shrinathji Mukharvind with Peacock-Feather Crown on Split-Face Ivory Relief Mural (ST-SM-043)",
+        "name": "Radha-Krishna Beneath Scalloped Heritage Arch & Scrollwork Sandstone Relief Mural (ST-SM-043)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / સ્પ્લિટ-ફેસ કુદરતી પથ્થર",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -862,18 +862,18 @@
     },
     "ST-SM-044": {
       "hi": {
-        "name": "Meditating Buddha with Sunburst Halo, Bodhi Tree & Lotus Pond Ivory Relief Mural (ST-SM-044)",
+        "name": "Shrinathji Mukharvind with Peacock-Feather Crown on Split-Face Ivory Relief Mural (ST-SM-044)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / स्प्लिट-फेस प्राकृतिक पत्थर",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Meditating Buddha with Sunburst Halo, Bodhi Tree & Lotus Pond Ivory Relief Mural (ST-SM-044)",
+        "name": "Shrinathji Mukharvind with Peacock-Feather Crown on Split-Face Ivory Relief Mural (ST-SM-044)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / સ્પ્લિટ-ફેસ કુદરતી પથ્થર",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -882,67 +882,7 @@
     },
     "ST-SM-045": {
       "hi": {
-        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (Variant) (ST-SM-045)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (Variant) (ST-SM-045)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-046": {
-      "hi": {
-        "name": "Panchmukhi Hanuman Ji Seated Beneath Canopy with Hanging Diyas Golden Sandstone Relief Mural (ST-SM-046)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्डन टीक / गेरुआ सैंडस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Panchmukhi Hanuman Ji Seated Beneath Canopy with Hanging Diyas Golden Sandstone Relief Mural (ST-SM-046)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડન ટીક / ગેરુઆ સેન્ડસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-047": {
-      "hi": {
-        "name": "Serene Buddha Bust with Lotus Crest & Bodhi Leaves Ivory Relief Mural (ST-SM-047)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Serene Buddha Bust with Lotus Crest & Bodhi Leaves Ivory Relief Mural (ST-SM-047)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-048": {
-      "hi": {
-        "name": "Stylized Geometric Radha-Krishna Beneath Kadamba Tree Slate Grey Stone Relief Mural (ST-SM-048)",
+        "name": "Stylized Geometric Radha-Krishna Beneath Kadamba Tree Slate Grey Stone Relief Mural (ST-SM-045)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "स्लेट ग्रे सैंडस्टोन / प्राकृतिक बेसाल्ट रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
@@ -951,7 +891,7 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Stylized Geometric Radha-Krishna Beneath Kadamba Tree Slate Grey Stone Relief Mural (ST-SM-048)",
+        "name": "Stylized Geometric Radha-Krishna Beneath Kadamba Tree Slate Grey Stone Relief Mural (ST-SM-045)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "સ્લેટ ગ્રે સેન્ડસ્ટોન / કુદરતી બેસાલ્ટ રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
@@ -960,30 +900,10 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-049": {
+    "ST-SM-046": {
       "hi": {
-        "name": "Stylized Heritage Procession Diptych with Dancers, Elephants & Peacocks Sandstone Relief Mural (ST-SM-049)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Stylized Heritage Procession Diptych with Dancers, Elephants & Peacocks Sandstone Relief Mural (ST-SM-049)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-050": {
-      "hi": {
-        "name": "Symmetrical Lotus Pond with Seed Pods, Buds & Lily Pads Ivory Relief Mural (ST-SM-050)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Shrinathji Mukharvind Surrounded by Tall-Stemmed Lotus Flowers Ivory Relief Mural (ST-SM-046)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -991,9 +911,89 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Symmetrical Lotus Pond with Seed Pods, Buds & Lily Pads Ivory Relief Mural (ST-SM-050)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Shrinathji Mukharvind Surrounded by Tall-Stemmed Lotus Flowers Ivory Relief Mural (ST-SM-046)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-047": {
+      "hi": {
+        "name": "Lord Krishna Playing Flute with Peacock Feathers White & Gold Relief Mural (ST-SM-047)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Lord Krishna Playing Flute with Peacock Feathers White & Gold Relief Mural (ST-SM-047)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-048": {
+      "hi": {
+        "name": "Radha-Krishna Beneath Kadamba Tree with Kamdhenu Cows & Peacock Ivory Relief Mural (ST-SM-048)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Radha-Krishna Beneath Kadamba Tree with Kamdhenu Cows & Peacock Ivory Relief Mural (ST-SM-048)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-049": {
+      "hi": {
+        "name": "Radha-Krishna Seated on Blooming Lotus with Flute Warm Sandstone Relief Mural (ST-SM-049)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Radha-Krishna Seated on Blooming Lotus with Flute Warm Sandstone Relief Mural (ST-SM-049)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-050": {
+      "hi": {
+        "name": "Shrinathji Mukharvind with Peacock Crown & Backlit Fan-Lotus Motifs Ivory Relief Mural (ST-SM-050)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Shrinathji Mukharvind with Peacock Crown & Backlit Fan-Lotus Motifs Ivory Relief Mural (ST-SM-050)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1002,19 +1002,19 @@
     },
     "ST-SM-051": {
       "hi": {
-        "name": "Raw-Edge Black Basalt Meditating Buddha Face Relief Sculpture (ST-SM-051)",
+        "name": "Radha-Krishna Standing with Flute & Pink Lotus White & Gold Relief Mural (ST-SM-051)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "ब्लैक बेसाल्ट / प्राकृतिक चारकोल स्टोन",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Raw-Edge Black Basalt Meditating Buddha Face Relief Sculpture (ST-SM-051)",
+        "name": "Radha-Krishna Standing with Flute & Pink Lotus White & Gold Relief Mural (ST-SM-051)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "બ્લેક બેસાલ્ટ / કુદરતી ચારકોલ સ્ટોન",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1022,19 +1022,19 @@
     },
     "ST-SM-052": {
       "hi": {
-        "name": "Arched Ivory Niche Bordered by Golden Kamdhenu Cows Relief Mural (ST-SM-052)",
+        "name": "Radha-Krishna Beneath Kadamba Tree with Peacock & Doves White & Gold Relief Mural (ST-SM-052)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्डन सैंडस्टोन रिलीफ के साथ आइवरी लाइमस्टोन",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Arched Ivory Niche Bordered by Golden Kamdhenu Cows Relief Mural (ST-SM-052)",
+        "name": "Radha-Krishna Beneath Kadamba Tree with Peacock & Doves White & Gold Relief Mural (ST-SM-052)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડન સેન્ડસ્ટોન રિલીફ સાથે આઇવરી લાઇમસ્ટોન",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1042,7 +1042,47 @@
     },
     "ST-SM-053": {
       "hi": {
-        "name": "Shrinathji Mukharvind Surrounded by Tall-Stemmed Lotus Flowers Ivory Relief Mural (ST-SM-053)",
+        "name": "Serene Buddha Face & Bodhi Leaf Flow Ivory Stone Relief Mural (ST-SM-053)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (Hand-Finished CNC Relief)",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Serene Buddha Face & Bodhi Leaf Flow Ivory Stone Relief Mural (ST-SM-053)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (Hand-Finished CNC Relief)",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-054": {
+      "hi": {
+        "name": "Meditating Buddha Beneath Bodhi Tree & Lotus Cranes Landscape Mural (ST-SM-054)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Meditating Buddha Beneath Bodhi Tree & Lotus Cranes Landscape Mural (ST-SM-054)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-055": {
+      "hi": {
+        "name": "Meditating Buddha with Beaded Halo, Bodhi Tree & Elephant Ivory Relief Mural (ST-SM-055)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
@@ -1051,7 +1091,7 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shrinathji Mukharvind Surrounded by Tall-Stemmed Lotus Flowers Ivory Relief Mural (ST-SM-053)",
+        "name": "Meditating Buddha with Beaded Halo, Bodhi Tree & Elephant Ivory Relief Mural (ST-SM-055)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
@@ -1060,50 +1100,10 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-054": {
-      "hi": {
-        "name": "Parametric Vertical Fluted Wave Slats Warm Sandstone Relief Mural (ST-SM-054)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Parametric Vertical Fluted Wave Slats Warm Sandstone Relief Mural (ST-SM-054)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-055": {
-      "hi": {
-        "name": "Multi-Tone Tropical Banana Leaf Emerald, Teak & White Marble Relief Mural (ST-SM-055)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Multi-Tone Tropical Banana Leaf Emerald, Teak & White Marble Relief Mural (ST-SM-055)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
     "ST-SM-056": {
       "hi": {
-        "name": "Chevron-Fluted Ivory Stone with 3D Monochrome Spheres Relief Mural (ST-SM-056)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "name": "Meditating Buddha with Sunburst Halo, Bodhi Tree & Lotus Pond Ivory Relief Mural (ST-SM-056)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -1111,8 +1111,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Chevron-Fluted Ivory Stone with 3D Monochrome Spheres Relief Mural (ST-SM-056)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "name": "Meditating Buddha with Sunburst Halo, Bodhi Tree & Lotus Pond Ivory Relief Mural (ST-SM-056)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -1122,18 +1122,18 @@
     },
     "ST-SM-057": {
       "hi": {
-        "name": "Jain Tirthankara Parshvanatha Beneath Seven-Hooded Serpent & Gold Canopy Relief Mural (ST-SM-057)",
+        "name": "Serene Buddha Bust with Lotus Crest & Bodhi Leaves Ivory Relief Mural (ST-SM-057)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Jain Tirthankara Parshvanatha Beneath Seven-Hooded Serpent & Gold Canopy Relief Mural (ST-SM-057)",
+        "name": "Serene Buddha Bust with Lotus Crest & Bodhi Leaves Ivory Relief Mural (ST-SM-057)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1142,19 +1142,19 @@
     },
     "ST-SM-058": {
       "hi": {
-        "name": "Tirupati Balaji Lord Venkateswara Black Basalt & Gold Relief Mural (ST-SM-058)",
+        "name": "Raw-Edge Black Basalt Meditating Buddha Face Relief Sculpture (ST-SM-058)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "ब्लैक बेसाल्ट / प्राकृतिक चारकोल स्टोन",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Tirupati Balaji Lord Venkateswara Black Basalt & Gold Relief Mural (ST-SM-058)",
+        "name": "Raw-Edge Black Basalt Meditating Buddha Face Relief Sculpture (ST-SM-058)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "બ્લેક બેસાલ્ટ / કુદરતી ચારકોલ સ્ટોન",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1162,19 +1162,19 @@
     },
     "ST-SM-059": {
       "hi": {
-        "name": "Lord Krishna Playing Flute with Peacock Feathers White & Gold Relief Mural (ST-SM-059)",
+        "name": "Meditating Buddha Beneath Golden Bodhi Tree & Lotus Pedestal Ivory & Gold Relief Mural (ST-SM-059)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Lord Krishna Playing Flute with Peacock Feathers White & Gold Relief Mural (ST-SM-059)",
+        "name": "Meditating Buddha Beneath Golden Bodhi Tree & Lotus Pedestal Ivory & Gold Relief Mural (ST-SM-059)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1182,19 +1182,19 @@
     },
     "ST-SM-060": {
       "hi": {
-        "name": "Cascading Golden-Ochre Bodhi Leaves on Ivory Sandstone Relief Mural (ST-SM-060)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Meditating Buddha in Dhyana Mudra Framed Ivory Sandstone Relief Mural (ST-SM-060)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Cascading Golden-Ochre Bodhi Leaves on Ivory Sandstone Relief Mural (ST-SM-060)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Meditating Buddha in Dhyana Mudra Framed Ivory Sandstone Relief Mural (ST-SM-060)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1202,27 +1202,7 @@
     },
     "ST-SM-061": {
       "hi": {
-        "name": "Rajasthani Heritage Domes, Arches, Palms & Peacocks Ivory Relief Mural (ST-SM-061)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Rajasthani Heritage Domes, Arches, Palms & Peacocks Ivory Relief Mural (ST-SM-061)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-062": {
-      "hi": {
-        "name": "Radha-Krishna Beneath Kadamba Tree with Kamdhenu Cows & Peacock Ivory Relief Mural (ST-SM-062)",
+        "name": "Buddha Bust with Giant Lotus Halo & Four Corner Lotus Blooms Ivory Relief Mural (ST-SM-061)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
@@ -1231,7 +1211,7 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radha-Krishna Beneath Kadamba Tree with Kamdhenu Cows & Peacock Ivory Relief Mural (ST-SM-062)",
+        "name": "Buddha Bust with Giant Lotus Halo & Four Corner Lotus Blooms Ivory Relief Mural (ST-SM-061)",
         "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
@@ -1240,21 +1220,41 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-063": {
+    "ST-SM-062": {
       "hi": {
-        "name": "Sacred Tree of Life Symmetrical Canopy Ivory Sandstone Relief Mural (ST-SM-063)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
+        "name": "Jain Tirthankara Parshvanatha Beneath Seven-Hooded Serpent & Gold Canopy Relief Mural (ST-SM-062)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Sacred Tree of Life Symmetrical Canopy Ivory Sandstone Relief Mural (ST-SM-063)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
+        "name": "Jain Tirthankara Parshvanatha Beneath Seven-Hooded Serpent & Gold Canopy Relief Mural (ST-SM-062)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-063": {
+      "hi": {
+        "name": "Jain Tirthankara Beneath Backlit Tree of Life, Ashtamangala & Elephants Ivory & Gold Relief Mural (ST-SM-063)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Jain Tirthankara Beneath Backlit Tree of Life, Ashtamangala & Elephants Ivory & Gold Relief Mural (ST-SM-063)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1262,18 +1262,18 @@
     },
     "ST-SM-064": {
       "hi": {
-        "name": "Pleated Radial Rosettes & Raised Spheres White Carrara Marble Relief Mural (ST-SM-064)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Jain Navkar Mahamantra with Tirthankara, Tree of Life & Ashtamangala Ivory Relief Mural (ST-SM-064)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Pleated Radial Rosettes & Raised Spheres White Carrara Marble Relief Mural (ST-SM-064)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Jain Navkar Mahamantra with Tirthankara, Tree of Life & Ashtamangala Ivory Relief Mural (ST-SM-064)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1282,19 +1282,19 @@
     },
     "ST-SM-065": {
       "hi": {
-        "name": "Cranes Amid Dense Blooming Lotus Pond Ivory Sandstone Relief Mural (ST-SM-065)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Black Basalt & Gold-Leaf Jain Tirthankara Beneath Ornate Parikar Arch Relief Mural (ST-SM-065)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "Black Basalt / Natural Charcoal Stone with Gold Accents",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Cranes Amid Dense Blooming Lotus Pond Ivory Sandstone Relief Mural (ST-SM-065)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Black Basalt & Gold-Leaf Jain Tirthankara Beneath Ornate Parikar Arch Relief Mural (ST-SM-065)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "Black Basalt / Natural Charcoal Stone with Gold Accents",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1302,88 +1302,8 @@
     },
     "ST-SM-066": {
       "hi": {
-        "name": "Faceted Geometric & Concentric Mandala Discs Ivory Relief Mural (ST-SM-066)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Faceted Geometric & Concentric Mandala Discs Ivory Relief Mural (ST-SM-066)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-067": {
-      "hi": {
-        "name": "Polychrome Hand-Painted Hanuman Ji with Ashta-Siddhi Arch Stone Relief Mural (ST-SM-067)",
+        "name": "Jain Tirthankara Parshvanatha Beneath Grand Parikar Arch Ivory & Gold Relief Mural (ST-SM-066)",
         "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Polychrome Hand-Painted Hanuman Ji with Ashta-Siddhi Arch Stone Relief Mural (ST-SM-067)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-068": {
-      "hi": {
-        "name": "Overlapping Ribbed Tropical Leaf Canopy Ivory Sandstone Relief Mural (ST-SM-068)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Overlapping Ribbed Tropical Leaf Canopy Ivory Sandstone Relief Mural (ST-SM-068)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-069": {
-      "hi": {
-        "name": "Radha-Krishna Seated on Blooming Lotus with Flute Warm Sandstone Relief Mural (ST-SM-069)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Radha-Krishna Seated on Blooming Lotus with Flute Warm Sandstone Relief Mural (ST-SM-069)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-070": {
-      "hi": {
-        "name": "Faceted Geometric & Backlit Golden-Bronze Mandala Discs Ivory Relief Mural (ST-SM-070)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
         "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -1391,9 +1311,89 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Faceted Geometric & Backlit Golden-Bronze Mandala Discs Ivory Relief Mural (ST-SM-070)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "name": "Jain Tirthankara Parshvanatha Beneath Grand Parikar Arch Ivory & Gold Relief Mural (ST-SM-066)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-067": {
+      "hi": {
+        "name": "Shri Venkateswara Balaji Shankh-Chakra Circular Stone Medallion (ST-SM-067)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Hand-Finished Carved White/Cream Stone Medallion",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Shri Venkateswara Balaji Shankh-Chakra Circular Stone Medallion (ST-SM-067)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Hand-Finished Carved White/Cream Stone Medallion",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-068": {
+      "hi": {
+        "name": "Tirupati Balaji Lord Venkateswara Black Basalt & Gold Relief Mural (ST-SM-068)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "ब्लैक बेसाल्ट / प्राकृतिक चारकोल स्टोन",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Tirupati Balaji Lord Venkateswara Black Basalt & Gold Relief Mural (ST-SM-068)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "બ્લેક બેસાલ્ટ / કુદરતી ચારકોલ સ્ટોન",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-069": {
+      "hi": {
+        "name": "Tirupati Balaji with Floral Garlands & Golden Kirtimukha Arch Relief Mural (ST-SM-069)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "Black Basalt & Gold-Leaf Polychrome Stone Relief",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Tirupati Balaji with Floral Garlands & Golden Kirtimukha Arch Relief Mural (ST-SM-069)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "Black Basalt & Gold-Leaf Polychrome Stone Relief",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-070": {
+      "hi": {
+        "name": "Panchmukhi Hanuman Ji Seated Beneath Canopy with Hanging Diyas Golden Sandstone Relief Mural (ST-SM-070)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्डन टीक / गेरुआ सैंडस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Panchmukhi Hanuman Ji Seated Beneath Canopy with Hanging Diyas Golden Sandstone Relief Mural (ST-SM-070)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડન ટીક / ગેરુઆ સેન્ડસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1402,19 +1402,19 @@
     },
     "ST-SM-071": {
       "hi": {
-        "name": "Palitana Shatrunjaya Hilltop Temples & Heritage Citadels Warm Sandstone Relief Mural (ST-SM-071)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Polychrome Hand-Painted Hanuman Ji with Ashta-Siddhi Arch Stone Relief Mural (ST-SM-071)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Palitana Shatrunjaya Hilltop Temples & Heritage Citadels Warm Sandstone Relief Mural (ST-SM-071)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Polychrome Hand-Painted Hanuman Ji with Ashta-Siddhi Arch Stone Relief Mural (ST-SM-071)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1422,19 +1422,19 @@
     },
     "ST-SM-072": {
       "hi": {
-        "name": "Carrara White Marble with White & Gold-Leaf Maple Leaves Relief Mural (ST-SM-072)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Sacred Om Lotus Mandala with Brass Inlay & Geometric Stone Grid (ST-SM-072)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Grey-Veined White Marble with Brushed Brass Inlay",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Carrara White Marble with White & Gold-Leaf Maple Leaves Relief Mural (ST-SM-072)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Sacred Om Lotus Mandala with Brass Inlay & Geometric Stone Grid (ST-SM-072)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Grey-Veined White Marble with Brushed Brass Inlay",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1442,19 +1442,19 @@
     },
     "ST-SM-073": {
       "hi": {
-        "name": "Scalloped Heritage Arch with Symmetrical Lotus Tree of Life Ivory Relief Mural (ST-SM-073)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Auspicious Golden Om Starburst & Swastik Border Vastu Mural (ST-SM-073)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Cream Limestone / Sandstone with Gold-Leaf Om Accent",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Scalloped Heritage Arch with Symmetrical Lotus Tree of Life Ivory Relief Mural (ST-SM-073)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Auspicious Golden Om Starburst & Swastik Border Vastu Mural (ST-SM-073)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Cream Limestone / Sandstone with Gold-Leaf Om Accent",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1462,19 +1462,19 @@
     },
     "ST-SM-074": {
       "hi": {
-        "name": "Twin Fluted Ginkgo Fan Leaves & Botanical Stems Textured Ivory Relief Mural (ST-SM-074)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (ST-SM-074)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Twin Fluted Ginkgo Fan Leaves & Botanical Stems Textured Ivory Relief Mural (ST-SM-074)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (ST-SM-074)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1482,18 +1482,18 @@
     },
     "ST-SM-075": {
       "hi": {
-        "name": "Wildflower Meadow, Cosmos Blooms & Tall Grass Stalks Ivory Relief Mural (ST-SM-075)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Sacred Kamdhenu Cow & Calf Beneath Flowering Tree Golden Teak Sandstone Relief Mural (ST-SM-075)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्डन टीक / गेरुआ सैंडस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Wildflower Meadow, Cosmos Blooms & Tall Grass Stalks Ivory Relief Mural (ST-SM-075)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Sacred Kamdhenu Cow & Calf Beneath Flowering Tree Golden Teak Sandstone Relief Mural (ST-SM-075)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડન ટીક / ગેરુઆ સેન્ડસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1502,18 +1502,18 @@
     },
     "ST-SM-076": {
       "hi": {
-        "name": "Split-Face Chiseled Stone with Central Recessed Oval Capsule Ivory Relief Mural (ST-SM-076)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / स्प्लिट-फेस प्राकृतिक पत्थर",
+        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (Variant) (ST-SM-076)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Split-Face Chiseled Stone with Central Recessed Oval Capsule Ivory Relief Mural (ST-SM-076)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / સ્પ્લિટ-ફેસ કુદરતી પથ્થર",
+        "name": "Sacred Tree of Life Diptych with Kamdhenu Cows & Doves Ivory Relief Mural (Variant) (ST-SM-076)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1522,18 +1522,18 @@
     },
     "ST-SM-077": {
       "hi": {
-        "name": "Geometric Stepped-Triangle & Backlit LED Recess Warm Taupe Relief Mural (ST-SM-077)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म टौप सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Arched Ivory Niche Bordered by Golden Kamdhenu Cows Relief Mural (ST-SM-077)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्डन सैंडस्टोन रिलीफ के साथ आइवरी लाइमस्टोन",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Geometric Stepped-Triangle & Backlit LED Recess Warm Taupe Relief Mural (ST-SM-077)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ ટોપ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Arched Ivory Niche Bordered by Golden Kamdhenu Cows Relief Mural (ST-SM-077)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડન સેન્ડસ્ટોન રિલીફ સાથે આઇવરી લાઇમસ્ટોન",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1542,18 +1542,18 @@
     },
     "ST-SM-078": {
       "hi": {
-        "name": "Bauhaus Geometric Fluted & Curved-Arc Composition Ivory Relief Mural (ST-SM-078)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Vastu Seven Running Horses Beneath Rising Golden Sun Ivory & Gold Relief Mural (ST-SM-078)",
+        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Bauhaus Geometric Fluted & Curved-Arc Composition Ivory Relief Mural (ST-SM-078)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Vastu Seven Running Horses Beneath Rising Golden Sun Ivory & Gold Relief Mural (ST-SM-078)",
+        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1562,7 +1562,27 @@
     },
     "ST-SM-079": {
       "hi": {
-        "name": "Royal Ornamented Elephant with Mandala Corners Ivory Sandstone Relief Mural (ST-SM-079)",
+        "name": "Stylized Heritage Procession Diptych with Dancers, Elephants & Peacocks Sandstone Relief Mural (ST-SM-079)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Stylized Heritage Procession Diptych with Dancers, Elephants & Peacocks Sandstone Relief Mural (ST-SM-079)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-080": {
+      "hi": {
+        "name": "Royal Ornamented Elephant with Mandala Corners Ivory Sandstone Relief Mural (ST-SM-080)",
         "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
@@ -1571,7 +1591,7 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Royal Ornamented Elephant with Mandala Corners Ivory Sandstone Relief Mural (ST-SM-079)",
+        "name": "Royal Ornamented Elephant with Mandala Corners Ivory Sandstone Relief Mural (ST-SM-080)",
         "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
@@ -1580,10 +1600,10 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-080": {
+    "ST-SM-081": {
       "hi": {
-        "name": "Lord Ganesha Seated Beneath Draped Heritage Arch Warm Sandstone Relief Mural (ST-SM-080)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "name": "Three Flying Cranes Against Terracotta Sun Disc Warm Sandstone Relief Mural (ST-SM-081)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
         "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -1591,30 +1611,10 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Lord Ganesha Seated Beneath Draped Heritage Arch Warm Sandstone Relief Mural (ST-SM-080)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "name": "Three Flying Cranes Against Terracotta Sun Disc Warm Sandstone Relief Mural (ST-SM-081)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
         "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-081": {
-      "hi": {
-        "name": "Raised & Engraved Veined Maple Leaves Ivory Sandstone Relief Mural (ST-SM-081)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Raised & Engraved Veined Maple Leaves Ivory Sandstone Relief Mural (ST-SM-081)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1622,68 +1622,8 @@
     },
     "ST-SM-082": {
       "hi": {
-        "name": "Vastu Seven Running Horses Beneath Rising Golden Sun Ivory & Gold Relief Mural (ST-SM-082)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Vastu Seven Running Horses Beneath Rising Golden Sun Ivory & Gold Relief Mural (ST-SM-082)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-083": {
-      "hi": {
-        "name": "Jain Tirthankara Beneath Backlit Tree of Life, Ashtamangala & Elephants Ivory & Gold Relief Mural (ST-SM-083)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Jain Tirthankara Beneath Backlit Tree of Life, Ashtamangala & Elephants Ivory & Gold Relief Mural (ST-SM-083)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-084": {
-      "hi": {
-        "name": "Meditating Buddha Beneath Golden Bodhi Tree & Lotus Pedestal Ivory & Gold Relief Mural (ST-SM-084)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Meditating Buddha Beneath Golden Bodhi Tree & Lotus Pedestal Ivory & Gold Relief Mural (ST-SM-084)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-085": {
-      "hi": {
-        "name": "Backlit & Carved Tall-Stemmed Lotus Flowers Warm Ivory Sandstone Relief Mural (ST-SM-085)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Red-Crowned Cranes Amid Blossoming Branches Warm Ivory & Gold Relief Mural (ST-SM-082)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
         "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -1691,9 +1631,69 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Backlit & Carved Tall-Stemmed Lotus Flowers Warm Ivory Sandstone Relief Mural (ST-SM-085)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Red-Crowned Cranes Amid Blossoming Branches Warm Ivory & Gold Relief Mural (ST-SM-082)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
         "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-083": {
+      "hi": {
+        "name": "Majestic Peacock on Rocks Beneath Blossoming Branches Ivory Sandstone Relief Mural (ST-SM-083)",
+        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Majestic Peacock on Rocks Beneath Blossoming Branches Ivory Sandstone Relief Mural (ST-SM-083)",
+        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-084": {
+      "hi": {
+        "name": "Architectural Stepped Geometric & Pebble Relief 3D Mural (ST-SM-084)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Cream Sandstone / Limestone (CNC 3D Carved)",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Architectural Stepped Geometric & Pebble Relief 3D Mural (ST-SM-084)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Cream Sandstone / Limestone (CNC 3D Carved)",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-085": {
+      "hi": {
+        "name": "Split-Face Black Basalt Monolith Feature Wall Panel (ST-SM-085)",
+        "category": "Architectural Texture Panels",
+        "stoneMaterial": "Natural Split-Face Black Basalt / Granite",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Split-Face Black Basalt Monolith Feature Wall Panel (ST-SM-085)",
+        "category": "Architectural Texture Panels",
+        "stoneMaterial": "Natural Split-Face Black Basalt / Granite",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1702,18 +1702,18 @@
     },
     "ST-SM-086": {
       "hi": {
-        "name": "Shrinathji Mukharvind with Peacock Crown & Backlit Fan-Lotus Motifs Ivory Relief Mural (ST-SM-086)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Shri Ram Darbar Temple Archway Carved Sandstone Mural (ST-SM-086)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Hand-Carved Teak / Golden Buff Sandstone",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Shrinathji Mukharvind with Peacock Crown & Backlit Fan-Lotus Motifs Ivory Relief Mural (ST-SM-086)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Shri Ram Darbar Temple Archway Carved Sandstone Mural (ST-SM-086)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Hand-Carved Teak / Golden Buff Sandstone",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1722,19 +1722,19 @@
     },
     "ST-SM-087": {
       "hi": {
-        "name": "Five Backlit Domed Jharokha Niches & Floral Scrollwork Ivory Relief Mural (ST-SM-087)",
+        "name": "Rajasthani Haveli, Jharokha & Stepped Dome Architecture Ivory Relief Mural (ST-SM-087)",
         "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Five Backlit Domed Jharokha Niches & Floral Scrollwork Ivory Relief Mural (ST-SM-087)",
+        "name": "Rajasthani Haveli, Jharokha & Stepped Dome Architecture Ivory Relief Mural (ST-SM-087)",
         "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1742,8 +1742,8 @@
     },
     "ST-SM-088": {
       "hi": {
-        "name": "Basketweave Fluted & Split-Textured Geometric Block Ivory Sandstone Relief Mural (ST-SM-088)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "name": "Palitana Shatrunjaya Hilltop Temples & Heritage Citadels Warm Sandstone Relief Mural (ST-SM-088)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -1751,8 +1751,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Basketweave Fluted & Split-Textured Geometric Block Ivory Sandstone Relief Mural (ST-SM-088)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "name": "Palitana Shatrunjaya Hilltop Temples & Heritage Citadels Warm Sandstone Relief Mural (ST-SM-088)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -1762,8 +1762,8 @@
     },
     "ST-SM-089": {
       "hi": {
-        "name": "Meditating Buddha in Dhyana Mudra Framed Ivory Sandstone Relief Mural (ST-SM-089)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
+        "name": "Arched Moorish Geometric Arabesque Latticework Backlit Ivory Relief Mural (ST-SM-089)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -1771,8 +1771,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Meditating Buddha in Dhyana Mudra Framed Ivory Sandstone Relief Mural (ST-SM-089)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
+        "name": "Arched Moorish Geometric Arabesque Latticework Backlit Ivory Relief Mural (ST-SM-089)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -1782,19 +1782,19 @@
     },
     "ST-SM-090": {
       "hi": {
-        "name": "Buddha Bust with Giant Lotus Halo & Four Corner Lotus Blooms Ivory Relief Mural (ST-SM-090)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Split-Face & Honed Sandstone with Twin Backlit Heritage Jaali Arches Relief Mural (ST-SM-090)",
+        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
+        "stoneMaterial": "Warm Beige Sandstone / Split-Face Natural Stone",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Buddha Bust with Giant Lotus Halo & Four Corner Lotus Blooms Ivory Relief Mural (ST-SM-090)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Split-Face & Honed Sandstone with Twin Backlit Heritage Jaali Arches Relief Mural (ST-SM-090)",
+        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
+        "stoneMaterial": "Warm Beige Sandstone / Split-Face Natural Stone",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1802,18 +1802,18 @@
     },
     "ST-SM-091": {
       "hi": {
-        "name": "Scalloped Floral Arches, Chevron Waves & Gadrooned Cornice Ivory Relief Mural (ST-SM-091)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Zen Concentric Spiral & Fluted Wave 3D CNC Mural (ST-SM-091)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Monochrome Cream Sandstone / Limestone (CNC 3D Carved)",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Scalloped Floral Arches, Chevron Waves & Gadrooned Cornice Ivory Relief Mural (ST-SM-091)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Zen Concentric Spiral & Fluted Wave 3D CNC Mural (ST-SM-091)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Monochrome Cream Sandstone / Limestone (CNC 3D Carved)",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1822,19 +1822,19 @@
     },
     "ST-SM-092": {
       "hi": {
-        "name": "Jain Navkar Mahamantra with Tirthankara, Tree of Life & Ashtamangala Ivory Relief Mural (ST-SM-092)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Carrara Marble Topographic Ripple Contour 3D Mural (ST-SM-092)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "White & Grey Veined Natural Marble (CNC 3D Carved)",
+        "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Jain Navkar Mahamantra with Tirthankara, Tree of Life & Ashtamangala Ivory Relief Mural (ST-SM-092)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Carrara Marble Topographic Ripple Contour 3D Mural (ST-SM-092)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "White & Grey Veined Natural Marble (CNC 3D Carved)",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1842,19 +1842,19 @@
     },
     "ST-SM-093": {
       "hi": {
-        "name": "Baroque Floral Scrollwork & Twin Jharokha Niches Triptych Ivory Relief Mural (ST-SM-093)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
+        "name": "Modernist Sculpted Abstract Geometry & Honeycomb 3D Mural (ST-SM-093)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Cream Sandstone / Limestone (Multi-Depth CNC Relief)",
+        "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Baroque Floral Scrollwork & Twin Jharokha Niches Triptych Ivory Relief Mural (ST-SM-093)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "name": "Modernist Sculpted Abstract Geometry & Honeycomb 3D Mural (ST-SM-093)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Cream Sandstone / Limestone (Multi-Depth CNC Relief)",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1862,18 +1862,18 @@
     },
     "ST-SM-094": {
       "hi": {
-        "name": "Lord Ganesha Playing Veena with Om, Swastik & Golden Bells White & Gold Relief Mural (ST-SM-094)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "name": "Illuminated Carrara Marble Ribbed Concentric Wave Mural with Sconces (ST-SM-094)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "White Veined Marble with Integrated Stone Wall Sconce Uplights",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Lord Ganesha Playing Veena with Om, Swastik & Golden Bells White & Gold Relief Mural (ST-SM-094)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "name": "Illuminated Carrara Marble Ribbed Concentric Wave Mural with Sconces (ST-SM-094)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "White Veined Marble with Integrated Stone Wall Sconce Uplights",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1882,19 +1882,19 @@
     },
     "ST-SM-095": {
       "hi": {
-        "name": "Rajasthani Stepped Palace Architecture & Golden Palm Trees Ivory & Gold Relief Mural (ST-SM-095)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Shri Ram Darbar Surya-Torana Twisted-Pillar Sandstone Mural (ST-SM-095)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Hand-Carved Golden Teak Sandstone",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Rajasthani Stepped Palace Architecture & Golden Palm Trees Ivory & Gold Relief Mural (ST-SM-095)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Shri Ram Darbar Surya-Torana Twisted-Pillar Sandstone Mural (ST-SM-095)",
+        "category": "Sacred & Vastu Relief Murals",
+        "stoneMaterial": "Hand-Carved Golden Teak Sandstone",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1902,18 +1902,18 @@
     },
     "ST-SM-096": {
       "hi": {
-        "name": "Three Flying Cranes Against Terracotta Sun Disc Warm Sandstone Relief Mural (ST-SM-096)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Seamless 3D Interlocking Swirl Weave White Stone Panel (ST-SM-096)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Pure White Marble / Limestone (CNC 3D Parametric Relief)",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Three Flying Cranes Against Terracotta Sun Disc Warm Sandstone Relief Mural (ST-SM-096)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Seamless 3D Interlocking Swirl Weave White Stone Panel (ST-SM-096)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Pure White Marble / Limestone (CNC 3D Parametric Relief)",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1922,19 +1922,19 @@
     },
     "ST-SM-097": {
       "hi": {
-        "name": "Radha-Krishna Standing with Flute & Pink Lotus White & Gold Relief Mural (ST-SM-097)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
+        "name": "Abstract Sculpted Fluid Petal & Ribbon Swirl 3D Stone Mural (ST-SM-097)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (CNC 3D Carved)",
+        "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radha-Krishna Standing with Flute & Pink Lotus White & Gold Relief Mural (ST-SM-097)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "name": "Abstract Sculpted Fluid Petal & Ribbon Swirl 3D Stone Mural (ST-SM-097)",
+        "category": "Abstract & Geometric 3D Murals",
+        "stoneMaterial": "Ivory Cream Sandstone / Natural Limestone (CNC 3D Carved)",
+        "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
@@ -1942,18 +1942,18 @@
     },
     "ST-SM-098": {
       "hi": {
-        "name": "Radha-Krishna Beneath Kadamba Tree with Peacock & Doves White & Gold Relief Mural (ST-SM-098)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "name": "Sculpted Abstract Layered Feather & Petal Swirl Ivory Relief Mural (ST-SM-098)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "चौकोर (वर्गाकार)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Radha-Krishna Beneath Kadamba Tree with Peacock & Doves White & Gold Relief Mural (ST-SM-098)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "name": "Sculpted Abstract Layered Feather & Petal Swirl Ivory Relief Mural (ST-SM-098)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "ચોરસ",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1962,18 +1962,18 @@
     },
     "ST-SM-099": {
       "hi": {
-        "name": "Arched Four Swans in Lotus Pond & Emerald Bamboo Multi-Tone Inlay Mural (ST-SM-099)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
+        "name": "Scallop Shell & Raised Sphere Polka-Dot Ivory Relief Mural (ST-SM-099)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Arched Four Swans in Lotus Pond & Emerald Bamboo Multi-Tone Inlay Mural (ST-SM-099)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
+        "name": "Scallop Shell & Raised Sphere Polka-Dot Ivory Relief Mural (ST-SM-099)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
@@ -1982,267 +1982,7 @@
     },
     "ST-SM-100": {
       "hi": {
-        "name": "Contemporary Curved Track & Emerald Green Marble Capsule Inlay Relief Mural (ST-SM-100)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Contemporary Curved Track & Emerald Green Marble Capsule Inlay Relief Mural (ST-SM-100)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-101": {
-      "hi": {
-        "name": "Red-Crowned Cranes Amid Blossoming Branches Warm Ivory & Gold Relief Mural (ST-SM-101)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Red-Crowned Cranes Amid Blossoming Branches Warm Ivory & Gold Relief Mural (ST-SM-101)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-102": {
-      "hi": {
-        "name": "Arched Moorish Geometric Arabesque Latticework Backlit Ivory Relief Mural (ST-SM-102)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Arched Moorish Geometric Arabesque Latticework Backlit Ivory Relief Mural (ST-SM-102)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-103": {
-      "hi": {
-        "name": "Tirupati Balaji with Floral Garlands & Golden Kirtimukha Arch Relief Mural (ST-SM-103)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "Black Basalt & Gold-Leaf Polychrome Stone Relief",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Tirupati Balaji with Floral Garlands & Golden Kirtimukha Arch Relief Mural (ST-SM-103)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "Black Basalt & Gold-Leaf Polychrome Stone Relief",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-104": {
-      "hi": {
-        "name": "Split-Face & Honed Sandstone with Twin Backlit Heritage Jaali Arches Relief Mural (ST-SM-104)",
-        "category": "वास्तुकला और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "Warm Beige Sandstone / Split-Face Natural Stone",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Split-Face & Honed Sandstone with Twin Backlit Heritage Jaali Arches Relief Mural (ST-SM-104)",
-        "category": "સ્થાપત્ય અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "Warm Beige Sandstone / Split-Face Natural Stone",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-105": {
-      "hi": {
-        "name": "Intertwining Botanical Vines, Blossoms & Seed Pods Ivory Sandstone Relief Mural (ST-SM-105)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Intertwining Botanical Vines, Blossoms & Seed Pods Ivory Sandstone Relief Mural (ST-SM-105)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-106": {
-      "hi": {
-        "name": "Black Basalt & Gold-Leaf Jain Tirthankara Beneath Ornate Parikar Arch Relief Mural (ST-SM-106)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "Black Basalt / Natural Charcoal Stone with Gold Accents",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Black Basalt & Gold-Leaf Jain Tirthankara Beneath Ornate Parikar Arch Relief Mural (ST-SM-106)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "Black Basalt / Natural Charcoal Stone with Gold Accents",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-107": {
-      "hi": {
-        "name": "Topographic Organic Flowing Ribbed Contours Ivory & Beige Relief Mural (ST-SM-107)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Topographic Organic Flowing Ribbed Contours Ivory & Beige Relief Mural (ST-SM-107)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-108": {
-      "hi": {
-        "name": "CNC-Carved Faceted Wave-Cell Sculpted Texture Ivory Relief Mural (ST-SM-108)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "CNC-Carved Faceted Wave-Cell Sculpted Texture Ivory Relief Mural (ST-SM-108)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-109": {
-      "hi": {
-        "name": "Jain Tirthankara Parshvanatha Beneath Grand Parikar Arch Ivory & Gold Relief Mural (ST-SM-109)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
-        "orientation": "पोर्ट्रेट (लंबवत)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Jain Tirthankara Parshvanatha Beneath Grand Parikar Arch Ivory & Gold Relief Mural (ST-SM-109)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
-        "orientation": "પોર્ટ્રેટ (ઊભું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-110": {
-      "hi": {
-        "name": "Lord Ganesha Seated on Blooming Lotus Pedestal Ivory Sandstone Relief Mural (ST-SM-110)",
-        "category": "आध्यात्मिक और विरासत रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Lord Ganesha Seated on Blooming Lotus Pedestal Ivory Sandstone Relief Mural (ST-SM-110)",
-        "category": "આધ્યાત્મિક અને વારસાગત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-111": {
-      "hi": {
-        "name": "Majestic Peacock on Rocks Beneath Blossoming Branches Ivory Sandstone Relief Mural (ST-SM-111)",
-        "category": "प्रकृति और वन्यजीव रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "लैंडस्केप (क्षैतिज)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Majestic Peacock on Rocks Beneath Blossoming Branches Ivory Sandstone Relief Mural (ST-SM-111)",
-        "category": "પ્રકૃતિ અને વન્યજીવ રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "લેન્ડસ્કેપ (આડું)",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-112": {
-      "hi": {
-        "name": "Backlit Checkerboard Fluted & Textured Block Warm Beige Relief Mural (ST-SM-112)",
-        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
-        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
-        "orientation": "चौकोर (वर्गाकार)",
-        "dimensions": "कस्टम साइज़ उपलब्ध",
-        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
-        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
-      },
-      "gu": {
-        "name": "Backlit Checkerboard Fluted & Textured Block Warm Beige Relief Mural (ST-SM-112)",
-        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
-        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
-        "orientation": "ચોરસ",
-        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
-        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
-        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
-      }
-    },
-    "ST-SM-113": {
-      "hi": {
-        "name": "3D Tumbling-Block Fluted Chevron Geometric Ivory Relief Mural (ST-SM-113)",
+        "name": "Parametric Flowing Stepped Wave Contours Ivory Relief Mural (ST-SM-100)",
         "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
         "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
@@ -2251,7 +1991,7 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "3D Tumbling-Block Fluted Chevron Geometric Ivory Relief Mural (ST-SM-113)",
+        "name": "Parametric Flowing Stepped Wave Contours Ivory Relief Mural (ST-SM-100)",
         "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
         "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
@@ -2260,10 +2000,170 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-114": {
+    "ST-SM-101": {
       "hi": {
-        "name": "Tropical Monstera Leaves & Hibiscus Blossoms Warm Sandstone Relief Mural (ST-SM-114)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
+        "name": "Radiating Geometric Network & Raised Dot Constellation Golden Sandstone Relief Mural (ST-SM-101)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्डन-टैन सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Radiating Geometric Network & Raised Dot Constellation Golden Sandstone Relief Mural (ST-SM-101)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડન-ટેન સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-102": {
+      "hi": {
+        "name": "Parametric Vertical Fluted Wave Slats Warm Sandstone Relief Mural (ST-SM-102)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Parametric Vertical Fluted Wave Slats Warm Sandstone Relief Mural (ST-SM-102)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-103": {
+      "hi": {
+        "name": "Chevron-Fluted Ivory Stone with 3D Monochrome Spheres Relief Mural (ST-SM-103)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Chevron-Fluted Ivory Stone with 3D Monochrome Spheres Relief Mural (ST-SM-103)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-104": {
+      "hi": {
+        "name": "Pleated Radial Rosettes & Raised Spheres White Carrara Marble Relief Mural (ST-SM-104)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Pleated Radial Rosettes & Raised Spheres White Carrara Marble Relief Mural (ST-SM-104)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-105": {
+      "hi": {
+        "name": "Faceted Geometric & Concentric Mandala Discs Ivory Relief Mural (ST-SM-105)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Faceted Geometric & Concentric Mandala Discs Ivory Relief Mural (ST-SM-105)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-106": {
+      "hi": {
+        "name": "Faceted Geometric & Backlit Golden-Bronze Mandala Discs Ivory Relief Mural (ST-SM-106)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "गोल्ड एक्सेंट के साथ आइवरी व्हाइट सैंडस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Faceted Geometric & Backlit Golden-Bronze Mandala Discs Ivory Relief Mural (ST-SM-106)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "ગોલ્ડ એક્સેન્ટ સાથે આઇવરી વ્હાઇટ સેન્ડસ્ટોન રિલીफ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-107": {
+      "hi": {
+        "name": "Split-Face Chiseled Stone with Central Recessed Oval Capsule Ivory Relief Mural (ST-SM-107)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / स्प्लिट-फेस प्राकृतिक पत्थर",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Split-Face Chiseled Stone with Central Recessed Oval Capsule Ivory Relief Mural (ST-SM-107)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / સ્પ્લિટ-ફેસ કુદરતી પથ્થર",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-108": {
+      "hi": {
+        "name": "Geometric Stepped-Triangle & Backlit LED Recess Warm Taupe Relief Mural (ST-SM-108)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म टौप सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Geometric Stepped-Triangle & Backlit LED Recess Warm Taupe Relief Mural (ST-SM-108)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ ટોપ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-109": {
+      "hi": {
+        "name": "Bauhaus Geometric Fluted & Curved-Arc Composition Ivory Relief Mural (ST-SM-109)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
         "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
         "orientation": "लैंडस्केप (क्षैतिज)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
@@ -2271,8 +2171,8 @@
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Tropical Monstera Leaves & Hibiscus Blossoms Warm Sandstone Relief Mural (ST-SM-114)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
+        "name": "Bauhaus Geometric Fluted & Curved-Arc Composition Ivory Relief Mural (ST-SM-109)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
         "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
         "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
@@ -2280,21 +2180,121 @@
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
       }
     },
-    "ST-SM-115": {
+    "ST-SM-110": {
       "hi": {
-        "name": "Blooming Lotus Flowers, Buds & Veined Lily Pads Golden Sandstone Relief Mural (ST-SM-115)",
-        "category": "वनस्पति और पुष्प रिलीफ म्यूरल",
-        "stoneMaterial": "गोल्डन-टैन सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "name": "Basketweave Fluted & Split-Textured Geometric Block Ivory Sandstone Relief Mural (ST-SM-110)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Basketweave Fluted & Split-Textured Geometric Block Ivory Sandstone Relief Mural (ST-SM-110)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-111": {
+      "hi": {
+        "name": "Contemporary Curved Track & Emerald Green Marble Capsule Inlay Relief Mural (ST-SM-111)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "मल्टी-टोन प्राकृतिक मार्बल और सैंडस्टोन इनले रिलीफ",
         "orientation": "पोर्ट्रेट (लंबवत)",
         "dimensions": "कस्टम साइज़ उपलब्ध",
         "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
         "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
       },
       "gu": {
-        "name": "Blooming Lotus Flowers, Buds & Veined Lily Pads Golden Sandstone Relief Mural (ST-SM-115)",
-        "category": "વનસ્પતિ અને પુષ્પ રિલીફ મ્યુરલ",
-        "stoneMaterial": "ગોલ્ડન-ટેન સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "name": "Contemporary Curved Track & Emerald Green Marble Capsule Inlay Relief Mural (ST-SM-111)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "મલ્ટી-ટોન કુદરતી માર્બલ અને સેન્ડસ્ટોન ઇનલે રિલીફ",
         "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-112": {
+      "hi": {
+        "name": "Topographic Organic Flowing Ribbed Contours Ivory & Beige Relief Mural (ST-SM-112)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी क्रीम सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "पोर्ट्रेट (लंबवत)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Topographic Organic Flowing Ribbed Contours Ivory & Beige Relief Mural (ST-SM-112)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી ક્રીમ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "પોર્ટ્રેટ (ઊભું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-113": {
+      "hi": {
+        "name": "CNC-Carved Faceted Wave-Cell Sculpted Texture Ivory Relief Mural (ST-SM-113)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "CNC-Carved Faceted Wave-Cell Sculpted Texture Ivory Relief Mural (ST-SM-113)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-114": {
+      "hi": {
+        "name": "Backlit Checkerboard Fluted & Textured Block Warm Beige Relief Mural (ST-SM-114)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "वॉर्म बेज सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "चौकोर (वर्गाकार)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "Backlit Checkerboard Fluted & Textured Block Warm Beige Relief Mural (ST-SM-114)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "વોર્મ બેજ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "ચોરસ",
+        "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
+        "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
+        "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
+      }
+    },
+    "ST-SM-115": {
+      "hi": {
+        "name": "3D Tumbling-Block Fluted Chevron Geometric Ivory Relief Mural (ST-SM-115)",
+        "category": "समकालीन और अमूर्त रिलीफ म्यूरल",
+        "stoneMaterial": "आइवरी व्हाइट सैंडस्टोन / प्राकृतिक लाइमस्टोन रिलीफ",
+        "orientation": "लैंडस्केप (क्षैतिज)",
+        "dimensions": "कस्टम साइज़ उपलब्ध",
+        "finish": "हस्त-निर्मित मैट / होंड प्राकृतिक पत्थर",
+        "application": "फीचर वॉल, फ़ोयर, पूजा कक्ष, लॉबी और फसाद"
+      },
+      "gu": {
+        "name": "3D Tumbling-Block Fluted Chevron Geometric Ivory Relief Mural (ST-SM-115)",
+        "category": "સમકાલીન અને અમૂર્ત રિલીફ મ્યુરલ",
+        "stoneMaterial": "આઇવરી વ્હાઇટ સેન્ડસ્ટોન / કુદરતી લાઇમસ્ટોન રિલીફ",
+        "orientation": "લેન્ડસ્કેપ (આડું)",
         "dimensions": "કસ્ટમ સાઈઝ ઉપલબ્ધ",
         "finish": "હસ્ત-નિર્મિત મેટ / હોન્ડ કુદરતી પથ્થર",
         "application": "ફીચર વોલ, ફોયર, પૂજા રૂમ, લોબી અને ફસાડ"
