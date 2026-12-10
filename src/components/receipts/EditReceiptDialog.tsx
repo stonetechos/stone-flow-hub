@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { updateReceipt, type ReceiptRow } from "@/lib/receipts/api";
+import { EntityPicker } from "@/components/forms/EntityPicker";
 import { RECEIPT_METHODS, RECEIPT_METHOD_LABELS, type ReceiptMethod } from "@/lib/receipts/schema";
 import { invalidateReceipt } from "@/lib/query-invalidation";
 import { toUserMessage } from "@/lib/errors";
@@ -62,6 +63,11 @@ export function EditReceiptDialog({
   const [tds, setTds] = useState<number>(0);
   const [charges, setCharges] = useState<number>(0);
   const [remarks, setRemarks] = useState("");
+  const [paidToType, setPaidToType] = useState<"company" | "vendor" | "agency" | "other">(
+    "company",
+  );
+  const [paidToVendorId, setPaidToVendorId] = useState<string | null>(null);
+  const [paidToOtherName, setPaidToOtherName] = useState("");
 
   const handleMethodChange = (v: ReceiptMethod) => {
     setMethod(v);
@@ -113,6 +119,19 @@ export function EditReceiptDialog({
   const mutation = useMutation({
     mutationFn: async () => {
       if (!receipt) return;
+      let paidToTag = "";
+      if (paidToType === "vendor" && paidToVendorId) {
+        paidToTag = `[Paid To: Vendor | VENDOR_ID:${paidToVendorId}]`;
+      } else if (paidToType === "agency" && paidToOtherName.trim()) {
+        paidToTag = `[Paid To: Agency — ${paidToOtherName.trim()}]`;
+      } else if (paidToType === "other" && paidToOtherName.trim()) {
+        paidToTag = `[Paid To: Misc Ledger — ${paidToOtherName.trim()}]`;
+      }
+      const cleanRemarks = remarks
+        .replace(/\[Paid To:[^\]]*\]/g, "")
+        .replace(/\s*·\s*$/, "")
+        .trim();
+      const combinedRemarks = [cleanRemarks, paidToTag].filter(Boolean).join(" · ") || null;
       return updateReceipt(receipt.id, {
         received_at: receivedAt,
         amount,
@@ -124,7 +143,7 @@ export function EditReceiptDialog({
         cheque_date: chequeDate || null,
         tds_amount: tds,
         bank_charges: charges,
-        remarks: remarks.trim() || null,
+        remarks: combinedRemarks,
       });
     },
     onSuccess: () => {
@@ -323,6 +342,53 @@ export function EditReceiptDialog({
                 placeholder="0"
                 className="h-9 text-xs font-mono"
               />
+            </div>
+          </div>
+
+          {/* Paid To (QR / GPay / Recipient) */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-slate-700">
+              Paid To (QR / GPay / Recipient)
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <Select
+                value={paidToType}
+                onValueChange={(v) => setPaidToType(v as "company" | "vendor" | "agency" | "other")}
+              >
+                <SelectTrigger className="h-9 text-xs">
+                  <SelectValue placeholder="Paid To…" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="company">Company / Self Account</SelectItem>
+                  <SelectItem value="vendor">Vendor QR / Account</SelectItem>
+                  <SelectItem value="agency">Agency QR / Account</SelectItem>
+                  <SelectItem value="other">Other Person (Misc Ledger)</SelectItem>
+                </SelectContent>
+              </Select>
+              {paidToType === "vendor" && (
+                <EntityPicker
+                  type="vendor"
+                  value={paidToVendorId}
+                  onChange={(v) => setPaidToVendorId(v)}
+                  placeholder="Select vendor…"
+                />
+              )}
+              {paidToType === "agency" && (
+                <Input
+                  value={paidToOtherName}
+                  onChange={(e) => setPaidToOtherName(e.target.value)}
+                  placeholder="Enter installation agency name…"
+                  className="h-9 text-xs"
+                />
+              )}
+              {paidToType === "other" && (
+                <Input
+                  value={paidToOtherName}
+                  onChange={(e) => setPaidToOtherName(e.target.value)}
+                  placeholder="Enter person's name (Misc Ledger)…"
+                  className="h-9 text-xs"
+                />
+              )}
             </div>
           </div>
 
