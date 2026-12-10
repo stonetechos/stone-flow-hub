@@ -84,6 +84,8 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/stone-basins-catalog.json")).default.items as RawCatalogRecord;
     case "stone-murals":
       return (await import("@/data/stone-murals-catalog.json")).default.items as RawCatalogRecord;
+    case "stone-agates":
+      return (await import("@/data/stone-agates-catalog.json")).default.items as RawCatalogRecord;
     case "installations":
       return (await import("@/data/installed-works-gallery.json")).default as RawCatalogRecord;
     case "cladding":
@@ -101,6 +103,7 @@ export type ProductTab =
   | "sculptures"
   | "stone-basins"
   | "stone-murals"
+  | "stone-agates"
   | "installations";
 
 export interface CatalogItemSpec {
@@ -449,6 +452,9 @@ export function MasterProductCatalog({
   const [muralI18n, setMuralI18n] = useState<{
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
+  const [agateI18n, setAgateI18n] = useState<{
+    items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
+  } | null>(null);
 
   useEffect(() => {
     if (loadedCatalogs[currentTab]) return;
@@ -497,6 +503,23 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [lang, currentTab, muralI18n]);
+
+  useEffect(() => {
+    if (lang === "en" || currentTab !== "stone-agates" || agateI18n) return;
+    let cancelled = false;
+    void import("@/data/stone-agates-i18n.json").then((mod) => {
+      if (!cancelled) {
+        setAgateI18n(
+          mod.default as {
+            items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
+          },
+        );
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, currentTab, agateI18n]);
 
   useEffect(() => {
     if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
@@ -784,6 +807,44 @@ export function MasterProductCatalog({
                 val: orientation,
               },
               { label: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finish", val: finish },
+            ],
+          };
+        });
+      case "stone-agates":
+        return activeRawRows.map((s) => {
+          const code = String(s.code || s.id);
+          const loc = lang !== "en" && agateI18n ? agateI18n.items?.[code]?.[lang] : undefined;
+          const name = loc?.name || String(s.name || "");
+          const category = loc?.category || String(s.category || "Stone Agates");
+          const stoneMaterial =
+            loc?.stoneMaterial || String(s.stoneMaterial || "Semi-Precious Agate Slab");
+          const finish = loc?.finish || String(s.finish || "High-Gloss Mirror Polished");
+          const application =
+            loc?.application || String(s.application || "Backlit Feature Walls & Counters");
+          return {
+            id: code,
+            code,
+            name,
+            category,
+            subCategory: category,
+            stoneType: stoneMaterial,
+            material: stoneMaterial,
+            sizes: loc?.dimensions || String(s.dimensions || "2440 × 1220 mm"),
+            price: 0,
+            unit: "pc",
+            details: application,
+            desc: application,
+            badge: "Semi-Precious",
+            image: String(s.image || ""),
+            specs: [
+              {
+                label: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finish",
+                val: finish,
+              },
+              {
+                label: lang === "gu" ? "સાઈઝ" : lang === "hi" ? "साइज़" : "Size",
+                val: loc?.dimensions || String(s.dimensions || "2440 × 1220 mm"),
+              },
             ],
           };
         });
@@ -1163,6 +1224,41 @@ export function MasterProductCatalog({
                 "Export-Grade Wooden Crating",
               ],
     },
+    "stone-agates": {
+      subtitle:
+        lang === "gu"
+          ? "સેમી-પ્રેશિયસ નેચરલ એગેટ, ક્વાર્ટ્ઝ, જેસ્પર, ફોસિલ અને ટાઇગર આઇ સ્લેબ્સ"
+          : lang === "hi"
+            ? "सेमी-प्रेशियस नेचुरल एगेट, क्वार्ट्ज़, जैस्पर, फ़ॉसिल व टाइगर आई स्लैब्स"
+            : "Semi-Precious Natural Agate, Quartz, Jasper, Fossil & Tiger Eye Gemstone Slabs",
+      summary:
+        lang === "gu"
+          ? "બેકલિટ ફીચર વોલ, બાર કાઉન્ટર અને લક્ઝરી ઇન્ટિરિયર માટે ૪૪ ક્યુરેટેડ સેમી-પ્રેશિયસ સ્ટોન એગેટ સ્લેબ્સ."
+          : lang === "hi"
+            ? "बैकलिट फीचर वॉल, बार काउंटर व लक्ज़री इंटीरियर के लिए 44 क्यूरेटेड सेमी-प्रेशियस स्टोन एगेट स्लैब्स।"
+            : "44 curated semi-precious stone agate and gemstone slabs crafted for backlit feature walls, bar counters, and luxury interiors.",
+      highlights:
+        lang === "gu"
+          ? [
+              "ટ્રાન્સલુસન્ટ બેકલિટ વિકલ્પ",
+              "૪૪ ક્યુરેટેડ સ્લેબ્સ",
+              "મિરર પોલિશ્ડ ફિનિશ",
+              "કસ્ટમ કટ-ટુ-સાઈઝ",
+            ]
+          : lang === "hi"
+            ? [
+                "ट्रांसलूसेंट बैकलिट विकल्प",
+                "44 क्यूरेटेड स्लैब्स",
+                "मिरर पॉलिश्ड फ़िनिश",
+                "कस्टम कट-टू-साइज़",
+              ]
+            : [
+                "Translucent Backlit Option",
+                "44 Curated Slabs",
+                "Mirror Polished Finish",
+                "Custom Cut-to-Size",
+              ],
+    },
     sculptures: {
       subtitle:
         lang === "gu"
@@ -1394,6 +1490,41 @@ export function MasterProductCatalog({
                 "Export-Grade Wooden Crating",
               ],
     },
+    "stone-agates": {
+      subtitle:
+        lang === "gu"
+          ? "સેમી-પ્રેશિયસ નેચરલ એગેટ, ક્વાર્ટ્ઝ, જેસ્પર, ફોસિલ અને ટાઇગર આઇ સ્લેબ્સ"
+          : lang === "hi"
+            ? "सेमी-प्रेशियस नेचुरल एगेट, क्वार्ट्ज़, जैस्पर, फ़ॉसिल व टाइगर आई स्लैब्स"
+            : "Semi-Precious Natural Agate, Quartz, Jasper, Fossil & Tiger Eye Gemstone Slabs",
+      summary:
+        lang === "gu"
+          ? "બેકલિટ ફીચર વોલ, બાર કાઉન્ટર અને લક્ઝરી ઇન્ટિરિયર માટે ૪૪ ક્યુરેટેડ સેમી-પ્રેશિયસ સ્ટોન એગેટ સ્લેબ્સ."
+          : lang === "hi"
+            ? "बैकलिट फीचर वॉल, बार काउंटर व लक्ज़री इंटीरियर के लिए 44 क्यूरेटेड सेमी-प्रेशियस स्टोन एगेट स्लैब्स।"
+            : "44 curated semi-precious stone agate and gemstone slabs crafted for backlit feature walls, bar counters, and luxury interiors.",
+      highlights:
+        lang === "gu"
+          ? [
+              "ટ્રાન્સલુસન્ટ બેકલિટ વિકલ્પ",
+              "૪૪ ક્યુરેટેડ સ્લેબ્સ",
+              "મિરર પોલિશ્ડ ફિનિશ",
+              "કસ્ટમ કટ-ટુ-સાઈઝ",
+            ]
+          : lang === "hi"
+            ? [
+                "ट्रांसलूसेंट बैकलिट विकल्प",
+                "44 क्यूरेटेड स्लैब्स",
+                "मिरर पॉलिश्ड फ़िनिश",
+                "कस्टम कट-टू-साइज़",
+              ]
+            : [
+                "Translucent Backlit Option",
+                "44 Curated Slabs",
+                "Mirror Polished Finish",
+                "Custom Cut-to-Size",
+              ],
+    },
     sculptures: {
       countLabel: lang === "gu" ? "કલાકૃતિઓ" : lang === "hi" ? "कलाकृतियां" : "Creations",
     },
@@ -1469,6 +1600,25 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "पाषाण मूर्तियां एवं कलाकृतियां (९९)"
                 : "STONE SCULPTURES & ARTICLES (99)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("stone-agates")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "stone-agates"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "સ્ટોન એગેટ્સ (૪૪)"
+              : lang === "hi"
+                ? "स्टोन एगेट्स (४४)"
+                : "STONE AGATES (44)"}
           </span>
         </button>
 

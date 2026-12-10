@@ -610,6 +610,44 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
+          {/* 4d. Stone Agates Catalogue */}
+          <div className="rounded-xl border border-indigo-500/25 bg-indigo-500/5 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                {lang === "gu"
+                  ? "સ્ટોન એગેટ્સ કલેક્શન"
+                  : lang === "hi"
+                    ? "स्टोन एगेट्स कलेक्शन"
+                    : "Stone Agates Collection"}
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_Stone_Agates_Catalogue_English.pdf"
+                download="StoneTech_Stone_Agates_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Agates_Catalogue_Hindi.pdf"
+                download="StoneTech_Stone_Agates_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stone_Agates_Catalogue_Gujarati.pdf"
+                download="StoneTech_Stone_Agates_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
           {/* 5. Flexible Clay Veneers Catalogue (Penultimate Product Catalogue) */}
           <div className="rounded-xl border border-orange-500/25 bg-orange-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
