@@ -228,7 +228,14 @@ export function CustomerLedgerPanel({
                           {r.ref_no}
                         </Link>
                       ) : (
-                        r.ref_no
+                        <div>
+                          <span>{r.ref_no}</span>
+                          {r.note && (
+                            <div className="text-[11px] font-normal text-muted-foreground mt-0.5">
+                              {r.note}
+                            </div>
+                          )}
+                        </div>
                       )}
                     </TableCell>
                     <TableCell className="text-right font-mono">

@@ -268,7 +268,7 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
     supabase
       .from("dispatches")
       .select(
-        "id, dispatch_no, dispatch_date, status, carting_charge, notes, sales_order_id, customer_id, created_at, sales_order:sales_orders!dispatches_sales_order_id_fkey(id, quote_id), items:dispatch_items(id, product_id, description, quantity, unit_price, line_total)",
+        "id, dispatch_no, dispatch_date, status, carting_charge, notes, sales_order_id, customer_id, created_at, sales_order:sales_orders!dispatches_sales_order_id_fkey(id, quote_id), items:dispatch_items(id, product_id, description, quantity)",
       )
       .eq("customer_id", customerId)
       .neq("status", "cancelled"),
