@@ -1415,6 +1415,25 @@ function LineItemsEditor({
             + Add Local Carting
           </Button>
 
+          {/* Civil Work Quick-Add */}
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              addMut.mutate({
+                description: "Civil Work",
+                quantity: 1,
+                unit: "lumpsum",
+                unitPrice: 0,
+              })
+            }
+            disabled={addMut.isPending}
+            className="h-8 border-teal-300 bg-teal-50 text-teal-900 hover:bg-teal-100 hover:text-teal-950 text-xs font-medium cursor-pointer"
+            title="Add Civil Work (waterwall pond, plumbing, etc.) with manual amount & client bifurcation"
+          >
+            + Add Civil Work
+          </Button>
+
           {/* Generic Add Line */}
           <Button
             size="sm"
@@ -1906,15 +1925,23 @@ function LineItemsEditor({
                     <div className="col-span-2 md:col-span-12 mt-1 pt-2 border-t border-dashed border-border/70">
                       <div className="flex items-center justify-between mb-1">
                         <label className="text-xs font-medium text-muted-foreground">
-                          Product Notes (Material Details & Size Specs)
+                          {(r.description ?? "").toLowerCase().includes("civil work")
+                            ? "Civil Work Details & Client Bifurcation"
+                            : "Item Notes & Specifications"}
                         </label>
                         <span className="text-[10px] text-muted-foreground">
-                          Blank box for describing slabs, thickness, finish, dimensions, etc.
+                          {(r.description ?? "").toLowerCase().includes("civil work")
+                            ? "Describe civil work scope (pond, plumbing, etc.) & bifurcation for the client."
+                            : "Optional details for material, finish, or custom specifications."}
                         </span>
                       </div>
                       <Textarea
                         rows={2}
-                        placeholder="Describe what exactly the material is and the size specs (e.g. 50mm sandstone, honed, 4ft × 2ft slab sizes, chamfered edges)..."
+                        placeholder={
+                          (r.description ?? "").toLowerCase().includes("civil work")
+                            ? "Describe civil work details (e.g. waterwall pond, plumbing, waterproofing) and any bifurcation to convey to the client..."
+                            : "Describe material, finish, colour, or custom specifications (if applicable)..."
+                        }
                         value={r.notes ?? ""}
                         onChange={(e) => updateRow(r.id, "notes", e.target.value)}
                         onBlur={() => commit(r.id, "notes", original)}
