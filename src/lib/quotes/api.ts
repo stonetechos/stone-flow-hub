@@ -280,33 +280,44 @@ async function hydrateQuotesRelationsSplit(
 }
 
 export async function listQuotes(query = ""): Promise<QuoteListItem[]> {
-  const s = sanitizeSearch(query);
-  let q = getDb()
+  const s = sanitizeSearch(query).toLowerCase();
+  const q = getDb()
     .from("quotes")
     .select(SELECT_LIST_FIELDS)
     .order("created_at", { ascending: false })
-    .limit(s ? 100 : 60);
-  if (s) q = q.or(`quote_no.ilike.%${s}%,notes.ilike.%${s}%`);
+    .limit(s ? 200 : 60);
   const { data, error } = await q;
 
+  const filterByQuery = (items: QuoteListItem[]) => {
+    if (!s) return items;
+    return items.filter(
+      (it) =>
+        (it.quote_no ?? "").toLowerCase().includes(s) ||
+        (it.notes ?? "").toLowerCase().includes(s) ||
+        (it.customer?.name ?? "").toLowerCase().includes(s) ||
+        (it.project?.name ?? "").toLowerCase().includes(s),
+    );
+  };
+
   if (!error) {
-    return ((data ?? []) as unknown as QuoteListItem[]).map((item) =>
-      reconcileQuoteItem(item, false),
+    return filterByQuery(
+      ((data ?? []) as unknown as QuoteListItem[]).map((item) => reconcileQuoteItem(item, false)),
     );
   }
 
   if (isQueryTimeoutError(error)) {
     console.warn("[quotes] listQuotes hit statement timeout; using split hydration fallback");
-    let baseQ = getDb()
+    const baseQ = getDb()
       .from("quotes")
       .select(QUOTE_CORE_LIST_COLUMNS)
       .order("created_at", { ascending: false })
-      .limit(60);
-    if (s) baseQ = baseQ.or(`quote_no.ilike.%${s}%,notes.ilike.%${s}%`);
+      .limit(s ? 200 : 60);
     const { data: baseData, error: baseErr } = await baseQ;
     if (baseErr) throw new AppError(mapDbError(baseErr));
-    return hydrateQuotesRelationsSplit(
-      (baseData ?? []) as unknown as Array<Record<string, unknown>>,
+    return filterByQuery(
+      await hydrateQuotesRelationsSplit(
+        (baseData ?? []) as unknown as Array<Record<string, unknown>>,
+      ),
     );
   }
 
