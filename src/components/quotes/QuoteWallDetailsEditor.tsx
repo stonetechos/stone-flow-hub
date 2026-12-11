@@ -789,9 +789,9 @@ export function QuoteWallDetailsEditor({
           </div>
         </CardHeader>
 
-        {!collapsed && (
+        {!collapsed && walls.length > 0 && (
           <CardContent className="p-3 sm:p-4 space-y-4">
-            {walls.length === 0 ? (
+            {false ? (
               <div className="flex flex-col items-center justify-center p-6 text-center rounded-lg border border-dashed border-border bg-muted/10">
                 <Ruler className="h-8 w-8 text-muted-foreground/60 mb-2" />
                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
