@@ -152,6 +152,14 @@ export async function getCompanyProfitabilityAndTargets(
       invsByProj.set(i.project_id, list);
     }
   }
+  const dispsByProj = new Map<string, Array<{ id: string }>>();
+  for (const d of (dispatchesRes.data ?? []) as Array<{ id: string; project_id: string | null }>) {
+    if (d.project_id) {
+      const list = dispsByProj.get(d.project_id) || [];
+      list.push({ id: d.id });
+      dispsByProj.set(d.project_id, list);
+    }
+  }
 
   const companyTargetProfit = 50_00_000;
   const isDemo = isDemoModeClient();
@@ -274,10 +282,15 @@ export async function getCompanyProfitabilityAndTargets(
 
     const totalCosts = Math.max(manualCostSum, loggedCostSum);
 
-    // Effective revenue for profit: cash received if collected, otherwise invoiced/quoted
-    const effectiveRevenue = moneyCollected > 0 ? moneyCollected : invoicedValue || quotedValue;
+    // Effective revenue: ONLY material actually sent (invoices + delivery challans), NEVER un-dispatched quotes
+    const hasDispatch = (dispsByProj.get(p.id) || []).length > 0;
+    const suppliedValue = invoicedValue > 0 ? invoicedValue : hasDispatch ? quotedValue : 0;
+    const effectiveRevenue = suppliedValue;
+    const pendingCollection = Math.max(0, suppliedValue - moneyCollected);
+    const hasMissingPurchase = effectiveRevenue > 0 && purchaseCost <= 0;
     const netProfit = effectiveRevenue > 0 ? effectiveRevenue - totalCosts : 0;
-    const marginPct = effectiveRevenue > 0 ? (netProfit / effectiveRevenue) * 100 : 0;
+    const marginPct =
+      effectiveRevenue > 0 && !hasMissingPurchase ? (netProfit / effectiveRevenue) * 100 : 0;
 
     if (effectiveRevenue > 0 || totalCosts > 0) {
       scorecardMap[spKey].dealsCount += 1;
