@@ -84,6 +84,8 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/stone-basins-catalog.json")).default.items as RawCatalogRecord;
     case "stone-murals":
       return (await import("@/data/stone-murals-catalog.json")).default.items as RawCatalogRecord;
+    case "pu-panels":
+      return (await import("@/data/pu-panels-catalog.json")).default.items as RawCatalogRecord;
     case "installations":
       return (await import("@/data/installed-works-gallery.json")).default as RawCatalogRecord;
     case "cladding":
@@ -101,6 +103,7 @@ export type ProductTab =
   | "sculptures"
   | "stone-basins"
   | "stone-murals"
+  | "pu-panels"
   | "installations";
 
 export interface CatalogItemSpec {
@@ -449,6 +452,9 @@ export function MasterProductCatalog({
   const [muralI18n, setMuralI18n] = useState<{
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
+  const [puPanelI18n, setPuPanelI18n] = useState<{
+    items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
+  } | null>(null);
   const [agateI18n, setAgateI18n] = useState<{
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
@@ -500,6 +506,23 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [lang, currentTab, muralI18n]);
+
+  useEffect(() => {
+    if (lang === "en" || currentTab !== "pu-panels" || puPanelI18n) return;
+    let cancelled = false;
+    void import("@/data/pu-panels-i18n.json").then((mod) => {
+      if (!cancelled) {
+        setPuPanelI18n(
+          mod.default as {
+            items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
+          },
+        );
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, currentTab, puPanelI18n]);
 
   useEffect(() => {
     if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
@@ -785,6 +808,39 @@ export function MasterProductCatalog({
               {
                 label: lang === "gu" ? "ઓરિએન્ટેશન" : lang === "hi" ? "ओरिएंटेशन" : "Orientation",
                 val: orientation,
+              },
+              { label: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finish", val: finish },
+            ],
+          };
+        });
+      case "pu-panels":
+        return activeRawRows.map((s) => {
+          const code = String(s.code || s.id);
+          const loc = lang !== "en" && puPanelI18n ? puPanelI18n.items?.[code]?.[lang] : undefined;
+          const name = loc?.name || String(s.name || "");
+          const finish = loc?.finish || String(s.finish || "High-Density PU Stone");
+          const description = loc?.description || String(s.description || "");
+          const thickness = String(s.thickness || "");
+          const size = String(s.size || "600 × 1200 mm");
+          return {
+            id: code,
+            code,
+            name,
+            category: "PU Panels",
+            subCategory: String(s.refCode || ""),
+            stoneType: String(s.material || "High-Density Polyurethane (PU) Stone"),
+            material: String(s.material || "High-Density Polyurethane (PU) Stone"),
+            sizes: size,
+            price: 0,
+            unit: "pc",
+            details: description,
+            desc: description,
+            badge: thickness ? `${thickness} PU` : "PU Panel",
+            image: String(s.image || ""),
+            specs: [
+              {
+                label: lang === "gu" ? "જાડાઈ" : lang === "hi" ? "मोटाई" : "Thickness",
+                val: thickness,
               },
               { label: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finish", val: finish },
             ],
@@ -1131,6 +1187,34 @@ export function MasterProductCatalog({
                 "Export-Grade Crate Packaging",
               ],
     },
+    "pu-panels": {
+      subtitle:
+        lang === "gu"
+          ? "હલકા, વોટરપ્રૂફ અને ફાયર-રિટાર્ડન્ટ હાઇ-ડેન્સિટી PU સ્ટોન વોલ પેનલ્સ"
+          : lang === "hi"
+            ? "हल्के, वाटरप्रूफ और अग्निरोधी हाई-डेंसिटी PU स्टोन वॉल पैनल्स"
+            : "Lightweight, Waterproof & Fire-Retardant High-Density Polyurethane (PU) Stone Wall Panels",
+      summary:
+        lang === "gu"
+          ? "ઇન્ટિરિયર અને એક્સટીરિયર ફીચર વોલ્સ માટે ૨૮ અદભુત PU સ્ટોન અને મલ્ટીકલર પેનલ ડિઝાઇન્સ — સરળ અને ઝડપી ઇન્સ્ટોલેશન."
+          : lang === "hi"
+            ? "इंटीरियर और एक्सटीरियर फीचर वॉल्स के लिए 28 आकर्षक PU स्टोन और मल्टीकलर पैनल डिज़ाइन — आसान और तेज़ इंस्टॉलेशन।"
+            : "28 architectural PU stone & multicolour wall panel designs engineered for fast, adhesive-based interior and exterior feature wall installations.",
+      highlights:
+        lang === "gu"
+          ? [
+              "હલકું અને સરળ ઇન્સ્ટોલેશન",
+              "વોટરપ્રૂફ અને ઉધઈ-પ્રતિરોધક",
+              "અગ્નિરોધક અને થર્મલ ઇન્સ્યુલેશન",
+            ]
+          : lang === "hi"
+            ? ["हल्का और आसान इंस्टॉलेशन", "वाटरप्रूफ और दीमक-रोधी", "अग्निरोधी और थर्मल इंसुलेशन"]
+            : [
+                "Lightweight & Fast Adhesive Install",
+                "Waterproof, Termite-Proof & Fire-Retardant",
+                "20mm to 100mm 3D Relief Profiles",
+              ],
+    },
     "stone-murals": {
       subtitle:
         lang === "gu"
@@ -1362,6 +1446,34 @@ export function MasterProductCatalog({
                 "Export-Grade Crate Packaging",
               ],
     },
+    "pu-panels": {
+      subtitle:
+        lang === "gu"
+          ? "હલકા, વોટરપ્રૂફ અને ફાયર-રિટાર્ડન્ટ હાઇ-ડેન્સિટી PU સ્ટોન વોલ પેનલ્સ"
+          : lang === "hi"
+            ? "हल्के, वाटरप्रूफ और अग्निरोधी हाई-डेंसिटी PU स्टोन वॉल पैनल्स"
+            : "Lightweight, Waterproof & Fire-Retardant High-Density Polyurethane (PU) Stone Wall Panels",
+      summary:
+        lang === "gu"
+          ? "ઇન્ટિરિયર અને એક્સટીરિયર ફીચર વોલ્સ માટે ૨૮ અદભુત PU સ્ટોન અને મલ્ટીકલર પેનલ ડિઝાઇન્સ — સરળ અને ઝડપી ઇન્સ્ટોલેશન."
+          : lang === "hi"
+            ? "इंटीरियर और एक्सटीरियर फीचर वॉल्स के लिए 28 आकर्षक PU स्टोन और मल्टीकलर पैनल डिज़ाइन — आसान और तेज़ इंस्टॉलेशन।"
+            : "28 architectural PU stone & multicolour wall panel designs engineered for fast, adhesive-based interior and exterior feature wall installations.",
+      highlights:
+        lang === "gu"
+          ? [
+              "હલકું અને સરળ ઇન્સ્ટોલેશન",
+              "વોટરપ્રૂફ અને ઉધઈ-પ્રતિરોધક",
+              "અગ્નિરોધક અને થર્મલ ઇન્સ્યુલેશન",
+            ]
+          : lang === "hi"
+            ? ["हल्का और आसान इंस्टॉलेशन", "वाटरप्रूफ और दीमक-रोधी", "अग्निरोधी और थर्मल इंसुलेशन"]
+            : [
+                "Lightweight & Fast Adhesive Install",
+                "Waterproof, Termite-Proof & Fire-Retardant",
+                "20mm to 100mm 3D Relief Profiles",
+              ],
+    },
     "stone-murals": {
       subtitle:
         lang === "gu"
@@ -1453,6 +1565,21 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "स्टोन म्यूरल्स (११५)"
                 : "STONE MURALS (115)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("pu-panels")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "pu-panels"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu" ? "PU પેનલ્સ (૨૮)" : lang === "hi" ? "PU पैनल्स (२८)" : "PU PANELS (28)"}
           </span>
         </button>
 

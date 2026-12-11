@@ -397,6 +397,44 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
+          {/* 4d. PU Wall Panels Catalogue */}
+          <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                {lang === "gu"
+                  ? "PU વોલ પેનલ્સ કલેક્શન"
+                  : lang === "hi"
+                    ? "PU वॉल पैनल्स कलेक्शन"
+                    : "PU Wall Panels Collection"}
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">PDF</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_PU_Panels_Catalogue_English.pdf"
+                download="StoneTech_PU_Panels_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_PU_Panels_Catalogue_Hindi.pdf"
+                download="StoneTech_PU_Panels_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_PU_Panels_Catalogue_Gujarati.pdf"
+                download="StoneTech_PU_Panels_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
           {/* 4. Stone Sculptures & Decorative Stone Articles */}
           <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
