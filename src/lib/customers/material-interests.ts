@@ -38,6 +38,10 @@ export const PENDING_NOTE_TAGS: Record<string, string> = {
   waterfall: "[Products of Interest: Waterfall]",
   fountain: "[Products of Interest: Fountain]",
   temple_work_handcrafting: "[Products of Interest: Temple Work Handcrafting]",
+  terracotta_jali_blocks: "[Products of Interest: Terracotta Jali Blocks]",
+  terracotta_bricks: "[Products of Interest: Terracotta Bricks]",
+  grc_jali_blocks: "[Products of Interest: GRC Jali Blocks]",
+  grc_bricks: "[Products of Interest: GRC Bricks]",
 };
 
 export const PENDING_MATERIAL_NOTE_TAG = PENDING_NOTE_TAGS.natural_stone_cladding_tiles;

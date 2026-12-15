@@ -233,6 +233,34 @@ export const STONE_PRODUCTS_CATALOG: CatalogItem[] = [
     defaultUnit: "unit",
     hsnCode: "6802",
   },
+  {
+    id: "sp_terracotta_jali_blocks",
+    name: "Terracotta Jali Blocks",
+    category: "stone_product",
+    defaultUnit: "pcs",
+    hsnCode: "6904",
+  },
+  {
+    id: "sp_terracotta_bricks",
+    name: "Terracotta Bricks",
+    category: "stone_product",
+    defaultUnit: "pcs",
+    hsnCode: "6904",
+  },
+  {
+    id: "sp_grc_jali_blocks",
+    name: "GRC Jali Blocks",
+    category: "stone_product",
+    defaultUnit: "pcs",
+    hsnCode: "6810",
+  },
+  {
+    id: "sp_grc_bricks",
+    name: "GRC Bricks",
+    category: "stone_product",
+    defaultUnit: "pcs",
+    hsnCode: "6810",
+  },
 ];
 
 export const ADHESIVES_CATALOG: CatalogItem[] = [

@@ -158,6 +158,10 @@ export const MATERIAL_OPTIONS: ReadonlyArray<{
   { value: "clay_veneers", label: "Clay Veneers" },
   { value: "pu_panels", label: "PU Panels" },
   { value: "stone_veneer_artwork", label: "Stone Veneer Artwork" },
+  { value: "terracotta_jali_blocks", label: "Terracotta Jali Blocks" },
+  { value: "terracotta_bricks", label: "Terracotta Bricks" },
+  { value: "grc_jali_blocks", label: "GRC Jali Blocks" },
+  { value: "grc_bricks", label: "GRC Bricks" },
   { value: "agate_slabs", label: "Agate Slabs" },
 ];
 
