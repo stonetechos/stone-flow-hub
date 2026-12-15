@@ -101,10 +101,14 @@ describe("getCustomerPaymentStatus", () => {
     expect(CUSTOMER_PAYMENT_STATUS_CONFIG.no_dues.value).toBe("no_dues");
   });
 
-  it("verifies MATERIAL_OPTIONS contains the complete 30-product range including marble, granite, waterfall, fountain, artwork", async () => {
+  it("verifies MATERIAL_OPTIONS contains the complete 34-product range including marble, granite, waterfall, fountain, artwork", async () => {
     const { MATERIAL_OPTIONS } = await import("./schema");
-    expect(MATERIAL_OPTIONS.length).toBe(30);
+    expect(MATERIAL_OPTIONS.length).toBe(34);
     const keys = MATERIAL_OPTIONS.map((m) => m.value);
+    expect(keys).toContain("terracotta_jali_blocks");
+    expect(keys).toContain("terracotta_bricks");
+    expect(keys).toContain("grc_jali_blocks");
+    expect(keys).toContain("grc_bricks");
     expect(keys).toContain("italian_marble_slabs");
     expect(keys).toContain("indian_marble_slabs");
     expect(keys).toContain("granite_slabs");
