@@ -360,7 +360,7 @@ def generate_html(lang="en"):
 <title>{doc_title}</title>
 <style>
 {css}
-.slab-frame {{ width: 52mm; min-width: 52mm; height: 74mm; overflow: hidden; border-radius: 2mm; border: 1px solid rgba(255,255,255,0.12); background: #0f172a; flex-shrink: 0; }}
+.slab-frame {{ width: 100%; height: 74mm; overflow: hidden; border-radius: 2mm; border: 1px solid rgba(255,255,255,0.12); background: #0f172a; }}
 .slab-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 </style>
 </head>
