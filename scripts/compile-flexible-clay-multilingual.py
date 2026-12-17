@@ -885,8 +885,8 @@ def generate_html(lang="en"):
         page_num = 24 + (i // 2)
         s1 = PUNCH_TRAVENTINO[i]
         s2 = PUNCH_TRAVENTINO[i+1]
-        img1_path = os.path.join(ASSETS_DIR, f"{s1['slug']}.jpg")
-        img2_path = os.path.join(ASSETS_DIR, f"{s2['slug']}.jpg")
+        img1_path = os.path.join(ASSETS_DIR, f"pt_{s1['slug']}.jpg")
+        img2_path = os.path.join(ASSETS_DIR, f"pt_{s2['slug']}.jpg")
 
         loc1 = SLABS_I18N.get(s1['code'], {})
         loc2 = SLABS_I18N.get(s2['code'], {})
@@ -1035,8 +1035,8 @@ def generate_html(lang="en"):
         page_num = 30 + (i // 2)
         s1 = PUNCH_SLAT[i]
         s2 = PUNCH_SLAT[i+1]
-        img1_path = os.path.join(ASSETS_DIR, f"{s1['slug']}.jpg")
-        img2_path = os.path.join(ASSETS_DIR, f"{s2['slug']}.jpg")
+        img1_path = os.path.join(ASSETS_DIR, f"ps_{s1['slug']}.jpg")
+        img2_path = os.path.join(ASSETS_DIR, f"ps_{s2['slug']}.jpg")
 
         loc1 = SLABS_I18N.get(s1['code'], {})
         loc2 = SLABS_I18N.get(s2['code'], {})
