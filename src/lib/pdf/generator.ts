@@ -674,12 +674,12 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
             </thead>
             <tbody>
               <tr>
-                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;border-right:1px solid #cbd5e1;">
+                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;border-right:1px solid #cbd5e1;text-align:center;">
                   <div style="font-weight:700;font-size:10.5px;color:#0f172a;line-height:1.4;">${esc(doc.to.name)}</div>
                   ${doc.to.address ? `<div style="color:#475569;margin-top:3px;white-space:pre-line;line-height:1.45;">${esc(doc.to.address)}</div>` : ""}
                   ${!isCash && doc.to.gstin ? `<div style="margin-top:5px;font-weight:600;color:#1e293b;line-height:1.3;">GSTIN ${esc(doc.to.gstin)}</div>` : ""}
                 </td>
-                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;">
+                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;text-align:center;">
                   <div style="font-weight:700;font-size:10.5px;color:#0f172a;line-height:1.4;">${esc(doc.to.name)}</div>
                   ${doc.to.address ? `<div style="color:#475569;margin-top:3px;white-space:pre-line;line-height:1.45;">${esc(doc.to.address)}</div>` : ""}
                   ${!isCash && doc.to.gstin ? `<div style="margin-top:5px;font-weight:600;color:#1e293b;line-height:1.3;">GSTIN ${esc(doc.to.gstin)}</div>` : ""}
@@ -696,12 +696,12 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
             </thead>
             <tbody>
               <tr>
-                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;border-right:1px solid #cbd5e1;">
+                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;border-right:1px solid #cbd5e1;text-align:center;">
                   <div style="font-weight:700;font-size:10.5px;color:#0f172a;line-height:1.4;">${esc(doc.to.name)}</div>
                   ${doc.to.address ? `<div style="color:#475569;margin-top:3px;white-space:pre-line;line-height:1.45;">${esc(doc.to.address)}</div>` : ""}
                   ${!isCash && doc.to.gstin ? `<div style="margin-top:5px;font-weight:600;color:#1e293b;line-height:1.3;">GSTIN ${esc(doc.to.gstin)}</div>` : ""}
                 </td>
-                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;">
+                <td style="width:50%;vertical-align:top !important;padding:10px 14px 12px;text-align:center;">
                   <div style="font-weight:700;font-size:10.5px;color:#0f172a;line-height:1.4;">${esc(doc.to.name)}</div>
                   ${doc.to.address ? `<div style="color:#475569;margin-top:3px;white-space:pre-line;line-height:1.45;">${esc(doc.to.address)}</div>` : ""}
                   ${!isCash && doc.to.gstin ? `<div style="margin-top:5px;font-weight:600;color:#1e293b;line-height:1.3;">GSTIN ${esc(doc.to.gstin)}</div>` : ""}
