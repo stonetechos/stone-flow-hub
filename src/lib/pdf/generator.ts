@@ -379,7 +379,9 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
     : brand.upi_id || STONE_TECH_UPI_ID;
   const qrImgSrc = isDemoBrand
     ? brand.upi_qr_url || ""
-    : brand.upi_qr_url || STONE_TECH_UPI_QR_DATA_URL;
+    : brand.upi_qr_url && brand.upi_qr_url.startsWith("data:")
+      ? brand.upi_qr_url
+      : STONE_TECH_UPI_QR_DATA_URL;
   const bankName = brand.bank_name || (isDemoBrand ? "Axis Corporate Bank" : "Bank of Baroda");
   const branchName =
     brand.bank_branch || (isDemoBrand ? "SG Highway, Ahmedabad" : "Chandlodiya, Ahmedabad");
