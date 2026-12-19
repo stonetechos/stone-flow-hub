@@ -59,7 +59,7 @@ export function ShareStatementDialog({ open, onOpenChange, data }: ShareStatemen
           Array<{ description: string; quantity: number; unit: string; amount: number }>
         > = {};
         for (const d of dispatches as unknown as Array<Record<string, unknown>>) {
-          const ref = String(d.dispatch_number || d.number || d.code || "");
+          const ref = String(d.dispatch_no || d.dispatch_number || d.number || d.code || "");
           if (!ref) continue;
           const items = (d.dispatch_items ?? []) as Array<Record<string, unknown>>;
           map[ref] = items.map((it) => ({
