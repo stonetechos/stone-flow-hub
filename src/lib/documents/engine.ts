@@ -81,6 +81,21 @@ function inr(n: number | string | null | undefined) {
   return formatInr(Number.isFinite(v) ? v : 0);
 }
 
+/** Formats unit rates preserving up to 2 decimals (e.g. 37.25 -> ₹37.25, 165 -> ₹165). */
+function inrRate(n: number | string | null | undefined) {
+  const v = typeof n === "string" ? Number(n) : (n ?? 0);
+  const safe = Number.isFinite(v) ? v : 0;
+  const hasDecimals = Math.abs(safe - Math.round(safe)) > 1e-9;
+  if (!hasDecimals) return formatInr(safe);
+  return (
+    "₹" +
+    safe.toLocaleString("en-IN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })
+  );
+}
+
 function num(n: number | string | null | undefined): number {
   const v = typeof n === "string" ? Number(n) : (n ?? 0);
   return Number.isFinite(v) ? Number(v) : 0;
@@ -219,7 +234,7 @@ export async function buildDocument(entity: DocumentEntity, id: string): Promise
           hsn: (it as { hsn_sac?: string | null }).hsn_sac ?? undefined,
           qty: it.quantity ?? "",
           unit: it.unit ?? "",
-          rate: inr(it.unit_price),
+          rate: inrRate(it.unit_price),
           amount: inr(itemPreTax),
         };
       });
@@ -377,7 +392,7 @@ export async function buildDocument(entity: DocumentEntity, id: string): Promise
           hsn,
           qty: it.quantity,
           unit: it.unit ?? "",
-          rate: inr(it.unit_price),
+          rate: inrRate(it.unit_price),
           amount: inr(itemPreTax),
           image: getLineItemImage(it, imageMap),
           images: getLineItemImages(it, imageMap),
@@ -527,7 +542,7 @@ export async function buildDocument(entity: DocumentEntity, id: string): Promise
           hsn: (it as { hsn_sac?: string | null }).hsn_sac ?? undefined,
           qty: it.quantity,
           unit: it.unit ?? "",
-          rate: inr(it.unit_price),
+          rate: inrRate(it.unit_price),
           amount: inr(itemPreTax),
         };
       });
@@ -626,7 +641,7 @@ export async function buildDocument(entity: DocumentEntity, id: string): Promise
           hsn: (it as { hsn_sac?: string | null }).hsn_sac ?? undefined,
           qty: it.quantity,
           unit: it.unit ?? "",
-          rate: inr(it.unit_price),
+          rate: inrRate(it.unit_price),
           amount: inr(itemPreTax),
           image: getLineItemImage(it, imageMap),
           images: getLineItemImages(it, imageMap),

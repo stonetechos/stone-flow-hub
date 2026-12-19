@@ -197,7 +197,13 @@ export function buildWhatsappAccountingStatement(data: AccountingStatementData):
           totalQty += item.quantity;
           if (item.unit) units.add(item.unit);
           const ratePart =
-            item.unitPrice && item.unitPrice > 0 ? ` × ${formatInr(item.unitPrice)}` : "";
+            item.unitPrice && item.unitPrice > 0
+              ? ` × ${
+                  Math.abs(item.unitPrice - Math.round(item.unitPrice)) > 1e-9
+                    ? `₹${item.unitPrice.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                    : formatInr(item.unitPrice)
+                }`
+              : "";
           const amtPart = item.amount > 0 ? ` = ${formatInr(item.amount)}` : "";
           lines.push(
             `   • ${item.description}: ${item.quantity} ${item.unit}${ratePart}${amtPart}`,
