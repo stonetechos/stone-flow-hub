@@ -165,6 +165,27 @@ function formatDocDate(d: string): string {
   return d;
 }
 
+function formatPerUnit(unit: string): string {
+  const u = unit.trim().toLowerCase();
+  if (!u) return "";
+  if (["sqft", "sq ft", "sq.ft", "sq. ft", "sq.ft.", "sf", "sft"].includes(u)) return "per sq ft";
+  if (["pcs", "pc", "piece", "pieces", "nos", "no", "no."].includes(u)) return "per piece";
+  if (["sqm", "sq m", "sq.m", "sq. m", "m2"].includes(u)) return "per sq m";
+  if (["rft", "r.ft", "r. ft", "ft"].includes(u)) return "per rft";
+  if (["rmt", "r.mt", "mtr", "m"].includes(u)) return "per rmt";
+  if (["bag", "bags"].includes(u)) return "per bag";
+  if (["box", "boxes"].includes(u)) return "per box";
+  if (["bottle", "bottles", "btl", "btls"].includes(u)) return "per bottle";
+  if (["ltr", "l", "liter", "litre", "litres"].includes(u)) return "per litre";
+  if (["kg", "kgs"].includes(u)) return "per kg";
+  if (["ton", "tons", "mt"].includes(u)) return "per ton";
+  if (["unit", "units"].includes(u)) return "per unit";
+  if (["set", "sets"].includes(u)) return "per set";
+  if (["ls", "lump", "lumpsum", "lump sum", "job"].includes(u)) return "lumpsum";
+  if (u.startsWith("per ")) return u;
+  return `per ${unit.trim()}`;
+}
+
 export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRANDING): string {
   const from = doc.from ?? brandParty(brand);
   const deepTurquoise = "#083b43"; // Stone Tech OS signature deep turquoise
@@ -291,7 +312,10 @@ export function renderDocHtml(doc: PdfDoc, brand: BrandingConfig = DEFAULT_BRAND
           <div style="font-weight:700;font-size:10.5px;color:${ink};">${esc(l.qty ?? "")}</div>
           ${l.unit ? `<div style="font-size:8px;color:${muted};font-weight:500;margin-top:1px;">${esc(l.unit)}</div>` : ""}
         </td>
-        <td style="padding:8px 8px;text-align:right;white-space:nowrap;vertical-align:middle !important;width:75px;font-size:10px;color:#1e293b;font-weight:500;">${esc(l.rate ?? "")}</td>
+        <td style="padding:8px 8px;text-align:right;white-space:nowrap;vertical-align:middle !important;width:82px;">
+          <div style="font-size:10px;color:#1e293b;font-weight:600;">${esc(l.rate ?? "")}</div>
+          ${l.rate && l.unit ? `<div style="font-size:7.5px;color:${muted};font-weight:500;margin-top:1px;">${esc(formatPerUnit(l.unit))}</div>` : ""}
+        </td>
         <td style="padding:8px 10px;text-align:right;font-weight:800;white-space:nowrap;vertical-align:middle !important;width:90px;font-size:10.5px;color:${ink};">${esc(l.amount ?? "")}</td>
       </tr>`,
     )
