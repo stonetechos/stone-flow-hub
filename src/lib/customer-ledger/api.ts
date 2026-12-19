@@ -2,6 +2,14 @@
 import { supabase } from "@/integrations/supabase/client";
 import { AppError, mapDbError } from "@/lib/errors";
 
+export type LedgerLineItem = {
+  description: string;
+  quantity: number;
+  unit: string;
+  unitPrice?: number;
+  amount: number;
+};
+
 export type LedgerEntry = {
   customer_id: string;
   entry_date: string;
@@ -19,6 +27,9 @@ export type LedgerEntry = {
   credit: number;
   status: string;
   note?: string;
+  items?: LedgerLineItem[];
+  cartingCharge?: number;
+  discountAmount?: number;
 };
 
 export type LedgerSummary = {
@@ -31,8 +42,10 @@ export type LedgerSummary = {
 export interface RawDispatchItemForLedger {
   id?: string;
   product_id?: string | null;
+  product_name?: string | null;
   description?: string | null;
   quantity: number | null;
+  unit?: string | null;
   unit_price: number | null;
   line_total?: number | null;
 }
@@ -42,6 +55,7 @@ export interface RawQuoteItemForLedger {
   product_id?: string | null;
   description?: string | null;
   quantity: number | null;
+  unit?: string | null;
   unit_price: number | null;
 }
 
@@ -167,6 +181,7 @@ export function resolveUninvoicedDeliveryChallans(params: {
     }
 
     let itemsDebit = 0;
+    const resolvedItems: LedgerLineItem[] = [];
     const dispatchItems = Array.isArray(d.items) ? d.items : [];
     if (dispatchItems.length > 0) {
       const quoteItems = Array.isArray(matchedQuote?.items) ? matchedQuote.items : [];
@@ -174,21 +189,31 @@ export function resolveUninvoicedDeliveryChallans(params: {
         const qty = Number(di.quantity) || 0;
         if (qty <= 0) continue;
         let unitPrice = Number(di.unit_price) || 0;
-        if (unitPrice <= 0 && quoteItems.length > 0) {
+        let matchedQi: RawQuoteItemForLedger | undefined;
+        if (quoteItems.length > 0) {
           const normDesc = (di.description ?? "").trim().toLowerCase();
-          const matchedQi =
+          matchedQi =
             (di.product_id
               ? quoteItems.find((qi) => qi.product_id === di.product_id)
               : undefined) ||
             (normDesc
               ? quoteItems.find((qi) => (qi.description ?? "").trim().toLowerCase() === normDesc)
               : undefined);
-          if (matchedQi) {
+          if (unitPrice <= 0 && matchedQi) {
             unitPrice = Number(matchedQi.unit_price) || 0;
           }
         }
         const lineAmt = unitPrice > 0 ? qty * unitPrice : Number(di.line_total) || 0;
         itemsDebit += lineAmt;
+        resolvedItems.push({
+          description: String(
+            di.description || di.product_name || matchedQi?.description || "Item",
+          ).trim(),
+          quantity: qty,
+          unit: String(di.unit || matchedQi?.unit || "sqft").trim(),
+          unitPrice: unitPrice > 0 ? unitPrice : undefined,
+          amount: lineAmt,
+        });
       }
       if (matchedQuote) {
         usedQuoteIds.add(matchedQuote.id);
@@ -261,6 +286,9 @@ export function resolveUninvoicedDeliveryChallans(params: {
         credit: 0,
         status: d.status,
         note: noteParts.length > 0 ? noteParts.join(" · ") : undefined,
+        items: resolvedItems.length > 0 ? resolvedItems : undefined,
+        cartingCharge: cartingDebit > 0 ? cartingDebit : undefined,
+        discountAmount: appliedDiscount > 0 ? appliedDiscount : undefined,
       });
     }
   }
@@ -287,7 +315,7 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
     supabase
       .from("dispatches")
       .select(
-        "id, dispatch_no, dispatch_date, status, carting_charge, notes, sales_order_id, customer_id, created_at, sales_order:sales_orders!dispatches_sales_order_id_fkey(id, quote_id), items:dispatch_items(id, product_id, description, quantity)",
+        "id, dispatch_no, dispatch_date, status, carting_charge, notes, sales_order_id, customer_id, created_at, sales_order:sales_orders!dispatches_sales_order_id_fkey(id, quote_id), items:dispatch_items(id, product_id, product_name, description, quantity, unit)",
       )
       .eq("customer_id", customerId)
       .neq("status", "cancelled"),
@@ -299,7 +327,7 @@ export async function getCustomerLedger(customerId: string): Promise<LedgerEntry
     supabase
       .from("quotes")
       .select(
-        "id, quote_no, total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit_price)",
+        "id, quote_no, total, status, customer_id, items:quote_items(id, product_id, description, quantity, unit, unit_price)",
       )
       .eq("customer_id", customerId)
       .neq("status", "rejected"),

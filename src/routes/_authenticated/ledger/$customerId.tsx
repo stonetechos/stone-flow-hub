@@ -70,6 +70,9 @@ function LedgerPage() {
       refNo: r.note ? `${r.ref_no} (${r.note})` : r.ref_no,
       debit: Number(r.debit) || 0,
       credit: Number(r.credit) || 0,
+      items: r.items,
+      cartingCharge: r.cartingCharge,
+      discountAmount: r.discountAmount,
       runningBalance: running,
     };
   });

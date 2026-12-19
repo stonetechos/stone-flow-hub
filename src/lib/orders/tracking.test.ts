@@ -114,11 +114,12 @@ describe("Customer Order Tracking & Delay Sensing", () => {
   });
 
   it("generates contextual AI WhatsApp message for on-time order", () => {
+    const futureDate = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
     const res = generateOrderTrackingWhatsappMessage({
       customerName: "Rajesh Sharma",
       customerPhone: "9876543210",
       orderNo: "SO-2026-0088",
-      deliveryDate: "2026-12-15",
+      deliveryDate: futureDate,
       status: "in_production",
       origin: "https://stonetech.in",
     });

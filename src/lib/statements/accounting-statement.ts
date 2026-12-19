@@ -37,8 +37,11 @@ export interface StatementTransactionRow {
     description: string;
     quantity: number;
     unit: string;
+    unitPrice?: number;
     amount: number;
   }>;
+  cartingCharge?: number;
+  discountAmount?: number;
   runningBalance: number;
   description?: string | null;
   status?: string | null;
@@ -189,13 +192,26 @@ export function buildWhatsappAccountingStatement(data: AccountingStatementData):
       }
       if (tx.items && tx.items.length > 0) {
         let totalQty = 0;
+        const units = new Set<string>();
         for (const item of tx.items) {
           totalQty += item.quantity;
+          if (item.unit) units.add(item.unit);
+          const ratePart =
+            item.unitPrice && item.unitPrice > 0 ? ` × ${formatInr(item.unitPrice)}` : "";
+          const amtPart = item.amount > 0 ? ` = ${formatInr(item.amount)}` : "";
           lines.push(
-            `   • ${item.description}: ${item.quantity} ${item.unit} = ${formatInr(item.amount)}`,
+            `   • ${item.description}: ${item.quantity} ${item.unit}${ratePart}${amtPart}`,
           );
         }
-        lines.push(`   *Dispatch Total:* ${totalQty} qty · ${formatInr(tx.debit)}`);
+        if (tx.discountAmount && tx.discountAmount > 0) {
+          lines.push(`   • Discount: -${formatInr(tx.discountAmount)}`);
+        }
+        if (tx.cartingCharge && tx.cartingCharge > 0) {
+          lines.push(`   • Carting / Transport: +${formatInr(tx.cartingCharge)}`);
+        }
+        const qtyUnitLabel = units.size === 1 ? Array.from(units)[0] : "qty";
+        const totalQtyStr = Number.isInteger(totalQty) ? String(totalQty) : totalQty.toFixed(2);
+        lines.push(`   *Dispatch Total:* ${totalQtyStr} ${qtyUnitLabel} · ${formatInr(tx.debit)}`);
       }
 
       const debitStr = tx.debit > 0 ? formatInr(tx.debit) : "—";
