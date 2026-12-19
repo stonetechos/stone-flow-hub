@@ -30,7 +30,16 @@ interface WhatsappChatAreaProps {
   onSendMessage: (text: string) => void;
   onOpenStonePicker: () => void;
   onAttachCatalogPdf: (
-    type?: "stone" | "glass_bricks" | "hollow_glass_bricks" | "stone_veneer",
+    type?:
+      | "stone"
+      | "stone_murals"
+      | "stone_sculptures"
+      | "stone_basins"
+      | "stone_veneer"
+      | "clay_veneers"
+      | "glass_bricks"
+      | "hollow_glass_bricks"
+      | "pebbles",
   ) => void;
   insertedText?: string;
 }
@@ -277,7 +286,47 @@ export function WhatsappChatArea({
                 <div className="flex flex-col">
                   <span className="font-medium text-xs">🧱 Hollow Glass Bricks 2026</span>
                   <span className="text-[10px] text-muted-foreground">
-                    49 Pages · Clear & In-Color · VetroKwik™ System
+                    49 Pages · Clear &amp; In-Color · VetroKwik™ System
+                  </span>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onAttachCatalogPdf("stone_murals")}>
+                <div className="flex flex-col">
+                  <span className="font-medium text-xs">🎨 Stone Murals Collection</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    115 Designs · 3D Reliefs (EN / HI / GU)
+                  </span>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onAttachCatalogPdf("stone_sculptures")}>
+                <div className="flex flex-col">
+                  <span className="font-medium text-xs">🗿 Stone Sculptures &amp; Articles</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    Hand-Carved Idols &amp; Decor (EN / HI / GU)
+                  </span>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onAttachCatalogPdf("stone_basins")}>
+                <div className="flex flex-col">
+                  <span className="font-medium text-xs">🪨 Natural Stone Basins</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    Monolithic Vanity &amp; Pedestal Sinks (EN / HI / GU)
+                  </span>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onAttachCatalogPdf("clay_veneers")}>
+                <div className="flex flex-col">
+                  <span className="font-medium text-xs">🏺 Flexible Clay Veneers 2026</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    Punch Traventino, Slat &amp; Textures (EN / HI / GU)
+                  </span>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onAttachCatalogPdf("pebbles")}>
+                <div className="flex flex-col">
+                  <span className="font-medium text-xs">⚪ Natural River Pebbles</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    Landscaping Pebbles &amp; Cobbles (EN / HI / GU)
                   </span>
                 </div>
               </DropdownMenuItem>

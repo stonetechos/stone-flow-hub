@@ -15,7 +15,16 @@ import { DEMO_COMPANY_NAME, isDemoModeClient } from "@/lib/demo/brand";
 interface StoneCatalogPickerProps {
   onInsertText: (text: string) => void;
   onAttachCatalogPdf: (
-    type?: "stone" | "glass_bricks" | "hollow_glass_bricks" | "stone_veneer",
+    type?:
+      | "stone"
+      | "stone_murals"
+      | "stone_sculptures"
+      | "stone_basins"
+      | "stone_veneer"
+      | "clay_veneers"
+      | "glass_bricks"
+      | "hollow_glass_bricks"
+      | "pebbles",
   ) => void;
 }
 

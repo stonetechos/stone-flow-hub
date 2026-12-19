@@ -648,7 +648,16 @@ export function WhatsappCrmWorkspace() {
   };
 
   const handleAttachCatalogPdf = (
-    type: "stone" | "glass_bricks" | "hollow_glass_bricks" | "stone_veneer" = "stone",
+    type:
+      | "stone"
+      | "stone_murals"
+      | "stone_sculptures"
+      | "stone_basins"
+      | "stone_veneer"
+      | "clay_veneers"
+      | "glass_bricks"
+      | "hollow_glass_bricks"
+      | "pebbles" = "stone",
   ) => {
     const brandName = isDemo ? DEMO_COMPANY_NAME : "Stone Tech";
     if (type === "glass_bricks") {
@@ -659,6 +668,21 @@ export function WhatsappCrmWorkspace() {
       handleInsertToChat(text);
     } else if (type === "stone_veneer") {
       const text = `Namaste! Here is our verified *${brandName} 2026 Ultra-Thin Flexible Stone Veneer Architectural Catalog* (106 Pages, 98 Master Patterns) across Slate, Sandstone, Marble, and Limestone (~1.5 kg/m²):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stone_Veneer_Catalogue_Gujarati.pdf\n\nWould you like project pricing or material swatches for your curved walls, facades, or furniture?`;
+      handleInsertToChat(text);
+    } else if (type === "clay_veneers") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Flexible Clay Veneers Architectural Catalog*:\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Flexible_Clay_Veneers_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Flexible_Clay_Veneers_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Flexible_Clay_Veneers_Catalogue_Gujarati.pdf\n\nLightweight, flexible, and weather-resistant architectural clay veneers for facades and interiors.`;
+      handleInsertToChat(text);
+    } else if (type === "stone_murals") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Hand-Carved 3D Stone Murals Catalog* (115 Designs):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stone_Murals_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stone_Murals_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stone_Murals_Catalogue_Gujarati.pdf\n\nSpiritual, botanical, wildlife, and architectural 3D relief murals for feature walls and sanctuaries.`;
+      handleInsertToChat(text);
+    } else if (type === "stone_sculptures") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Stone Sculptures & Decorative Articles Catalog*:\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stone_Sculptures_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stone_Sculptures_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stone_Sculptures_Catalogue_Gujarati.pdf`;
+      handleInsertToChat(text);
+    } else if (type === "stone_basins") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Natural Stone Basins & Sinks Catalog*:\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stone_Basins_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stone_Basins_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stone_Basins_Catalogue_Gujarati.pdf`;
+      handleInsertToChat(text);
+    } else if (type === "pebbles") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Natural River Pebbles & Cobbles Catalog*:\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stone_Pebbles_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stone_Pebbles_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stone_Pebbles_Catalogue_Gujarati.pdf`;
       handleInsertToChat(text);
     } else {
       const text = `Namaste! Here is our verified *${brandName} 2026 Architectural Wall Cladding & Natural Stone Catalog* (71 Pages, 275 Patterns):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_Gujarati.pdf\n\nIt features our complete range of Agra Red, Gwalior Mint, Dholpur Sandstone, Travertine, and bespoke CNC reliefs.`;
