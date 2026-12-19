@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
   MessageCircle,
@@ -29,6 +29,7 @@ import {
   type AccountingStatementData,
 } from "@/lib/statements/accounting-statement";
 import { openWhatsappToContact } from "@/lib/whatsapp";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface ShareStatementDialogProps {
   open: boolean;
@@ -40,8 +41,53 @@ export function ShareStatementDialog({ open, onOpenChange, data }: ShareStatemen
   const defaultPhone = data.party.whatsapp || data.party.phone || "";
   const [recipientPhone, setRecipientPhone] = useState(defaultPhone);
   const [copied, setCopied] = useState(false);
+  const [dispatchItemsByRef, setDispatchItemsByRef] = useState<
+    Record<string, Array<{ description: string; quantity: number; unit: string; amount: number }>>
+  >({});
 
-  const messageText = buildWhatsappAccountingStatement(data);
+  useEffect(() => {
+    if (!open || data.party.partyType !== "customer" || !data.party.id) return;
+    let cancelled = false;
+    void supabase
+      .from("dispatches")
+      .select("*, dispatch_items(*)")
+      .eq("customer_id", data.party.id)
+      .then(({ data: dispatches }) => {
+        if (cancelled || !dispatches) return;
+        const map: Record<
+          string,
+          Array<{ description: string; quantity: number; unit: string; amount: number }>
+        > = {};
+        for (const d of dispatches as unknown as Array<Record<string, unknown>>) {
+          const ref = String(d.dispatch_number || d.number || d.code || "");
+          if (!ref) continue;
+          const items = (d.dispatch_items ?? []) as Array<Record<string, unknown>>;
+          map[ref] = items.map((it) => ({
+            description: String(it.description || "Item"),
+            quantity: Number(it.quantity || 0),
+            unit: String(it.unit || "pcs"),
+            amount: Number(it.line_total || 0),
+          }));
+        }
+        setDispatchItemsByRef(map);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, data.party.partyType, data.party.id]);
+
+  const enrichedData = useMemo<AccountingStatementData>(() => {
+    if (Object.keys(dispatchItemsByRef).length === 0) return data;
+    return {
+      ...data,
+      transactions: data.transactions.map((tx) => {
+        const items = dispatchItemsByRef[tx.refNo];
+        return items && items.length > 0 ? { ...tx, items } : tx;
+      }),
+    };
+  }, [data, dispatchItemsByRef]);
+
+  const messageText = buildWhatsappAccountingStatement(enrichedData);
 
   const handleCopy = async () => {
     try {

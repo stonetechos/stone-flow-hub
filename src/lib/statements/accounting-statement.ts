@@ -32,6 +32,13 @@ export interface StatementTransactionRow {
   refNo: string;
   debit: number;
   credit: number;
+  /** Optional itemized breakdown (e.g. dispatch/challan items) */
+  items?: Array<{
+    description: string;
+    quantity: number;
+    unit: string;
+    amount: number;
+  }>;
   runningBalance: number;
   description?: string | null;
   status?: string | null;
@@ -179,6 +186,16 @@ export function buildWhatsappAccountingStatement(data: AccountingStatementData):
       lines.push(`   Ref: \`${tx.refNo}\``);
       if (tx.description) {
         lines.push(`   Note: ${tx.description}`);
+      }
+      if (tx.items && tx.items.length > 0) {
+        let totalQty = 0;
+        for (const item of tx.items) {
+          totalQty += item.quantity;
+          lines.push(
+            `   • ${item.description}: ${item.quantity} ${item.unit} = ${formatInr(item.amount)}`,
+          );
+        }
+        lines.push(`   *Dispatch Total:* ${totalQty} qty · ${formatInr(tx.debit)}`);
       }
 
       const debitStr = tx.debit > 0 ? formatInr(tx.debit) : "—";
