@@ -34,6 +34,7 @@ import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authen
 import { Route as AuthenticatedNotificationSettingsRouteImport } from './routes/_authenticated/notification-settings'
 import { Route as AuthenticatedMoneyFlowRouteImport } from './routes/_authenticated/money-flow'
 import { Route as AuthenticatedMessageTemplatesRouteImport } from './routes/_authenticated/message-templates'
+import { Route as AuthenticatedMainAccountsImportRouteImport } from './routes/_authenticated/main-accounts-import'
 import { Route as AuthenticatedLocalCartingRouteImport } from './routes/_authenticated/local-carting'
 import { Route as AuthenticatedGstRouteImport } from './routes/_authenticated/gst'
 import { Route as AuthenticatedFavoritesRouteImport } from './routes/_authenticated/favorites'
@@ -332,6 +333,12 @@ const AuthenticatedMessageTemplatesRoute =
   AuthenticatedMessageTemplatesRouteImport.update({
     id: '/message-templates',
     path: '/message-templates',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMainAccountsImportRoute =
+  AuthenticatedMainAccountsImportRouteImport.update({
+    id: '/main-accounts-import',
+    path: '/main-accounts-import',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedLocalCartingRoute =
@@ -1353,6 +1360,7 @@ export interface FileRoutesByFullPath {
   '/favorites': typeof AuthenticatedFavoritesRoute
   '/gst': typeof AuthenticatedGstRoute
   '/local-carting': typeof AuthenticatedLocalCartingRoute
+  '/main-accounts-import': typeof AuthenticatedMainAccountsImportRoute
   '/message-templates': typeof AuthenticatedMessageTemplatesRoute
   '/money-flow': typeof AuthenticatedMoneyFlowRoute
   '/notification-settings': typeof AuthenticatedNotificationSettingsRoute
@@ -1549,6 +1557,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof AuthenticatedFavoritesRoute
   '/gst': typeof AuthenticatedGstRoute
   '/local-carting': typeof AuthenticatedLocalCartingRoute
+  '/main-accounts-import': typeof AuthenticatedMainAccountsImportRoute
   '/message-templates': typeof AuthenticatedMessageTemplatesRoute
   '/money-flow': typeof AuthenticatedMoneyFlowRoute
   '/notification-settings': typeof AuthenticatedNotificationSettingsRoute
@@ -1748,6 +1757,7 @@ export interface FileRoutesById {
   '/_authenticated/favorites': typeof AuthenticatedFavoritesRoute
   '/_authenticated/gst': typeof AuthenticatedGstRoute
   '/_authenticated/local-carting': typeof AuthenticatedLocalCartingRoute
+  '/_authenticated/main-accounts-import': typeof AuthenticatedMainAccountsImportRoute
   '/_authenticated/message-templates': typeof AuthenticatedMessageTemplatesRoute
   '/_authenticated/money-flow': typeof AuthenticatedMoneyFlowRoute
   '/_authenticated/notification-settings': typeof AuthenticatedNotificationSettingsRoute
@@ -1947,6 +1957,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/gst'
     | '/local-carting'
+    | '/main-accounts-import'
     | '/message-templates'
     | '/money-flow'
     | '/notification-settings'
@@ -2143,6 +2154,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/gst'
     | '/local-carting'
+    | '/main-accounts-import'
     | '/message-templates'
     | '/money-flow'
     | '/notification-settings'
@@ -2341,6 +2353,7 @@ export interface FileRouteTypes {
     | '/_authenticated/favorites'
     | '/_authenticated/gst'
     | '/_authenticated/local-carting'
+    | '/_authenticated/main-accounts-import'
     | '/_authenticated/message-templates'
     | '/_authenticated/money-flow'
     | '/_authenticated/notification-settings'
@@ -2723,6 +2736,13 @@ declare module '@tanstack/react-router' {
       path: '/message-templates'
       fullPath: '/message-templates'
       preLoaderRoute: typeof AuthenticatedMessageTemplatesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/main-accounts-import': {
+      id: '/_authenticated/main-accounts-import'
+      path: '/main-accounts-import'
+      fullPath: '/main-accounts-import'
+      preLoaderRoute: typeof AuthenticatedMainAccountsImportRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/local-carting': {
@@ -4056,6 +4076,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFavoritesRoute: typeof AuthenticatedFavoritesRoute
   AuthenticatedGstRoute: typeof AuthenticatedGstRoute
   AuthenticatedLocalCartingRoute: typeof AuthenticatedLocalCartingRoute
+  AuthenticatedMainAccountsImportRoute: typeof AuthenticatedMainAccountsImportRoute
   AuthenticatedMessageTemplatesRoute: typeof AuthenticatedMessageTemplatesRoute
   AuthenticatedMoneyFlowRoute: typeof AuthenticatedMoneyFlowRoute
   AuthenticatedNotificationSettingsRoute: typeof AuthenticatedNotificationSettingsRoute
@@ -4213,6 +4234,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFavoritesRoute: AuthenticatedFavoritesRoute,
   AuthenticatedGstRoute: AuthenticatedGstRoute,
   AuthenticatedLocalCartingRoute: AuthenticatedLocalCartingRoute,
+  AuthenticatedMainAccountsImportRoute: AuthenticatedMainAccountsImportRoute,
   AuthenticatedMessageTemplatesRoute: AuthenticatedMessageTemplatesRoute,
   AuthenticatedMoneyFlowRoute: AuthenticatedMoneyFlowRoute,
   AuthenticatedNotificationSettingsRoute:

@@ -444,6 +444,14 @@ export const NAV_ITEMS: ReadonlyArray<NavItemDef> = [
     allowedRoles: ["admin", "super_admin"],
   },
   {
+    id: "main-accounts-import",
+    to: "/main-accounts-import",
+    label: "Main Accounts Import",
+    icon: ArrowLeftRight,
+    group: "accountant",
+    allowedRoles: ["admin", "super_admin"],
+  },
+  {
     id: "business-expenses",
     to: "/business-expenses",
     label: "Business Expenses",

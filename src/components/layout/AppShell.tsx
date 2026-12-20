@@ -1680,7 +1680,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 cleanPath === "/" ||
                   cleanPath === "/dashboard" ||
                   cleanPath.startsWith("/dashboard/") ||
-                  cleanPath === "/money-flow"
+                  cleanPath === "/money-flow" ||
+                  cleanPath === "/main-accounts-import"
                   ? "max-w-none"
                   : "max-w-[var(--stos-content-max-width)]",
               )}
