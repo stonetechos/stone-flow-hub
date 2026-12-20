@@ -405,6 +405,20 @@ function RootComponent() {
         router.invalidate();
         queryClient.invalidateQueries();
         void import("@/lib/notifications/channels/android").then((m) => m.syncDevicePushToken());
+        if (event === "SIGNED_IN") {
+          void import("@/lib/main-accounts-import/auto-sync")
+            .then((m) => m.syncMainAccountsGroupOnLogin())
+            .then((res) => {
+              if (res.addedCount > 0) {
+                void import("sonner").then(({ toast }) =>
+                  toast.success(
+                    `Main Accounts Group: ${res.addedCount} new WhatsApp entries synced into datasheet.`,
+                  ),
+                );
+              }
+            })
+            .catch(() => {});
+        }
       }
     });
     return () => sub.subscription.unsubscribe();

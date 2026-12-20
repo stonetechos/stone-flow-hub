@@ -4,6 +4,7 @@ import {
   normalizeWhatsappDate,
   parseMainAccountsWhatsappChat,
 } from "./parser";
+import { deduplicateParsedRows } from "./dedupe";
 
 describe("Main Accounts Group WhatsApp Parser", () => {
   it("extracts Indian shorthand amounts (k, L, commas, /-)", () => {
@@ -56,5 +57,40 @@ describe("Main Accounts Group WhatsApp Parser", () => {
     expect(rows[3].entryType).toBe("business_expense");
     expect(rows[3].amount).toBe(450);
     expect(rows[3].method).toBe("cash");
+  });
+
+  it("captures standalone UPI screenshots & PDF receipts and prevents duplicate re-imports", () => {
+    const chat = `[19/12/26, 09:00:00 AM] Raman: Nagesh Rabari rcvd 20k cash
+[19/12/26, 09:05:00 AM] Raman: <attached: IMG-20261219-WA0002.jpg>
+[19/12/26, 09:10:00 AM] Rishi: <attached: DOC-20261219-WA0003.pdf>`;
+
+    const firstPass = parseMainAccountsWhatsappChat({
+      rawText: chat,
+      customers: [{ id: "c1", name: "Nagesh Rabari" }],
+      vendors: [],
+      agencies: [],
+    });
+
+    // Row 0 absorbs IMG-20261219-WA0002.jpg (same sender, date, preceding row had no attachment),
+    // Row 1 captures standalone PDF receipt DOC-20261219-WA0003.pdf as its own reviewable row!
+    expect(firstPass.length).toBe(2);
+    expect(firstPass[0].attachmentName).toBe("IMG-20261219-WA0002.jpg");
+    expect(firstPass[1].attachmentName).toBe("DOC-20261219-WA0003.pdf");
+
+    // Simulate re-importing an overlapping export containing the exact same messages + 1 new message
+    const overlappingChat = chat + `\n[20/12/26, 10:00:00 AM] Raman: Nagesh Rabari rcvd 10k gpay`;
+    const secondPass = parseMainAccountsWhatsappChat({
+      rawText: overlappingChat,
+      customers: [{ id: "c1", name: "Nagesh Rabari" }],
+      vendors: [],
+      agencies: [],
+    });
+
+    const knownFps = new Set(firstPass.map((r) => r.fingerprint));
+    const { freshRows, duplicateRows } = deduplicateParsedRows(secondPass, knownFps);
+
+    expect(duplicateRows.length).toBe(2);
+    expect(freshRows.length).toBe(1);
+    expect(freshRows[0].amount).toBe(10_000);
   });
 });

@@ -50,6 +50,16 @@ import {
   type ParsedAccountRow,
 } from "@/lib/main-accounts-import/parser";
 import {
+  deduplicateParsedRows,
+  fetchPostedDatabaseFingerprints,
+} from "@/lib/main-accounts-import/dedupe";
+import {
+  getAutoSyncBridgeUrl,
+  getLastAutoSyncAt,
+  setAutoSyncBridgeUrl,
+  syncMainAccountsGroupOnLogin,
+} from "@/lib/main-accounts-import/auto-sync";
+import {
   clearMainAccountsDraft,
   loadMainAccountsDraft,
   saveMainAccountsDraft,
@@ -88,6 +98,13 @@ function MainAccountsImportPage() {
   const [filterTab, setFilterTab] = useState<FilterTab>("all");
   const [parsing, setParsing] = useState(false);
   const [posting, setPosting] = useState(false);
+  const [syncingAuto, setSyncingAuto] = useState(false);
+  const [bridgeUrl, setBridgeUrl] = useState(() => getAutoSyncBridgeUrl());
+  const [showAutoSyncConfig, setShowAutoSyncConfig] = useState(false);
+  const [dedupeSummary, setDedupeSummary] = useState<{
+    added: number;
+    skipped: number;
+  } | null>(null);
   const [previewAtt, setPreviewAtt] = useState<{ name: string; url: string; mime?: string } | null>(
     null,
   );
@@ -160,7 +177,10 @@ function MainAccountsImportPage() {
     if (!files || files.length === 0) return;
     setParsing(true);
     try {
-      const bundle = await extractWhatsappFiles(files);
+      const [bundle, knownFps] = await Promise.all([
+        extractWhatsappFiles(files),
+        fetchPostedDatabaseFingerprints(),
+      ]);
       const parsed = parseMainAccountsWhatsappChat({
         rawText: bundle.chatText,
         attachments: bundle.attachments,
@@ -169,13 +189,25 @@ function MainAccountsImportPage() {
         agencies,
       });
       if (parsed.length === 0) {
-        toast.warning("No payment or expense messages were detected in that export.");
+        toast.warning("No payment, expense, or receipt attachment messages were detected.");
         return;
       }
-      setRows(parsed);
+      const { freshRows, duplicateRows } = deduplicateParsedRows(parsed, knownFps, rows);
+      setDedupeSummary({ added: freshRows.length, skipped: duplicateRows.length });
+
+      if (freshRows.length === 0) {
+        toast.info(
+          `All ${duplicateRows.length} entries in this export were already imported previously — zero duplicates added.`,
+        );
+        return;
+      }
+
+      const startSeq = rows.length;
+      const renumbered = freshRows.map((r, i) => ({ ...r, seq: startSeq + i + 1 }));
+      setRows((prev) => [...prev, ...renumbered]);
       setSourceName(bundle.chatFilename || files[0].name);
       toast.success(
-        `Analyzed ${parsed.length} entries (${bundle.attachments.size} sequential attachments linked).`,
+        `Added ${freshRows.length} new entries (${duplicateRows.length} duplicates skipped · ${bundle.attachments.size} attachments linked).`,
       );
     } catch (e) {
       toast.error(toUserMessage(e));
@@ -184,25 +216,67 @@ function MainAccountsImportPage() {
     }
   };
 
-  const handleParsePasted = () => {
+  const handleParsePasted = async () => {
     if (!pasteText.trim()) {
       toast.error("Paste WhatsApp chat lines first.");
       return;
     }
-    const parsed = parseMainAccountsWhatsappChat({
-      rawText: pasteText,
-      customers,
-      vendors,
-      agencies,
-    });
-    if (parsed.length === 0) {
-      toast.warning("No payment entries detected in the pasted text.");
-      return;
+    setParsing(true);
+    try {
+      const knownFps = await fetchPostedDatabaseFingerprints();
+      const parsed = parseMainAccountsWhatsappChat({
+        rawText: pasteText,
+        customers,
+        vendors,
+        agencies,
+      });
+      if (parsed.length === 0) {
+        toast.warning("No payment entries detected in the pasted text.");
+        return;
+      }
+      const { freshRows, duplicateRows } = deduplicateParsedRows(parsed, knownFps, rows);
+      setDedupeSummary({ added: freshRows.length, skipped: duplicateRows.length });
+      if (freshRows.length === 0) {
+        toast.info(`All ${duplicateRows.length} entries were already imported — zero duplicates.`);
+        setShowPasteBox(false);
+        return;
+      }
+      const startSeq = rows.length;
+      const renumbered = freshRows.map((r, i) => ({ ...r, seq: startSeq + i + 1 }));
+      setRows((prev) => [...prev, ...renumbered]);
+      setSourceName("Pasted Main Accounts Chat");
+      setShowPasteBox(false);
+      setPasteText("");
+      toast.success(
+        `Added ${freshRows.length} new entries (${duplicateRows.length} duplicates skipped).`,
+      );
+    } finally {
+      setParsing(false);
     }
-    setRows(parsed);
-    setSourceName("Pasted Main Accounts Chat");
-    setShowPasteBox(false);
-    toast.success(`Analyzed ${parsed.length} entries into the editable datasheet.`);
+  };
+
+  const handleRunAutoSync = async () => {
+    setSyncingAuto(true);
+    try {
+      setAutoSyncBridgeUrl(bridgeUrl);
+      const res = await syncMainAccountsGroupOnLogin();
+      const updated = loadMainAccountsDraft()?.rows ?? [];
+      setRows(updated);
+      setDedupeSummary({ added: res.addedCount, skipped: res.skippedDuplicates });
+      if (res.addedCount > 0) {
+        toast.success(
+          `Synced ${res.addedCount} new entries from Main Accounts Group (${res.skippedDuplicates} duplicates skipped).`,
+        );
+      } else {
+        toast.info(
+          `Main Accounts Group is up to date (${res.skippedDuplicates} already imported).`,
+        );
+      }
+    } catch (e) {
+      toast.error(toUserMessage(e));
+    } finally {
+      setSyncingAuto(false);
+    }
   };
 
   const updateRow = (id: string, patch: Partial<ParsedAccountRow>) => {
@@ -379,25 +453,36 @@ function MainAccountsImportPage() {
       />
 
       {/* Upload / Import Card */}
-      <Card className="shadow-1">
+      <Card className="shadow-1 border-[#c9d1d4] dark:border-[#00597b]/60">
         <CardContent className="p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 font-semibold text-sm">
-              <FileArchive className="h-4 w-4 text-primary" />
-              <span>Import &ldquo;Main Accounts Group&rdquo; Export</span>
+            <div className="flex flex-wrap items-center gap-2 font-semibold text-sm text-[#015474] dark:text-[#67e8f9]">
+              <FileArchive className="h-4 w-4 text-[#006788]" />
+              <span>Import &ldquo;Main Accounts Group&rdquo; Export (Duplicate-Proof)</span>
               {sourceName && (
-                <Badge variant="secondary" className="text-[11px]">
+                <Badge className="text-[11px] bg-[#e0f1f5] text-[#015474] border border-[#c9d1d4] hover:bg-[#e0f1f5]">
                   Active Draft: {sourceName}
                 </Badge>
               )}
             </div>
             <p className="text-xs text-muted-foreground">
               Export chat from WhatsApp (<strong>With Media</strong> as <code>.zip</code>, or select{" "}
-              <code>_chat.txt</code> + attachment photos/PDFs together). All edits are auto-saved.
+              <code>_chat.txt</code> + screenshots/PDFs together). Every UPI screenshot, PDF receipt
+              &amp; cash note is captured in sequence; previously imported entries are automatically
+              skipped.
             </p>
+            {dedupeSummary && (
+              <div className="inline-flex items-center gap-2 rounded-md bg-[#e0f1f5]/70 dark:bg-[#015474]/30 px-2.5 py-1 text-[11px] font-medium text-[#015474] dark:text-[#67e8f9]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                <span>
+                  Loaded <strong>{dedupeSummary.added}</strong> new entries · Skipped{" "}
+                  <strong>{dedupeSummary.skipped}</strong> already-imported entries
+                </span>
+              </div>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <label className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground cursor-pointer hover:opacity-90">
+            <label className="inline-flex items-center gap-1.5 rounded-md bg-[#006788] hover:bg-[#015474] px-3 py-2 text-xs font-semibold text-white cursor-pointer transition-colors">
               {parsing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
@@ -419,13 +504,60 @@ function MainAccountsImportPage() {
               type="button"
               variant="outline"
               size="sm"
+              className="border-[#c9d1d4] text-[#015474] hover:bg-[#e0f1f5]/60"
               onClick={() => setShowPasteBox((v) => !v)}
             >
               <Sparkles className="h-3.5 w-3.5 mr-1.5" />
               Paste Chat Text
             </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="border-[#c9d1d4] text-[#015474] hover:bg-[#e0f1f5]/60"
+              onClick={() => setShowAutoSyncConfig((v) => !v)}
+            >
+              {syncingAuto ? (
+                <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+              ) : (
+                <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" />
+              )}
+              Auto-Sync on Login
+            </Button>
           </div>
         </CardContent>
+
+        {showAutoSyncConfig && (
+          <CardContent className="border-t pt-3 pb-4 space-y-2 bg-[#f8fafc] dark:bg-slate-900/40">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="text-xs text-muted-foreground">
+                STOS automatically checks synced <strong>Main Accounts Group</strong> chats on every
+                login. Optionally connect a live WhatsApp Bridge URL below:
+                {getLastAutoSyncAt() && (
+                  <span className="ml-2 text-[#006788] font-medium">
+                    (Last checked: {new Date(getLastAutoSyncAt()!).toLocaleString("en-IN")})
+                  </span>
+                )}
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                disabled={syncingAuto}
+                onClick={() => void handleRunAutoSync()}
+                className="bg-[#006788] hover:bg-[#015474] text-white shrink-0"
+              >
+                {syncingAuto && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
+                Sync Now
+              </Button>
+            </div>
+            <Input
+              value={bridgeUrl}
+              onChange={(e) => setBridgeUrl(e.target.value)}
+              placeholder="Optional WhatsApp Bridge export URL (e.g. http://localhost:3001/main-accounts-export.txt)"
+              className="h-8 text-xs"
+            />
+          </CardContent>
+        )}
 
         {showPasteBox && (
           <CardContent className="pt-0 pb-4 space-y-2 border-t mt-2 pt-3">
@@ -439,7 +571,11 @@ function MainAccountsImportPage() {
               <Button variant="ghost" size="sm" onClick={() => setShowPasteBox(false)}>
                 Cancel
               </Button>
-              <Button size="sm" onClick={handleParsePasted}>
+              <Button
+                size="sm"
+                onClick={() => void handleParsePasted()}
+                className="bg-[#006788] hover:bg-[#015474] text-white"
+              >
                 Analyze into Datasheet
               </Button>
             </div>
@@ -819,11 +955,9 @@ function MainAccountsImportPage() {
 
                         <td className="p-2 align-top">
                           {row.attachmentName ? (
-                            <Button
+                            <button
                               type="button"
-                              variant="outline"
-                              size="sm"
-                              className="h-7 text-[11px] px-2 max-w-full"
+                              className="group flex items-center gap-1.5 rounded border border-[#c9d1d4] bg-[#f8fafc] hover:bg-[#e0f1f5] px-1.5 py-1 text-[11px] text-[#015474] max-w-full cursor-pointer transition-colors"
                               onClick={() => {
                                 if (row.attachmentUrl) {
                                   setPreviewAtt({
@@ -837,14 +971,23 @@ function MainAccountsImportPage() {
                                   );
                                 }
                               }}
+                              title={row.attachmentName}
                             >
-                              {row.attachmentMime?.startsWith("image/") ? (
-                                <Paperclip className="h-3 w-3 mr-1 shrink-0" />
+                              {row.attachmentUrl && row.attachmentMime?.startsWith("image/") ? (
+                                <img
+                                  src={row.attachmentUrl}
+                                  alt={row.attachmentName}
+                                  className="h-8 w-8 rounded object-cover shrink-0 border border-[#c9d1d4]"
+                                />
+                              ) : row.attachmentMime?.startsWith("image/") ? (
+                                <Paperclip className="h-3.5 w-3.5 shrink-0" />
                               ) : (
-                                <FileText className="h-3 w-3 mr-1 shrink-0" />
+                                <FileText className="h-3.5 w-3.5 shrink-0 text-[#006788]" />
                               )}
-                              <span className="truncate">{row.attachmentName}</span>
-                            </Button>
+                              <span className="truncate max-w-[70px] font-medium">
+                                {row.attachmentName}
+                              </span>
+                            </button>
                           ) : (
                             <span className="text-[10px] text-muted-foreground">—</span>
                           )}

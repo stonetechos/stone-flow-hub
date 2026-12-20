@@ -3,6 +3,7 @@ import { createVendorPayment } from "@/lib/vendor-payments/api";
 import { createBusinessExpense } from "@/lib/business-expenses/api";
 import { createInstallationLedgerEntry } from "@/lib/installation-ledger/api";
 import { toVendorMethod, type ParsedAccountRow } from "./parser";
+import { saveLocalImportedFingerprints } from "./dedupe";
 
 export interface PostRowResult {
   ref: string;
@@ -20,6 +21,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
   const baseNote = [
     row.description,
     row.attachmentName ? `[WA Attachment: ${row.attachmentName}]` : "",
+    row.fingerprint ? `[WA-FP:${row.fingerprint}]` : "",
     `[Imported from Main Accounts Group · ${row.rawTimestamp}]`,
   ]
     .filter(Boolean)
@@ -41,6 +43,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         remarks: baseNote,
         allocations: [],
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: rcpt.receipt_no || "Receipt" };
     }
 
@@ -58,6 +61,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         paid_at: row.entryDate,
         notes: baseNote,
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: vp.payment_no || "Vendor Payment" };
     }
 
@@ -74,6 +78,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         ref_no: row.referenceNo || null,
         notes: baseNote,
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: `Agency Entry (${ag.id.slice(0, 6)})` };
     }
 
@@ -84,6 +89,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         amount: row.amount,
         notes: baseNote,
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: `Expense (${exp.id.slice(0, 6)})` };
     }
 
@@ -116,6 +122,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         paid_at: row.entryDate,
         notes: `[PaidBy:Customer:${row.customerNameInput || "Customer"}] ${baseNote}`,
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: `${rcpt.receipt_no || "Receipt"} + ${vp.payment_no || "Vendor"}` };
     }
 
@@ -147,6 +154,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         ref_no: row.referenceNo || rcpt.receipt_no || null,
         notes: `[PaidBy:customer] ${baseNote}`,
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: `${rcpt.receipt_no || "Receipt"} + Agency` };
     }
 
@@ -166,6 +174,7 @@ export async function postMainAccountRow(row: ParsedAccountRow): Promise<PostRow
         remarks: `[PaidBy:customer] [PaidTo:Misc:${miscLabel}] ${baseNote}`,
         allocations: [],
       });
+      if (row.fingerprint) saveLocalImportedFingerprints([row.fingerprint]);
       return { ref: `${rcpt.receipt_no || "Receipt"} (Misc: ${miscLabel})` };
     }
   }

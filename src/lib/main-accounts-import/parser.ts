@@ -10,6 +10,7 @@
 import type { ReceiptMethod } from "@/lib/receipts/schema";
 import type { VendorPaymentMethod } from "@/lib/vendor-payments/schema";
 import type { ExtractedAttachment } from "./zip-extractor";
+import { computeMessageFingerprint } from "./dedupe";
 
 export type AccountEntryType =
   | "customer_receipt"
@@ -30,8 +31,10 @@ export interface DirectoryEntity {
 
 export interface ParsedAccountRow {
   id: string;
+  fingerprint: string;
   seq: number;
   selected: boolean;
+  isDuplicate?: boolean;
   entryDate: string; // YYYY-MM-DD
   rawTimestamp: string;
   sender: string;
@@ -349,11 +352,20 @@ export function parseMainAccountsWhatsappChat(params: {
       !cleanedBody &&
       attachmentName &&
       rows.length > 0 &&
-      !rows[rows.length - 1].attachmentName
+      !rows[rows.length - 1].attachmentName &&
+      rows[rows.length - 1].entryDate === normalizeWhatsappDate(entry.datePart) &&
+      rows[rows.length - 1].sender === entry.sender
     ) {
       rows[rows.length - 1].attachmentName = attachmentName;
       rows[rows.length - 1].attachmentMime = attObj?.mimeType;
       rows[rows.length - 1].attachmentUrl = attObj?.blobUrl;
+      rows[rows.length - 1].fingerprint = computeMessageFingerprint({
+        entryDate: rows[rows.length - 1].entryDate,
+        rawTimestamp: rows[rows.length - 1].rawTimestamp,
+        sender: rows[rows.length - 1].sender,
+        rawMessage: rows[rows.length - 1].rawMessage,
+        attachmentName,
+      });
       continue;
     }
 
@@ -480,10 +492,19 @@ export function parseMainAccountsWhatsappChat(params: {
       }
     }
 
+    const fingerprint = computeMessageFingerprint({
+      entryDate,
+      rawTimestamp: `${entry.datePart}, ${entry.timePart}`,
+      sender: entry.sender,
+      rawMessage: body,
+      attachmentName,
+    });
+
     rows.push({
-      id: `ma-${i + 1}-${Math.random().toString(36).slice(2, 7)}`,
+      id: `ma-${i + 1}-${fingerprint.slice(0, 6)}`,
+      fingerprint,
       seq: rows.length + 1,
-      selected: amount > 0,
+      selected: amount > 0 || Boolean(attachmentName),
       entryDate,
       rawTimestamp: `${entry.datePart}, ${entry.timePart}`,
       sender: entry.sender,
