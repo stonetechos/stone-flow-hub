@@ -10260,6 +10260,23 @@ export type Database = {
         | "agate_slabs"
         | "clay_veneers"
         | "artwork"
+        | "italian_marble_slabs"
+        | "indian_marble_slabs"
+        | "granite_slabs"
+        | "limestone_slabs"
+        | "cobblestone"
+        | "pebblestone"
+        | "boulders"
+        | "sculptures"
+        | "custom_stone_basins"
+        | "agate_stone_articles"
+        | "waterfall"
+        | "fountain"
+        | "temple_work_handcrafting"
+        | "terracotta_jali_blocks"
+        | "terracotta_bricks"
+        | "grc_jali_blocks"
+        | "grc_bricks"
       space_type:
         | "bungalow"
         | "apartment"
@@ -10778,6 +10795,23 @@ export const Constants = {
         "agate_slabs",
         "clay_veneers",
         "artwork",
+        "italian_marble_slabs",
+        "indian_marble_slabs",
+        "granite_slabs",
+        "limestone_slabs",
+        "cobblestone",
+        "pebblestone",
+        "boulders",
+        "sculptures",
+        "custom_stone_basins",
+        "agate_stone_articles",
+        "waterfall",
+        "fountain",
+        "temple_work_handcrafting",
+        "terracotta_jali_blocks",
+        "terracotta_bricks",
+        "grc_jali_blocks",
+        "grc_bricks",
       ],
       space_type: [
         "bungalow",

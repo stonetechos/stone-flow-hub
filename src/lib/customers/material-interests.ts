@@ -19,6 +19,10 @@ export const PENDING_MATERIAL_INTERESTS: readonly (MaterialInterest | string)[] 
   "waterfall",
   "fountain",
   "temple_work_handcrafting",
+  "terracotta_jali_blocks",
+  "terracotta_bricks",
+  "grc_jali_blocks",
+  "grc_bricks",
 ];
 
 export const PENDING_NOTE_TAGS: Record<string, string> = {
