@@ -218,7 +218,7 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
       }),
     ).toBe(99);
 
-    // Cancelled order with pending payment -> Tier 2 (needs payment follow-up / settlement)
+    // Cancelled order (even with pending payment) -> Tier 99 (never linger in the middle of the directory)
     expect(
       getCustomerDirectoryRank(
         {
@@ -229,7 +229,7 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
         },
         null,
       ),
-    ).toBe(2);
+    ).toBe(99);
 
     // Completed delivery/order AND fully paid / no dues -> Tier 10 even if activeOrderCount or ledger balance is reported
     expect(

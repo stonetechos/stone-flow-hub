@@ -210,12 +210,8 @@ export function getCustomerDirectoryRank(
     return 10;
   }
 
-  // Push "Closed · Not Interested", "Dormant · Unresponsive", and cleanly cancelled orders (with zero pending payments) to the very end of the directory
-  if (
-    crmStatus === "do_not_contact" ||
-    crmStatus === "dormant" ||
-    (isCancelled && !isPaymentPending)
-  ) {
+  // Push "Closed · Not Interested", "Dormant · Unresponsive", and cancelled orders to the very end of the directory
+  if (crmStatus === "do_not_contact" || crmStatus === "dormant" || isCancelled) {
     return 99;
   }
 

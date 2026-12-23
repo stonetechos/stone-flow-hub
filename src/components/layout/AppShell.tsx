@@ -1379,8 +1379,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
           >
             <AppMark
-              size={28}
-              className="h-7 w-7 shrink-0 rounded-md shadow-md shadow-teal-950/40 ring-1 ring-white/25"
+              size={36}
+              className="h-9 w-9 shrink-0 rounded-lg shadow-md shadow-teal-950/40 ring-1 ring-white/30"
             />
             {!collapsed && (
               <div className="flex min-w-0 flex-col justify-center leading-tight">
@@ -1524,8 +1524,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
                   <SheetHeader className="relative z-10 h-14 flex-row items-center gap-2.5 border-b border-white/12 px-4 py-0 space-y-0">
                     <AppMark
-                      size={28}
-                      className="h-7 w-7 shrink-0 rounded-md ring-1 ring-white/25 shadow-md shadow-teal-950/40"
+                      size={36}
+                      className="h-9 w-9 shrink-0 rounded-lg ring-1 ring-white/30 shadow-md shadow-teal-950/40"
                     />
                     <SheetTitle className="font-display text-[15px] font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
                       {t("brand.name", "STOS")}
@@ -1586,7 +1586,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Sheet>
 
             <div className="flex items-center gap-1.5 md:hidden">
-              <AppMark size={22} className="h-5.5 w-5.5 rounded" />
+              <AppMark size={28} className="h-7 w-7 rounded-md" />
               <span className="font-display text-sm font-bold tracking-tight text-text-primary">
                 {t("brand.name", "STOS")}
               </span>

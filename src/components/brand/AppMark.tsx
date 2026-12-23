@@ -46,7 +46,7 @@ export function AppMark({ size, className }: { size: number; className?: string 
   return (
     <span
       className={cn(
-        "stos-app-mark relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-white shadow-xs p-0.5 ring-1 ring-white/40",
+        "stos-app-mark relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-white/40",
         className,
       )}
       style={{
@@ -54,7 +54,7 @@ export function AppMark({ size, className }: { size: number; className?: string 
         height: size,
         colorScheme: "light",
         backgroundColor: "#ffffff",
-        backgroundImage: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+        backgroundImage: "linear-gradient(135deg, #ffffff 0%, #ffffff 100%)",
       }}
     >
       <img
@@ -64,7 +64,7 @@ export function AppMark({ size, className }: { size: number; className?: string 
         height={size}
         loading="eager"
         decoding="async"
-        className="h-full w-full object-contain"
+        className="h-full w-full scale-[1.18] object-contain"
         onError={() => setFailed(true)}
       />
     </span>

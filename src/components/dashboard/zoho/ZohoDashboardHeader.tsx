@@ -36,11 +36,20 @@ export function ZohoDashboardHeader({
               MS
             </div>
           ) : (
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-md shadow-primary/10 border border-border/80 ring-1 ring-primary/20">
+            <div
+              className="stos-app-mark flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-md shadow-primary/10 border border-border/80 ring-1 ring-primary/20"
+              style={{
+                colorScheme: "light",
+                backgroundColor: "#ffffff",
+                backgroundImage: "linear-gradient(135deg, #ffffff 0%, #ffffff 100%)",
+              }}
+            >
               <img
                 src="/branding/stone-tech-logo.png"
                 alt="Stone Tech"
-                className="h-full w-full object-contain"
+                loading="eager"
+                decoding="async"
+                className="h-full w-full scale-[1.18] object-contain"
               />
             </div>
           )}
