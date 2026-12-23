@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import {
+  formatGreetingHeadline,
   getNocturnalQuip,
   greetingFor,
   isNocturnalHour,
@@ -66,5 +67,12 @@ describe("greeting utility", () => {
 
     const guQuip = getNocturnalQuip(d, "gu");
     expect(GUJARATI_NOCTURNAL_QUIPS).toContain(guQuip as (typeof GUJARATI_NOCTURNAL_QUIPS)[number]);
+  });
+
+  it("formats greeting headlines with punctuation at the end rather than before the name", () => {
+    expect(formatGreetingHeadline("Yo, Nocturnal!!", "Rishi")).toBe("Yo, Nocturnal, Rishi!!");
+    expect(formatGreetingHeadline("Yo, Nocturnal!!", "there")).toBe("Yo, Nocturnal!!");
+    expect(formatGreetingHeadline("Good morning", "Rishi")).toBe("Good morning, Rishi.");
+    expect(formatGreetingHeadline("Good evening", "")).toBe("Good evening.");
   });
 });

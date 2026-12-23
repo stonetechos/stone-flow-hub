@@ -23,7 +23,12 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { transliterateName } from "@/lib/i18n/transliterate";
 import { autoTranslate } from "@/lib/i18n/auto-translator";
-import { greetingFor, getNocturnalQuip, isNocturnalHour } from "@/lib/dashboard/greeting";
+import {
+  formatGreetingHeadline,
+  getNocturnalQuip,
+  greetingFor,
+  isNocturnalHour,
+} from "@/lib/dashboard/greeting";
 import {
   buildExecutiveBrief,
   stripLeadingEmoji,
@@ -646,8 +651,7 @@ function ExecutiveHero({
             {today}
           </div>
           <h1 className="mt-1 sm:mt-2 font-display text-lg sm:text-2xl lg:text-[28px] font-black tracking-tight text-engraved-title leading-snug break-words">
-            {greeting}
-            {name && name.toLowerCase() !== "there" ? `, ${name}` : ""}.
+            {formatGreetingHeadline(greeting, name)}
           </h1>
           {isNocturnal && nocturnalQuip && (
             <p className="mt-1 sm:mt-1.5 text-xs font-semibold text-[#00597b] break-words">
@@ -1878,8 +1882,7 @@ function ShellLoading({
           {today}
         </div>
         <h1 className="mt-2 font-display text-2xl font-black text-engraved-title">
-          {greeting}
-          {name && name.toLowerCase() !== "there" ? `, ${name}` : ""}.
+          {formatGreetingHeadline(greeting, name)}
         </h1>
       </div>
       <SkeletonCards count={4} />

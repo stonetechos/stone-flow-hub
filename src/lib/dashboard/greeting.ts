@@ -66,3 +66,20 @@ export function greetingFor(
   if (h < 17) return t("dashboard.greeting.afternoon", "Good afternoon");
   return t("dashboard.greeting.evening", "Good evening");
 }
+
+/**
+ * Formats a greeting and optional user name with proper punctuation placement
+ * (e.g. "Yo, Nocturnal!!" + "Rishi" -> "Yo, Nocturnal, Rishi!!",
+ *  "Good morning" + "Rishi" -> "Good morning, Rishi.").
+ */
+export function formatGreetingHeadline(greeting: string, name?: string | null): string {
+  const cleanName = name?.trim();
+  const hasName = Boolean(cleanName && cleanName.toLowerCase() !== "there");
+  const bangMatch = greeting.match(/(!+)$/);
+  if (bangMatch) {
+    const base = greeting.slice(0, -bangMatch[1].length).replace(/[,.\s]+$/, "");
+    return hasName ? `${base}, ${cleanName}${bangMatch[1]}` : `${base}${bangMatch[1]}`;
+  }
+  const base = greeting.replace(/[.]+$/, "");
+  return hasName ? `${base}, ${cleanName}.` : `${base}.`;
+}
