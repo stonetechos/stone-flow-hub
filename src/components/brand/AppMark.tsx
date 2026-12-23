@@ -46,16 +46,24 @@ export function AppMark({ size, className }: { size: number; className?: string 
   return (
     <span
       className={cn(
-        "relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-white/95 shadow-xs p-0.5 ring-1 ring-white/30",
+        "stos-app-mark relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-white shadow-xs p-0.5 ring-1 ring-white/40",
         className,
       )}
-      style={{ width: size, height: size }}
+      style={{
+        width: size,
+        height: size,
+        colorScheme: "light",
+        backgroundColor: "#ffffff",
+        backgroundImage: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+      }}
     >
       <img
         src="/branding/stone-tech-logo.png"
         alt="Stone Tech"
         width={size}
         height={size}
+        loading="eager"
+        decoding="async"
         className="h-full w-full object-contain"
         onError={() => setFailed(true)}
       />

@@ -202,6 +202,7 @@ function CustomersPage() {
     queryFn: () => listCustomers(dq),
     staleTime: 60_000,
     gcTime: 10 * 60_000,
+    placeholderData: (prev) => prev,
   });
 
   const ledgerQuery = useQuery({
@@ -214,6 +215,7 @@ function CustomersPage() {
   const pipelineQuery = useQuery({
     queryKey: ["customer-order-pipeline"],
     queryFn: () => listOrderPipeline(),
+    enabled: query.isSuccess || activeTab === "pipeline",
     staleTime: 5 * 60_000,
     gcTime: 10 * 60_000,
   });

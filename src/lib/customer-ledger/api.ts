@@ -403,8 +403,7 @@ export async function listCustomerLedgerSummaries(): Promise<
   const [ledgerRes, cnRes] = await Promise.all([
     supabase
       .from("customer_ledger")
-      .select("customer_id, debit, credit, entry_date, entry_type, ref_id")
-      .order("entry_date", { ascending: true }),
+      .select("customer_id, debit, credit, entry_date, entry_type, ref_id"),
     supabase
       .from("credit_notes")
       .select("id, amount, customer_id, issued_at, status")
@@ -430,7 +429,9 @@ export async function listCustomerLedgerSummaries(): Promise<
     s.totalCredit += Number(r.credit ?? 0);
     s.balance = s.totalDebit - s.totalCredit;
     s.entryCount += 1;
-    s.lastEntryAt = r.entry_date;
+    if (!s.lastEntryAt || (r.entry_date && r.entry_date > s.lastEntryAt)) {
+      s.lastEntryAt = r.entry_date;
+    }
   }
 
   // Augment with missing credit_notes if not already in customer_ledger view

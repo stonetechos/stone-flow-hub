@@ -72,13 +72,15 @@ export function CustomerOrderPipeline() {
   } = useQuery({
     queryKey: ["customer-order-pipeline"],
     queryFn: () => listOrderPipeline(),
-    staleTime: 30_000,
+    staleTime: 5 * 60_000,
+    gcTime: 10 * 60_000,
   });
 
   const { data: ledgerSummaries } = useQuery({
     queryKey: ["customer-ledger-summaries"],
     queryFn: () => listCustomerLedgerSummaries(),
-    staleTime: 30_000,
+    staleTime: 5 * 60_000,
+    gcTime: 10 * 60_000,
   });
 
   // KPI Metrics

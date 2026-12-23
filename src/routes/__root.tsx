@@ -376,8 +376,30 @@ function RootComponent() {
 
   useEffect(() => {
     if (!configStatus.ok) return;
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+    let activeUserId: string | null = null;
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
+          const raw = JSON.parse(window.localStorage.getItem(k) || "null");
+          const s = raw && (raw.user ? raw : raw.currentSession);
+          if (s?.user?.id) {
+            activeUserId = s.user.id;
+            break;
+          }
+        }
+      }
+    } catch {
+      // ignore storage read error
+    }
+    let syncTimer: ReturnType<typeof setTimeout> | null = null;
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT") {
+        activeUserId = null;
+        if (syncTimer) {
+          clearTimeout(syncTimer);
+          syncTimer = null;
+        }
         // Navigate first on sign-out to prevent flash of unauthenticated error boundaries.
         // already on /auth, so nothing will unmount the tree for us).
         // One exception to all of the above: when a route signed the user
@@ -402,26 +424,37 @@ function RootComponent() {
         return;
       }
       if (event === "SIGNED_IN" || event === "USER_UPDATED") {
-        router.invalidate();
-        queryClient.invalidateQueries();
+        const nextUserId = session?.user?.id ?? null;
+        const userChanged = nextUserId !== activeUserId;
+        activeUserId = nextUserId;
+        if (event === "USER_UPDATED" || userChanged) {
+          router.invalidate();
+          queryClient.invalidateQueries();
+        }
         void import("@/lib/notifications/channels/android").then((m) => m.syncDevicePushToken());
-        if (event === "SIGNED_IN") {
-          void import("@/lib/main-accounts-import/auto-sync")
-            .then((m) => m.syncMainAccountsGroupOnLogin())
-            .then((res) => {
-              if (res.addedCount > 0) {
-                void import("sonner").then(({ toast }) =>
-                  toast.success(
-                    `Main Accounts Group: ${res.addedCount} new WhatsApp entries synced into datasheet.`,
-                  ),
-                );
-              }
-            })
-            .catch(() => {});
+        if (event === "SIGNED_IN" && !syncTimer) {
+          syncTimer = setTimeout(() => {
+            syncTimer = null;
+            void import("@/lib/main-accounts-import/auto-sync")
+              .then((m) => m.syncMainAccountsGroupOnLogin())
+              .then((res) => {
+                if (res.addedCount > 0) {
+                  void import("sonner").then(({ toast }) =>
+                    toast.success(
+                      `Main Accounts Group: ${res.addedCount} new WhatsApp entries synced into datasheet.`,
+                    ),
+                  );
+                }
+              })
+              .catch(() => {});
+          }, 3500);
         }
       }
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      if (syncTimer) clearTimeout(syncTimer);
+      sub.subscription.unsubscribe();
+    };
   }, [router, queryClient, configStatus.ok]);
 
   if (!configStatus.ok) {
