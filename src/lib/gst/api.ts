@@ -5,6 +5,7 @@
 import { getDb } from "@/integrations/supabase/server-context";
 import { getActiveCompanyProfile } from "@/lib/company/api";
 import { AppError, mapDbError } from "@/lib/errors";
+import { isPurchaseChallan } from "@/lib/purchase-invoices/schema";
 import {
   calculateGstSummary,
   generatePmt06Challan,
@@ -96,14 +97,16 @@ export async function getGstCalculationForPeriod(
   const { data: purchaseData, error: purchaseErr } = await db
     .from("purchase_invoices" as never)
     .select(
-      "id, invoice_no, vendor_invoice_no, invoice_date, subtotal, tax_amount, total_amount, status, vendor:vendors!purchase_invoices_vendor_id_fkey(id, company_name, gst_number, vendor_code)",
+      "id, invoice_no, vendor_invoice_no, invoice_date, subtotal, tax_amount, total_amount, status, notes, vendor:vendors!purchase_invoices_vendor_id_fkey(id, company_name, gst_number, vendor_code)",
     )
     .order("invoice_date", { ascending: false });
 
   if (purchaseErr) throw new AppError(mapDbError(purchaseErr));
 
   const salesInvoices = (salesData ?? []) as unknown as RawSalesInvoice[];
-  const purchaseInvoices = (purchaseData ?? []) as unknown as RawPurchaseInvoice[];
+  const purchaseInvoices = (
+    (purchaseData ?? []) as unknown as Array<RawPurchaseInvoice & { notes?: string | null }>
+  ).filter((p) => !isPurchaseChallan(p));
 
   const summary = calculateGstSummary({
     salesInvoices,

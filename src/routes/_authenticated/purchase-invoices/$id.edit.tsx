@@ -23,7 +23,10 @@ import { toUserMessage } from "@/lib/errors";
 import { invalidatePurchaseInvoice } from "@/lib/query-invalidation";
 import { getPurchaseInvoice, updatePurchaseInvoice } from "@/lib/purchase-invoices/api";
 import {
+  isPurchaseChallan,
   PURCHASE_INVOICE_STATUSES,
+  stripPurchaseChallanMarker,
+  type PurchaseDocumentType,
   type PurchaseInvoiceCreateInput,
 } from "@/lib/purchase-invoices/schema";
 
@@ -49,6 +52,7 @@ function EditPurchaseInvoicePage() {
         vendor_id: r.vendor_id,
         purchase_order_id: r.purchase_order_id,
         project_id: r.project_id,
+        document_type: isPurchaseChallan(r) ? "challan" : "invoice",
         vendor_invoice_no: r.vendor_invoice_no,
         status: r.status,
         invoice_date: r.invoice_date,
@@ -58,7 +62,7 @@ function EditPurchaseInvoicePage() {
         other_charges: r.other_charges,
         total_amount: r.total_amount,
         currency_code: r.currency_code,
-        notes: r.notes,
+        notes: stripPurchaseChallanMarker(r.notes) || null,
       });
     }
   }, [query.data]);
@@ -92,6 +96,20 @@ function EditPurchaseInvoicePage() {
         busy={mut.isPending}
       >
         <QuickForm.QuickFill>
+          <Field label="Document type" required>
+            <Select
+              value={form.document_type}
+              onValueChange={(v) => set("document_type", v as PurchaseDocumentType)}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="invoice">Purchase Invoice (GST Bill)</SelectItem>
+                <SelectItem value="challan">Purchase Challan (Non-GST / Service)</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
           <Field label="Vendor" required>
             <EntityPicker
               type="vendor"

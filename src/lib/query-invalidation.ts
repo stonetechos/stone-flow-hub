@@ -323,6 +323,11 @@ export function invalidatePurchaseInvoice(
   bump(qc, qk.purchaseInvoices.all);
   if (id) bump(qc, qk.purchaseInvoices.byId(id));
   if (vendorId) bump(qc, qk.purchaseInvoices.byVendor(vendorId));
+  bump(qc, ["vendor_ledger"]);
+  bump(qc, ["project-profit-diary"]);
+  bump(qc, ["project_360_finance"]);
+  bump(qc, ["exec", "profitability"]);
+  bump(qc, ["salesperson-profitability"]);
   bump(qc, qk.dashboard);
   bump(qc, qk.activity.recent);
 }

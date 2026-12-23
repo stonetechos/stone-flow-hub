@@ -39,7 +39,7 @@ import {
   listPurchaseInvoices,
   type PurchaseInvoiceListItem,
 } from "@/lib/purchase-invoices/api";
-import { PURCHASE_INVOICE_STATUSES } from "@/lib/purchase-invoices/schema";
+import { isPurchaseChallan, PURCHASE_INVOICE_STATUSES } from "@/lib/purchase-invoices/schema";
 import { invalidatePurchaseInvoice } from "@/lib/query-invalidation";
 import { formatInr, formatDate } from "@/lib/format";
 import { useRoles } from "@/hooks/use-roles";
@@ -50,9 +50,12 @@ import { PurchaseTransportView } from "../purchase-transport";
 export const Route = createFileRoute("/_authenticated/purchase-invoices/")({
   ssr: false,
   component: PurchaseInvoicesPage,
-  validateSearch: (s: Record<string, unknown>): { status?: string; q?: string } => ({
+  validateSearch: (
+    s: Record<string, unknown>,
+  ): { status?: string; q?: string; docType?: string } => ({
     status: typeof s.status === "string" ? s.status : undefined,
     q: typeof s.q === "string" ? s.q : undefined,
+    docType: typeof s.docType === "string" ? s.docType : undefined,
   }),
 });
 
@@ -63,6 +66,7 @@ function PurchaseInvoicesPage() {
   const roles = useRoles();
   const search = Route.useSearch();
   const status = search.status ?? "";
+  const docType = search.docType ?? "";
   const [q, setQ] = useState(search.q ?? "");
   const dq = useDebouncedValue(q, 250);
   const [toDelete, setToDelete] = useState<PurchaseInvoiceListItem | null>(null);
@@ -85,10 +89,10 @@ function PurchaseInvoicesPage() {
   );
 
   const query = useQuery({
-    queryKey: qk.purchaseInvoices.list(dq, status),
-    queryFn: () => listPurchaseInvoices(dq, status),
+    queryKey: [...qk.purchaseInvoices.list(dq, status), docType],
+    queryFn: () => listPurchaseInvoices(dq, status, docType),
   });
-  useEffect(() => setPage(1), [dq, status]);
+  useEffect(() => setPage(1), [dq, status, docType]);
 
   const del = useMutation({
     mutationFn: (id: string) => deletePurchaseInvoice(id),
@@ -101,10 +105,21 @@ function PurchaseInvoicesPage() {
   });
 
   const setStatus = (v: string) =>
-    nav({ to: "/purchase-invoices", search: { status: v || undefined, q: dq || undefined } });
+    nav({
+      to: "/purchase-invoices",
+      search: { status: v || undefined, q: dq || undefined, docType: docType || undefined },
+    });
+  const setDocType = (v: string) =>
+    nav({
+      to: "/purchase-invoices",
+      search: { status: status || undefined, q: dq || undefined, docType: v || undefined },
+    });
   const commitSearch = (v: string) => {
     setQ(v);
-    nav({ to: "/purchase-invoices", search: { status: status || undefined, q: v || undefined } });
+    nav({
+      to: "/purchase-invoices",
+      search: { status: status || undefined, q: v || undefined, docType: docType || undefined },
+    });
   };
 
   if (roles.isReady && !roles.hasAnyRole(["admin", "super_admin", "purchase"])) {
@@ -121,10 +136,13 @@ function PurchaseInvoicesPage() {
     <div className="space-y-6">
       <PageHeader
         navId="purchase-invoices"
-        title={t("Purchase Invoices & Logistics", "Purchase Invoices & Logistics")}
+        title={t(
+          "Purchase Invoices, Challans & Logistics",
+          "Purchase Invoices, Challans & Logistics",
+        )}
         subtitle={t(
-          "Vendor bills recorded against purchase orders, attachments, and inbound freight transportation.",
-          "Vendor bills recorded against purchase orders, attachments, and inbound freight transportation.",
+          "Vendor GST bills, non-GST purchase challans (for products/services & project profitability), and inbound freight.",
+          "Vendor GST bills, non-GST purchase challans (for products/services & project profitability), and inbound freight.",
         )}
       />
 
@@ -132,7 +150,7 @@ function PurchaseInvoicesPage() {
         <TabsList className="grid w-full grid-cols-2 md:w-auto md:inline-flex">
           <TabsTrigger value="invoices" className="gap-2">
             <Receipt className="h-4 w-4" />
-            <span>{t("Purchase Invoices", "Purchase Invoices")}</span>
+            <span>{t("Purchase Invoices & Challans", "Purchase Invoices & Challans")}</span>
           </TabsTrigger>
           <TabsTrigger value="transport" className="gap-2">
             <Truck className="h-4 w-4" />
@@ -147,22 +165,37 @@ function PurchaseInvoicesPage() {
             onSearchChange={commitSearch}
             searchPlaceholder={t("Search invoice #, vendor's #…", "Search invoice #, vendor's #…")}
             primaryFilter={
-              <Select
-                value={status || "all"}
-                onValueChange={(v) => setStatus(v === "all" ? "" : v)}
-              >
-                <SelectTrigger className="h-8 w-40 text-sm">
-                  <SelectValue placeholder={t("All statuses", "All statuses")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t("All statuses", "All statuses")}</SelectItem>
-                  {PURCHASE_INVOICE_STATUSES.map((s) => (
-                    <SelectItem key={s} value={s} className="capitalize">
-                      {t(s.replace(/_/g, " "), s.replace(/_/g, " "))}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="flex flex-wrap items-center gap-2">
+                <Select
+                  value={docType || "all"}
+                  onValueChange={(v) => setDocType(v === "all" ? "" : v)}
+                >
+                  <SelectTrigger className="h-8 w-36 text-sm">
+                    <SelectValue placeholder="All types" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All types</SelectItem>
+                    <SelectItem value="invoice">Invoices only</SelectItem>
+                    <SelectItem value="challan">Challans only</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select
+                  value={status || "all"}
+                  onValueChange={(v) => setStatus(v === "all" ? "" : v)}
+                >
+                  <SelectTrigger className="h-8 w-40 text-sm">
+                    <SelectValue placeholder={t("All statuses", "All statuses")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">{t("All statuses", "All statuses")}</SelectItem>
+                    {PURCHASE_INVOICE_STATUSES.map((s) => (
+                      <SelectItem key={s} value={s} className="capitalize">
+                        {t(s.replace(/_/g, " "), s.replace(/_/g, " "))}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             }
             extra={
               <span className="hidden text-xs text-muted-foreground md:inline">
@@ -175,13 +208,25 @@ function PurchaseInvoicesPage() {
             density={<DensityMenu density={prefs.density} onChange={setDensity} />}
             action={
               roles.canWrite ? (
-                <Button
-                  size="sm"
-                  className="h-8"
-                  onClick={() => nav({ to: "/purchase-invoices/new" })}
-                >
-                  <Plus className="mr-1.5 h-3.5 w-3.5" /> {t("Record invoice", "Record invoice")}
-                </Button>
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-8"
+                    onClick={() =>
+                      nav({ to: "/purchase-invoices/new", search: { docType: "challan" } })
+                    }
+                  >
+                    <Plus className="mr-1.5 h-3.5 w-3.5" /> {t("Record challan", "Record challan")}
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="h-8"
+                    onClick={() => nav({ to: "/purchase-invoices/new" })}
+                  >
+                    <Plus className="mr-1.5 h-3.5 w-3.5" /> {t("Record invoice", "Record invoice")}
+                  </Button>
+                </div>
               ) : null
             }
           />
@@ -242,9 +287,20 @@ function PurchaseInvoicesPage() {
                       {!isHidden("no") && (
                         <TableCell className="text-xs">
                           <div className="flex flex-col min-w-0">
-                            <span className="font-semibold text-foreground text-xs truncate max-w-[160px] sm:max-w-none">
-                              {r.vendor?.company_name ?? "—"}
-                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-semibold text-foreground text-xs truncate max-w-[160px] sm:max-w-none">
+                                {r.vendor?.company_name ?? "—"}
+                              </span>
+                              {isPurchaseChallan(r) ? (
+                                <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+                                  Challan
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold bg-[#e0f1f5] text-[#015474] dark:bg-[#015474]/40 dark:text-[#67e8f9]">
+                                  Invoice
+                                </span>
+                              )}
+                            </div>
                             <Link
                               to="/purchase-invoices/$id"
                               params={{ id: r.id }}

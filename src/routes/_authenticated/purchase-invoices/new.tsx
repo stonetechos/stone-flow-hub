@@ -22,7 +22,9 @@ import { toUserMessage } from "@/lib/errors";
 import { invalidatePurchaseInvoice } from "@/lib/query-invalidation";
 import { createPurchaseInvoice } from "@/lib/purchase-invoices/api";
 import {
+  PURCHASE_DOCUMENT_TYPES,
   PURCHASE_INVOICE_STATUSES,
+  type PurchaseDocumentType,
   type PurchaseInvoiceCreateInput,
 } from "@/lib/purchase-invoices/schema";
 
@@ -30,6 +32,7 @@ const search = z.object({
   vendor: z.string().uuid().optional(),
   po: z.string().uuid().optional(),
   project: z.string().uuid().optional(),
+  docType: z.enum(PURCHASE_DOCUMENT_TYPES).optional(),
 });
 
 export const Route = createFileRoute("/_authenticated/purchase-invoices/new")({
@@ -51,6 +54,7 @@ function NewPurchaseInvoicePage() {
     vendor_id: params.vendor ?? "",
     purchase_order_id: params.po ?? null,
     project_id: params.project ?? null,
+    document_type: params.docType ?? "invoice",
     vendor_invoice_no: null,
     status: "recorded",
     invoice_date: today(),
@@ -62,6 +66,7 @@ function NewPurchaseInvoicePage() {
     currency_code: "INR",
     notes: null,
   });
+  const isChallan = form.document_type === "challan";
   const set = <K extends keyof PurchaseInvoiceCreateInput>(
     k: K,
     v: PurchaseInvoiceCreateInput[K],
@@ -80,8 +85,12 @@ function NewPurchaseInvoicePage() {
   return (
     <div>
       <PageHeader
-        title="Record a purchase invoice"
-        subtitle="Log a vendor's bill against a purchase order — attach the invoice image or file below once saved."
+        title={isChallan ? "Record a purchase challan" : "Record a purchase invoice"}
+        subtitle={
+          isChallan
+            ? "Log non-GST products or services received via challan — feeds Vendor Ledger & Project Profitability."
+            : "Log a vendor's bill against a purchase order — attach the invoice image or file below once saved."
+        }
       />
       <QuickForm
         onSubmit={(e) => {
@@ -91,6 +100,27 @@ function NewPurchaseInvoicePage() {
         busy={mut.isPending}
       >
         <QuickForm.QuickFill>
+          <Field label="Document type" required>
+            <Select
+              value={form.document_type}
+              onValueChange={(v) => {
+                const nextType = v as PurchaseDocumentType;
+                setForm((f) => ({
+                  ...f,
+                  document_type: nextType,
+                  tax_amount: nextType === "challan" ? 0 : f.tax_amount,
+                }));
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="invoice">Purchase Invoice (GST Bill)</SelectItem>
+                <SelectItem value="challan">Purchase Challan (Non-GST / Service)</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
           <Field label="Vendor" required>
             <EntityPicker
               type="vendor"
@@ -98,14 +128,21 @@ function NewPurchaseInvoicePage() {
               onChange={(v) => set("vendor_id", v ?? "")}
             />
           </Field>
-          <Field label="Vendor's invoice #">
+          <Field label="Project (for Profitability)">
+            <EntityPicker
+              type="project"
+              value={form.project_id ?? null}
+              onChange={(v) => set("project_id", v)}
+            />
+          </Field>
+          <Field label={isChallan ? "Vendor's challan #" : "Vendor's invoice #"}>
             <Input
               value={form.vendor_invoice_no ?? ""}
               onChange={(e) => set("vendor_invoice_no", e.target.value || null)}
-              placeholder="As printed on the vendor's bill"
+              placeholder={isChallan ? "Challan # / reference" : "As printed on the vendor's bill"}
             />
           </Field>
-          <Field label="Invoice date" required>
+          <Field label={isChallan ? "Challan date" : "Invoice date"} required>
             <Input
               type="date"
               value={form.invoice_date}
@@ -133,13 +170,6 @@ function NewPurchaseInvoicePage() {
               onChange={(v) => set("purchase_order_id", v)}
               filter={{ vendorId: form.vendor_id || null }}
               allowCreate={false}
-            />
-          </Field>
-          <Field label="Project">
-            <EntityPicker
-              type="project"
-              value={form.project_id ?? null}
-              onChange={(v) => set("project_id", v)}
             />
           </Field>
           <Field label="Due date">

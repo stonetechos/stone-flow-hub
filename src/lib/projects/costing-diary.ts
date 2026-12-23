@@ -136,7 +136,7 @@ export async function getProjectFinancialRollup(
 ): Promise<ProjectFinancialRollup | null> {
   const db = getDb();
 
-  const [projRes, quotesRes, invsRes, dispatchesRes] = await Promise.all([
+  const [projRes, quotesRes, invsRes, dispatchesRes, purchRes] = await Promise.all([
     db
       .from("projects")
       .select(
@@ -154,6 +154,10 @@ export async function getProjectFinancialRollup(
       .select("id, total, amount_paid, balance_due, status")
       .eq("project_id", projectId),
     db.from("dispatches").select("id, status").eq("project_id", projectId),
+    db
+      .from("purchase_invoices" as never)
+      .select("id, total_amount, status" as never)
+      .eq("project_id" as never, projectId as never),
   ]);
 
   if (projRes.error) throw new AppError(mapDbError(projRes.error));
@@ -201,9 +205,15 @@ export async function getProjectFinancialRollup(
   const moneyCollected = invoices.reduce((s, i) => s + Number(i.amount_paid || 0), 0);
   const balanceDue = invoices.reduce((s, i) => s + Number(i.balance_due || 0), 0);
 
-  // Costing Diary
+  // Costing Diary + Linked Purchase Invoices & Purchase Challans
+  const linkedPurchases = (
+    (purchRes.data ?? []) as Array<{ total_amount?: number | null; status?: string | null }>
+  )
+    .filter((p) => p.status !== "cancelled" && p.status !== "draft")
+    .reduce((s, p) => s + Number(p.total_amount || 0), 0);
+
   const costing = (projWf.costing_diary as ProjectCostingDiary) || {};
-  const purchaseCost = Number(costing.purchase_cost || 0);
+  const purchaseCost = Number(costing.purchase_cost || 0) + linkedPurchases;
   const jobworkCost = Number(costing.jobwork_cost || 0);
   const transportCost = Number(costing.transport_cost || 0);
   const localCartingCost = Number(costing.local_carting_cost || 0);

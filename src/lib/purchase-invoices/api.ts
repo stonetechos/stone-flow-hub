@@ -15,7 +15,11 @@ import { AppError, mapDbError } from "@/lib/errors";
 import { sanitizeSearch } from "@/lib/zod";
 import { generateSearchTokens } from "@/lib/search-tokens";
 import {
+  isPurchaseChallan,
+  PURCHASE_CHALLAN_MARKER,
   purchaseInvoiceCreateSchema,
+  stripPurchaseChallanMarker,
+  type PurchaseDocumentType,
   type PurchaseInvoiceCreateInput,
   type PurchaseInvoiceStatus,
 } from "./schema";
@@ -23,6 +27,7 @@ import {
 export type PurchaseInvoiceRow = {
   id: string;
   invoice_no: string;
+  document_type?: PurchaseDocumentType;
   vendor_invoice_no: string | null;
   vendor_id: string;
   purchase_order_id: string | null;
@@ -52,6 +57,7 @@ const SELECT =
 export async function listPurchaseInvoices(
   query = "",
   status = "",
+  docType = "",
 ): Promise<PurchaseInvoiceListItem[]> {
   let q = getDb()
     .from("purchase_invoices" as never)
@@ -105,7 +111,10 @@ export async function listPurchaseInvoices(
   if (status) q = q.eq("status", status as PurchaseInvoiceStatus);
   const { data, error } = await q;
   if (error) throw new AppError(mapDbError(error));
-  return (data ?? []) as unknown as PurchaseInvoiceListItem[];
+  const rows = (data ?? []) as unknown as PurchaseInvoiceListItem[];
+  if (docType === "challan") return rows.filter((r) => isPurchaseChallan(r));
+  if (docType === "invoice") return rows.filter((r) => !isPurchaseChallan(r));
+  return rows;
 }
 
 export async function listPurchaseInvoicesForVendor(
@@ -137,6 +146,12 @@ export async function getPurchaseInvoice(idOrNo: string): Promise<PurchaseInvoic
 }
 
 function toFieldPayload(p: ReturnType<typeof purchaseInvoiceCreateSchema.parse>) {
+  const cleanNotes = stripPurchaseChallanMarker(p.notes);
+  const encodedNotes =
+    p.document_type === "challan"
+      ? [PURCHASE_CHALLAN_MARKER, cleanNotes].filter(Boolean).join(" ")
+      : cleanNotes || null;
+
   return {
     vendor_invoice_no: p.vendor_invoice_no ?? null,
     vendor_id: p.vendor_id,
@@ -146,11 +161,11 @@ function toFieldPayload(p: ReturnType<typeof purchaseInvoiceCreateSchema.parse>)
     invoice_date: p.invoice_date,
     due_date: p.due_date ?? null,
     subtotal: p.subtotal,
-    tax_amount: p.tax_amount,
+    tax_amount: p.document_type === "challan" ? 0 : p.tax_amount,
     other_charges: p.other_charges,
     total_amount: p.total_amount,
     currency_code: p.currency_code,
-    notes: p.notes ?? null,
+    notes: encodedNotes,
   };
 }
 
