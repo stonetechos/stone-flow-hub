@@ -161,7 +161,7 @@ export interface CustomerRankingContext {
  * Tier 2: Customers who still need to pay (work done or in progress, but payment is pending / part payment, or outstanding balance)
  * Tier 3: Newly entered customers, active leads, walk-ins, discussions, quotes in progress (ladders up when completed/settled customers leave priority)
  * Tier 10: Customers whose delivery or work is completed AND amount is fully paid / no dues (put in their place according to customer serial number)
- * Tier 99: CRM Response Status = "do_not_contact" ("Closed · Not Interested") and cleanly cancelled orders pushed to the very bottom / last of the list
+ * Tier 99: CRM Response Status = "do_not_contact" ("Closed · Not Interested"), "dormant" ("Dormant · Unresponsive"), and cleanly cancelled orders pushed to the very bottom / last of the list
  */
 export function getCustomerDirectoryRank(
   customer:
@@ -209,8 +209,12 @@ export function getCustomerDirectoryRank(
     return 10;
   }
 
-  // Push "Closed · Not Interested" and cleanly cancelled orders (with zero pending payments) to the very end of the directory
-  if (crmStatus === "do_not_contact" || (isCancelled && !isPaymentPending)) {
+  // Push "Closed · Not Interested", "Dormant · Unresponsive", and cleanly cancelled orders (with zero pending payments) to the very end of the directory
+  if (
+    crmStatus === "do_not_contact" ||
+    crmStatus === "dormant" ||
+    (isCancelled && !isPaymentPending)
+  ) {
     return 99;
   }
 

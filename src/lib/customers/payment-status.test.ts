@@ -431,4 +431,28 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
       "CUS-000001", // Tier 10 (Completed, Fully Paid placed by serial number)
     ]);
   });
+
+  it("pushes dormant customers to the very last of the list (Tier 99)", () => {
+    const dormantCustomer = {
+      id: "dormant-1",
+      customer_code: "CUS-000090",
+      name: "Dormant Lead",
+      created_at: "2026-12-23T00:00:00Z",
+      workflow_state: { response_status: "dormant" },
+    } as unknown as CustomerRow;
+
+    const activeLead = {
+      id: "active-1",
+      customer_code: "CUS-000010",
+      name: "Active Lead",
+      created_at: "2026-01-01T00:00:00Z",
+      workflow_state: { response_status: "active_responsive" },
+    } as unknown as CustomerRow;
+
+    expect(getCustomerDirectoryRank(dormantCustomer)).toBe(99);
+    expect(getCustomerDirectoryRank(activeLead)).toBe(3);
+
+    const sorted = [dormantCustomer, activeLead].sort((a, b) => compareCustomersForDirectory(a, b));
+    expect(sorted.map((c) => c.id)).toEqual(["active-1", "dormant-1"]);
+  });
 });
