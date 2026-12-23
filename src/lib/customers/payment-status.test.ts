@@ -136,7 +136,7 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
       }),
     ).toBe(1);
 
-    // Tier 2: Order Completed AND Payment Pending (explicit or positive ledger balance)
+    // Tier 4: Order Completed AND Payment Pending (placed below newly registered Tier 3)
     expect(
       getCustomerDirectoryRank(
         {
@@ -144,7 +144,7 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
         },
         null,
       ),
-    ).toBe(2);
+    ).toBe(4);
 
     expect(
       getCustomerDirectoryRank(
@@ -162,7 +162,7 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
           },
         },
       ),
-    ).toBe(2);
+    ).toBe(4);
 
     // Tier 3: Newly entered or active leads without completed order + pending payment
     expect(
@@ -346,17 +346,17 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
 
     // Expected order:
     // Tier 1 (Order Placed / Pending): 45, 41
-    // Tier 2 (Order Completed + Payment Pending): 42, 38
-    // Tier 3 (Recently Entered Leads / Active Inquiries): 50, 49
+    // Tier 3 (Newly Registered / Active Inquiries — ABOVE completed work): 50, 49
+    // Tier 4 (Order Completed + Payment Pending): 42, 38
     // Tier 10 (Order Completed & Fully Paid, sorted back in list by customer number): 37, 26
     // Tier 99 (Closed · Not Interested pushed to last): 27
     expect(sorted.map((c) => c.customer_code)).toEqual([
       "CUS-000045", // Tier 1 (serial 45)
       "CUS-000041", // Tier 1 (serial 41)
-      "CUS-000042", // Tier 2 (serial 42)
-      "CUS-000038", // Tier 2 (serial 38)
-      "CUS-000050", // Tier 3 (serial 50)
-      "CUS-000049", // Tier 3 (serial 49)
+      "CUS-000050", // Tier 3 (serial 50 - new lead above completed work)
+      "CUS-000049", // Tier 3 (serial 49 - new lead above completed work)
+      "CUS-000042", // Tier 4 (serial 42 - completed, payment pending)
+      "CUS-000038", // Tier 4 (serial 38 - completed, payment pending)
       "CUS-000037", // Tier 10 (serial 37, completed & fully paid)
       "CUS-000026", // Tier 10 (serial 26, completed & fully paid)
       "CUS-000027", // Tier 99 (serial 27, pushed to very last)
@@ -418,15 +418,13 @@ describe("Customer directory sorting and 4-Tier ranking", () => {
     );
 
     // Expected order:
-    // Priority table:
-    // Tier 2 (Order completed + part payment received): 44, 35
-    // Tier 3 (Newly added customer laddered up): 75
-    // Non-priority serial placement (Completed and fully paid / no dues):
-    // Tier 10: 37, 1
+    // Tier 3 (Newly added customer above all completed work): 75
+    // Tier 4 (Order completed + part payment received): 44, 35
+    // Tier 10 (Completed and fully paid / no dues): 37, 1
     expect(sorted.map((c) => c.customer_code)).toEqual([
-      "CUS-000044", // Tier 2 (Part Paid)
-      "CUS-000035", // Tier 2 (Part Paid)
-      "CUS-000075", // Tier 3 (New Lead ladders up!)
+      "CUS-000075", // Tier 3 (New Lead above completed work!)
+      "CUS-000044", // Tier 4 (Completed, Part Paid)
+      "CUS-000035", // Tier 4 (Completed, Part Paid)
       "CUS-000037", // Tier 10 (Completed, No Dues placed by serial number)
       "CUS-000001", // Tier 10 (Completed, Fully Paid placed by serial number)
     ]);

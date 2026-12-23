@@ -158,8 +158,9 @@ export interface CustomerRankingContext {
 /**
  * Customer Directory Ranking:
  * Tier 1: Customers with active pending orders / in-progress work (order placed, artwork/installation working, or active order in pipeline)
- * Tier 2: Customers who still need to pay (work done or in progress, but payment is pending / part payment, or outstanding balance)
- * Tier 3: Newly entered customers, active leads, walk-ins, discussions, quotes in progress (ladders up when completed/settled customers leave priority)
+ * Tier 2: Customers with active/in-progress work where payment is pending / part payment
+ * Tier 3: Newly entered customers, active leads, walk-ins, discussions, quotes in progress (strictly ABOVE all completed work customers)
+ * Tier 4: Completed work customers whose payment is still pending / part payment
  * Tier 10: Customers whose delivery or work is completed AND amount is fully paid / no dues (put in their place according to customer serial number)
  * Tier 99: CRM Response Status = "do_not_contact" ("Closed · Not Interested"), "dormant" ("Dormant · Unresponsive"), and cleanly cancelled orders pushed to the very bottom / last of the list
  */
@@ -228,13 +229,19 @@ export function getCustomerDirectoryRank(
       (context?.orderInfo?.activeOrderCount ?? 0) > 0);
   if (hasActiveOrder) return 1;
 
-  // Tier 2: Customers who still need to pay (work done or in progress, but payment is pending / part payment)
-  if (isPaymentPending) {
+  // Tier 2: Active/in-progress customers who still need to pay
+  if (isPaymentPending && !isOrderCompleted) {
     return 2;
   }
 
   // Tier 3: Newly entered customers, active leads, walk-ins, discussions, quotes in progress
-  return 3;
+  // (Always placed ABOVE completed work customers)
+  if (!isOrderCompleted) {
+    return 3;
+  }
+
+  // Tier 4: Completed work customers with payment still pending / part payment
+  return 4;
 }
 
 export function compareCustomersForDirectory(

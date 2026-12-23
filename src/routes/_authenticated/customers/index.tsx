@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { dispatchSystemNotification } from "@/lib/notifications/systemNotifications.functions";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
@@ -140,10 +140,16 @@ export const Route = createFileRoute("/_authenticated/customers/")({
   component: CustomersPage,
   validateSearch: (
     s: Record<string, unknown>,
-  ): { edit?: string; tab?: string; create?: boolean } => ({
+  ): { edit?: string; tab?: string; create?: boolean; page?: number } => ({
     edit: typeof s.edit === "string" ? s.edit : undefined,
     tab: typeof s.tab === "string" ? s.tab : undefined,
     create: s.create === true || s.create === "true" ? true : undefined,
+    page:
+      typeof s.page === "number" && s.page >= 1
+        ? Math.floor(s.page)
+        : typeof s.page === "string" && /^\d+$/.test(s.page) && Number(s.page) >= 1
+          ? Number(s.page)
+          : undefined,
   }),
 });
 
@@ -152,7 +158,7 @@ function CustomersPage() {
   const { isDemo } = useDemoMode();
   const qc = useQueryClient();
   const nav = useNavigate();
-  const { edit, tab: urlTab, create } = Route.useSearch();
+  const { edit, tab: urlTab, create, page: urlPage } = Route.useSearch();
   const [activeTab, setActiveTab] = useState<"directory" | "pipeline">(
     urlTab === "pipeline" ? "pipeline" : "directory",
   );
@@ -163,7 +169,20 @@ function CustomersPage() {
   const [sharingCustomer, setSharingCustomer] = useState<CustomerRow | null>(null);
   const [voiceData, setVoiceData] = useState<ParsedVoiceCustomer | null>(null);
   const [toDelete, setToDelete] = useState<CustomerRow | null>(null);
-  const [page, setPage] = useState(1);
+  const page = urlPage ?? 1;
+  const setPage = useCallback(
+    (nextPage: number) => {
+      void nav({
+        to: "/customers",
+        search: (prev) => ({
+          ...prev,
+          page: nextPage > 1 ? nextPage : undefined,
+        }),
+        replace: true,
+      });
+    },
+    [nav],
+  );
   const [pageSize, setPageSize] = useState(25);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
@@ -275,9 +294,14 @@ function CustomersPage() {
     });
   }, [qc]);
 
+  const filterKey = `${dq}|${statusFilter}|${typeFilter}|${paymentFilter}|${salespersonFilter}`;
+  const prevFilterKeyRef = useRef(filterKey);
   useEffect(() => {
-    setPage(1);
-  }, [dq, statusFilter, typeFilter, paymentFilter, salespersonFilter]);
+    if (prevFilterKeyRef.current !== filterKey) {
+      prevFilterKeyRef.current = filterKey;
+      if (page !== 1) setPage(1);
+    }
+  }, [filterKey, page, setPage]);
 
   useEffect(() => {
     if (!edit) return;
@@ -299,9 +323,12 @@ function CustomersPage() {
 
   const delMut = useMutation({
     mutationFn: (id: string) => deleteCustomer(id),
-    onSuccess: () => {
+    onSuccess: (_void, deletedId) => {
       toast.success("Customer deleted");
-      invalidateCustomer(qc);
+      qc.setQueriesData<CustomerRow[]>({ queryKey: qk.customers.all }, (old) =>
+        Array.isArray(old) ? old.filter((r) => r.id !== deletedId) : old,
+      );
+      invalidateCustomer(qc, deletedId);
       setToDelete(null);
     },
     onError: (err) => toast.error(toUserMessage(err)),
@@ -480,7 +507,15 @@ function CustomersPage() {
     return counts;
   }, [query.data, ledgerQuery.data, customerOrderMap]);
 
-  const pageRows = rows.slice((page - 1) * pageSize, page * pageSize);
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  useEffect(() => {
+    if (!query.isLoading && page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [query.isLoading, page, totalPages, setPage]);
+
+  const pageRows = rows.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const openCreate = () => {
     setEditing(null);
@@ -881,7 +916,7 @@ function CustomersPage() {
               density={prefs.density}
               footer={
                 <TablePagination
-                  page={page}
+                  page={safePage}
                   pageSize={pageSize}
                   total={rows.length}
                   onPageChange={setPage}
