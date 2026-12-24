@@ -78,6 +78,8 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/flexible-clay-catalog.json")).default as RawCatalogRecord;
     case "pebbles":
       return (await import("@/data/stone-pebbles-catalog.json")).default as RawCatalogRecord;
+    case "stonecrete":
+      return (await import("@/data/stonecrete-catalog.json")).default.items as RawCatalogRecord;
     case "sculptures":
       return (await import("@/data/stone-sculptures-catalog.json")).default as RawCatalogRecord;
     case "stone-basins":
@@ -100,6 +102,7 @@ export type ProductTab =
   | "glass-bricks"
   | "clay-veneers"
   | "pebbles"
+  | "stonecrete"
   | "sculptures"
   | "stone-basins"
   | "stone-murals"
@@ -135,6 +138,7 @@ const LOCALIZED_CATALOG_STRINGS: Record<string, { hi: string; gu: string }> = {
   "Glass Bricks": { hi: "कांच की ईंटें", gu: "કાચની ઈંટો" },
   "Clay Veneers": { hi: "फ्लेक्सिबल क्ले विनियर्स", gu: "ક્લે વિનિયર્સ" },
   "Stone Pebbles": { hi: "स्टोन पेबल्स एवं कंकड़", gu: "સ્ટોન પેબલ્સ" },
+  Stonecrete: { hi: "स्टोनक्रीट", gu: "સ્ટોનક્રીટ" },
   "Few of Our Works": { hi: "हमारे कुछ कार्य", gu: "અમારા કેટલાક કાર્યો" },
   "few of our works": { hi: "हमारे कुछ कार्य", gu: "અમારા કેટલાક કાર્યો" },
   "A few of more works": { hi: "हमारे कुछ और कार्य", gu: "અમારા કેટલાક વધુ કાર્યો" },
@@ -455,6 +459,7 @@ export function MasterProductCatalog({
   const [puPanelI18n, setPuPanelI18n] = useState<{
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
+  const [stonecreteI18n, setStonecreteI18n] = useState<CatalogI18nMap | null>(null);
   const [agateI18n, setAgateI18n] = useState<{
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
@@ -523,6 +528,19 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [lang, currentTab, puPanelI18n]);
+
+  useEffect(() => {
+    if (lang === "en" || currentTab !== "stonecrete" || stonecreteI18n) return;
+    let cancelled = false;
+    void import("@/data/stonecrete-i18n.json").then((mod) => {
+      if (!cancelled) {
+        setStonecreteI18n(mod.default as CatalogI18nMap);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, currentTab, stonecreteI18n]);
 
   useEffect(() => {
     if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
@@ -742,6 +760,43 @@ export function MasterProductCatalog({
               { label: "Color Tone", val: String(p.color || "") },
               { label: "Hardness", val: String(p.hardness || "") },
               { label: "Packaging", val: String(p.packaging || "") },
+            ],
+          };
+        });
+      case "stonecrete":
+        return activeRawRows.map((p) => {
+          const code = String(p.code || p.id);
+          const category = String(p.category || "Exposed Aggregate");
+          const loc = lang !== "en" && stonecreteI18n ? stonecreteI18n[code] : undefined;
+          const finish = String(p.finish || "Washed / Exposed Aggregate");
+          return {
+            id: code,
+            code,
+            name: getLoc(loc?.name, lang) || String(p.name || ""),
+            category: getLoc(loc?.category, lang) || category,
+            subCategory: finish,
+            image: String(p.image || ""),
+            price: null,
+            unit: "sq ft",
+            sizes: toIndicDigits(String(p.sizes || "3–8 mm · 8–10 mm Thickness"), lang),
+            details: getLoc(loc?.details, lang) || String(p.details || ""),
+            desc: String(
+              p.details ||
+                "Polymer-modified exposed natural stone aggregate render for exterior facades, pathways, and landscapes.",
+            ),
+            specs: [
+              { label: "Category", val: getLoc(loc?.category, lang) || category },
+              { label: "Aggregate & Thickness", val: toIndicDigits(String(p.sizes || ""), lang) },
+              { label: "Mineral Composition", val: String(p.mineral || "") },
+              { label: "Color Tone", val: String(p.color || "") },
+              {
+                label: "Coverage & Strength",
+                val: `${String(p.coverage || "")} · ${String(p.strength || "")}`,
+              },
+              {
+                label: "Curing & Application",
+                val: `${String(p.curing || "")} · ${String(p.application || "")}`,
+              },
             ],
           };
         });
@@ -1152,6 +1207,41 @@ export function MasterProductCatalog({
                 "Graded 20 kg / bulk project packaging",
               ],
     },
+    stonecrete: {
+      subtitle:
+        lang === "gu"
+          ? "એક્સપોઝ્ડ એગ્રીગેટ વોશ્ડ સ્ટોન રેન્ડર · ૩–૮ mm એગ્રીગેટ · ૮–૧૦ mm જાડાઈ"
+          : lang === "hi"
+            ? "एक्सपोज़्ड एग्रीगेट वॉश्ड स्टोन रेंडर · ३–८ mm एग्रीगेट · ८–१० mm मोटाई"
+            : "Exposed Natural Stone Aggregate Render · 3–8 mm Aggregates · 8–10 mm Applied Thickness",
+      summary:
+        lang === "gu"
+          ? "બાહ્ય ફસાડ, બગીચાના પાથવે, કમ્પાઉન્ડ વોલ, પ્લાઝા અને લેન્ડસ્કેપ માટે >૧૫ N/mm² સ્ટ્રેન્થ, વોટર રિપેલન્ટ અને ~૨૪ કલાકમાં ક્યોરિંગ થતું પ્રીમિયમ સ્ટોનક્રીટ."
+          : lang === "hi"
+            ? "बाहरी फसाड, गार्डन पाथवे, बाउंड्री वॉल, प्लाज़ा और लैंडस्केप के लिए >१५ N/mm² स्ट्रेंथ, वाटर रिपेलेंट और ~२४ घंटे क्योरिंग वाला प्रीमियम स्टोनक्रीट।"
+            : "Factory-blended, polymer-modified exposed aggregate stone render delivering >15 N/mm² compressive strength, built-in water repellence, high adhesion, and ~24-hour curing.",
+      highlights:
+        lang === "gu"
+          ? [
+              "વોશ્ડ સ્ટોન ટેક્સચર (૩–૮ mm)",
+              "કમ્પ્રેસિવ સ્ટ્રેન્થ >૧૫ N/mm²",
+              "વોટર રિપેલન્ટ અને વેધર પ્રૂફ",
+              "~૨.૨ kg/mm/m² કવરેજ · ૨૪ કલાક ક્યોરિંગ",
+            ]
+          : lang === "hi"
+            ? [
+                "वॉश्ड स्टोन टेक्सचर (३–८ mm)",
+                "कंप्रेसिव स्ट्रेंथ >१५ N/mm²",
+                "वाटर रिपेलेंट व वेदर प्रूफ",
+                "~२.२ kg/mm/m² कवरेज · २४ घंटे क्योरिंग",
+              ]
+            : [
+                "Washed Natural Stone Texture (3–8 mm)",
+                "Engineered Strength (>15 N/mm² Compressive)",
+                "Water-Repellent & Efflorescence Resistant",
+                "~2.2 kg/mm/m² Coverage · ~24h Curing",
+              ],
+    },
     "stone-basins": {
       subtitle:
         lang === "gu"
@@ -1411,6 +1501,9 @@ export function MasterProductCatalog({
     pebbles: {
       countLabel: lang === "gu" ? "જાતો" : lang === "hi" ? "किस्में" : "Varieties",
     },
+    stonecrete: {
+      countLabel: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finishes",
+    },
     "stone-basins": {
       subtitle:
         lang === "gu"
@@ -1637,6 +1730,25 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "पाषाण कंकड़ (पेबल्स) (७५)"
                 : "STONE PEBBLES (75)"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange("stonecrete")}
+          className={cn(
+            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
+            currentTab === "stonecrete"
+              ? "bg-[#015474] text-white shadow-xs"
+              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
+          )}
+        >
+          <span>
+            {lang === "gu"
+              ? "સ્ટોનક્રીટ (૩૨)"
+              : lang === "hi"
+                ? "स्टोनक्रीट (३२)"
+                : "STONECRETE (32)"}
           </span>
         </button>
 

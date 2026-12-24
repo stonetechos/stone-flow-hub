@@ -657,7 +657,8 @@ export function WhatsappCrmWorkspace() {
       | "clay_veneers"
       | "glass_bricks"
       | "hollow_glass_bricks"
-      | "pebbles" = "stone",
+      | "pebbles"
+      | "stonecrete" = "stone",
   ) => {
     const brandName = isDemo ? DEMO_COMPANY_NAME : "Stone Tech";
     if (type === "glass_bricks") {
@@ -683,6 +684,9 @@ export function WhatsappCrmWorkspace() {
       handleInsertToChat(text);
     } else if (type === "pebbles") {
       const text = `Namaste! Here is our verified *${brandName} 2026 Natural River Pebbles & Cobbles Catalog*:\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stone_Pebbles_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stone_Pebbles_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stone_Pebbles_Catalogue_Gujarati.pdf`;
+      handleInsertToChat(text);
+    } else if (type === "stonecrete") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Stonecrete Exposed Aggregate Renders Catalog* (32 Finishes & Live Installations):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stonecrete_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stonecrete_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stonecrete_Catalogue_Gujarati.pdf\n\nWashed natural stone aggregate render for facades, pathways, boundary walls, and plazas.`;
       handleInsertToChat(text);
     } else {
       const text = `Namaste! Here is our verified *${brandName} 2026 Architectural Wall Cladding & Natural Stone Catalog* (71 Pages, 275 Patterns):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_Gujarati.pdf\n\nIt features our complete range of Agra Red, Gwalior Mint, Dholpur Sandstone, Travertine, and bespoke CNC reliefs.`;

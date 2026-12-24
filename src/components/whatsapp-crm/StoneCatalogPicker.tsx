@@ -24,7 +24,8 @@ interface StoneCatalogPickerProps {
       | "clay_veneers"
       | "glass_bricks"
       | "hollow_glass_bricks"
-      | "pebbles",
+      | "pebbles"
+      | "stonecrete",
   ) => void;
 }
 

@@ -572,6 +572,65 @@ export function DownloadCataloguesDropdown({
             </div>
           </div>
 
+          {/* 3b. Stonecrete Architectural Renders Catalogue */}
+          <div className="rounded-xl border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                {lang === "gu"
+                  ? "સ્ટોનક્રીટ આર્કિટેક્ચરલ રેન્ડર્સ"
+                  : lang === "hi"
+                    ? "स्टोनक्रीट आर्किटेक्चरल रेंडर्स"
+                    : "Stonecrete Architectural Renders"}
+              </span>
+              <Badge
+                variant="outline"
+                className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/40 text-[#015474] dark:text-[#67e8f9]"
+              >
+                {lang === "gu" ? "૩૨ ફિનિશ" : lang === "hi" ? "३२ फ़िनिश" : "32 Finishes"}
+              </Badge>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground pt-0.5">
+              <span className="flex items-center gap-1">
+                <Download className="h-3 w-3 text-[#006788] dark:text-[#67e8f9]" />
+                <span>
+                  {lang === "gu"
+                    ? "વોશ્ડ એક્સપોઝ્ડ એગ્રીગેટ (૩–૮ mm)"
+                    : lang === "hi"
+                      ? "वॉश्ड एक्सपोज़्ड एग्रीगेट (३–८ mm)"
+                      : "Washed Exposed Aggregate (3–8 mm)"}
+                </span>
+              </span>
+              <span className="text-[10px] font-mono font-semibold text-foreground/80">
+                12.7 MB
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <a
+                href="/catalogues/StoneTech_Stonecrete_Catalogue_English.pdf"
+                download="StoneTech_Stonecrete_Catalogue_English.pdf"
+                className={getTirangaLangBtnClass("en", lang)}
+              >
+                English
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stonecrete_Catalogue_Hindi.pdf"
+                download="StoneTech_Stonecrete_Catalogue_Hindi.pdf"
+                className={getTirangaLangBtnClass("hi", lang)}
+              >
+                हिंदी
+              </a>
+              <a
+                href="/catalogues/StoneTech_Stonecrete_Catalogue_Gujarati.pdf"
+                download="StoneTech_Stonecrete_Catalogue_Gujarati.pdf"
+                className={getTirangaLangBtnClass("gu", lang)}
+              >
+                ગુજરાતી
+              </a>
+            </div>
+          </div>
+
           {/* 4b. Stone Basins Catalogue */}
           <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/5 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">

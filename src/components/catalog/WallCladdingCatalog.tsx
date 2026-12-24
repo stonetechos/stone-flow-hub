@@ -804,6 +804,43 @@ export function WallCladdingCatalog({
                   </a>
                 </div>
 
+                {/* 5b. Stonecrete Architectural Renders Catalogue */}
+                <div className="rounded-lg border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+                      <FileDown className="h-3.5 w-3.5 text-[#006788]" />
+                      {lang === "gu"
+                        ? "સ્ટોનક્રીટ આર્કિટેક્ચરલ રેન્ડર્સ"
+                        : lang === "hi"
+                          ? "स्टोनक्रीट आर्किटेक्चरल रेंडर्स"
+                          : "Stonecrete Renders"}
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] px-1.5 py-0 h-4 border-[#006788]/40 text-[#015474] dark:text-[#67e8f9]"
+                    >
+                      15 Pgs
+                    </Badge>
+                  </div>
+                  <a
+                    href="/catalogues/StoneTech_Stonecrete_Catalogue_2026.pdf"
+                    download="StoneTech_Stonecrete_Catalogue_2026.pdf"
+                    className="w-full py-1 px-2 text-[11px] font-medium rounded border bg-background/80 hover:bg-accent border-border text-foreground flex items-center justify-between gap-1"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Download className="h-3 w-3 text-[#006788]" />
+                      <span>
+                        {lang === "gu"
+                          ? "માસ્ટર કેટલોગ ૨૦૨૬"
+                          : lang === "hi"
+                            ? "मास्टर कैटलॉग २०२६"
+                            : "Master Catalogue 2026"}
+                      </span>
+                    </span>
+                    <span className="text-[10px] text-muted-foreground font-mono">12.7 MB</span>
+                  </a>
+                </div>
+
                 {/* 6. Stone Sculptures & Decorative Stone Articles Catalogue */}
                 <div className="rounded-lg border border-[#006788]/25 bg-[#e0f1f5]/35 dark:bg-[#015474]/20 p-2 space-y-1.5">
                   <div className="flex items-center justify-between">

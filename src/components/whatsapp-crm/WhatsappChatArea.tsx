@@ -39,7 +39,8 @@ interface WhatsappChatAreaProps {
       | "clay_veneers"
       | "glass_bricks"
       | "hollow_glass_bricks"
-      | "pebbles",
+      | "pebbles"
+      | "stonecrete",
   ) => void;
   insertedText?: string;
 }
@@ -327,6 +328,14 @@ export function WhatsappChatArea({
                   <span className="font-medium text-xs">⚪ Natural River Pebbles</span>
                   <span className="text-[10px] text-muted-foreground">
                     Landscaping Pebbles &amp; Cobbles (EN / HI / GU)
+                  </span>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onAttachCatalogPdf("stonecrete")}>
+                <div className="flex flex-col">
+                  <span className="font-medium text-xs">🪨 Stonecrete Architectural Renders</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    Exposed Aggregate Finishes &amp; Applications (EN / HI / GU)
                   </span>
                 </div>
               </DropdownMenuItem>
