@@ -271,8 +271,11 @@ export interface MuralEstimateWhatsappInput {
   rubbingAmount: number;
   polishingAmount: number;
   installationLabourAmount: number;
+  overlayPastingLabourAmount?: number;
   adhesivesAmount: number;
   adhesivesSummary: string;
+  overlayAdhesivesAmount?: number;
+  overlayAdhesivesSummary?: string;
   touchUpAmount: number;
   designingAmount?: number;
   designingSummary?: string;
@@ -285,6 +288,7 @@ export interface MuralEstimateWhatsappInput {
   estimatedDeliveryDate?: string;
   deliveryTimelineDays?: number | string;
   deliveryTimelineDate?: string;
+  paymentTermsText?: string;
   terms?: string;
   validityDays?: string;
   preparerName: string;
@@ -327,21 +331,27 @@ export function buildMuralEstimateWhatsappMessage(
       ? `• Base Stone Polishing Work: ${formatInr(input.polishingAmount)}`
       : null,
     input.adhesivesAmount > 0
-      ? `• Adhesives: ${formatInr(input.adhesivesAmount)} (${input.adhesivesSummary})`
+      ? `• ${input.overlayAdhesivesAmount && input.overlayAdhesivesAmount > 0 ? "Base Stone Adhesives" : "Adhesives"}: ${formatInr(input.adhesivesAmount)} (${input.adhesivesSummary})`
+      : null,
+    input.overlayAdhesivesAmount && input.overlayAdhesivesAmount > 0
+      ? `• Adhesive for Pasting Overlay Material: ${formatInr(input.overlayAdhesivesAmount)}${input.overlayAdhesivesSummary ? ` (${input.overlayAdhesivesSummary})` : ""}`
       : null,
     input.pastingAmount && input.pastingAmount > 0
       ? `• Stone Pasting Work: ${formatInr(input.pastingAmount)} (Specialized epoxy & artisan bonding, lump sum)`
       : null,
     input.overlayDetails
       ? input.overlayDetails.sourcing === "client_provided"
-        ? `• Overlay Stone Piece: ${input.overlayDetails.stoneType} (${input.overlayDetails.thicknessMm}mm, ${input.overlayDetails.sqft.toFixed(1)} sq ft) — Provided by Client`
-        : `• Overlay Stone Piece: ${input.overlayDetails.stoneType} (${input.overlayDetails.thicknessMm}mm, ${input.overlayDetails.sqft.toFixed(1)} sq ft) — ${formatInr(input.overlayDetails.stoneAmount)} (@ ${formatInr(input.overlayDetails.stonePricePerSqft)}/sq ft)`
+        ? `• Overlay Slabs: ${input.overlayDetails.stoneType} (${input.overlayDetails.thicknessMm}mm, ${input.overlayDetails.sqft.toFixed(1)} sq ft) — Provided by Client`
+        : `• Overlay Slabs: ${input.overlayDetails.stoneType} (${input.overlayDetails.thicknessMm}mm, ${input.overlayDetails.sqft.toFixed(1)} sq ft) — ${formatInr(input.overlayDetails.stoneAmount)} (@ ${formatInr(input.overlayDetails.stonePricePerSqft)}/sq ft)`
       : null,
     input.overlayDetails?.cncAmount && input.overlayDetails.cncAmount > 0
-      ? `• Overlay CNC Carving: ${formatInr(input.overlayDetails.cncAmount)}${input.overlayDetails.cncSummary ? ` (${input.overlayDetails.cncSummary})` : ""}`
+      ? `• CNC Engraving Work on Overlay Material: ${formatInr(input.overlayDetails.cncAmount)}${input.overlayDetails.cncSummary ? ` (${input.overlayDetails.cncSummary})` : ""}`
       : null,
     input.installationLabourAmount > 0
-      ? `• Installation Labour: ${formatInr(input.installationLabourAmount)}`
+      ? `• ${input.overlayPastingLabourAmount && input.overlayPastingLabourAmount > 0 ? "Base Stone Installation Labour" : "Installation Labour"}: ${formatInr(input.installationLabourAmount)}`
+      : null,
+    input.overlayPastingLabourAmount && input.overlayPastingLabourAmount > 0
+      ? `• Overlay Material Pasting Labour: ${formatInr(input.overlayPastingLabourAmount)}`
       : null,
     input.touchUpAmount > 0 ? `• Touch Up Work: ${formatInr(input.touchUpAmount)}` : null,
     input.goldLeafingAmount && input.goldLeafingAmount > 0
@@ -369,6 +379,11 @@ export function buildMuralEstimateWhatsappMessage(
       : null,
     deliveryLine,
     validityLine,
+    ...(input.paymentTermsText &&
+    input.paymentTermsText.trim() &&
+    !(input.terms && input.terms.trim())
+      ? ["", `Payment Terms: ${input.paymentTermsText.trim()}`]
+      : []),
     ...(input.terms && input.terms.trim() ? ["", "Terms & Conditions:", input.terms.trim()] : []),
     "",
     `Please confirm if you'd like to proceed or if any modifications are needed.`,

@@ -1,16 +1,28 @@
 /**
  * Address normalization helpers.
  *
- * Ensures legacy unit references ("E-02") stored in database rows or cached
- * client state are consistently mapped to the current Experience Center unit
- * ("D-003") across website APIs, company branding, and generated documents.
+ * Ensures legacy experience center references ("E-02", "D-003", "SG Business Hub",
+ * "The Festival Residency", "Vasant Nagar", "380060") stored in database rows or
+ * cached client state are consistently mapped to the current Experience Center
+ * address across website APIs, company branding, and generated documents.
  */
+
+export const CURRENT_EXPERIENCE_CENTER_ADDRESS =
+  "A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470";
+
+export function isLegacyExperienceCenterAddress(value: string | null | undefined): boolean {
+  if (!value) return false;
+  return /\b(E-02|D-003|380060)\b|SG Business Hub|Festival Residency|Vasant Nagar/i.test(value);
+}
 
 export function normalizeExperienceCenterAddress(value: string): string;
 export function normalizeExperienceCenterAddress(value: string | null | undefined): string | null;
 export function normalizeExperienceCenterAddress(value: string | null | undefined): string | null {
   if (value == null) return null;
-  return value.replace(/\bE-02\b/gi, "D-003");
+  if (isLegacyExperienceCenterAddress(value)) {
+    return CURRENT_EXPERIENCE_CENTER_ADDRESS;
+  }
+  return value;
 }
 
 export function normalizeLandingContentAddresses<T>(value: T): T {

@@ -15,7 +15,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { AppError, mapDbError } from "@/lib/errors";
-import { normalizeExperienceCenterAddress } from "@/lib/branding/address";
+import { isLegacyExperienceCenterAddress } from "@/lib/branding/address";
 import { DEMO_COMPANY_PROFILE, isDemoModeClient } from "@/lib/demo/brand";
 
 export interface CompanyProfileRow {
@@ -85,11 +85,27 @@ export async function getActiveCompanyProfile(): Promise<CompanyProfileRow | nul
   if (error) throw new AppError(mapDbError(error));
   const profile = (data as unknown as CompanyProfileRow | null) ?? null;
   if (!profile) return null;
-  return {
-    ...profile,
-    address_line1: normalizeExperienceCenterAddress(profile.address_line1),
-    address_line2: normalizeExperienceCenterAddress(profile.address_line2),
-  };
+  const combinedAddress = [
+    profile.address_line1,
+    profile.address_line2,
+    profile.city,
+    profile.state,
+    profile.pincode,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  if (isLegacyExperienceCenterAddress(combinedAddress)) {
+    return {
+      ...profile,
+      address_line1: "A-222, 2nd Floor, Money Plant High Street",
+      address_line2: "Jagatpur Road, Gota",
+      city: "Ahmedabad",
+      state: "Gujarat",
+      pincode: "382470",
+      country: "India",
+    };
+  }
+  return profile;
 }
 
 /** Updates the active company profile in place (Requirement 6 — "save

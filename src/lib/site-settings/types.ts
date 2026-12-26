@@ -343,7 +343,7 @@ export const SITE_SETTINGS_DEFAULTS: SiteSettings = {
     },
     {
       quote:
-        "Visited their SG Business Hub showroom in Gota. The CNC mandir murals and flexible stone veneers exceeded our expectations. Extremely prompt WhatsApp coordination.",
+        "Visited their Money Plant High Street showroom in Gota. The CNC mandir murals and flexible stone veneers exceeded our expectations. Extremely prompt WhatsApp coordination.",
       author: "Bhavin Shah",
       role: "Homeowner, Gota, Ahmedabad",
       rating: 5,

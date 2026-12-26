@@ -502,7 +502,8 @@ function CareersPage() {
               <Building2 className="h-4 w-4 text-primary" /> Stone Tech Studio / Headquarters
             </div>
             <p>
-              D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060
+              A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat,
+              India, 382470
             </p>
             <p>Working Hours: Monday to Saturday (10:00 AM – 7:30 PM)</p>
           </div>

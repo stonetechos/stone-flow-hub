@@ -11,7 +11,7 @@ import { getActiveWebsiteProducts } from "@/lib/catalog/catalog-store";
 export interface CatalogItem {
   id: string;
   name: string;
-  category: "stone_product" | "adhesive" | "sealer" | "labour" | "carting";
+  category: "stone_product" | "overlay_slab" | "adhesive" | "sealer" | "labour" | "carting";
   defaultUnit: string;
   defaultPrice?: number;
   hsnCode?: string;
@@ -309,6 +309,99 @@ export const ADHESIVES_CATALOG: CatalogItem[] = [
     hsnCode: "35069190",
     defaultTaxPct: 18,
   },
+  {
+    id: "adh_overlay_pasting",
+    name: "Adhesive for Pasting Overlay Material (Epoxy / PU)",
+    category: "adhesive",
+    defaultUnit: "bucket",
+    defaultPrice: 1650,
+    hsnCode: "35069190",
+    defaultTaxPct: 18,
+    description: "Dedicated adhesive for pasting CNC-carved overlay slabs/motifs onto base stone",
+  },
+];
+
+export const OVERLAY_SLABS_CATALOG: CatalogItem[] = [
+  {
+    id: "ovs_white_marble",
+    name: "White Marble Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "2515",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_ambaji_white_marble",
+    name: "Ambaji White Marble Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "2515",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_mint_sandstone",
+    name: "Mint Sandstone Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "6802",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_teakwood_sandstone",
+    name: "Teakwood Sandstone Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "6802",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_rainbow_sandstone",
+    name: "Rainbow Sandstone Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "6802",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_red_sandstone",
+    name: "Red Sandstone Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "6802",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_black_granite",
+    name: "Black Granite Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "2516",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
+  {
+    id: "ovs_jaisalmer_yellow",
+    name: "Jaisalmer Yellow Stone Overlay Slab",
+    category: "overlay_slab",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "6802",
+    defaultTaxPct: 18,
+    description: "Overlay slab for CNC-engraved motifs, elephants & relief cutouts",
+  },
 ];
 
 export const SEALERS_CATALOG: CatalogItem[] = [
@@ -397,6 +490,36 @@ export const SERVICES_CATALOG: CatalogItem[] = [
     hsnCode: "9954",
     defaultTaxPct: 18,
   },
+  {
+    id: "srv_cnc_overlay_engraving",
+    name: "CNC Engraving Work on Overlay Material",
+    category: "labour",
+    defaultUnit: "sqft",
+    defaultPrice: 450,
+    hsnCode: "9988",
+    defaultTaxPct: 18,
+    description: "CNC engraving/carving on overlay slabs for motifs and relief cutouts",
+  },
+  {
+    id: "srv_base_stone_installation_labour",
+    name: "Base Stone Installation Labour",
+    category: "labour",
+    defaultUnit: "sqft",
+    defaultPrice: 200,
+    hsnCode: "9954",
+    defaultTaxPct: 18,
+    description: "Installation labour for fixing engraved base stone slabs onto the wall",
+  },
+  {
+    id: "srv_overlay_pasting_labour",
+    name: "Overlay Material Pasting Labour",
+    category: "labour",
+    defaultUnit: "sqft",
+    defaultPrice: 150,
+    hsnCode: "9954",
+    defaultTaxPct: 18,
+    description: "Separate labour for pasting CNC-carved overlay motifs onto base slabs",
+  },
 ];
 
 export const CARTING_CATALOG: CatalogItem[] = [
@@ -444,6 +567,7 @@ export const CARTING_CATALOG: CatalogItem[] = [
 
 export const MASTER_PRODUCT_CATALOG: CatalogItem[] = [
   ...STONE_PRODUCTS_CATALOG,
+  ...OVERLAY_SLABS_CATALOG,
   ...ADHESIVES_CATALOG,
   ...SEALERS_CATALOG,
   ...SERVICES_CATALOG,

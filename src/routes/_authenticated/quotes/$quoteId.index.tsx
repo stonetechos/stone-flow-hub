@@ -1965,6 +1965,9 @@ function QuoteDetailPage() {
               includePrepaymentOffer={editingOffer}
               onChangeIncludePrepaymentOffer={setEditingOffer}
               isCashDeal={saleMode === "cash"}
+              isWallMural={
+                (quote.wall_estimate as Record<string, unknown> | null)?.scenario === "stone_mural"
+              }
               dealScope={editingScope}
               onChangeDealScope={setEditingScope}
               totalAmount={Number(quote.total) || 0}

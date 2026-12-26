@@ -41,7 +41,7 @@ export const ACTIVE_JOB_POSTINGS: JobPosting[] = [
     department: "Operations & Administration",
     location: "Gota, Ahmedabad",
     officeAddress:
-      "Stone Tech, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060",
+      "Stone Tech, A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470",
     type: "Full-time (In-Office)",
     timing: "10:00 AM – 7:30 PM",
     days: "Monday – Saturday (Sunday Off)",
@@ -128,7 +128,7 @@ export const ACTIVE_JOB_POSTINGS: JobPosting[] = [
     department: "Sales & Business Development",
     location: "Gota, Ahmedabad (Field & Office)",
     officeAddress:
-      "Stone Tech, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060",
+      "Stone Tech, A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470",
     type: "Full-time (Field)",
     timing: "10:00 AM – 7:30 PM",
     days: "Monday – Saturday (Sunday Off)",

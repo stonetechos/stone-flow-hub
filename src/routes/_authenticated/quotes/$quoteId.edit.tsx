@@ -469,6 +469,9 @@ function EditQuotePage() {
         includePrepaymentOffer={form.include_prepayment_offer}
         onChangeIncludePrepaymentOffer={(inc) => set("include_prepayment_offer", inc)}
         isCashDeal={saleMode === "cash"}
+        isWallMural={
+          (query.data?.wall_estimate as Record<string, unknown> | null)?.scenario === "stone_mural"
+        }
         dealScope={
           form.category === "supply_and_installation" ? "supply_and_installation" : "supply_only"
         }

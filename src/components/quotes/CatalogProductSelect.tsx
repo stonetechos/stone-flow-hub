@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import {
   MASTER_PRODUCT_CATALOG,
   STONE_PRODUCTS_CATALOG,
+  OVERLAY_SLABS_CATALOG,
   ADHESIVES_CATALOG,
   SEALERS_CATALOG,
   SERVICES_CATALOG,
@@ -208,6 +209,32 @@ export const CatalogProductSelect = memo(function CatalogProductSelect({
                     <span className="font-medium">{item.name}</span>
                     <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                       <span className="rounded bg-slate-100 px-1 py-0.2">{item.defaultUnit}</span>
+                      {value === item.name && <Check className="h-3.5 w-3.5 text-primary" />}
+                    </div>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandGroup heading="Overlay Slabs">
+                {OVERLAY_SLABS_CATALOG.map((item) => (
+                  <CommandItem
+                    key={item.id}
+                    value={`${item.name} ${item.description || ""} overlay slab`}
+                    onSelect={() => handleSelect(item)}
+                    className="text-xs flex items-center justify-between cursor-pointer"
+                  >
+                    <div>
+                      <span className="font-medium">{item.name}</span>
+                      {item.defaultPrice && (
+                        <span className="ml-1 text-[11px] text-emerald-700">
+                          (₹{item.defaultPrice}/{item.defaultUnit})
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                      <span className="rounded bg-purple-50 text-purple-800 border border-purple-200 px-1 py-0.2">
+                        Overlay Slab
+                      </span>
                       {value === item.name && <Check className="h-3.5 w-3.5 text-primary" />}
                     </div>
                   </CommandItem>

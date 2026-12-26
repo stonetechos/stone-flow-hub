@@ -13,6 +13,10 @@
  */
 import { getActiveCompanyProfile } from "@/lib/company/api";
 import { DEMO_BRANDING, isDemoModeClient } from "@/lib/demo/brand";
+import {
+  CURRENT_EXPERIENCE_CENTER_ADDRESS,
+  isLegacyExperienceCenterAddress,
+} from "@/lib/branding/address";
 
 export const STONE_TECH_UPI_ID = "stonetech.ahmedabad@okicici";
 const STONE_TECH_UPI_QR_PATH = "/branding/stonetech-upi-qr.png";
@@ -52,7 +56,7 @@ export const DEFAULT_BRANDING: BrandingConfig = {
   primary: "#006788", // signature deep turquoise
   accent: "#334155", // granite slate-700
   logo_url: "/branding/stone-tech-logo.png",
-  address: "D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat, 380060",
+  address: CURRENT_EXPERIENCE_CENTER_ADDRESS,
   phone: "+91 7742090866",
   email: "hello@stonetech.in",
   gstin: "24BJEPR8383P1ZB",
@@ -76,13 +80,16 @@ export async function loadBranding(): Promise<BrandingConfig> {
   const c = await getActiveCompanyProfile().catch(() => null);
   if (!c) return DEFAULT_BRANDING;
 
-  const address = [
+  const rawAddress = [
     joinAddress([c.address_line1, c.address_line2]),
     joinAddress([c.city, c.state, c.pincode]),
     c.country && c.country !== "India" ? c.country : "",
   ]
     .filter(Boolean)
     .join("\n");
+  const address = isLegacyExperienceCenterAddress(rawAddress)
+    ? CURRENT_EXPERIENCE_CENTER_ADDRESS
+    : rawAddress;
 
   return {
     ...DEFAULT_BRANDING,

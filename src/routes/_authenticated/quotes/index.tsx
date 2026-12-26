@@ -2213,6 +2213,7 @@ function CreateQuoteDialog({
                   dealScope={dealScope}
                   onChangeDealScope={setDealScope}
                   totalAmount={effectiveTotal}
+                  isWallMural={mode === "stone_mural"}
                   initialTimelineDays={deliveryDays}
                   initialDeliveryDate={deliveryDate}
                   clientProvidedSlab={isClientProvidedSlab}

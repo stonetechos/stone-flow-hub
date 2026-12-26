@@ -25,6 +25,8 @@ import {
   hasUnderFiftyThousandMandatoryPayment,
   updatePaymentTermInTerms,
   buildPaymentTermsTerm,
+  buildWallMuralPaymentTermsTerm,
+  calculateHalfTimelineDays,
 } from "@/lib/quotes/terms";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -56,6 +58,7 @@ export interface QuoteTermsManagerProps {
   includePrepaymentOffer?: boolean;
   onChangeIncludePrepaymentOffer?: (include: boolean) => void;
   isCashDeal?: boolean;
+  isWallMural?: boolean;
   onTimelineChange?: (timeline: {
     mode: DeliveryTimelineMode;
     days?: string;
@@ -79,6 +82,7 @@ export function QuoteTermsManager({
   includePrepaymentOffer,
   onChangeIncludePrepaymentOffer,
   isCashDeal = false,
+  isWallMural = false,
   onTimelineChange,
   className = "",
 }: QuoteTermsManagerProps) {
@@ -87,6 +91,10 @@ export function QuoteTermsManager({
   );
   const [days, setDays] = useState<string>(initialTimelineDays);
   const [date, setDate] = useState<string>(initialDeliveryDate);
+  const [muralAdvPct, setMuralAdvPct] = useState<string>("40");
+  const [muralMidPct, setMuralMidPct] = useState<string>("30");
+  const [muralCompPct, setMuralCompPct] = useState<string>("30");
+  const [muralMidDaysOverride, setMuralMidDaysOverride] = useState<string>("");
   const [isClientProvided, setIsClientProvided] = useState<boolean>(
     clientProvidedSlab ?? hasClientBreakageDisclaimer(terms),
   );
@@ -111,6 +119,11 @@ export function QuoteTermsManager({
 
   const isUnderFiftyThousand = totalAmount > 0 && totalAmount < ADVANCE_PAYMENT_THRESHOLD_INR;
   const hasTermsContent = Boolean(terms && terms.trim());
+  const autoHalfDays = calculateHalfTimelineDays(days);
+  const effectiveMuralMidDays =
+    muralMidDaysOverride.trim() !== "" && Number(muralMidDaysOverride) > 0
+      ? Math.round(Number(muralMidDaysOverride))
+      : autoHalfDays;
 
   // Explicit user action to insert standard terms for selected scope
   const handleApplyStandardTerms = (scopeToApply: DealScope = dealScope) => {
@@ -123,6 +136,15 @@ export function QuoteTermsManager({
       clientProvidedSlab: isClientProvided,
       includePrepaymentOffer: isPrepaymentOffer,
       isCashDeal,
+      isWallMural,
+      muralPaymentSchedule: isWallMural
+        ? {
+            advancePct: Number(muralAdvPct) || 40,
+            milestonePct: Number(muralMidPct) || 30,
+            milestoneDays: effectiveMuralMidDays,
+            completionPct: Number(muralCompPct) || 30,
+          }
+        : undefined,
     });
 
     onChangeTerms(generated);
@@ -134,6 +156,22 @@ export function QuoteTermsManager({
         date,
       });
     }
+  };
+
+  const handleSyncMuralPaymentTerms = () => {
+    const paymentTerm = buildWallMuralPaymentTermsTerm({
+      timelineDays: days,
+      advancePct: Number(muralAdvPct) || 40,
+      milestonePct: Number(muralMidPct) || 30,
+      milestoneDays: effectiveMuralMidDays,
+      completionPct: Number(muralCompPct) || 30,
+      includePrepaymentOffer: isPrepaymentOffer,
+    });
+    if (!terms || !terms.trim()) {
+      handleApplyStandardTerms(dealScope);
+      return;
+    }
+    onChangeTerms(updatePaymentTermInTerms(terms, paymentTerm));
   };
 
   const handleModeChange = (newMode: DeliveryTimelineMode) => {
@@ -312,7 +350,16 @@ export function QuoteTermsManager({
             </Badge>
           )}
 
-          {isUnderFiftyThousand ? (
+          {isWallMural ? (
+            <Badge
+              variant="outline"
+              className="bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/30 dark:text-amber-300 text-[11px] font-semibold"
+            >
+              Wall Mural: {muralAdvPct || 40}% Adv + {muralMidPct || 30}% (
+              {effectiveMuralMidDays ? `${effectiveMuralMidDays}d` : "Half Timeline"}) +{" "}
+              {muralCompPct || 30}% Completion
+            </Badge>
+          ) : isUnderFiftyThousand ? (
             <Badge
               variant="outline"
               className="bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/30 dark:text-amber-300 text-[11px] gap-1 font-semibold"
@@ -560,6 +607,80 @@ export function QuoteTermsManager({
         </div>
       )}
 
+      {/* Wall Mural Editable Payment Schedule (40% / 30% / 30%) */}
+      {isWallMural && (
+        <div className="rounded-md border border-amber-300/80 bg-amber-50/60 dark:bg-amber-950/20 p-3 space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-semibold text-amber-950 dark:text-amber-200">
+                Wall Mural Payment Terms (Editable)
+              </span>
+              <span className="text-[11px] text-amber-800/90 dark:text-amber-300/80 ml-1.5">
+                Default: 40% advance, 30% in next half-timeline days (rounded off), 30% on
+                completion
+              </span>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleSyncMuralPaymentTerms}
+              className="h-7 text-[11px] font-semibold bg-white dark:bg-slate-900 border-amber-400 hover:bg-amber-100 cursor-pointer"
+            >
+              Sync Payment Terms
+            </Button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label className="text-[10px] text-muted-foreground">Advance (%)</label>
+              <Input
+                type="number"
+                min="0"
+                max="100"
+                value={muralAdvPct}
+                onChange={(e) => setMuralAdvPct(e.target.value)}
+                className="mt-0.5 h-7 text-xs font-mono bg-background"
+              />
+            </div>
+            <div>
+              <label className="text-[10px] text-muted-foreground">Mid-Timeline (%)</label>
+              <Input
+                type="number"
+                min="0"
+                max="100"
+                value={muralMidPct}
+                onChange={(e) => setMuralMidPct(e.target.value)}
+                className="mt-0.5 h-7 text-xs font-mono bg-background"
+              />
+            </div>
+            <div>
+              <label className="text-[10px] text-muted-foreground">
+                Next Days {autoHalfDays ? `(Half: ${autoHalfDays}d)` : ""}
+              </label>
+              <Input
+                type="number"
+                min="1"
+                placeholder={autoHalfDays ? String(autoHalfDays) : "e.g. 8"}
+                value={muralMidDaysOverride}
+                onChange={(e) => setMuralMidDaysOverride(e.target.value)}
+                className="mt-0.5 h-7 text-xs font-mono bg-background"
+              />
+            </div>
+            <div>
+              <label className="text-[10px] text-muted-foreground">On Completion (%)</label>
+              <Input
+                type="number"
+                min="0"
+                max="100"
+                value={muralCompPct}
+                onChange={(e) => setMuralCompPct(e.target.value)}
+                className="mt-0.5 h-7 text-xs font-mono bg-background"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Action Toolbar to Insert / Clear Terms */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border/60">
         <Label className="text-xs font-medium text-foreground flex items-center gap-1.5">
@@ -567,6 +688,18 @@ export function QuoteTermsManager({
           Editable Terms Text
         </Label>
         <div className="flex flex-wrap items-center gap-1.5">
+          {isWallMural && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => handleApplyStandardTerms(dealScope)}
+              className="h-7 text-xs gap-1 cursor-pointer bg-amber-50/70 border-amber-300 text-amber-900 hover:bg-amber-100"
+              title="Populate Wall Mural terms with 40% advance, 30% mid-timeline, 30% on completion"
+            >
+              Insert Wall Mural Terms (40/30/30)
+            </Button>
+          )}
           <Button
             type="button"
             variant="outline"

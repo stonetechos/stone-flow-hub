@@ -27,6 +27,13 @@ export const EARLY_PAYMENT_DISCOUNT_DISCLAIMER =
 export const CASH_DEAL_GST_TERMS_CLAUSE =
   "Taxes: GST will be applicable once the invoice is processed.";
 
+export interface MuralPaymentScheduleOptions {
+  advancePct?: number;
+  milestonePct?: number;
+  milestoneDays?: number | null;
+  completionPct?: number;
+}
+
 export interface QuoteTermsOptions {
   dealScope?: DealScope;
   totalAmount?: number;
@@ -37,6 +44,8 @@ export interface QuoteTermsOptions {
   clientProvidedSlab?: boolean;
   includePrepaymentOffer?: boolean;
   isCashDeal?: boolean;
+  isWallMural?: boolean;
+  muralPaymentSchedule?: MuralPaymentScheduleOptions;
 }
 
 /** Formats a date string (YYYY-MM-DD or readable) into Indian standard "DD MMM YYYY". */
@@ -99,12 +108,75 @@ export function buildDeliveryTimelineTerm(
   return `The estimated delivery and dispatch timeline will be communicated upon order confirmation and advance payment clearance.`;
 }
 
+/**
+ * Calculates half of the total timeline (rounded-off to nearest whole day).
+ * Supports single numbers ("15", 21) or ranges ("15-20 working days" -> avg 17.5 -> half 9).
+ */
+export function calculateHalfTimelineDays(timelineDays?: number | string): number | null {
+  if (timelineDays === undefined || timelineDays === null) return null;
+  const raw = String(timelineDays).trim();
+  if (!raw) return null;
+  const matches = raw.match(/\d+(?:\.\d+)?/g);
+  if (!matches || matches.length === 0) return null;
+  const nums = matches.map(Number).filter((n) => isFinite(n) && n > 0);
+  if (nums.length === 0) return null;
+  const totalDays = nums.length >= 2 ? (nums[0] + nums[1]) / 2 : nums[0];
+  return Math.max(1, Math.round(totalDays / 2));
+}
+
+/** Builds the wall mural payment terms text (default 40% advance, 30% mid-timeline, 30% on completion). */
+export function buildWallMuralPaymentTermsTerm(
+  options: {
+    timelineDays?: number | string;
+    advancePct?: number;
+    milestonePct?: number;
+    milestoneDays?: number | null;
+    completionPct?: number;
+    includePrepaymentOffer?: boolean;
+  } = {},
+): string {
+  const adv = options.advancePct ?? 40;
+  const mid = options.milestonePct ?? 30;
+  const comp = options.completionPct ?? 30;
+  const halfDays =
+    options.milestoneDays !== undefined &&
+    options.milestoneDays !== null &&
+    isFinite(options.milestoneDays) &&
+    options.milestoneDays > 0
+      ? Math.round(options.milestoneDays)
+      : calculateHalfTimelineDays(options.timelineDays);
+  const daysPhrase = halfDays ? `${halfDays} days` : "half of the total timeline days";
+  const offerClause =
+    options.includePrepaymentOffer !== false ? `\n   • ${EARLY_PAYMENT_DISCOUNT_DISCLAIMER}` : "";
+
+  return `The payment terms are ${adv}% as advance, ${mid}% in the next ${daysPhrase}, and the remaining ${comp}% on completion of work.${offerClause}`;
+}
+
 /** Builds the payment terms term text based on total amount and deal scope. */
 export function buildPaymentTermsTerm(
   dealScope: DealScope = "supply_only",
   totalAmount: number = 0,
   includePrepaymentOffer: boolean = true,
+  muralOptions?: {
+    isWallMural?: boolean;
+    timelineDays?: number | string;
+    advancePct?: number;
+    milestonePct?: number;
+    milestoneDays?: number | null;
+    completionPct?: number;
+  },
 ): string {
+  if (muralOptions?.isWallMural) {
+    return buildWallMuralPaymentTermsTerm({
+      timelineDays: muralOptions.timelineDays,
+      advancePct: muralOptions.advancePct,
+      milestonePct: muralOptions.milestonePct,
+      milestoneDays: muralOptions.milestoneDays,
+      completionPct: muralOptions.completionPct,
+      includePrepaymentOffer,
+    });
+  }
+
   const isUnderFiftyThousand = totalAmount > 0 && totalAmount < ADVANCE_PAYMENT_THRESHOLD_INR;
   const offerClause = includePrepaymentOffer ? `\n   • ${EARLY_PAYMENT_DISCOUNT_DISCLAIMER}` : "";
 
@@ -138,7 +210,11 @@ export function getQuoteTermsList(options: QuoteTermsOptions = {}): string[] {
     customTimelineText: options.customTimelineText,
   });
 
-  const paymentTerm = buildPaymentTermsTerm(scope, total, options.includePrepaymentOffer ?? true);
+  const paymentTerm = buildPaymentTermsTerm(scope, total, options.includePrepaymentOffer ?? true, {
+    isWallMural: options.isWallMural,
+    timelineDays: options.timelineDays,
+    ...options.muralPaymentSchedule,
+  });
 
   const rawTerms: string[] = [];
 

@@ -82,6 +82,7 @@ import {
   printEstimatePdf,
   openWhatsappWithMessage,
 } from "@/lib/quotes/estimateWhatsappPdf";
+import { buildWallMuralPaymentTermsTerm, calculateHalfTimelineDays } from "@/lib/quotes/terms";
 import type { QuoteCategory, QuoteItemInput } from "@/lib/quotes/schema";
 
 export interface StoneMuralResult {
@@ -162,8 +163,10 @@ export function StoneMuralCalculator({
   const [rubbingEnabled, setRubbingEnabled] = useState<boolean>(true);
   const [rubbingRate, setRubbingRate] = useState<string>(String(DEFAULT_MURAL_RUBBING_RATE));
 
-  // 4) Stone Pasting Work (Lump sum always!) & Optional Overlay
+  // 4) Overlay Slabs, CNC Engraving Work on Overlay Material & Overlay Pasting Labour
   const [pastingEnabled, setPastingEnabled] = useState<boolean>(false);
+  const [pastingMode, setPastingMode] = useState<"per_sqft" | "lump_sum">("per_sqft");
+  const [pastingRate, setPastingRate] = useState<string>(String(DEFAULT_MURAL_PASTING_RATE));
   const [pastingLumpSum, setPastingLumpSum] = useState<string>("");
 
   const [overlayEnabled, setOverlayEnabled] = useState<boolean>(false);
@@ -183,17 +186,29 @@ export function StoneMuralCalculator({
   const [overlayCncKey, setOverlayCncKey] = useState<string>("engraving_6mm");
   const [overlayCncCustomRate, setOverlayCncCustomRate] = useState<string>("");
 
-  // 7) Installation Labour
+  // 7) Installation Labours (Base Stone separate from Overlay Material Pasting)
+  const [baseStoneInstallEnabled, setBaseStoneInstallEnabled] = useState<boolean>(() => {
+    return category !== "supply_only";
+  });
   const [labourRate, setLabourRate] = useState<string>(
     String(DEFAULT_MURAL_INSTALLATION_LABOUR_RATE),
   );
 
-  // 8) Adhesives (fetched from Wall Stone Cladding catalog)
+  // 8) Adhesives (Base Stone Adhesive + Separate Overlay Material Adhesive)
   const [selectedAdhesiveKey, setSelectedAdhesiveKey] = useState<string>(
     ADHESIVE_CATALOG[0]?.key ?? "standard_cement_white",
   );
   const [adhesiveCustomPrice, setAdhesiveCustomPrice] = useState<string>("");
   const [adhesiveCustomUnits, setAdhesiveCustomUnits] = useState<string | null>(null);
+
+  const [overlayAdhesiveEnabled, setOverlayAdhesiveEnabled] = useState<boolean>(false);
+  const [selectedOverlayAdhesiveKey, setSelectedOverlayAdhesiveKey] = useState<string>(
+    ADHESIVE_CATALOG.find((a) => a.key === "pu_based")?.key ??
+      ADHESIVE_CATALOG[0]?.key ??
+      "pu_based",
+  );
+  const [overlayAdhesiveCustomPrice, setOverlayAdhesiveCustomPrice] = useState<string>("");
+  const [overlayAdhesiveCustomUnits, setOverlayAdhesiveCustomUnits] = useState<string | null>(null);
 
   // 9) Touch Up Work
   const [touchUpEnabled, setTouchUpEnabled] = useState<boolean>(true);
@@ -218,6 +233,13 @@ export function StoneMuralCalculator({
   // Design visual
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
   const [timeToComplete, setTimeToComplete] = useState<string>("");
+
+  // Wall Mural Payment Terms (40% advance, 30% in next half-timeline days rounded-off, 30% on completion)
+  const [paymentAdvancePct, setPaymentAdvancePct] = useState<string>("40");
+  const [paymentMidPct, setPaymentMidPct] = useState<string>("30");
+  const [paymentMidDaysOverride, setPaymentMidDaysOverride] = useState<string>("");
+  const [paymentCompletionPct, setPaymentCompletionPct] = useState<string>("30");
+  const [paymentTermsCustomText, setPaymentTermsCustomText] = useState<string | null>(null);
 
   // WhatsApp / PDF header prefill
   const [greetingName, setGreetingName] = useState("");
@@ -316,11 +338,7 @@ export function StoneMuralCalculator({
   const rubRate = Number(rubbingRate) || 0;
   const rubbingAmount = rubbingEnabled && wallAreaSqft > 0 ? wallAreaSqft * rubRate : 0;
 
-  // 4) Stone Pasting Work (Lump Sum Always) & Optional Overlay
-  const pastingLumpSumNum = Number(pastingLumpSum) || 0;
-  const isPastingActive = pastingEnabled || pastingLumpSumNum > 0;
-  const pastingAmount = isPastingActive ? pastingLumpSumNum : 0;
-
+  // 4) Overlay Slabs, CNC Engraving Work on Overlay Material & Overlay Pasting Labour
   const overlayL = Number(overlayLength) || 0;
   const overlayH = Number(overlayHeight) || 0;
   const calculatedOverlaySqft = wallSqft(overlayH, overlayL, unit);
@@ -328,6 +346,15 @@ export function StoneMuralCalculator({
     overlayCustomSqft !== "" && !isNaN(Number(overlayCustomSqft))
       ? Math.max(0, Number(overlayCustomSqft))
       : calculatedOverlaySqft;
+
+  const pastingLumpSumNum = Number(pastingLumpSum) || 0;
+  const pastingRateNum = Number(pastingRate) || 0;
+  const isPastingActive = pastingEnabled || pastingLumpSumNum > 0;
+  const pastingAmount = isPastingActive
+    ? pastingMode === "per_sqft"
+      ? effectiveOverlaySqft * pastingRateNum
+      : pastingLumpSumNum
+    : 0;
 
   const overlayRatePerSqft = Number(overlayStonePrice) || 0;
   const overlayStoneAmount =
@@ -346,13 +373,16 @@ export function StoneMuralCalculator({
     overlayEnabled && overlayCncEnabled ? effectiveOverlaySqft * overlayCncRate : 0;
   const overlayCncLabel = selectedOverlayCnc ? selectedOverlayCnc.label : "Custom Overlay CNC Work";
 
-  const totalOverlayCost = overlayStoneAmount + overlayCncAmount + pastingAmount;
+  const totalOverlayCost = overlayStoneAmount + overlayCncAmount;
 
-  // 7) Installation Labour Cost
+  // 7) Installation Labours (Base Stone separate from Overlay Material Pasting)
   const instRate = Number(labourRate) || 0;
-  const labourAmount = wallAreaSqft * instRate;
+  const baseStoneLabourAmount =
+    includeInstallation && baseStoneInstallEnabled ? wallAreaSqft * instRate : 0;
+  const effectiveOverlayPastingAmount = includeInstallation ? pastingAmount : 0;
+  const labourAmount = baseStoneLabourAmount + effectiveOverlayPastingAmount;
 
-  // 8) Adhesives (fetched from Wall Stone Cladding catalog)
+  // 8) Adhesives (Base Stone Adhesive + Separate Overlay Material Adhesive)
   const activeAdhesiveCatalog =
     ADHESIVE_CATALOG.find((a) => a.key === selectedAdhesiveKey) || ADHESIVE_CATALOG[0];
   const autoAdhesiveUnits =
@@ -370,6 +400,27 @@ export function StoneMuralCalculator({
       ? Number(adhesiveCustomPrice) || 0
       : activeAdhesiveCatalog?.defaultPricePerUnit || 0;
   const adhesivesAmount = adhesiveUnits * adhesiveUnitPrice;
+
+  const activeOverlayAdhesiveCatalog =
+    ADHESIVE_CATALOG.find((a) => a.key === selectedOverlayAdhesiveKey) || ADHESIVE_CATALOG[0];
+  const autoOverlayAdhesiveUnits =
+    effectiveOverlaySqft > 0 && activeOverlayAdhesiveCatalog
+      ? ceilWhole(effectiveOverlaySqft / activeOverlayAdhesiveCatalog.coverageSqftPerUnit)
+      : 0;
+  const overlayAdhesiveUnits =
+    overlayAdhesiveCustomUnits !== null &&
+    overlayAdhesiveCustomUnits !== "" &&
+    !isNaN(Number(overlayAdhesiveCustomUnits))
+      ? Math.max(0, Number(overlayAdhesiveCustomUnits))
+      : autoOverlayAdhesiveUnits;
+  const overlayAdhesiveUnitPrice =
+    overlayAdhesiveCustomPrice !== ""
+      ? Number(overlayAdhesiveCustomPrice) || 0
+      : activeOverlayAdhesiveCatalog?.defaultPricePerUnit || 0;
+  const overlayAdhesivesAmount =
+    includeInstallation && overlayAdhesiveEnabled
+      ? overlayAdhesiveUnits * overlayAdhesiveUnitPrice
+      : 0;
 
   // 9) Touch Up Work Cost
   const touchRate = Number(touchUpRate) || 0;
@@ -393,8 +444,26 @@ export function StoneMuralCalculator({
   const isGoldLeafingActive = goldLeafingEnabled || goldLeafingFixedNum > 0;
   const effectiveGoldLeafingAmount = isGoldLeafingActive ? goldLeafingFixedNum : 0;
 
-  const effectiveLabourAmount = includeInstallation ? labourAmount : 0;
+  const effectiveLabourAmount = includeInstallation ? baseStoneLabourAmount : 0;
   const effectiveAdhesivesAmount = includeInstallation ? adhesivesAmount : 0;
+  const effectiveTotalLabourAmount = effectiveLabourAmount + effectiveOverlayPastingAmount;
+
+  // Wall Mural Payment Terms calculation (40% advance, 30% in half timeline rounded off, 30% completion)
+  const autoHalfTimelineDays = calculateHalfTimelineDays(timeToComplete);
+  const effectivePaymentMidDays =
+    paymentMidDaysOverride.trim() !== "" && Number(paymentMidDaysOverride) > 0
+      ? Math.round(Number(paymentMidDaysOverride))
+      : autoHalfTimelineDays;
+  const generatedPaymentTermsText = buildWallMuralPaymentTermsTerm({
+    timelineDays: timeToComplete,
+    advancePct: Number(paymentAdvancePct) || 40,
+    milestonePct: Number(paymentMidPct) || 30,
+    milestoneDays: effectivePaymentMidDays,
+    completionPct: Number(paymentCompletionPct) || 30,
+    includePrepaymentOffer: false,
+  });
+  const effectivePaymentTermsText =
+    paymentTermsCustomText !== null ? paymentTermsCustomText : generatedPaymentTermsText;
 
   // Totals
   const subtotal =
@@ -403,8 +472,9 @@ export function StoneMuralCalculator({
     (overlayEnabled ? totalOverlayCost : 0) +
     rubbingAmount +
     polishingAmount +
-    effectiveLabourAmount +
+    effectiveTotalLabourAmount +
     effectiveAdhesivesAmount +
+    overlayAdhesivesAmount +
     touchUpAmount +
     effectiveDesigningAmount +
     effectiveGoldLeafingAmount +
@@ -448,7 +518,7 @@ export function StoneMuralCalculator({
       pasting: isPastingActive
         ? {
             enabled: true,
-            amount: pastingAmount,
+            amount: effectiveOverlayPastingAmount,
           }
         : undefined,
       overlay: overlayEnabled
@@ -466,9 +536,21 @@ export function StoneMuralCalculator({
             cncLabel: overlayCncEnabled ? overlayCncLabel : undefined,
             cncRatePerSqft: overlayCncEnabled ? overlayCncRate : undefined,
             cncAmount: overlayCncAmount,
-            pastingRatePerSqft: 0,
-            pastingAmount,
-            totalAmount: totalOverlayCost,
+            pastingRatePerSqft: pastingMode === "per_sqft" ? pastingRateNum : 0,
+            pastingAmount: effectiveOverlayPastingAmount,
+            pastingMode,
+            adhesive:
+              includeInstallation && overlayAdhesiveEnabled && activeOverlayAdhesiveCatalog
+                ? {
+                    key: activeOverlayAdhesiveCatalog.key,
+                    label: activeOverlayAdhesiveCatalog.label,
+                    units: overlayAdhesiveUnits,
+                    unitLabel: activeOverlayAdhesiveCatalog.unit,
+                    pricePerUnit: overlayAdhesiveUnitPrice,
+                    amount: overlayAdhesivesAmount,
+                  }
+                : undefined,
+            totalAmount: totalOverlayCost + effectiveOverlayPastingAmount + overlayAdhesivesAmount,
           }
         : undefined,
       rubbing: {
@@ -482,8 +564,13 @@ export function StoneMuralCalculator({
         amount: polishingAmount,
       },
       installationLabour: {
-        ratePerSqft: includeInstallation ? instRate : 0,
-        amount: effectiveLabourAmount,
+        ratePerSqft: includeInstallation && baseStoneInstallEnabled ? instRate : 0,
+        amount: effectiveTotalLabourAmount,
+        baseStoneAmount: effectiveLabourAmount,
+        overlayPastingAmount: effectiveOverlayPastingAmount,
+        overlayPastingRatePerSqft:
+          includeInstallation && isPastingActive && pastingMode === "per_sqft" ? pastingRateNum : 0,
+        overlayPastingMode: pastingMode,
       },
       adhesives:
         includeInstallation && activeAdhesiveCatalog
@@ -496,9 +583,22 @@ export function StoneMuralCalculator({
                 pricePerUnit: adhesiveUnitPrice,
                 amount: effectiveAdhesivesAmount,
               },
+              ...(overlayAdhesiveEnabled && activeOverlayAdhesiveCatalog
+                ? [
+                    {
+                      key: activeOverlayAdhesiveCatalog.key,
+                      label: `Overlay: ${activeOverlayAdhesiveCatalog.label}`,
+                      units: overlayAdhesiveUnits,
+                      unitLabel: activeOverlayAdhesiveCatalog.unit,
+                      pricePerUnit: overlayAdhesiveUnitPrice,
+                      amount: overlayAdhesivesAmount,
+                    },
+                  ]
+                : []),
             ]
           : [],
       adhesivesAmount: effectiveAdhesivesAmount,
+      overlayAdhesivesAmount,
       touchUp: {
         enabled: touchUpEnabled,
         ratePerSqft: touchRate,
@@ -528,6 +628,13 @@ export function StoneMuralCalculator({
       },
       sceneDescription: sceneDescription.trim() || undefined,
       timeToComplete: timeToComplete.trim() || undefined,
+      paymentTerms: {
+        advancePct: Number(paymentAdvancePct) || 40,
+        milestonePct: Number(paymentMidPct) || 30,
+        milestoneDays: effectivePaymentMidDays,
+        completionPct: Number(paymentCompletionPct) || 30,
+        customText: effectivePaymentTermsText,
+      },
       imageDataUrl: imageDataUrl || undefined,
       subtotal,
       total,
@@ -700,11 +807,11 @@ export function StoneMuralCalculator({
       });
     }
 
-    // 5. Adhesive (plus optional Stone Pasting & Overlay / Inlay)
+    // 5. Adhesive (Base Stone separate from Overlay Material Adhesive)
     if (includeInstallation && effectiveAdhesivesAmount > 0 && activeAdhesiveCatalog) {
       out.push({
         product_id: null,
-        description: `Adhesive — ${activeAdhesiveCatalog.label}`,
+        description: `Base Stone Adhesive — ${activeAdhesiveCatalog.label}`,
         quantity: adhesiveUnits,
         unit: activeAdhesiveCatalog.unit,
         unit_price: adhesiveUnitPrice,
@@ -713,13 +820,18 @@ export function StoneMuralCalculator({
       });
     }
 
-    if (isPastingActive && pastingAmount > 0) {
+    if (
+      includeInstallation &&
+      overlayAdhesiveEnabled &&
+      overlayAdhesivesAmount > 0 &&
+      activeOverlayAdhesiveCatalog
+    ) {
       out.push({
         product_id: null,
-        description: "Stone Pasting Work — Specialized Epoxy Chemical & Artisan Bonding (Lump Sum)",
-        quantity: 1,
-        unit: "job",
-        unit_price: pastingAmount,
+        description: `Adhesive for Pasting Overlay Material — ${activeOverlayAdhesiveCatalog.label}`,
+        quantity: overlayAdhesiveUnits,
+        unit: activeOverlayAdhesiveCatalog.unit,
+        unit_price: overlayAdhesiveUnitPrice,
         tax_pct: 0,
         fulfilment: null,
       });
@@ -730,7 +842,7 @@ export function StoneMuralCalculator({
         if (overlayStoneAmount > 0) {
           out.push({
             product_id: null,
-            description: `Overlay Stone Piece — ${effectiveOverlayStoneType} (${overlayThickness}mm) [${effectiveOverlaySqft.toFixed(1)} sq ft]`,
+            description: `Overlay Slabs — ${effectiveOverlayStoneType} (${overlayThickness}mm) [${effectiveOverlaySqft.toFixed(1)} sq ft]`,
             quantity: Math.round(effectiveOverlaySqft * 10) / 10,
             unit: "sqft",
             unit_price: overlayRatePerSqft,
@@ -741,7 +853,7 @@ export function StoneMuralCalculator({
       } else {
         out.push({
           product_id: null,
-          description: `Overlay Stone Piece — Provided by Client (${effectiveOverlayStoneType} ${overlayThickness}mm) [${effectiveOverlaySqft.toFixed(1)} sq ft, Client Scope]`,
+          description: `Overlay Slabs — Provided by Client (${effectiveOverlayStoneType} ${overlayThickness}mm) [${effectiveOverlaySqft.toFixed(1)} sq ft, Client Scope]`,
           quantity: Math.round(effectiveOverlaySqft * 10) / 10,
           unit: "sqft",
           unit_price: 0,
@@ -753,7 +865,7 @@ export function StoneMuralCalculator({
       if (overlayCncEnabled && overlayCncAmount > 0) {
         out.push({
           product_id: null,
-          description: `Overlay Stone CNC Carving — ${overlayCncLabel} (${effectiveOverlaySqft.toFixed(1)} sq ft)`,
+          description: `CNC Engraving Work on Overlay Material — ${overlayCncLabel} (${effectiveOverlaySqft.toFixed(1)} sq ft)`,
           quantity: Math.round(effectiveOverlaySqft * 10) / 10,
           unit: "sqft",
           unit_price: overlayCncRate,
@@ -763,17 +875,42 @@ export function StoneMuralCalculator({
       }
     }
 
-    // 6. Installation Work Labour
+    // 6. Installation Work Labours (Base Stone separate from Overlay Material Pasting)
     if (includeInstallation && effectiveLabourAmount > 0) {
       out.push({
         product_id: null,
-        description: "Stone Mural Installation Labour",
+        description: "Base Stone Installation Labour",
         quantity: Math.round(wallAreaSqft * 100) / 100,
         unit: "sqft",
         unit_price: instRate,
         tax_pct: 0,
         fulfilment: null,
       });
+    }
+
+    if (includeInstallation && effectiveOverlayPastingAmount > 0) {
+      if (pastingMode === "per_sqft" && effectiveOverlaySqft > 0) {
+        out.push({
+          product_id: null,
+          description: "Overlay Material Pasting Labour (Fixing Cutouts onto Base Slabs)",
+          quantity: Math.round(effectiveOverlaySqft * 10) / 10,
+          unit: "sqft",
+          unit_price: pastingRateNum,
+          tax_pct: 0,
+          fulfilment: null,
+        });
+      } else {
+        out.push({
+          product_id: null,
+          description:
+            "Overlay Material Pasting Labour — Specialized Epoxy & Artisan Bonding (Lump Sum)",
+          quantity: 1,
+          unit: "job",
+          unit_price: effectiveOverlayPastingAmount,
+          tax_pct: 0,
+          fulfilment: null,
+        });
+      }
     }
 
     // 7. Touch Up
@@ -952,7 +1089,7 @@ export function StoneMuralCalculator({
           cncAmount,
           polishingAmount,
           rubbingAmount,
-          pastingAmount,
+          pastingAmount: effectiveOverlayPastingAmount,
           overlayDetails:
             overlayEnabled && effectiveOverlaySqft > 0
               ? {
@@ -966,13 +1103,19 @@ export function StoneMuralCalculator({
                   cncSummary: overlayCncEnabled
                     ? `${overlayCncLabel} @ ${formatInr(overlayCncRate)}/sq ft`
                     : undefined,
-                  pastingAmount,
+                  pastingAmount: effectiveOverlayPastingAmount,
                   totalAmount: totalOverlayCost,
                 }
               : undefined,
           installationLabourAmount: effectiveLabourAmount,
+          overlayPastingLabourAmount: effectiveOverlayPastingAmount,
           adhesivesAmount: effectiveAdhesivesAmount,
           adhesivesSummary,
+          overlayAdhesivesAmount,
+          overlayAdhesivesSummary:
+            overlayAdhesiveEnabled && activeOverlayAdhesiveCatalog
+              ? `${overlayAdhesiveUnits} ${activeOverlayAdhesiveCatalog.unit}(s) ${activeOverlayAdhesiveCatalog.label}`
+              : undefined,
           touchUpAmount,
           goldLeafingAmount: effectiveGoldLeafingAmount,
           goldLeafingSummary:
@@ -992,6 +1135,7 @@ export function StoneMuralCalculator({
           totalEstimate: total,
           estimatedDeliveryDate: estimatedDeliveryDate.trim() || undefined,
           deliveryTimelineDays: timeToComplete.trim() || undefined,
+          paymentTermsText: effectivePaymentTermsText,
           validityDays: validityDays.trim() || undefined,
           preparerName: preparerName.trim(),
         },
@@ -1883,213 +2027,269 @@ export function StoneMuralCalculator({
         </CardContent>
       </Card>
 
-      {/* 5) Adhesives */}
-      {/* Adhesives Card */}
+      {/* 5) Adhesives (Base Stone separate from Overlay Material) */}
       <Card className="shadow-sm border-border">
         <CardHeader className="p-4 pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm font-semibold">
-              5) Adhesive (Fetched from Cladding Studio)
+              5) Adhesives (Base Stone &amp; Overlay Material Marked Separately)
             </CardTitle>
             <span className="font-mono text-xs font-semibold text-foreground">
-              {effectiveAdhesivesAmount > 0
-                ? formatInr(effectiveAdhesivesAmount)
+              {effectiveAdhesivesAmount + overlayAdhesivesAmount > 0
+                ? formatInr(effectiveAdhesivesAmount + overlayAdhesivesAmount)
                 : includeInstallation
                   ? "—"
                   : "₹0 (Excluded)"}
             </span>
           </div>
         </CardHeader>
-        <CardContent className="p-4 pt-2 space-y-3">
-          <div>
-            <label className="text-xs font-medium text-muted-foreground">
-              Select Stone Adhesive Formulation
-            </label>
-            <Select value={selectedAdhesiveKey} onValueChange={setSelectedAdhesiveKey}>
-              <SelectTrigger className="mt-1 h-8 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {ADHESIVE_CATALOG.map((adh) => (
-                  <SelectItem key={adh.key} value={adh.key}>
-                    {adh.label} (₹{adh.defaultPricePerUnit}/{adh.unit})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="rounded-md bg-muted/30 p-2.5 text-xs space-y-1">
+        <CardContent className="p-4 pt-2 space-y-4">
+          {/* 5a) Base Stone Adhesive */}
+          <div className="rounded-md border border-border p-3 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Coverage per unit:</span>
-              <span className="font-mono text-foreground">
-                {activeAdhesiveCatalog?.coverageSqftPerUnit} sq ft / {activeAdhesiveCatalog?.unit}
+              <span className="text-xs font-semibold text-foreground">
+                5a) Base Stone Adhesive (For Fixing Base Slabs onto Wall)
+              </span>
+              <span className="font-mono text-xs font-semibold text-foreground">
+                {effectiveAdhesivesAmount > 0
+                  ? formatInr(effectiveAdhesivesAmount)
+                  : includeInstallation
+                    ? "—"
+                    : "₹0 (Excluded)"}
               </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground flex items-center gap-1.5">
-                <span>Quantity ({activeAdhesiveCatalog?.unit || "bag"}s):</span>
-                {adhesiveCustomUnits !== null && (
-                  <button
-                    type="button"
-                    onClick={() => setAdhesiveCustomUnits(null)}
-                    className="text-[10px] text-blue-600 hover:underline cursor-pointer"
-                    title="Reset to calculated units"
-                  >
-                    Auto ({autoAdhesiveUnits})
-                  </button>
-                )}
-              </span>
-              <div className="flex items-center gap-1">
-                <Input
-                  type="number"
-                  step="any"
-                  min="0"
-                  placeholder={String(autoAdhesiveUnits)}
-                  value={
-                    adhesiveCustomUnits !== null
-                      ? adhesiveCustomUnits
-                      : autoAdhesiveUnits > 0
-                        ? String(autoAdhesiveUnits)
-                        : ""
-                  }
-                  onFocus={(e) => e.target.select()}
-                  onChange={(e) => setAdhesiveCustomUnits(e.target.value)}
-                  className="h-6 w-20 text-right text-xs font-mono"
-                />
-                <span className="text-muted-foreground text-xs">
-                  {activeAdhesiveCatalog?.unit}(s)
+            <div>
+              <label className="text-xs font-medium text-muted-foreground">
+                Select Base Stone Adhesive Formulation
+              </label>
+              <Select value={selectedAdhesiveKey} onValueChange={setSelectedAdhesiveKey}>
+                <SelectTrigger className="mt-1 h-8 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {ADHESIVE_CATALOG.map((adh) => (
+                    <SelectItem key={adh.key} value={adh.key}>
+                      {adh.label} (₹{adh.defaultPricePerUnit}/{adh.unit})
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="rounded-md bg-muted/30 p-2.5 text-xs space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">Coverage per unit:</span>
+                <span className="font-mono text-foreground">
+                  {activeAdhesiveCatalog?.coverageSqftPerUnit} sq ft / {activeAdhesiveCatalog?.unit}
                 </span>
               </div>
-            </div>
-            <div className="flex items-center justify-between pt-1 border-t border-border/60">
-              <span className="text-muted-foreground">Price per unit:</span>
-              <div className="flex items-center gap-1">
-                <span className="text-[11px]">₹</span>
-                <Input
-                  type="number"
-                  step="any"
-                  min="0"
-                  placeholder={String(activeAdhesiveCatalog?.defaultPricePerUnit || 0)}
-                  value={adhesiveCustomPrice}
-                  onChange={(e) => setAdhesiveCustomPrice(e.target.value)}
-                  className="h-6 w-20 text-right text-xs font-mono"
-                />
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground flex items-center gap-1.5">
+                  <span>Quantity ({activeAdhesiveCatalog?.unit || "bag"}s):</span>
+                  {adhesiveCustomUnits !== null && (
+                    <button
+                      type="button"
+                      onClick={() => setAdhesiveCustomUnits(null)}
+                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                      title="Reset to calculated units"
+                    >
+                      Auto ({autoAdhesiveUnits})
+                    </button>
+                  )}
+                </span>
+                <div className="flex items-center gap-1">
+                  <Input
+                    type="number"
+                    step="any"
+                    min="0"
+                    placeholder={String(autoAdhesiveUnits)}
+                    value={
+                      adhesiveCustomUnits !== null
+                        ? adhesiveCustomUnits
+                        : autoAdhesiveUnits > 0
+                          ? String(autoAdhesiveUnits)
+                          : ""
+                    }
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setAdhesiveCustomUnits(e.target.value)}
+                    className="h-6 w-20 text-right text-xs font-mono"
+                  />
+                  <span className="text-muted-foreground text-xs">
+                    {activeAdhesiveCatalog?.unit}(s)
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-1 border-t border-border/60">
+                <span className="text-muted-foreground">Price per unit:</span>
+                <div className="flex items-center gap-1">
+                  <span className="text-[11px]">₹</span>
+                  <Input
+                    type="number"
+                    step="any"
+                    min="0"
+                    placeholder={String(activeAdhesiveCatalog?.defaultPricePerUnit || 0)}
+                    value={adhesiveCustomPrice}
+                    onChange={(e) => setAdhesiveCustomPrice(e.target.value)}
+                    className="h-6 w-20 text-right text-xs font-mono"
+                  />
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* 5b) Separate Adhesive for Pasting Overlay Material */}
+          <div
+            className={`rounded-md border p-3 space-y-2.5 transition-colors ${
+              overlayAdhesiveEnabled ? "border-amber-500/40 bg-amber-500/[0.02]" : "border-border"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="mural-overlay-adhesive-toggle"
+                  checked={overlayAdhesiveEnabled}
+                  onCheckedChange={(c) => setOverlayAdhesiveEnabled(!!c)}
+                />
+                <label
+                  htmlFor="mural-overlay-adhesive-toggle"
+                  className="cursor-pointer text-xs font-semibold text-foreground flex items-center gap-1.5"
+                >
+                  <span>5b) Adhesive for Pasting Overlay Material</span>
+                  <Badge
+                    variant="outline"
+                    className="text-[10px] py-0 px-1.5 border-amber-500/40 text-amber-800 dark:text-amber-300"
+                  >
+                    Separate Overlay Adhesive
+                  </Badge>
+                </label>
+              </div>
+              <span className="font-mono text-xs font-semibold text-foreground">
+                {overlayAdhesivesAmount > 0
+                  ? formatInr(overlayAdhesivesAmount)
+                  : overlayAdhesiveEnabled
+                    ? "—"
+                    : "Excluded (₹0)"}
+              </span>
+            </div>
+
+            {overlayAdhesiveEnabled && (
+              <div className="space-y-2.5 pt-1 border-t border-border/60">
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">
+                    Select Overlay Pasting Adhesive (e.g. PU / Epoxy / White Adhesive)
+                  </label>
+                  <Select
+                    value={selectedOverlayAdhesiveKey}
+                    onValueChange={setSelectedOverlayAdhesiveKey}
+                  >
+                    <SelectTrigger className="mt-1 h-8 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {ADHESIVE_CATALOG.map((adh) => (
+                        <SelectItem key={adh.key} value={adh.key}>
+                          {adh.label} (₹{adh.defaultPricePerUnit}/{adh.unit})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="rounded-md bg-muted/30 p-2.5 text-xs space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Overlay Area &amp; Coverage:</span>
+                    <span className="font-mono text-foreground">
+                      {effectiveOverlaySqft > 0 ? `${effectiveOverlaySqft.toFixed(1)} sq ft` : "—"}{" "}
+                      ({activeOverlayAdhesiveCatalog?.coverageSqftPerUnit} sq ft /{" "}
+                      {activeOverlayAdhesiveCatalog?.unit})
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground flex items-center gap-1.5">
+                      <span>Quantity ({activeOverlayAdhesiveCatalog?.unit || "bucket"}s):</span>
+                      {overlayAdhesiveCustomUnits !== null && (
+                        <button
+                          type="button"
+                          onClick={() => setOverlayAdhesiveCustomUnits(null)}
+                          className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                          title="Reset to calculated units"
+                        >
+                          Auto ({autoOverlayAdhesiveUnits})
+                        </button>
+                      )}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <Input
+                        type="number"
+                        step="any"
+                        min="0"
+                        placeholder={String(autoOverlayAdhesiveUnits)}
+                        value={
+                          overlayAdhesiveCustomUnits !== null
+                            ? overlayAdhesiveCustomUnits
+                            : autoOverlayAdhesiveUnits > 0
+                              ? String(autoOverlayAdhesiveUnits)
+                              : ""
+                        }
+                        onFocus={(e) => e.target.select()}
+                        onChange={(e) => setOverlayAdhesiveCustomUnits(e.target.value)}
+                        className="h-6 w-20 text-right text-xs font-mono"
+                      />
+                      <span className="text-muted-foreground text-xs">
+                        {activeOverlayAdhesiveCatalog?.unit}(s)
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t border-border/60">
+                    <span className="text-muted-foreground">Price per unit:</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[11px]">₹</span>
+                      <Input
+                        type="number"
+                        step="any"
+                        min="0"
+                        placeholder={String(activeOverlayAdhesiveCatalog?.defaultPricePerUnit || 0)}
+                        value={overlayAdhesiveCustomPrice}
+                        onChange={(e) => setOverlayAdhesiveCustomPrice(e.target.value)}
+                        className="h-6 w-20 text-right text-xs font-mono"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
 
-      {/* Optional Stone Pasting Work & Overlay / Inlay */}
+      {/* Overlay Slabs & CNC Engraving Work on Overlay Material (Optional) */}
       <Card
         className={`shadow-sm transition-all border-border ${
-          isPastingActive || overlayEnabled ? "border-amber-500/40 bg-amber-500/[0.015]" : ""
+          overlayEnabled ? "border-amber-500/40 bg-amber-500/[0.015]" : ""
         }`}
       >
         <CardHeader className="p-4 pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CardTitle className="text-sm font-semibold">
-                Stone Pasting Work & Overlay / Inlay (Optional)
+                Overlay Slabs &amp; CNC Engraving Work on Overlay Material (Optional)
               </CardTitle>
             </div>
             <Badge
               variant="outline"
               className="text-[11px] font-mono border-amber-500/40 text-amber-800 dark:text-amber-300"
             >
-              {formatInr(totalOverlayCost)} Total Pasting & Overlay
+              {formatInr(totalOverlayCost)} Total Overlay Material &amp; CNC
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
-            Dedicated lump sum pricing box for stone pasting work (always lump sum), plus optional
-            overlay marble/granite piece procurement.
+            For 2-layer murals: base slabs (with 2 mm engraving) are pasted onto the wall, then
+            overlay slabs (cut into motifs/elephants via CNC) are pasted onto the base slabs.
           </p>
         </CardHeader>
 
         <CardContent className="p-4 pt-2 space-y-4">
-          {/* DEDICATED BOX FOR "STONE PASTING WORK" PRICE (ITS A LUMPSOME AMOUNT ALWAYS) */}
-          <div className="rounded-md border-2 border-amber-500/50 bg-amber-500/[0.06] p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="mural-stone-pasting-toggle"
-                  checked={isPastingActive}
-                  onCheckedChange={(c) => {
-                    const checked = !!c;
-                    setPastingEnabled(checked);
-                    if (!checked) setPastingLumpSum("");
-                  }}
-                />
-                <div>
-                  <label
-                    htmlFor="mural-stone-pasting-toggle"
-                    className="cursor-pointer text-xs font-bold text-foreground flex items-center gap-1.5"
-                  >
-                    <span>Stone Pasting Work</span>
-                    <Badge
-                      variant="default"
-                      className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] py-0 px-2 font-semibold"
-                    >
-                      Lump Sum Amount Always
-                    </Badge>
-                  </label>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
-                    Master artisan bonding charges & specialized epoxy chemical for pasting and
-                    fixing worked stone pieces onto the base stone.
-                  </p>
-                </div>
-              </div>
-              <div className="font-mono text-sm font-bold text-amber-700 dark:text-amber-400">
-                {formatInr(pastingAmount)}
-              </div>
-            </div>
-
-            <div className="pt-2 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold text-foreground shrink-0">
-                  Stone Pasting Price (₹ Lump Sum):
-                </label>
-                <div className="relative">
-                  <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted-foreground">
-                    ₹
-                  </span>
-                  <Input
-                    type="number"
-                    step="any"
-                    min="0"
-                    placeholder="e.g. 5000"
-                    value={pastingLumpSum}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setPastingLumpSum(val);
-                      if (val && !pastingEnabled) setPastingEnabled(true);
-                    }}
-                    className="h-8 pl-6 pr-3 w-36 text-sm font-mono font-bold bg-background text-foreground"
-                  />
-                </div>
-                {pastingLumpSum && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPastingLumpSum("");
-                      setPastingEnabled(false);
-                    }}
-                    className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer underline"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-              <div className="text-[11px] text-muted-foreground font-medium">
-                {pastingAmount > 0
-                  ? `Pasting charge of ${formatInr(pastingAmount)} (Lump Sum) will be added to quotation.`
-                  : "Enter the lump sum stone pasting amount here."}
-              </div>
-            </div>
-          </div>
-
-          {/* SUBSECTION: OVERLAY / INLAY WORKED STONE PIECE (OPTIONAL) */}
+          {/* SUBSECTION: OVERLAY SLABS & CNC ENGRAVING WORK ON OVERLAY MATERIAL */}
           <div
             className={`rounded-md border p-3 space-y-3 transition-colors ${
               overlayEnabled ? "border-primary/40 bg-muted/15" : "border-border"
@@ -2100,15 +2300,23 @@ export function StoneMuralCalculator({
                 <Checkbox
                   id="mural-overlay-material-toggle"
                   checked={overlayEnabled}
-                  onCheckedChange={(c) => setOverlayEnabled(!!c)}
+                  onCheckedChange={(c) => {
+                    const checked = !!c;
+                    setOverlayEnabled(checked);
+                    if (checked) {
+                      setOverlayCncEnabled(true);
+                      setOverlayAdhesiveEnabled(true);
+                      setPastingEnabled(true);
+                    }
+                  }}
                 />
                 <label
                   htmlFor="mural-overlay-material-toggle"
                   className="cursor-pointer text-xs font-semibold text-foreground flex items-center gap-1.5"
                 >
-                  <span>Additional Overlay / Inlay Stone Piece & Carving</span>
+                  <span>Include Overlay Slabs (Motifs / Elephants / Relief Cutouts)</span>
                   <Badge variant="outline" className="text-[10px] py-0 px-1.5">
-                    Optional 2-Layer Carving
+                    2-Layer Mural
                   </Badge>
                 </label>
               </div>
@@ -2118,10 +2326,6 @@ export function StoneMuralCalculator({
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-muted-foreground ml-6">
-              For 2-layer relief murals where a contrasting carved stone (e.g. Ambaji white marble
-              deity or inlay motif) is pasted into CNC-cut pockets on the base stone.
-            </p>
 
             {overlayEnabled && (
               <div className="space-y-3 pt-2 border-t border-border/60">
@@ -2334,7 +2538,7 @@ export function StoneMuralCalculator({
                         htmlFor="overlay-cnc-toggle"
                         className="cursor-pointer text-xs font-semibold text-foreground"
                       >
-                        Additional CNC Carving on Overlay Piece
+                        CNC Engraving Work on Overlay Material
                       </label>
                     </div>
                     {overlayCncEnabled && (
@@ -2393,16 +2597,13 @@ export function StoneMuralCalculator({
         </CardContent>
       </Card>
 
-      {/* 6) Installation Work Labour & 7) Touch Up */}
+      {/* 6) Installation Work Labours (Base Stone separate from Overlay Material Pasting) & 7) Touch Up */}
       <Card className="shadow-sm border-border">
         <CardHeader className="p-4 pb-2">
-          <CardTitle className="text-sm font-semibold">
-            6) Installation Work Labour & 7) Touch Up
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-4 pt-2 space-y-3">
-          {/* Installation Labour */}
-          <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-sm font-semibold">
+              6) Installation Labours (Base Stone &amp; Overlay Pasting Separate) &amp; 7) Touch Up
+            </CardTitle>
             <div className="flex items-center gap-2">
               <Checkbox
                 id="mural-installation"
@@ -2417,12 +2618,28 @@ export function StoneMuralCalculator({
                   }
                 }}
               />
+              <label htmlFor="mural-installation" className="cursor-pointer text-xs font-medium">
+                Include Installation
+              </label>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="p-4 pt-2 space-y-3">
+          {/* 6a) Base Stone Installation Labour */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-2.5">
+            <div className="flex items-center gap-2">
+              <Checkbox
+                id="mural-base-installation"
+                checked={includeInstallation && baseStoneInstallEnabled}
+                disabled={!includeInstallation}
+                onCheckedChange={(c) => setBaseStoneInstallEnabled(!!c)}
+              />
               <div>
                 <label
-                  htmlFor="mural-installation"
+                  htmlFor="mural-base-installation"
                   className="cursor-pointer text-xs font-medium text-foreground flex items-center gap-1.5"
                 >
-                  <span>6) Installation Work Labour (Default ₹200/sq ft)</span>
+                  <span>6a) Base Stone Installation Labour (Default ₹200/sq ft)</span>
                   {!includeInstallation && (
                     <span className="text-[10px] text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 px-1.5 py-0.5 rounded border border-amber-200">
                       Excluded (Supply Only)
@@ -2430,7 +2647,7 @@ export function StoneMuralCalculator({
                   )}
                 </label>
                 <p className="text-[10px] text-muted-foreground">
-                  Stone mural anchoring, alignment, and fixing
+                  Fixing engraved base stone slabs onto the wall ({wallAreaSqft.toFixed(1)} sq ft)
                 </p>
               </div>
             </div>
@@ -2441,7 +2658,7 @@ export function StoneMuralCalculator({
                   type="number"
                   step="any"
                   min="0"
-                  disabled={!includeInstallation}
+                  disabled={!includeInstallation || !baseStoneInstallEnabled}
                   value={labourRate}
                   onChange={(e) => setLabourRate(e.target.value)}
                   className="h-7 w-16 text-right text-xs font-mono"
@@ -2450,6 +2667,106 @@ export function StoneMuralCalculator({
               </div>
               <div className="font-mono text-xs font-semibold w-20 text-right text-foreground">
                 {effectiveLabourAmount > 0 ? formatInr(effectiveLabourAmount) : "—"}
+              </div>
+            </div>
+          </div>
+
+          {/* 6b) Overlay Material Pasting Labour (Separate) */}
+          <div className="rounded-md border border-amber-500/40 bg-amber-500/[0.03] p-2.5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="mural-overlay-pasting-labour"
+                  checked={includeInstallation && isPastingActive}
+                  disabled={!includeInstallation}
+                  onCheckedChange={(c) => {
+                    const checked = !!c;
+                    setPastingEnabled(checked);
+                    if (!checked) setPastingLumpSum("");
+                  }}
+                />
+                <div>
+                  <label
+                    htmlFor="mural-overlay-pasting-labour"
+                    className="cursor-pointer text-xs font-medium text-foreground flex items-center gap-1.5"
+                  >
+                    <span>6b) Overlay Material Pasting Labour (Separate)</span>
+                    <Badge variant="outline" className="text-[10px] py-0 px-1.5">
+                      Motifs &amp; Cutouts
+                    </Badge>
+                  </label>
+                  <p className="text-[10px] text-muted-foreground">
+                    Artisan labour for pasting CNC-carved overlay slabs onto the engraved base slabs
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-md border border-border p-0.5 text-[10px] bg-background">
+                  <button
+                    type="button"
+                    disabled={!includeInstallation}
+                    onClick={() => setPastingMode("per_sqft")}
+                    className={`px-2 py-0.5 rounded cursor-pointer ${
+                      pastingMode === "per_sqft"
+                        ? "bg-primary text-primary-foreground font-semibold"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    ₹/sq ft
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!includeInstallation}
+                    onClick={() => setPastingMode("lump_sum")}
+                    className={`px-2 py-0.5 rounded cursor-pointer ${
+                      pastingMode === "lump_sum"
+                        ? "bg-primary text-primary-foreground font-semibold"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    Lump Sum
+                  </button>
+                </div>
+                {pastingMode === "per_sqft" ? (
+                  <div className="flex items-center gap-1">
+                    <span className="text-[11px] text-muted-foreground">₹</span>
+                    <Input
+                      type="number"
+                      step="any"
+                      min="0"
+                      disabled={!includeInstallation || !isPastingActive}
+                      value={pastingRate}
+                      onChange={(e) => {
+                        setPastingRate(e.target.value);
+                        if (e.target.value && !pastingEnabled) setPastingEnabled(true);
+                      }}
+                      className="h-7 w-16 text-right text-xs font-mono"
+                    />
+                    <span className="text-[11px] text-muted-foreground">/sqft</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1">
+                    <span className="text-[11px] text-muted-foreground">₹</span>
+                    <Input
+                      type="number"
+                      step="any"
+                      min="0"
+                      disabled={!includeInstallation}
+                      placeholder="e.g. 5000"
+                      value={pastingLumpSum}
+                      onChange={(e) => {
+                        setPastingLumpSum(e.target.value);
+                        if (e.target.value && !pastingEnabled) setPastingEnabled(true);
+                      }}
+                      className="h-7 w-20 text-right text-xs font-mono"
+                    />
+                  </div>
+                )}
+                <div className="font-mono text-xs font-semibold w-20 text-right text-foreground">
+                  {effectiveOverlayPastingAmount > 0
+                    ? formatInr(effectiveOverlayPastingAmount)
+                    : "—"}
+                </div>
               </div>
             </div>
           </div>
@@ -2939,6 +3256,90 @@ export function StoneMuralCalculator({
                 className="mt-0.5 h-7 text-xs"
               />
             </div>
+          </div>
+
+          {/* Wall Mural Payment Terms (40% Advance, 30% in Half Timeline Days Rounded Off, 30% Completion) */}
+          <div className="rounded-md border border-amber-300/70 bg-amber-50/50 dark:bg-amber-950/20 p-3 space-y-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-foreground">
+                Wall Mural Payment Terms (40% / 30% / 30% — Editable)
+              </span>
+              {paymentTermsCustomText !== null && (
+                <button
+                  type="button"
+                  onClick={() => setPaymentTermsCustomText(null)}
+                  className="text-[11px] text-primary hover:underline cursor-pointer"
+                >
+                  Reset to Auto Formula
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label className="text-[10px] text-muted-foreground">Advance (%)</label>
+                <Input
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={paymentAdvancePct}
+                  onChange={(e) => {
+                    setPaymentAdvancePct(e.target.value);
+                    setPaymentTermsCustomText(null);
+                  }}
+                  className="mt-0.5 h-7 text-xs font-mono bg-background"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] text-muted-foreground">Mid-Timeline (%)</label>
+                <Input
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={paymentMidPct}
+                  onChange={(e) => {
+                    setPaymentMidPct(e.target.value);
+                    setPaymentTermsCustomText(null);
+                  }}
+                  className="mt-0.5 h-7 text-xs font-mono bg-background"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] text-muted-foreground">
+                  Next Days {autoHalfTimelineDays ? `(Half: ${autoHalfTimelineDays}d)` : ""}
+                </label>
+                <Input
+                  type="number"
+                  min="1"
+                  placeholder={autoHalfTimelineDays ? String(autoHalfTimelineDays) : "Half days"}
+                  value={paymentMidDaysOverride}
+                  onChange={(e) => {
+                    setPaymentMidDaysOverride(e.target.value);
+                    setPaymentTermsCustomText(null);
+                  }}
+                  className="mt-0.5 h-7 text-xs font-mono bg-background"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] text-muted-foreground">On Completion (%)</label>
+                <Input
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={paymentCompletionPct}
+                  onChange={(e) => {
+                    setPaymentCompletionPct(e.target.value);
+                    setPaymentTermsCustomText(null);
+                  }}
+                  className="mt-0.5 h-7 text-xs font-mono bg-background"
+                />
+              </div>
+            </div>
+            <Input
+              value={effectivePaymentTermsText}
+              onChange={(e) => setPaymentTermsCustomText(e.target.value)}
+              className="h-8 text-xs bg-background"
+              placeholder="Payment terms text..."
+            />
           </div>
         </CardContent>
       </Card>

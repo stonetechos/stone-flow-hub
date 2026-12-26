@@ -5,8 +5,8 @@
  * - "How to reach Us?"
  * - WhatsApp direct chat buttons (+91 77420 90866 & +91 97844 52998)
  * - Email us at info@stonetech.in
- * - Experience Center's Location: D-003, Ground Floor, in front of The Festival Residency,
- *   SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat, Pin Code: 380060
+ * - Experience Center's Location: A-222, 2nd Floor, Money Plant High Street,
+ *   Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470
  * - Google Business direct link: https://share.google/0J6h6joQLwo1hVTWJ
  * - Real 4.6 Google Verified Rating
  * - Highlighted 5-star customer and architect feedback cards

@@ -153,6 +153,8 @@ export const estimateMuralWorksheetSchema = z.object({
       cncAmount: z.number().nonnegative().optional(),
       pastingRatePerSqft: z.number().nonnegative(),
       pastingAmount: z.number().nonnegative(),
+      pastingMode: z.enum(["per_sqft", "lump_sum"]).optional(),
+      adhesive: estimateAdhesiveLineSchema.optional(),
       totalAmount: z.number().nonnegative(),
     })
     .optional(),
@@ -169,9 +171,14 @@ export const estimateMuralWorksheetSchema = z.object({
   installationLabour: z.object({
     ratePerSqft: z.number().nonnegative(),
     amount: z.number().nonnegative(),
+    baseStoneAmount: z.number().nonnegative().optional(),
+    overlayPastingAmount: z.number().nonnegative().optional(),
+    overlayPastingRatePerSqft: z.number().nonnegative().optional(),
+    overlayPastingMode: z.enum(["per_sqft", "lump_sum"]).optional(),
   }),
   adhesives: z.array(estimateAdhesiveLineSchema),
   adhesivesAmount: z.number().nonnegative(),
+  overlayAdhesivesAmount: z.number().nonnegative().optional(),
   touchUp: z.object({
     enabled: z.boolean(),
     ratePerSqft: z.number().nonnegative(),
@@ -199,6 +206,15 @@ export const estimateMuralWorksheetSchema = z.object({
   }),
   sceneDescription: z.string().optional(),
   timeToComplete: z.string().optional(),
+  paymentTerms: z
+    .object({
+      advancePct: z.number().nonnegative(),
+      milestonePct: z.number().nonnegative(),
+      milestoneDays: z.number().nonnegative().nullable().optional(),
+      completionPct: z.number().nonnegative(),
+      customText: z.string().optional(),
+    })
+    .optional(),
   imageDataUrl: z.string().nullable().optional(),
   subtotal: z.number().nonnegative(),
   total: z.number().nonnegative(),

@@ -568,4 +568,52 @@ describe("Quote Terms & Conditions Engine", () => {
       expect(wallMsg).toContain("2. Delivery within 7 days.");
     });
   });
+
+  describe("Wall Mural Payment Terms (40% / 30% / 30% with Half Timeline Rounded Off)", () => {
+    it("calculates half of the total timeline rounded off to nearest whole day", async () => {
+      const { calculateHalfTimelineDays } = await import("./terms");
+      expect(calculateHalfTimelineDays(20)).toBe(10);
+      expect(calculateHalfTimelineDays("15")).toBe(8);
+      expect(calculateHalfTimelineDays("21 working days")).toBe(11);
+      expect(calculateHalfTimelineDays("15-20 working days")).toBe(9);
+      expect(calculateHalfTimelineDays("")).toBeNull();
+    });
+
+    it("generates 40% advance, 30% in half timeline days, and 30% on completion for wall murals", async () => {
+      const { buildWallMuralPaymentTermsTerm, generateQuoteTerms } = await import("./terms");
+      const term = buildWallMuralPaymentTermsTerm({
+        timelineDays: 15,
+        includePrepaymentOffer: false,
+      });
+      expect(term).toContain("40% as advance");
+      expect(term).toContain("30% in the next 8 days");
+      expect(term).toContain("remaining 30% on completion of work");
+
+      const fullTerms = generateQuoteTerms({
+        dealScope: "supply_and_installation",
+        totalAmount: 185000,
+        timelineDays: 20,
+        isWallMural: true,
+        includePrepaymentOffer: false,
+      });
+      expect(fullTerms).toContain("40% as advance");
+      expect(fullTerms).toContain("30% in the next 10 days");
+      expect(fullTerms).toContain("remaining 30% on completion of work");
+    });
+
+    it("supports custom editable percentages and milestone days for wall murals", async () => {
+      const { buildWallMuralPaymentTermsTerm } = await import("./terms");
+      const custom = buildWallMuralPaymentTermsTerm({
+        timelineDays: 30,
+        advancePct: 50,
+        milestonePct: 25,
+        milestoneDays: 12,
+        completionPct: 25,
+        includePrepaymentOffer: false,
+      });
+      expect(custom).toContain("50% as advance");
+      expect(custom).toContain("25% in the next 12 days");
+      expect(custom).toContain("remaining 25% on completion of work");
+    });
+  });
 });

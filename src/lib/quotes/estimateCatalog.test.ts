@@ -461,9 +461,11 @@ describe("estimateCatalog - rounding and wastage calculations", () => {
         "• Base Stone CNC Work: ₹14,400 (CNC Deep Engraving (12mm) @ ₹300/sq ft)",
       );
       expect(msg).toContain(
-        "• Overlay Stone Piece: White Marble (20mm, 12.0 sq ft) — ₹5,400 (@ ₹450/sq ft)",
+        "• Overlay Slabs: White Marble (20mm, 12.0 sq ft) — ₹5,400 (@ ₹450/sq ft)",
       );
-      expect(msg).toContain("• Overlay CNC Carving: ₹2,400 (Engraving (6mm) @ ₹200/sq ft)");
+      expect(msg).toContain(
+        "• CNC Engraving Work on Overlay Material: ₹2,400 (Engraving (6mm) @ ₹200/sq ft)",
+      );
       expect(msg).toContain(
         "• Stone Pasting Work: ₹1,800 (Specialized epoxy & artisan bonding, lump sum)",
       );
@@ -516,9 +518,11 @@ describe("estimateCatalog - rounding and wastage calculations", () => {
         "• Base Stone Slabs: Provided by Client (No stone cost; carving & processing only)",
       );
       expect(msg).toContain(
-        "• Overlay Stone Piece: Makrana Albeta Marble (25mm, 20.0 sq ft) — Provided by Client",
+        "• Overlay Slabs: Makrana Albeta Marble (25mm, 20.0 sq ft) — Provided by Client",
       );
-      expect(msg).toContain("• Overlay CNC Carving: ₹5,000 (Relief Carving @ ₹250/sq ft)");
+      expect(msg).toContain(
+        "• CNC Engraving Work on Overlay Material: ₹5,000 (Relief Carving @ ₹250/sq ft)",
+      );
       expect(msg).toContain(
         "• Stone Pasting Work: ₹3,000 (Specialized epoxy & artisan bonding, lump sum)",
       );
@@ -880,6 +884,84 @@ describe("estimateCatalog - rounding and wastage calculations", () => {
       expect(calculateWallCladdingLabourAmount(60, 90)).toBe(5400);
       // When area < 50, minimum lumpsum applies regardless of per-sqft rate
       expect(calculateWallCladdingLabourAmount(30, 90)).toBe(4000);
+    });
+  });
+
+  describe("Overlay Slabs catalog, separate overlay adhesive & installation labours", () => {
+    it("exports OVERLAY_SLABS_CATALOG and includes overlay slabs, CNC, and separate labours in MASTER_PRODUCT_CATALOG", async () => {
+      const { OVERLAY_SLABS_CATALOG, MASTER_PRODUCT_CATALOG, SERVICES_CATALOG, ADHESIVES_CATALOG } =
+        await import("./catalog");
+
+      expect(OVERLAY_SLABS_CATALOG.length).toBeGreaterThan(0);
+      expect(OVERLAY_SLABS_CATALOG.every((item) => item.category === "overlay_slab")).toBe(true);
+      expect(MASTER_PRODUCT_CATALOG.some((item) => item.category === "overlay_slab")).toBe(true);
+      expect(
+        SERVICES_CATALOG.some((item) => item.name === "CNC Engraving Work on Overlay Material"),
+      ).toBe(true);
+      expect(SERVICES_CATALOG.some((item) => item.name === "Base Stone Installation Labour")).toBe(
+        true,
+      );
+      expect(SERVICES_CATALOG.some((item) => item.name === "Overlay Material Pasting Labour")).toBe(
+        true,
+      );
+      expect(
+        ADHESIVES_CATALOG.some((item) =>
+          item.name.includes("Adhesive for Pasting Overlay Material"),
+        ),
+      ).toBe(true);
+    });
+
+    it("formats WhatsApp estimate with separate base/overlay adhesives, separate installation/pasting labours, and CNC on overlay material", () => {
+      const msg = buildMuralEstimateWhatsappMessage(
+        {
+          greetingName: "Vikram",
+          wallSizeSummary: "135in x 92in",
+          wallSqft: 86.25,
+          slabDetails: "50mm Sandstone",
+          baseStoneSourcing: "stone_tech",
+          slabsCount: 4,
+          totalSlabSqft: 90,
+          slabAmount: 49500,
+          slabPricePerSqft: 550,
+          cncWorkSummary: "Engraving / Dipping Work (uptil 6 mm) @ ₹450/sq ft",
+          cncAmount: 38812.5,
+          rubbingAmount: 2156.25,
+          polishingAmount: 0,
+          installationLabourAmount: 17250,
+          overlayPastingLabourAmount: 3750,
+          adhesivesAmount: 3600,
+          adhesivesSummary: "4 bag(s) Standard Cement Based Stone Adhesive White",
+          overlayAdhesivesAmount: 3300,
+          overlayAdhesivesSummary: "2 bucket(s) PU Based Adhesive",
+          overlayDetails: {
+            stoneType: "White Marble",
+            thicknessMm: 20,
+            sourcing: "stone_tech",
+            sqft: 25,
+            stoneAmount: 11250,
+            stonePricePerSqft: 450,
+            cncAmount: 11250,
+            cncSummary: "Engraving / Dipping Work (uptil 6 mm) @ ₹450/sq ft",
+            pastingAmount: 3750,
+            totalAmount: 26250,
+          },
+          touchUpAmount: 17250,
+          cartingAmount: 0,
+          totalEstimate: 156868.75,
+          paymentTermsText:
+            "The payment terms are 40% as advance, 30% in the next 10 days, and the remaining 30% on completion of work.",
+          preparerName: "Stone Tech",
+        },
+        "Stone Tech, Ahmedabad",
+      );
+
+      expect(msg).toContain("• Overlay Slabs: White Marble");
+      expect(msg).toContain("• CNC Engraving Work on Overlay Material:");
+      expect(msg).toContain("• Base Stone Adhesives:");
+      expect(msg).toContain("• Adhesive for Pasting Overlay Material:");
+      expect(msg).toContain("• Base Stone Installation Labour:");
+      expect(msg).toContain("• Overlay Material Pasting Labour:");
+      expect(msg).toContain("Payment Terms: The payment terms are 40% as advance");
     });
   });
 });
