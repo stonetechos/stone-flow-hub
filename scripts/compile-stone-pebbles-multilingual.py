@@ -716,7 +716,7 @@ def generate_html(lang="en"):
       </div>
     </div>
 
-    <div style="text-align: center; font-size: 7.5pt; color: #94a3b8; border-top: 0.3mm solid #334155; padding-top: 2.5mm;">
+    <div style="text-align: center; font-size: 7.5pt; color: #bae6fd; border-top: 0.3mm solid #006788; padding-top: 2.5mm;">
       {b_disc}
     </div>
   </div>

@@ -647,7 +647,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: #090d16;
+  background: #011f2c;
   color: #f8fafc;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -658,14 +658,14 @@ body {
   page-break-after: always;
   position: relative;
   overflow: hidden;
-  background: #090d16;
+  background: #011f2c;
 }
 
 /* -------------------------------------------------------------------------
    COVER PAGE
 ------------------------------------------------------------------------- */
 .cover-page {
-  background: radial-gradient(circle at 50% 30%, #17223b 0%, #090d16 80%);
+  background: radial-gradient(circle at 50% 30%, #015474 0%, #011f2c 80%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -674,7 +674,7 @@ body {
 .cover-border {
   width: 100%;
   height: 100%;
-  border: 1.5mm solid #d97706;
+  border: 1.5mm solid #0891b2;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -687,7 +687,7 @@ body {
   left: 1.5mm;
   right: 1.5mm;
   bottom: 1.5mm;
-  border: 0.4mm solid #f59e0b;
+  border: 0.4mm solid #22d3ee;
   pointer-events: none;
 }
 .cover-header {
@@ -700,7 +700,7 @@ body {
   height: 22mm;
   margin: 0 auto 3mm;
   background: #ffffff;
-  border: 1mm solid #f59e0b;
+  border: 1mm solid #22d3ee;
   border-radius: 4mm;
   display: flex;
   align-items: center;
@@ -716,14 +716,14 @@ body {
   font-size: 23pt;
   font-weight: 800;
   letter-spacing: 3px;
-  color: #f59e0b;
+  color: #22d3ee;
   margin-bottom: 1mm;
 }
 .cover-subbrand {
   font-size: 9pt;
   font-weight: 600;
   letter-spacing: 4px;
-  color: #94a3b8;
+  color: #bae6fd;
   text-transform: uppercase;
 }
 .cover-body {
@@ -742,7 +742,7 @@ body {
   text-transform: uppercase;
 }
 .cover-title span {
-  color: #f59e0b;
+  color: #22d3ee;
 }
 .cover-subtitle {
   font-size: 11pt;
@@ -761,26 +761,26 @@ body {
 .cover-pill {
   padding: 1.5mm 4mm;
   background: rgba(245, 158, 11, 0.15);
-  border: 0.3mm solid #f59e0b;
+  border: 0.3mm solid #22d3ee;
   border-radius: 20mm;
   font-size: 8pt;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: #fbbf24;
+  color: #67e8f9;
   text-transform: uppercase;
 }
 .cover-footer {
-  border-top: 0.3mm solid #334155;
+  border-top: 0.3mm solid #006788;
   padding-top: 3mm;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   font-size: 7.5pt;
-  color: #94a3b8;
+  color: #bae6fd;
   letter-spacing: 1px;
 }
 .cover-footer strong {
-  color: #f59e0b;
+  color: #22d3ee;
 }
 
 /* -------------------------------------------------------------------------
@@ -791,8 +791,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 3.5mm 10mm 2.5mm;
-  border-bottom: 0.4mm solid #d97706;
-  background: #0f172a;
+  border-bottom: 0.4mm solid #0891b2;
+  background: #011f2c;
 }
 .prod-header-left {
   display: flex;
@@ -803,15 +803,15 @@ body {
   font-size: 9.5pt;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #f59e0b;
+  color: #22d3ee;
 }
 .prod-cat-badge {
   font-size: 7pt;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  background: #1e293b;
-  color: #38bdf8;
+  background: #012b3c;
+  color: #67e8f9;
   padding: 0.8mm 2.5mm;
   border-radius: 1mm;
   border: 0.2mm solid #0284c7;
@@ -820,7 +820,7 @@ body {
   font-size: 7pt;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: #94a3b8;
+  color: #bae6fd;
   text-transform: uppercase;
 }
 .prod-footer-bar {
@@ -832,10 +832,10 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 2mm 10mm;
-  border-top: 0.3mm solid #1e293b;
-  background: #090d16;
+  border-top: 0.3mm solid #012b3c;
+  background: #011f2c;
   font-size: 6.8pt;
-  color: #64748b;
+  color: #99d6e4;
   letter-spacing: 0.8px;
 }
 
@@ -850,8 +850,8 @@ body {
   height: calc(210mm - 20mm);
 }
 .overview-card {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 2mm;
   padding: 3.5mm 4.5mm;
   display: flex;
@@ -862,10 +862,10 @@ body {
   font-size: 9.5pt;
   font-weight: 800;
   letter-spacing: 1.2px;
-  color: #f59e0b;
+  color: #22d3ee;
   text-transform: uppercase;
   margin-bottom: 2mm;
-  border-bottom: 0.3mm solid #1e293b;
+  border-bottom: 0.3mm solid #012b3c;
   padding-bottom: 1.5mm;
   text-align: left;
 }
@@ -886,16 +886,16 @@ body {
   margin-top: 2mm;
 }
 .grading-table th {
-  background: #1e293b;
-  color: #f59e0b;
+  background: #012b3c;
+  color: #22d3ee;
   padding: 1.2mm 2mm;
   text-align: left;
   font-weight: 700;
-  border: 0.2mm solid #334155;
+  border: 0.2mm solid #006788;
 }
 .grading-table td {
   padding: 1.2mm 2mm;
-  border: 0.2mm solid #1e293b;
+  border: 0.2mm solid #012b3c;
   color: #e2e8f0;
 }
 
@@ -911,8 +911,8 @@ body {
   height: calc(210mm - 20mm);
 }
 .product-card {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 2mm;
   padding: 3mm 3.5mm;
   display: flex;
@@ -925,8 +925,8 @@ body {
   width: 68mm;
   height: 68mm;
   flex-shrink: 0;
-  background: #020617;
-  border: 0.4mm solid #d97706;
+  background: #011822;
+  border: 0.4mm solid #0891b2;
   border-radius: 1.5mm;
   overflow: hidden;
   display: flex;
@@ -957,8 +957,8 @@ body {
   font-size: 7.2pt;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #090d16;
-  background: #f59e0b;
+  color: #011f2c;
+  background: #22d3ee;
   padding: 0.6mm 2.2mm;
   border-radius: 1mm;
 }
@@ -966,7 +966,7 @@ body {
   font-size: 6.5pt;
   font-weight: 700;
   letter-spacing: 0.8px;
-  color: #38bdf8;
+  color: #67e8f9;
   text-transform: uppercase;
 }
 .product-name {
@@ -979,12 +979,12 @@ body {
 .product-finish {
   font-size: 7.2pt;
   font-weight: 600;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 0.5px;
 }
 .product-spec-line {
   font-size: 6.8pt;
-  color: #94a3b8;
+  color: #bae6fd;
   line-height: 1.35;
 }
 .product-spec-line strong {
@@ -995,14 +995,14 @@ body {
   color: #cbd5e1;
   line-height: 1.35;
   margin-top: 0.8mm;
-  border-top: 0.2mm solid #1e293b;
+  border-top: 0.2mm solid #012b3c;
   padding-top: 1mm;
 }
 
 /* Feature card on last page */
 .feature-spec-card {
-  background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
-  border: 0.5mm solid #f59e0b;
+  background: linear-gradient(135deg, #172554 0%, #011f2c 100%);
+  border: 0.5mm solid #22d3ee;
   border-radius: 2mm;
   padding: 5mm;
   display: flex;
@@ -1015,7 +1015,7 @@ body {
   font-size: 11pt;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #f59e0b;
+  color: #22d3ee;
   text-transform: uppercase;
 }
 .feature-spec-desc {
@@ -1035,8 +1035,8 @@ body {
   height: calc(210mm - 20mm);
 }
 .tech-card {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 2mm;
   padding: 3.5mm 4.5mm;
   display: flex;
@@ -1046,10 +1046,10 @@ body {
   font-size: 9pt;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #f59e0b;
+  color: #22d3ee;
   text-transform: uppercase;
   margin-bottom: 2mm;
-  border-bottom: 0.3mm solid #1e293b;
+  border-bottom: 0.3mm solid #012b3c;
   padding-bottom: 1.2mm;
 }
 
@@ -1057,7 +1057,7 @@ body {
    PAGE 23: BACK COVER
 ------------------------------------------------------------------------- */
 .back-page {
-  background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 80%);
+  background: radial-gradient(circle at 50% 50%, #012b3c 0%, #011f2c 80%);
   padding: 10mm 12mm;
   display: flex;
   flex-direction: column;
@@ -1066,7 +1066,7 @@ body {
 .back-border {
   width: 100%;
   height: 100%;
-  border: 1.5mm solid #d97706;
+  border: 1.5mm solid #0891b2;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1083,8 +1083,8 @@ body {
   margin: 3mm 0;
 }
 .studio-card {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 2mm;
   padding: 4mm 5mm;
   font-size: 7.5pt;
@@ -1095,7 +1095,7 @@ body {
   font-size: 8.5pt;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #f59e0b;
+  color: #22d3ee;
   margin-bottom: 2mm;
   text-transform: uppercase;
 }
@@ -1464,7 +1464,7 @@ def generate_html():
       <div class="studio-card">
         <div class="studio-card-title">ATELIER EXPERIENCE CENTER &amp; HEADQUARTERS</div>
         <strong>STONE TECH PRIVATE LIMITED</strong><br>
-        D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060<br><br>
+        A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470<br><br>
         <strong>Direct WhatsApp &amp; Sales Hotline:</strong> +91 77420 90866 / +91 97844 52998<br>
         <strong>Email:</strong> info@stonetech.in · sales@stonetech.in<br>
         <strong>Official Website:</strong> www.stonetech.in<br>
@@ -1483,7 +1483,7 @@ def generate_html():
       </div>
     </div>
 
-    <div style="text-align: center; font-size: 7.5pt; color: #94a3b8; border-top: 0.3mm solid #334155; padding-top: 2.5mm;">
+    <div style="text-align: center; font-size: 7.5pt; color: #bae6fd; border-top: 0.3mm solid #006788; padding-top: 2.5mm;">
       Direct Manufacturer &amp; Exporter of Natural Stone Pebbles, Semi-Precious Minerals &amp; Architectural Aggregates.<br>
       All rights reserved © 2026-2027 Stone Tech Private Limited. Specifications subject to natural mineral geological variations.
     </div>

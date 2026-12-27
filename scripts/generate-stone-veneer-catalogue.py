@@ -282,7 +282,7 @@ body {{
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background: #ffffff;
-  color: #0f172a;
+  color: #011f2c;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }}
@@ -299,7 +299,7 @@ body {{
 
 /* ================= COVER PAGE ================= */
 .cover-page {{
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   padding: 10mm 14mm;
   display: flex;
@@ -307,7 +307,7 @@ body {{
   justify-content: space-between;
 }}
 .cover-border {{
-  border: 2px solid #d97706;
+  border: 2px solid #0891b2;
   height: 100%;
   position: relative;
   padding: 8mm 14mm;
@@ -319,7 +319,7 @@ body {{
 .cover-inner-border {{
   position: absolute;
   inset: 2.5mm;
-  border: 1px solid #f59e0b;
+  border: 1px solid #22d3ee;
   pointer-events: none;
 }}
 .cover-header {{
@@ -331,7 +331,7 @@ body {{
   width: 28mm;
   height: 28mm;
   background: #ffffff;
-  border: 2.5px solid #d97706;
+  border: 2.5px solid #0891b2;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -345,14 +345,14 @@ body {{
   object-fit: contain;
 }}
 .cover-brand {{
-  color: #f59e0b;
+  color: #22d3ee;
   font-size: 19pt;
   font-weight: 800;
   margin-top: 3.5mm;
   letter-spacing: 2.5px;
 }}
 .cover-atelier {{
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 8.5pt;
   font-weight: 600;
   letter-spacing: 1.5px;
@@ -361,7 +361,7 @@ body {{
 .cover-line {{
   width: 90mm;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #d97706, #fbbf24, #d97706, transparent);
+  background: linear-gradient(90deg, transparent, #0891b2, #67e8f9, #0891b2, transparent);
   margin: 3mm auto 0 auto;
 }}
 .cover-title-group {{
@@ -378,7 +378,7 @@ body {{
 .cover-title2 {{
   font-size: 20pt;
   font-weight: 800;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 1.5px;
   margin-top: 1.5mm;
   text-transform: uppercase;
@@ -386,8 +386,8 @@ body {{
 .cover-edition {{
   display: inline-block;
   background: rgba(217, 119, 6, 0.2);
-  border: 1px solid #f59e0b;
-  color: #fef3c7;
+  border: 1px solid #22d3ee;
+  color: #cffafe;
   padding: 1.2mm 6mm;
   border-radius: 3mm;
   font-size: 8.5pt;
@@ -402,8 +402,8 @@ body {{
   margin-top: 4mm;
 }}
 .cover-pill {{
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #012b3c;
+  border: 1px solid #006788;
   padding: 1.8mm 4.5mm;
   border-radius: 2mm;
   font-size: 7.5pt;
@@ -411,7 +411,7 @@ body {{
   color: #cbd5e1;
 }}
 .cover-pill strong {{
-  color: #38bdf8;
+  color: #67e8f9;
 }}
 .cover-footer {{
   border-top: 1px solid rgba(245, 158, 11, 0.35);
@@ -420,7 +420,7 @@ body {{
   justify-content: space-between;
   align-items: center;
   font-size: 7.2pt;
-  color: #94a3b8;
+  color: #bae6fd;
 }}
 .cover-footer-left {{
   text-align: left;
@@ -432,7 +432,7 @@ body {{
 .cover-footer-center {{
   text-align: center;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 1px;
 }}
 .cover-footer-right {{
@@ -464,8 +464,8 @@ body {{
 .about-card-title {{
   font-size: 11pt;
   font-weight: 800;
-  color: #0f172a;
-  border-left: 3.5px solid #d97706;
+  color: #011f2c;
+  border-left: 3.5px solid #0891b2;
   padding-left: 3mm;
   margin-bottom: 3mm;
 }}
@@ -481,21 +481,21 @@ body {{
 .about-feat-item {{
   font-size: 7.6pt;
   line-height: 1.45;
-  color: #334155;
+  color: #006788;
   margin-bottom: 2mm;
   display: flex;
   align-items: flex-start;
   gap: 2mm;
 }}
 .about-feat-bullet {{
-  color: #d97706;
+  color: #0891b2;
   font-weight: 900;
   font-size: 8pt;
 }}
 
 /* ================= SECTION DIVIDER PAGE ================= */
 .divider-page {{
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   padding: 10mm 14mm;
   display: flex;
@@ -505,8 +505,8 @@ body {{
 .divider-render-frame {{
   width: 100%;
   height: 130mm;
-  background: #1e293b;
-  border: 1.5px solid #d97706;
+  background: #012b3c;
+  border: 1.5px solid #0891b2;
   border-radius: 2.5mm;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -530,7 +530,7 @@ body {{
   margin-top: 3.5mm;
 }}
 .divider-tag {{
-  color: #fbbf24;
+  color: #67e8f9;
   font-size: 8.5pt;
   font-weight: 800;
   letter-spacing: 2px;
@@ -542,7 +542,7 @@ body {{
   letter-spacing: 0.5px;
 }}
 .divider-desc {{
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 8pt;
   margin-top: 1mm;
 }}
@@ -553,7 +553,7 @@ body {{
   line-height: 1.4;
 }}
 .divider-meta strong {{
-  color: #fbbf24;
+  color: #67e8f9;
 }}
 
 /* ================= PRODUCT DISPLAY PAGE ================= */
@@ -590,12 +590,12 @@ body {{
   font-size: 8.5pt;
   font-weight: 800;
   letter-spacing: 1.2px;
-  color: #0f172a;
+  color: #011f2c;
 }}
 .prod-division-tag {{
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
-  color: #0369a1;
+  color: #015474;
   font-size: 6.5pt;
   font-weight: 700;
   padding: 0.8mm 2.2mm;
@@ -604,11 +604,11 @@ body {{
 }}
 .prod-header-right {{
   font-size: 7.2pt;
-  color: #64748b;
+  color: #99d6e4;
   letter-spacing: 0.3px;
 }}
 .prod-header-right strong {{
-  color: #0f172a;
+  color: #011f2c;
 }}
 
 /* Master-Class Natural Slab Stage */
@@ -623,7 +623,7 @@ body {{
 .prod-slab-card {{
   width: 260mm;
   height: 119mm;
-  background: #0f172a;
+  background: #011f2c;
   border: 1px solid #cbd5e1;
   border-radius: 4px;
   overflow: hidden;
@@ -653,8 +653,8 @@ body {{
 }}
 .prod-family-badge {{
   display: inline-block;
-  background: #0f172a;
-  color: #f59e0b;
+  background: #011f2c;
+  color: #22d3ee;
   font-size: 6.5pt;
   font-weight: 700;
   letter-spacing: 1px;
@@ -666,13 +666,13 @@ body {{
 .prod-name-title {{
   font-size: 13.5pt;
   font-weight: 800;
-  color: #0f172a;
+  color: #011f2c;
   letter-spacing: -0.2px;
 }}
 .prod-code-line {{
   font-size: 7.8pt;
   font-weight: 700;
-  color: #d97706;
+  color: #0891b2;
   letter-spacing: 1px;
 }}
 .prod-info-right {{
@@ -683,7 +683,7 @@ body {{
   color: #475569;
 }}
 .prod-spec-item strong {{
-  color: #0f172a;
+  color: #011f2c;
   font-weight: 700;
 }}
 .prod-footer {{
@@ -694,18 +694,18 @@ body {{
   padding-top: 1.8mm;
   margin-top: 1.8mm;
   font-size: 6.5pt;
-  color: #94a3b8;
+  color: #bae6fd;
   letter-spacing: 0.3px;
 }}
 .prod-footer-center {{
-  color: #64748b;
+  color: #99d6e4;
   font-weight: 600;
 }}
 
 /* ================= SPECIFICATION MATRIX & BACK COVER ================= */
 .matrix-page {{
   padding: 10mm 14mm 8mm 14mm;
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -715,7 +715,7 @@ body {{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1.5px solid #d97706;
+  border-bottom: 1.5px solid #0891b2;
   padding-bottom: 2.5mm;
 }}
 .matrix-table {{
@@ -725,17 +725,17 @@ body {{
   font-size: 7.5pt;
 }}
 .matrix-table th {{
-  background: #1e293b;
-  color: #fbbf24;
+  background: #012b3c;
+  color: #67e8f9;
   text-align: left;
   padding: 2.2mm 3.5mm;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   font-weight: 700;
   letter-spacing: 0.5px;
 }}
 .matrix-table td {{
   padding: 2.2mm 3.5mm;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   color: #cbd5e1;
 }}
 .matrix-table tr:nth-child(even) td {{
@@ -745,8 +745,8 @@ body {{
   color: #ffffff;
 }}
 .back-contact-card {{
-  background: #1e293b;
-  border: 1.5px solid #d97706;
+  background: #012b3c;
+  border: 1.5px solid #0891b2;
   border-radius: 2.5mm;
   padding: 4mm 6mm;
   display: flex;
@@ -770,7 +770,7 @@ body {{
   color: #cbd5e1;
 }}
 .back-contact-details h3 {{
-  color: #fbbf24;
+  color: #67e8f9;
   font-size: 11pt;
   font-weight: 800;
   letter-spacing: 1px;
@@ -780,10 +780,10 @@ body {{
   text-align: right;
   line-height: 1.45;
   font-size: 7.8pt;
-  color: #94a3b8;
+  color: #bae6fd;
 }}
 .back-contact-right strong {{
-  color: #38bdf8;
+  color: #67e8f9;
 }}
 </style>
 </head>
@@ -1198,8 +1198,8 @@ body {{
 
   <div style="display: flex; gap: 6mm; margin-top: 3.5mm; flex: 1;">
     <div style="flex: 1.1; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2mm; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.06); display: flex; flex-direction: column;">
-      <div style="padding: 3mm 4mm; background: #0f172a; color: #fbbf24; font-size: 8.5pt; font-weight: 800; letter-spacing: 1px;">ARCHITECTURAL INSTALLATION METHODOLOGY</div>
-      <div style="padding: 4mm 5mm; font-size: 7.5pt; line-height: 1.5; color: #334155;">
+      <div style="padding: 3mm 4mm; background: #011f2c; color: #67e8f9; font-size: 8.5pt; font-weight: 800; letter-spacing: 1px;">ARCHITECTURAL INSTALLATION METHODOLOGY</div>
+      <div style="padding: 4mm 5mm; font-size: 7.5pt; line-height: 1.5; color: #006788;">
         <p style="margin-bottom: 2.5mm;"><strong>1. Substrate Inspection:</strong> Ensure the mounting surface (drywall, exterior plywood, fiber cement board, or plaster) is structurally sound, level, dry, and dust-free.</p>
         <p style="margin-bottom: 2.5mm;"><strong>2. Precision Sizing:</strong> Measure and score the sheet from either face using a circular saw equipped with a continuous-rim diamond blade or fine-toothed jigsaw. Handheld heavy-duty shears may be used for curved trimming.</p>
         <p style="margin-bottom: 2.5mm;"><strong>3. Adhesive Application:</strong> Apply a high-grab, moisture-curing polyurethane (PU) or MS Polymer hybrid adhesive across the backing using a 3 mm V-notched trowel for 100% coverage.</p>
@@ -1227,10 +1227,10 @@ body {{
 <div class="page matrix-page">
   <div class="matrix-header">
     <div>
-      <div style="color: #fbbf24; font-size: 8.5pt; font-weight: 800; letter-spacing: 2px;">TECHNICAL ENGINEERING MASTER SPECIFICATION</div>
+      <div style="color: #67e8f9; font-size: 8.5pt; font-weight: 800; letter-spacing: 2px;">TECHNICAL ENGINEERING MASTER SPECIFICATION</div>
       <div style="color: #ffffff; font-size: 15pt; font-weight: 900; margin-top: 1mm;">PHYSICAL, MECHANICAL & CHEMICAL PERFORMANCE MATRIX</div>
     </div>
-    <div style="text-align: right; font-size: 7.5pt; color: #94a3b8;">
+    <div style="text-align: right; font-size: 7.5pt; color: #bae6fd;">
       STANDARDS: <strong>ASTM / EN 12057 COMPLIANT</strong><br>
       VERIFIED: <strong>EDITION 2026 – 2027</strong>
     </div>
@@ -1302,11 +1302,11 @@ body {{
       <div>DIRECT CONTAINER SEAPORT DISPATCH:</div>
       <div><strong>Mundra Port (INMUN) & JNPT Port (INNSA)</strong></div>
       <div style="margin-top: 1.5mm;">Instant WhatsApp CRM Quotations & Project Inquiries:</div>
-      <div style="color: #fbbf24; font-size: 9pt; font-weight: 800;">+91 77420 90866</div>
+      <div style="color: #67e8f9; font-size: 9pt; font-weight: 800;">+91 77420 90866</div>
     </div>
   </div>
 
-  <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(217, 119, 6, 0.4); padding-top: 2mm; font-size: 6.8pt; color: #94a3b8;">
+  <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(217, 119, 6, 0.4); padding-top: 2mm; font-size: 6.8pt; color: #bae6fd;">
     <div>STONE TECH ATELIER · ARCHITECTURAL STONE FABRICATION DIVISION</div>
     <div>WWW.STONETECH.IN · ALL RIGHTS RESERVED © 2026</div>
     <div>PAGE 106 OF 106 · FINAL PAGE</div>

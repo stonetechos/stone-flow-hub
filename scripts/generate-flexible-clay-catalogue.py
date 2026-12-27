@@ -282,13 +282,13 @@ PUNCH_SLAT = [
 COLORS = [
     {"name": "White", "hex": "#f8fafc", "border": "#cbd5e1"},
     {"name": "Sandy Beige", "hex": "#d4b996", "border": "#b89a74"},
-    {"name": "Light Cool Grey", "hex": "#cbd5e1", "border": "#94a3b8"},
+    {"name": "Light Cool Grey", "hex": "#cbd5e1", "border": "#bae6fd"},
     {"name": "Muted Olive", "hex": "#8c8a66", "border": "#6e6d4c"},
-    {"name": "Terracotta", "hex": "#b45309", "border": "#92400e"},
-    {"name": "Medium Charcoal Grey", "hex": "#475569", "border": "#334155"},
+    {"name": "Terracotta", "hex": "#006788", "border": "#92400e"},
+    {"name": "Medium Charcoal Grey", "hex": "#475569", "border": "#006788"},
     {"name": "Deep Chocolate Brown", "hex": "#3e2723", "border": "#271410"},
     {"name": "Dark Espresso", "hex": "#212121", "border": "#000000"},
-    {"name": "Black", "hex": "#0f172a", "border": "#000000"}
+    {"name": "Black", "hex": "#011f2c", "border": "#000000"}
 ]
 
 
@@ -306,7 +306,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: #0f172a;
+  background: #011f2c;
   color: #f8fafc;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -317,14 +317,14 @@ body {
   page-break-after: always;
   position: relative;
   overflow: hidden;
-  background: #0f172a;
+  background: #011f2c;
 }
 
 /* -------------------------------------------------------------------------
    COVER PAGE
 ------------------------------------------------------------------------- */
 .cover-page {
-  background: #0f172a;
+  background: #011f2c;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -333,7 +333,7 @@ body {
 .cover-border {
   width: 100%;
   height: 100%;
-  border: 1.5mm solid #d97706;
+  border: 1.5mm solid #0891b2;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -346,7 +346,7 @@ body {
   left: 1.5mm;
   right: 1.5mm;
   bottom: 1.5mm;
-  border: 0.4mm solid #f59e0b;
+  border: 0.4mm solid #22d3ee;
   pointer-events: none;
 }
 .cover-header {
@@ -359,7 +359,7 @@ body {
   height: 22mm;
   margin: 0 auto 3mm;
   background: #ffffff;
-  border: 1mm solid #f59e0b;
+  border: 1mm solid #22d3ee;
   border-radius: 4mm;
   display: flex;
   align-items: center;
@@ -375,19 +375,19 @@ body {
   font-size: 24pt;
   font-weight: 800;
   letter-spacing: 2px;
-  color: #f59e0b;
+  color: #22d3ee;
   margin-bottom: 1mm;
 }
 .cover-atelier {
   font-size: 8.5pt;
   font-weight: 700;
   letter-spacing: 3px;
-  color: #94a3b8;
+  color: #bae6fd;
 }
 .cover-line {
   width: 60mm;
   height: 0.5mm;
-  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
   margin: 3mm auto 0;
 }
 .cover-title-group {
@@ -405,14 +405,14 @@ body {
 .cover-title2 {
   font-size: 13.5pt;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 1px;
   margin-bottom: 2mm;
 }
 .cover-edition {
   display: inline-block;
-  background: #1e293b;
-  border: 0.5mm solid #d97706;
+  background: #012b3c;
+  border: 0.5mm solid #0891b2;
   color: #67e8f9;
   font-size: 8pt;
   font-weight: 800;
@@ -432,7 +432,7 @@ body {
 .cover-tagline2 {
   font-size: 8pt;
   font-weight: 600;
-  color: #94a3b8;
+  color: #bae6fd;
   letter-spacing: 0.5px;
 }
 .cover-pillars {
@@ -444,8 +444,8 @@ body {
 }
 .cover-pillar-card {
   background: rgba(30, 41, 59, 0.95);
-  border: 0.4mm solid #334155;
-  border-top: 1.2mm solid #f59e0b;
+  border: 0.4mm solid #006788;
+  border-top: 1.2mm solid #22d3ee;
   border-radius: 2mm;
   padding: 2.5mm 3mm;
   text-align: left;
@@ -453,7 +453,7 @@ body {
 .pillar-num {
   font-size: 6.5pt;
   font-weight: 800;
-  color: #f59e0b;
+  color: #22d3ee;
   letter-spacing: 1px;
 }
 .pillar-head {
@@ -471,14 +471,14 @@ body {
 .cover-footer {
   text-align: center;
   font-size: 7pt;
-  color: #94a3b8;
+  color: #bae6fd;
   line-height: 1.45;
-  border-top: 0.3mm solid #334155;
+  border-top: 0.3mm solid #006788;
   padding-top: 2.5mm;
   z-index: 2;
 }
 .cover-footer strong {
-  color: #fbbf24;
+  color: #67e8f9;
 }
 
 /* -------------------------------------------------------------------------
@@ -486,12 +486,12 @@ body {
 ------------------------------------------------------------------------- */
 .prod-header {
   height: 14mm;
-  border-bottom: 0.4mm solid #334155;
+  border-bottom: 0.4mm solid #006788;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 10mm;
-  background: #0f172a;
+  background: #011f2c;
 }
 .prod-header-left {
   display: flex;
@@ -502,7 +502,7 @@ body {
   width: 9mm;
   height: 9mm;
   background: #fff;
-  border: 0.4mm solid #f59e0b;
+  border: 0.4mm solid #22d3ee;
   border-radius: 1.5mm;
   padding: 0.8mm;
   object-fit: contain;
@@ -515,13 +515,13 @@ body {
 .prod-brand-name {
   font-size: 10pt;
   font-weight: 800;
-  color: #f59e0b;
+  color: #22d3ee;
   letter-spacing: 0.8px;
 }
 .prod-division-tag {
   font-size: 7pt;
   font-weight: 700;
-  color: #94a3b8;
+  color: #bae6fd;
   letter-spacing: 1.5px;
   border-left: 0.4mm solid #475569;
   padding-left: 2mm;
@@ -532,7 +532,7 @@ body {
   letter-spacing: 0.5px;
 }
 .prod-header-right strong {
-  color: #fbbf24;
+  color: #67e8f9;
 }
 
 .prod-footer-bar {
@@ -541,17 +541,17 @@ body {
   left: 0;
   right: 0;
   height: 8mm;
-  border-top: 0.3mm solid #334155;
+  border-top: 0.3mm solid #006788;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 10mm;
   font-size: 6.5pt;
-  color: #64748b;
+  color: #99d6e4;
   background: #0b1120;
 }
 .prod-footer-bar strong {
-  color: #94a3b8;
+  color: #bae6fd;
 }
 
 /* -------------------------------------------------------------------------
@@ -566,7 +566,7 @@ body {
 .divider-border {
   width: 100%;
   height: 100%;
-  border: 1mm solid #d97706;
+  border: 1mm solid #0891b2;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -574,12 +574,12 @@ body {
   align-items: center;
   padding: 15mm;
   text-align: center;
-  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  background: radial-gradient(circle at center, #012b3c 0%, #011f2c 100%);
 }
 .divider-badge {
-  background: #1e293b;
-  border: 0.5mm solid #f59e0b;
-  color: #fbbf24;
+  background: #012b3c;
+  border: 0.5mm solid #22d3ee;
+  color: #67e8f9;
   font-size: 8pt;
   font-weight: 800;
   letter-spacing: 2.5px;
@@ -613,15 +613,15 @@ body {
   gap: 5mm;
 }
 .divider-spec-chip {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 2mm;
   padding: 2mm 4mm;
   font-size: 7.5pt;
   color: #f8fafc;
 }
 .divider-spec-chip strong {
-  color: #f59e0b;
+  color: #22d3ee;
 }
 
 /* -------------------------------------------------------------------------
@@ -636,10 +636,10 @@ body {
 }
 .scene-frame {
   height: 100%;
-  border: 0.4mm solid #334155;
+  border: 0.4mm solid #006788;
   border-radius: 2.5mm;
   overflow: hidden;
-  background: #020617;
+  background: #011822;
   position: relative;
   display: flex;
   align-items: center;
@@ -655,12 +655,12 @@ body {
   top: 3mm;
   left: 3mm;
   background: rgba(15, 23, 42, 0.85);
-  border: 0.3mm solid #d97706;
+  border: 0.3mm solid #0891b2;
   border-radius: 1.5mm;
   padding: 1mm 2.5mm;
   font-size: 6.5pt;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 0.5px;
 }
 .texture-sidebar {
@@ -670,9 +670,9 @@ body {
   height: 100%;
 }
 .texture-title-box {
-  background: #1e293b;
-  border: 0.4mm solid #334155;
-  border-left: 1.5mm solid #f59e0b;
+  background: #012b3c;
+  border: 0.4mm solid #006788;
+  border-left: 1.5mm solid #22d3ee;
   border-radius: 2mm;
   padding: 3mm 4mm;
 }
@@ -691,9 +691,9 @@ body {
 .texture-pill {
   font-size: 6pt;
   font-weight: 700;
-  background: #0f172a;
+  background: #011f2c;
   border: 0.3mm solid #475569;
-  color: #f59e0b;
+  color: #22d3ee;
   padding: 0.5mm 2mm;
   border-radius: 1mm;
 }
@@ -706,16 +706,16 @@ body {
 .texture-profile {
   font-size: 7.5pt;
   font-weight: 600;
-  color: #94a3b8;
+  color: #bae6fd;
   margin-top: 0.5mm;
 }
 
 .swatch-frame {
   height: 60mm;
-  border: 0.4mm solid #334155;
+  border: 0.4mm solid #006788;
   border-radius: 2mm;
   overflow: hidden;
-  background: #020617;
+  background: #011822;
   position: relative;
   display: flex;
   align-items: center;
@@ -741,8 +741,8 @@ body {
 }
 
 .texture-specs-box {
-  background: #1e293b;
-  border: 0.4mm solid #334155;
+  background: #012b3c;
+  border: 0.4mm solid #006788;
   border-radius: 2mm;
   padding: 2.5mm 3.5mm;
 }
@@ -753,15 +753,15 @@ body {
   margin-bottom: 2mm;
 }
 .spec-chip {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 1.5mm;
   padding: 1.5mm 2mm;
 }
 .spec-label {
   font-size: 5.5pt;
   font-weight: 700;
-  color: #94a3b8;
+  color: #bae6fd;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -773,8 +773,8 @@ body {
 }
 
 .colors-ribbon {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 1.5mm;
   padding: 1.5mm 2.5mm;
   margin-bottom: 2mm;
@@ -782,7 +782,7 @@ body {
 .colors-ribbon-title {
   font-size: 5.5pt;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   margin-bottom: 1.2mm;
@@ -802,8 +802,8 @@ body {
   font-size: 6.5pt;
   color: #cbd5e1;
   line-height: 1.35;
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 1.5mm;
   padding: 2mm 2.5mm;
 }
@@ -819,8 +819,8 @@ body {
   height: calc(210mm - 22mm);
 }
 .slab-card {
-  background: #1e293b;
-  border: 0.4mm solid #334155;
+  background: #012b3c;
+  border: 0.4mm solid #006788;
   border-radius: 2.5mm;
   padding: 3mm;
   display: grid;
@@ -850,7 +850,7 @@ body {
   height: 100%;
 }
 .slab-head {
-  border-bottom: 0.3mm solid #334155;
+  border-bottom: 0.3mm solid #006788;
   padding-bottom: 2mm;
 }
 .slab-code {
@@ -868,18 +868,18 @@ body {
 .slab-tone {
   font-size: 7.5pt;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
 }
 .slab-sizes-box {
-  background: #0f172a;
-  border: 0.3mm solid #334155;
+  background: #011f2c;
+  border: 0.3mm solid #006788;
   border-radius: 1.5mm;
   padding: 2mm;
 }
 .slab-sizes-title {
   font-size: 5.5pt;
   font-weight: 800;
-  color: #94a3b8;
+  color: #bae6fd;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 1mm;
@@ -890,7 +890,7 @@ body {
   gap: 1.2mm;
 }
 .slab-size-chip {
-  background: #1e293b;
+  background: #012b3c;
   border: 0.2mm solid #475569;
   border-radius: 1mm;
   padding: 1mm;
@@ -908,8 +908,8 @@ body {
   display: flex;
   align-items: center;
   gap: 2mm;
-  background: #0f172a;
-  border: 0.2mm solid #334155;
+  background: #011f2c;
+  border: 0.2mm solid #006788;
   border-radius: 1mm;
   padding: 1mm 2mm;
   font-size: 6.2pt;
@@ -919,14 +919,14 @@ body {
 .slab-badge-dot {
   width: 2mm;
   height: 2mm;
-  background: #f59e0b;
+  background: #22d3ee;
   border-radius: 50%;
 }
 .slab-desc-box {
   font-size: 6.5pt;
-  color: #94a3b8;
+  color: #bae6fd;
   line-height: 1.35;
-  border-top: 0.3mm solid #334155;
+  border-top: 0.3mm solid #006788;
   padding-top: 1.5mm;
 }
 
@@ -941,7 +941,7 @@ body {
   justify-content: space-between;
 }
 .install-header-box {
-  border-bottom: 0.4mm solid #334155;
+  border-bottom: 0.4mm solid #006788;
   padding-bottom: 2mm;
 }
 .install-title {
@@ -953,7 +953,7 @@ body {
 .install-subtitle {
   font-size: 8pt;
   font-weight: 600;
-  color: #fbbf24;
+  color: #67e8f9;
 }
 .install-grid {
   display: grid;
@@ -962,16 +962,16 @@ body {
   margin: 3mm 0;
 }
 .install-step-card {
-  background: #1e293b;
-  border: 0.4mm solid #334155;
-  border-top: 1.2mm solid #d97706;
+  background: #012b3c;
+  border: 0.4mm solid #006788;
+  border-top: 1.2mm solid #0891b2;
   border-radius: 2mm;
   padding: 3mm;
 }
 .step-num {
   font-size: 7pt;
   font-weight: 800;
-  color: #f59e0b;
+  color: #22d3ee;
   letter-spacing: 1px;
 }
 .step-head {
@@ -987,7 +987,7 @@ body {
 }
 .install-notes-box {
   background: #0b1120;
-  border: 0.3mm solid #d97706;
+  border: 0.3mm solid #0891b2;
   border-radius: 2mm;
   padding: 2.5mm 4mm;
   font-size: 7pt;
@@ -995,7 +995,7 @@ body {
   line-height: 1.4;
 }
 .install-notes-box strong {
-  color: #f59e0b;
+  color: #22d3ee;
 }
 
 /* -------------------------------------------------------------------------
@@ -1012,14 +1012,14 @@ body {
   width: 100%;
   border-collapse: collapse;
   font-size: 6.8pt;
-  background: #1e293b;
+  background: #012b3c;
   border-radius: 2mm;
   overflow: hidden;
-  border: 0.4mm solid #334155;
+  border: 0.4mm solid #006788;
 }
 .matrix-table th {
-  background: #0f172a;
-  color: #f59e0b;
+  background: #011f2c;
+  color: #22d3ee;
   font-weight: 800;
   text-align: left;
   padding: 2mm 3mm;
@@ -1028,7 +1028,7 @@ body {
 }
 .matrix-table td {
   padding: 1.8mm 3mm;
-  border-bottom: 0.2mm solid #334155;
+  border-bottom: 0.2mm solid #006788;
   color: #e2e8f0;
 }
 .matrix-table tr:last-child td {
@@ -1049,15 +1049,15 @@ body {
   margin-top: 3mm;
 }
 .studio-card {
-  background: #1e293b;
-  border: 0.4mm solid #334155;
+  background: #012b3c;
+  border: 0.4mm solid #006788;
   border-radius: 2mm;
   padding: 3.5mm 4mm;
 }
 .studio-card-title {
   font-size: 8pt;
   font-weight: 800;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 0.8px;
   margin-bottom: 1.5mm;
 }
@@ -1158,7 +1158,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS DIVISION</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">MATERIAL PHILOSOPHY</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">MATERIAL PHILOSOPHY</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1169,23 +1169,23 @@ def generate_html():
   <div style="display:grid;grid-template-columns:120mm 157mm;gap:6mm;padding:6mm 10mm 10mm;height:calc(210mm - 22mm);">
     <div style="display:flex;flex-direction:column;gap:3.5mm;height:100%;text-align:left;">
       <div>
-        <div style="font-size:8.5pt;font-weight:800;color:#f59e0b;letter-spacing:1.5px;margin-bottom:1.5mm;text-transform:uppercase;">NATURE, ENGINEERED</div>
+        <div style="font-size:8.5pt;font-weight:800;color:#22d3ee;letter-spacing:1.5px;margin-bottom:1.5mm;text-transform:uppercase;">NATURE, ENGINEERED</div>
         <div style="font-size:19pt;font-weight:900;color:#ffffff;line-height:1.2;margin-bottom:3mm;letter-spacing:-0.3px;">Redefining Facades with Flexible Sheets</div>
         <div style="font-size:8.5pt;color:#e2e8f0;line-height:1.6;margin-bottom:3mm;text-align:left;word-break:keep-all;">
           Crafted from real mineral stone, these ultra-thin, flexible sheets retain the richness of natural textures while unlocking unprecedented architectural freedom.
         </div>
-        <div style="font-size:8pt;color:#94a3b8;line-height:1.6;margin-bottom:3.5mm;text-align:left;word-break:keep-all;">
+        <div style="font-size:8pt;color:#bae6fd;line-height:1.6;margin-bottom:3.5mm;text-align:left;word-break:keep-all;">
           It bends and integrates seamlessly where traditional stone cannot. From flat exterior planes to organic columns, undulating canopies, and double-height curves, this is stone designed for boundless creativity.
         </div>
-        <div style="background:#1e293b;border:0.4mm solid #334155;border-left:1.5mm solid #d97706;border-radius:2mm;padding:3.5mm 4mm;margin-bottom:2mm;">
-          <div style="font-size:7.5pt;font-weight:800;color:#f59e0b;margin-bottom:1.5mm;letter-spacing:0.8px;">A MATERIAL THAT EXPANDS DESIGN</div>
+        <div style="background:#012b3c;border:0.4mm solid #006788;border-left:1.5mm solid #0891b2;border-radius:2mm;padding:3.5mm 4mm;margin-bottom:2mm;">
+          <div style="font-size:7.5pt;font-weight:800;color:#22d3ee;margin-bottom:1.5mm;letter-spacing:0.8px;">A MATERIAL THAT EXPANDS DESIGN</div>
           <div style="font-size:7.2pt;color:#cbd5e1;line-height:1.55;text-align:left;word-break:keep-all;">
             Traditional masonry imposes severe structural dead-weight, requiring expensive heavy steel brackets and complex structural substructures. Stone Tech Flexible Clay Veneers weigh under 4 kg/m², bonding directly with polymer adhesive onto concrete, plaster, cement boards, and curved substrates.
           </div>
         </div>
       </div>
 
-      <div style="background:#0f172a;border:0.4mm solid #334155;border-radius:2mm;padding:3mm 3.5mm;margin-top:auto;">
+      <div style="background:#011f2c;border:0.4mm solid #006788;border-radius:2mm;padding:3mm 3.5mm;margin-top:auto;">
         <div style="font-size:7pt;font-weight:800;color:#67e8f9;letter-spacing:1px;margin-bottom:2mm;">KEY MATERIAL ADVANTAGES</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm;font-size:6.8pt;color:#cbd5e1;line-height:1.45;">
           <div>• <strong>Zero Chipping:</strong> Highly ductile</div>
@@ -1198,10 +1198,10 @@ def generate_html():
       </div>
     </div>
 
-    <div style="border:0.4mm solid #334155;border-radius:2.5mm;overflow:hidden;background:#020617;position:relative;">
+    <div style="border:0.4mm solid #006788;border-radius:2.5mm;overflow:hidden;background:#011822;position:relative;">
       <img src="file://{hero_img}" style="width:100%;height:100%;object-fit:cover;">
-      <div style="position:absolute;bottom:3mm;left:3mm;right:3mm;background:rgba(15,23,42,0.88);border:0.3mm solid #d97706;border-radius:1.5mm;padding:2mm 3mm;font-size:7pt;color:#e2e8f0;line-height:1.45;text-align:left;">
-        <strong style="color:#fbbf24;">Dynamic 360° Cold Bending:</strong> Multi-tonal flexible sheets wrapping curved architectural columns and facade contours with zero thermal preheating.
+      <div style="position:absolute;bottom:3mm;left:3mm;right:3mm;background:rgba(15,23,42,0.88);border:0.3mm solid #0891b2;border-radius:1.5mm;padding:2mm 3mm;font-size:7pt;color:#e2e8f0;line-height:1.45;text-align:left;">
+        <strong style="color:#67e8f9;">Dynamic 360° Cold Bending:</strong> Multi-tonal flexible sheets wrapping curved architectural columns and facade contours with zero thermal preheating.
       </div>
     </div>
   </div>
@@ -1225,7 +1225,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS DIVISION</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLOR SYSTEM</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLOR SYSTEM</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1234,10 +1234,10 @@ def generate_html():
   </div>
 
   <div style="padding:5mm 10mm 10mm;height:calc(210mm - 22mm);display:flex;flex-direction:column;justify-content:space-between;text-align:left;">
-    <div style="border-bottom:0.4mm solid #334155;padding-bottom:2.5mm;">
-      <div style="font-size:8pt;font-weight:800;color:#f59e0b;letter-spacing:1px;text-transform:uppercase;">CURATED EARTH TONALITIES</div>
+    <div style="border-bottom:0.4mm solid #006788;padding-bottom:2.5mm;">
+      <div style="font-size:8pt;font-weight:800;color:#22d3ee;letter-spacing:1px;text-transform:uppercase;">CURATED EARTH TONALITIES</div>
       <div style="font-size:16pt;font-weight:900;color:#ffffff;margin:1mm 0;letter-spacing:-0.2px;">9 Signature Architectural Colors</div>
-      <div style="font-size:7.5pt;color:#94a3b8;line-height:1.55;text-align:left;word-break:keep-all;">
+      <div style="font-size:7.5pt;color:#bae6fd;line-height:1.55;text-align:left;word-break:keep-all;">
         Every texture profile in our 3D series is precision-crafted across 9 elemental mineral shades, formulated using inorganic natural pigments with 2000+ hour UV colorfastness.
       </div>
     </div>
@@ -1246,11 +1246,11 @@ def generate_html():
 """)
     for c in COLORS:
         parts.append(f"""
-      <div style="background:#1e293b;border:0.4mm solid #334155;border-radius:2mm;padding:3mm;display:flex;align-items:center;gap:3mm;">
+      <div style="background:#012b3c;border:0.4mm solid #006788;border-radius:2mm;padding:3mm;display:flex;align-items:center;gap:3mm;">
         <div style="width:14mm;height:14mm;border-radius:2mm;background:{c['hex']};border:0.5mm solid {c['border']};flex-shrink:0;"></div>
         <div>
           <div style="font-size:9.5pt;font-weight:800;color:#ffffff;">{c['name']}</div>
-          <div style="font-size:6.5pt;color:#94a3b8;margin-top:0.5mm;">Available across all 18 Textures</div>
+          <div style="font-size:6.5pt;color:#bae6fd;margin-top:0.5mm;">Available across all 18 Textures</div>
           <div style="font-size:6.2pt;color:#67e8f9;margin-top:0.5mm;">UV Resistant · 1200×2400 mm</div>
         </div>
       </div>
@@ -1259,8 +1259,8 @@ def generate_html():
     parts.append(f"""
     </div>
 
-    <div style="background:#0b1120;border:0.4mm solid #334155;border-radius:2mm;padding:2.5mm 4mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;color:#cbd5e1;">
-      <div><strong style="color:#fbbf24;">Standard Sizing:</strong> 1200 × 2400 mm Large Format Sheet · Custom architectural lengths up to 3000 mm available upon factory request.</div>
+    <div style="background:#0b1120;border:0.4mm solid #006788;border-radius:2mm;padding:2.5mm 4mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;color:#cbd5e1;">
+      <div><strong style="color:#67e8f9;">Standard Sizing:</strong> 1200 × 2400 mm Large Format Sheet · Custom architectural lengths up to 3000 mm available upon factory request.</div>
       <div><strong style="color:#67e8f9;">Thickness Profile:</strong> 2.5 mm – 3.5 mm · Weight: ~3.8 kg/m²</div>
     </div>
   </div>
@@ -1317,7 +1317,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLLECTION 01 · 3D TEXTURE</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLLECTION 01 · 3D TEXTURE</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1373,11 +1373,11 @@ def generate_html():
             <div class="color-circle" style="background:#d4b996;" title="Sandy Beige"></div>
             <div class="color-circle" style="background:#cbd5e1;" title="Light Cool Grey"></div>
             <div class="color-circle" style="background:#8c8a66;" title="Muted Olive"></div>
-            <div class="color-circle" style="background:#b45309;" title="Terracotta"></div>
+            <div class="color-circle" style="background:#006788;" title="Terracotta"></div>
             <div class="color-circle" style="background:#475569;" title="Medium Charcoal Grey"></div>
             <div class="color-circle" style="background:#3e2723;" title="Deep Chocolate Brown"></div>
             <div class="color-circle" style="background:#212121;" title="Dark Espresso"></div>
-            <div class="color-circle" style="background:#0f172a;" title="Black"></div>
+            <div class="color-circle" style="background:#011f2c;" title="Black"></div>
           </div>
         </div>
 
@@ -1443,7 +1443,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLLECTION 02 · PUNCH TRAVENTINO</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLLECTION 02 · PUNCH TRAVENTINO</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1574,7 +1574,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLLECTION 03 · PUNCH SLAT</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLLECTION 03 · PUNCH SLAT</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1669,7 +1669,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">FIELD PROTOCOL</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">FIELD PROTOCOL</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1757,7 +1757,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">SPECIFICATION MATRIX</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">SPECIFICATION MATRIX</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1767,7 +1767,7 @@ def generate_html():
 
   <div class="back-cover-page">
     <div>
-      <div style="font-size:8pt;font-weight:800;color:#f59e0b;letter-spacing:1px;margin-bottom:1mm;">TECHNICAL VALIDATION</div>
+      <div style="font-size:8pt;font-weight:800;color:#22d3ee;letter-spacing:1px;margin-bottom:1mm;">TECHNICAL VALIDATION</div>
       <div style="font-size:15pt;font-weight:900;color:#ffffff;margin-bottom:3mm;">Engineering Performance Matrix</div>
       
       <table class="matrix-table">
@@ -1849,7 +1849,7 @@ def generate_html():
         <div class="studio-card-title">VISIT OUR EXPERIENCE CENTER</div>
         <div class="studio-card-body">
           <strong>STONE TECH ATELIER · EXPERIENCE CENTER</strong><br>
-          D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060<br>
+          A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470<br>
           <strong>Direct WhatsApp &amp; Sales Hotline:</strong> +91 77420 90866 / +91 97844 52998<br>
           <strong>Email:</strong> info@stonetech.in · <strong>Website:</strong> www.stonetech.in<br>
           <em>Studio Hours: Monday – Saturday, 10:00 AM – 7:30 PM</em>

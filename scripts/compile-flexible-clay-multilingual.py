@@ -360,7 +360,7 @@ def generate_html(lang="en"):
 <title>{doc_title}</title>
 <style>
 {css}
-.slab-frame {{ width: 100%; height: 74mm; overflow: hidden; border-radius: 2mm; border: 1px solid rgba(255,255,255,0.12); background: #0f172a; }}
+.slab-frame {{ width: 100%; height: 74mm; overflow: hidden; border-radius: 2mm; border: 1px solid rgba(255,255,255,0.12); background: #011f2c; }}
 .slab-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 </style>
 </head>
@@ -504,7 +504,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS DIVISION</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">MATERIAL PHILOSOPHY</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">MATERIAL PHILOSOPHY</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -569,23 +569,23 @@ def generate_html(lang="en"):
   <div style="display:grid;grid-template-columns:120mm 157mm;gap:6mm;padding:6mm 10mm 10mm;height:calc(210mm - 22mm);">
     <div style="display:flex;flex-direction:column;gap:3.5mm;height:100%;text-align:left;">
       <div>
-        <div style="font-size:8.5pt;font-weight:800;color:#f59e0b;letter-spacing:1.5px;margin-bottom:1.5mm;text-transform:uppercase;">{p2_nat_eng}</div>
+        <div style="font-size:8.5pt;font-weight:800;color:#22d3ee;letter-spacing:1.5px;margin-bottom:1.5mm;text-transform:uppercase;">{p2_nat_eng}</div>
         <div style="font-size:18pt;font-weight:900;color:#ffffff;line-height:1.2;margin-bottom:3mm;letter-spacing:-0.3px;">{p2_head}</div>
         <div style="font-size:8.5pt;color:#e2e8f0;line-height:1.6;margin-bottom:3mm;text-align:left;word-break:normal;">
           {p2_body1}
         </div>
-        <div style="font-size:8pt;color:#94a3b8;line-height:1.6;margin-bottom:3.5mm;text-align:left;word-break:normal;">
+        <div style="font-size:8pt;color:#bae6fd;line-height:1.6;margin-bottom:3.5mm;text-align:left;word-break:normal;">
           {p2_body2}
         </div>
-        <div style="background:#1e293b;border:0.4mm solid #334155;border-left:1.5mm solid #d97706;border-radius:2mm;padding:3.5mm 4mm;margin-bottom:2mm;">
-          <div style="font-size:7.5pt;font-weight:800;color:#f59e0b;margin-bottom:1.5mm;letter-spacing:0.8px;">{p2_callout_title}</div>
+        <div style="background:#012b3c;border:0.4mm solid #006788;border-left:1.5mm solid #0891b2;border-radius:2mm;padding:3.5mm 4mm;margin-bottom:2mm;">
+          <div style="font-size:7.5pt;font-weight:800;color:#22d3ee;margin-bottom:1.5mm;letter-spacing:0.8px;">{p2_callout_title}</div>
           <div style="font-size:7.2pt;color:#cbd5e1;line-height:1.55;text-align:left;word-break:normal;">
             {p2_callout_body}
           </div>
         </div>
       </div>
 
-      <div style="background:#0f172a;border:0.4mm solid #334155;border-radius:2mm;padding:3mm 3.5mm;margin-top:auto;">
+      <div style="background:#011f2c;border:0.4mm solid #006788;border-radius:2mm;padding:3mm 3.5mm;margin-top:auto;">
         <div style="font-size:7pt;font-weight:800;color:#67e8f9;letter-spacing:1px;margin-bottom:2mm;">{p2_key_adv}</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm;font-size:6.8pt;color:#cbd5e1;line-height:1.45;">
           <div>{p2_adv_chips}</div>
@@ -598,10 +598,10 @@ def generate_html(lang="en"):
       </div>
     </div>
 
-    <div style="border:0.4mm solid #334155;border-radius:2.5mm;overflow:hidden;background:#020617;position:relative;">
+    <div style="border:0.4mm solid #006788;border-radius:2.5mm;overflow:hidden;background:#011822;position:relative;">
       <img src="file://{hero_img}" style="width:100%;height:100%;object-fit:cover;">
-      <div style="position:absolute;bottom:3mm;left:3mm;right:3mm;background:rgba(15,23,42,0.88);border:0.3mm solid #d97706;border-radius:1.5mm;padding:2mm 3mm;font-size:7pt;color:#e2e8f0;line-height:1.45;text-align:left;">
-        <strong style="color:#fbbf24;">{p2_bend_label}</strong> {p2_bend_text}
+      <div style="position:absolute;bottom:3mm;left:3mm;right:3mm;background:rgba(15,23,42,0.88);border:0.3mm solid #0891b2;border-radius:1.5mm;padding:2mm 3mm;font-size:7pt;color:#e2e8f0;line-height:1.45;text-align:left;">
+        <strong style="color:#67e8f9;">{p2_bend_label}</strong> {p2_bend_text}
       </div>
     </div>
   </div>
@@ -630,7 +630,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS DIVISION</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLOR SYSTEM</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">COLOR SYSTEM</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -639,10 +639,10 @@ def generate_html(lang="en"):
   </div>
 
   <div style="padding:5mm 10mm 10mm;height:calc(210mm - 22mm);display:flex;flex-direction:column;justify-content:space-between;text-align:left;">
-    <div style="border-bottom:0.4mm solid #334155;padding-bottom:2.5mm;">
-      <div style="font-size:8pt;font-weight:800;color:#f59e0b;letter-spacing:1px;text-transform:uppercase;">{p3_subtitle}</div>
+    <div style="border-bottom:0.4mm solid #006788;padding-bottom:2.5mm;">
+      <div style="font-size:8pt;font-weight:800;color:#22d3ee;letter-spacing:1px;text-transform:uppercase;">{p3_subtitle}</div>
       <div style="font-size:16pt;font-weight:900;color:#ffffff;margin:1mm 0;letter-spacing:-0.2px;">{p3_title}</div>
-      <div style="font-size:7.5pt;color:#94a3b8;line-height:1.55;text-align:left;word-break:normal;">
+      <div style="font-size:7.5pt;color:#bae6fd;line-height:1.55;text-align:left;word-break:normal;">
         {p3_desc}
       </div>
     </div>
@@ -652,11 +652,11 @@ def generate_html(lang="en"):
     for c in COLORS:
         c_name = CLAY_COLORS.get(c['name'], {}).get(lang, c['name']) if lang != "en" else c['name']
         parts.append(f"""
-      <div style="background:#1e293b;border:0.4mm solid #334155;border-radius:2mm;padding:3mm;display:flex;align-items:center;gap:3mm;">
+      <div style="background:#012b3c;border:0.4mm solid #006788;border-radius:2mm;padding:3mm;display:flex;align-items:center;gap:3mm;">
         <div style="width:14mm;height:14mm;border-radius:2mm;background:{c['hex']};border:0.5mm solid {c['border']};flex-shrink:0;"></div>
         <div>
           <div style="font-size:9.5pt;font-weight:800;color:#ffffff;">{c_name}</div>
-          <div style="font-size:6.5pt;color:#94a3b8;margin-top:0.5mm;">Available across all 18 Textures</div>
+          <div style="font-size:6.5pt;color:#bae6fd;margin-top:0.5mm;">Available across all 18 Textures</div>
           <div style="font-size:6.2pt;color:#67e8f9;margin-top:0.5mm;">UV Resistant · {localize_dimensions('1200×2400 mm', lang)}</div>
         </div>
       </div>
@@ -665,8 +665,8 @@ def generate_html(lang="en"):
     parts.append(f"""
     </div>
 
-    <div style="background:#0b1120;border:0.4mm solid #334155;border-radius:2mm;padding:2.5mm 4mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;color:#cbd5e1;">
-      <div><strong style="color:#fbbf24;">Standard Sizing:</strong> {localize_dimensions('1200 × 2400 mm', lang)} Large Format Sheet · Custom lengths available.</div>
+    <div style="background:#0b1120;border:0.4mm solid #006788;border-radius:2mm;padding:2.5mm 4mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;color:#cbd5e1;">
+      <div><strong style="color:#67e8f9;">Standard Sizing:</strong> {localize_dimensions('1200 × 2400 mm', lang)} Large Format Sheet · Custom lengths available.</div>
       <div><strong style="color:#67e8f9;">Thickness Profile:</strong> {localize_dimensions('2.5 mm – 3.5 mm', lang)} · Weight: ~{localize_dimensions('3.8 kg/m²', lang)}</div>
     </div>
   </div>
@@ -772,7 +772,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">{brand_hdr}</span>
         <span class="prod-division-tag">{div_hdr}</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{coll_tag}</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{coll_tag}</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -914,7 +914,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">{"फ्लेक्सिबल क्ले विनियर्स" if lang == "hi" else ("ફ્લેક્સિબલ ક્લે વિનિયર્સ" if lang == "gu" else "FLEXIBLE CLAY VENEERS")}</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{"संग्रह ०२ · पंच ट्रावेरटिनो" if lang == "hi" else ("સંગ્રહ ૦૨ · પંચ ટ્રાવર્ટિનો" if lang == "gu" else "COLLECTION 02 · PUNCH TRAVENTINO")}</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{"संग्रह ०२ · पंच ट्रावेरटिनो" if lang == "hi" else ("સંગ્રહ ૦૨ · પંચ ટ્રાવર્ટિનો" if lang == "gu" else "COLLECTION 02 · PUNCH TRAVENTINO")}</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1064,7 +1064,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">{"फ्लेक्सिबल क्ले विनियर्स" if lang == "hi" else ("ફ્લેક્સિબલ ક્લે વિનિયર્સ" if lang == "gu" else "FLEXIBLE CLAY VENEERS")}</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{"संग्रह ०३ · पंच स्लेट" if lang == "hi" else ("સંગ્રહ ૦૩ · પંચ સ્લેટ" if lang == "gu" else "COLLECTION 03 · PUNCH SLAT")}</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{"संग्रह ०३ · पंच स्लेट" if lang == "hi" else ("સંગ્રહ ૦૩ · પંચ સ્લેટ" if lang == "gu" else "COLLECTION 03 · PUNCH SLAT")}</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1178,7 +1178,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">{"फ्लेक्सिबल क्ले विनियर्स" if lang == "hi" else ("ફ્લેક્સિબલ ક્લે વિનિયર્સ" if lang == "gu" else "FLEXIBLE CLAY VENEERS")}</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{"फील्ड प्रोटोकॉल" if lang == "hi" else ("ફિલ્ડ પ્રોટોકોલ" if lang == "gu" else "FIELD PROTOCOL")}</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{"फील्ड प्रोटोकॉल" if lang == "hi" else ("ફિલ્ડ પ્રોટોકોલ" if lang == "gu" else "FIELD PROTOCOL")}</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1274,7 +1274,7 @@ def generate_html(lang="en"):
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">FLEXIBLE CLAY VENEERS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">SPECIFICATION MATRIX</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">SPECIFICATION MATRIX</span>
       </div>
     </div>
     <div class="prod-header-right">

@@ -537,7 +537,7 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   background: #ffffff;
-  color: #0f172a;
+  color: #011f2c;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -555,7 +555,7 @@ body {
 
 /* COVER PAGE */
 .cover-page {
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   padding: 10mm 14mm;
   display: flex;
@@ -563,7 +563,7 @@ body {
   justify-content: space-between;
 }
 .cover-border {
-  border: 2px solid #d97706;
+  border: 2px solid #0891b2;
   height: 100%;
   position: relative;
   padding: 8mm 14mm;
@@ -575,7 +575,7 @@ body {
 .cover-inner-border {
   position: absolute;
   inset: 2.5mm;
-  border: 1px solid #f59e0b;
+  border: 1px solid #22d3ee;
   pointer-events: none;
 }
 .cover-header {
@@ -587,7 +587,7 @@ body {
   width: 26mm;
   height: 26mm;
   background: #ffffff;
-  border: 2.5px solid #d97706;
+  border: 2.5px solid #0891b2;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -601,14 +601,14 @@ body {
   object-fit: contain;
 }
 .cover-brand {
-  color: #f59e0b;
+  color: #22d3ee;
   font-size: 18pt;
   font-weight: 800;
   margin-top: 3mm;
   letter-spacing: 2px;
 }
 .cover-atelier {
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 8pt;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -617,7 +617,7 @@ body {
 .cover-line {
   width: 90mm;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #d97706, #fbbf24, #d97706, transparent);
+  background: linear-gradient(90deg, transparent, #0891b2, #67e8f9, #0891b2, transparent);
   margin: 2.5mm auto 0 auto;
 }
 .cover-title-group {
@@ -633,15 +633,15 @@ body {
 .cover-title2 {
   font-size: 17pt;
   font-weight: 800;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 1.5px;
   margin-top: 1.5mm;
 }
 .cover-edition {
   display: inline-block;
   background: rgba(217, 119, 6, 0.2);
-  border: 1px solid #f59e0b;
-  color: #fef3c7;
+  border: 1px solid #22d3ee;
+  color: #cffafe;
   padding: 1.2mm 6mm;
   border-radius: 3mm;
   font-size: 8pt;
@@ -657,7 +657,7 @@ body {
 }
 .cover-tagline2 {
   font-size: 7.5pt;
-  color: #94a3b8;
+  color: #bae6fd;
   margin-top: 1mm;
 }
 
@@ -670,12 +670,12 @@ body {
 }
 .cover-pillar-card {
   background: rgba(30, 41, 59, 0.7);
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   border-radius: 2mm;
   padding: 2.5mm 3.2mm;
 }
 .pillar-num {
-  color: #fbbf24;
+  color: #67e8f9;
   font-size: 7pt;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -688,35 +688,35 @@ body {
   letter-spacing: 0.3px;
 }
 .pillar-body {
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 6.2pt;
   line-height: 1.35;
   margin-top: 0.8mm;
 }
 .cover-footer {
-  border-top: 1px solid #334155;
+  border-top: 1px solid #006788;
   padding-top: 2mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 6.8pt;
-  color: #94a3b8;
+  color: #bae6fd;
 }
 .cover-footer strong {
-  color: #f59e0b;
+  color: #22d3ee;
 }
 
 /* ABOUT PAGE */
 .about-page {
   padding: 8mm 14mm;
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 .about-border {
-  border: 1.5px solid #d97706;
+  border: 1.5px solid #0891b2;
   height: 100%;
   position: relative;
   padding: 6mm 10mm;
@@ -734,11 +734,11 @@ body {
 .about-photo-frame {
   width: 100%;
   height: 145mm;
-  border: 1.5px solid #f59e0b;
+  border: 1.5px solid #22d3ee;
   border-radius: 3mm;
   overflow: hidden;
   box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-  background: #1e293b;
+  background: #012b3c;
 }
 .about-photo-frame img {
   width: 100%;
@@ -751,7 +751,7 @@ body {
   justify-content: center;
 }
 .about-tag {
-  color: #f59e0b;
+  color: #22d3ee;
   font-size: 7.5pt;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -777,18 +777,18 @@ body {
   margin-top: 4mm;
 }
 .feat-item {
-  background: #1e293b;
-  border-left: 2.5px solid #f59e0b;
+  background: #012b3c;
+  border-left: 2.5px solid #22d3ee;
   padding: 2.5mm 3mm;
   border-radius: 0 1.5mm 1.5mm 0;
 }
 .feat-title {
-  color: #fbbf24;
+  color: #67e8f9;
   font-size: 7.5pt;
   font-weight: 700;
 }
 .feat-desc {
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 6.6pt;
   margin-top: 0.8mm;
   line-height: 1.35;
@@ -796,7 +796,7 @@ body {
 
 /* SECTION DIVIDER */
 .divider-page {
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   padding: 10mm 14mm;
   display: flex;
@@ -804,7 +804,7 @@ body {
   justify-content: space-between;
 }
 .divider-border {
-  border: 2px solid #d97706;
+  border: 2px solid #0891b2;
   height: 100%;
   position: relative;
   padding: 12mm 16mm;
@@ -816,8 +816,8 @@ body {
 }
 .divider-series-tag {
   background: rgba(217, 119, 6, 0.2);
-  border: 1px solid #f59e0b;
-  color: #fef3c7;
+  border: 1px solid #22d3ee;
+  color: #cffafe;
   padding: 1.5mm 6mm;
   border-radius: 2mm;
   font-size: 8pt;
@@ -835,14 +835,14 @@ body {
 .divider-sub {
   font-size: 13pt;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
   margin-top: 2mm;
   letter-spacing: 1px;
 }
 .divider-desc {
   max-width: 170mm;
   font-size: 8.5pt;
-  color: #94a3b8;
+  color: #bae6fd;
   line-height: 1.6;
   margin-top: 4mm;
 }
@@ -881,7 +881,7 @@ body {
   font-size: 8.5pt;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #0f172a;
+  color: #011f2c;
 }
 .prod-division-tag {
   background: #f1f5f9;
@@ -895,11 +895,11 @@ body {
 }
 .prod-header-right {
   font-size: 7pt;
-  color: #64748b;
+  color: #99d6e4;
   letter-spacing: 0.3px;
 }
 .prod-header-right strong {
-  color: #0f172a;
+  color: #011f2c;
 }
 
 /* DUAL CARD STAGE */
@@ -911,10 +911,10 @@ body {
   padding: 3mm 0;
   min-height: 0;
 }
-.prod-brick-card { height: 125mm; background: #0f172a; border: 1px solid #cbd5e1; border-radius: 3mm; overflow: hidden; position: relative; }
+.prod-brick-card { height: 125mm; background: #011f2c; border: 1px solid #cbd5e1; border-radius: 3mm; overflow: hidden; position: relative; }
 .prod-scene-card {
   height: 125mm;
-  background: #0f172a;
+  background: #011f2c;
   border: 1px solid #cbd5e1;
   border-radius: 3mm;
   overflow: hidden;
@@ -941,7 +941,7 @@ body {
   z-index: 2;
 }
 .scene-tag {
-  color: #fef3c7;
+  color: #cffafe;
   font-size: 6.5pt;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -964,7 +964,7 @@ body {
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(217, 119, 6, 0.6);
   
-  color: #fef3c7;
+  color: #cffafe;
   padding: 1.2mm 3mm;
   border-radius: 1.5mm;
   font-size: 6.5pt;
@@ -977,7 +977,7 @@ body {
   width: 2mm;
   height: 2mm;
   border-radius: 50%;
-  background: #f59e0b;
+  background: #22d3ee;
 }
 
 /* SPEC PANEL */
@@ -1005,16 +1005,16 @@ body {
 .spec-prod-name {
   font-size: 11pt;
   font-weight: 800;
-  color: #0f172a;
+  color: #011f2c;
 }
 .spec-prod-type {
   font-size: 7.2pt;
-  color: #64748b;
+  color: #99d6e4;
   font-weight: 600;
 }
 .spec-prod-code {
-  background: #0f172a;
-  color: #fbbf24;
+  background: #011f2c;
+  color: #67e8f9;
   font-size: 7.5pt;
   font-weight: 800;
   padding: 0.8mm 3mm;
@@ -1035,14 +1035,14 @@ body {
 .spec-box-label {
   font-size: 5.5pt;
   text-transform: uppercase;
-  color: #64748b;
+  color: #99d6e4;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
 .spec-box-val {
   font-size: 6.8pt;
   font-weight: 700;
-  color: #0f172a;
+  color: #011f2c;
   margin-top: 0.5mm;
   white-space: nowrap;
   overflow: hidden;
@@ -1066,17 +1066,17 @@ body {
   border-top: 1px solid #e2e8f0;
   padding-top: 1.5mm;
   font-size: 6.5pt;
-  color: #64748b;
+  color: #99d6e4;
 }
 .prod-footer-brand strong {
-  color: #0f172a;
+  color: #011f2c;
 }
 .prod-footer-addr {
   letter-spacing: 0.3px;
 }
 .prod-footer-page {
   font-weight: 700;
-  color: #0f172a;
+  color: #011f2c;
 }
 
 /* INSTALLATION GUIDE */
@@ -1100,7 +1100,7 @@ body {
   border: 1px solid #cbd5e1;
   border-radius: 2mm;
   overflow: hidden;
-  background: #0f172a;
+  background: #011f2c;
 }
 .install-photo-card img {
   width: 100%;
@@ -1123,8 +1123,8 @@ body {
 .step-num {
   width: 5mm;
   height: 5mm;
-  background: #0f172a;
-  color: #fbbf24;
+  background: #011f2c;
+  color: #67e8f9;
   border-radius: 50%;
   font-size: 6.5pt;
   font-weight: 800;
@@ -1140,7 +1140,7 @@ body {
 .step-title {
   font-size: 7.2pt;
   font-weight: 700;
-  color: #0f172a;
+  color: #011f2c;
 }
 .step-body {
   font-size: 6.2pt;
@@ -1151,7 +1151,7 @@ body {
 
 /* BACK COVER */
 .back-page {
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   padding: 10mm 14mm;
   display: flex;
@@ -1159,7 +1159,7 @@ body {
   justify-content: space-between;
 }
 .back-border {
-  border: 2px solid #d97706;
+  border: 2px solid #0891b2;
   height: 100%;
   position: relative;
   padding: 6mm 10mm;
@@ -1174,16 +1174,16 @@ body {
   margin-top: 2mm;
 }
 .matrix-table th {
-  background: #1e293b;
-  color: #fbbf24;
+  background: #012b3c;
+  color: #67e8f9;
   padding: 1.8mm 2mm;
   text-align: left;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   font-weight: 700;
 }
 .matrix-table td {
   padding: 1.5mm 2mm;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   color: #cbd5e1;
 }
 .matrix-table tr:nth-child(even) td {
@@ -1274,16 +1274,16 @@ def generate_html():
 <div class="page about-page">
   <div class="about-border">
     <div class="cover-inner-border"></div>
-    <div class="prod-header" style="border-bottom:1px solid #334155;padding-bottom:1.5mm;">
+    <div class="prod-header" style="border-bottom:1px solid #006788;padding-bottom:1.5mm;">
       <div class="prod-header-left">
         <img src="file://{EMBLEM_PATH}" class="prod-emblem">
         <div class="prod-brand-lockup">
           <span class="prod-brand-name" style="color:#ffffff;">STONE TECH ATELIER</span>
-          <span class="prod-division-tag" style="background:#1e293b;border-color:#334155;color:#38bdf8;">SOLID GLASS BRICKS DIVISION</span>
+          <span class="prod-division-tag" style="background:#012b3c;border-color:#006788;color:#67e8f9;">SOLID GLASS BRICKS DIVISION</span>
         </div>
       </div>
-      <div class="prod-header-right" style="color:#94a3b8;">
-        FACTORY DIRECT ORDERS: <strong style="color:#fbbf24;">+91 77420 90866</strong> · <strong style="color:#ffffff;">WWW.STONETECH.IN</strong>
+      <div class="prod-header-right" style="color:#bae6fd;">
+        FACTORY DIRECT ORDERS: <strong style="color:#67e8f9;">+91 77420 90866</strong> · <strong style="color:#ffffff;">WWW.STONETECH.IN</strong>
       </div>
     </div>
     
@@ -1321,10 +1321,10 @@ def generate_html():
       </div>
     </div>
     
-    <div class="prod-footer" style="border-top:1px solid #334155;color:#94a3b8;">
+    <div class="prod-footer" style="border-top:1px solid #006788;color:#bae6fd;">
       <div class="prod-footer-brand"><strong style="color:#ffffff;">STONE TECH ATELIER</strong> · ARCHITECTURAL SPECIFICATIONS 2026-27</div>
-      <div class="prod-footer-addr">EXPERIENCE CENTER: D-003, SG BUSINESS HUB, GOTA, AHMEDABAD · WHATSAPP: +91 77420 90866</div>
-      <div class="prod-footer-page" style="color:#fbbf24;">Page 2 / {total_pages}</div>
+      <div class="prod-footer-addr">EXPERIENCE CENTER: A-222, MONEY PLANT HIGH STREET, JAGATPUR ROAD, GOTA, AHMEDABAD · WHATSAPP: +91 77420 90866</div>
+      <div class="prod-footer-page" style="color:#67e8f9;">Page 2 / {total_pages}</div>
     </div>
   </div>
 </div>
@@ -1362,7 +1362,7 @@ def generate_html():
       <div class="prod-brand-lockup">
         <span class="prod-brand-name">STONE TECH ATELIER</span>
         <span class="prod-division-tag">SOLID GLASS BRICKS</span>
-        <span style="font-size:6.5pt;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{prod['collection']}</span>
+        <span style="font-size:6.5pt;background:#cffafe;border:1px solid #fde68a;color:#006788;padding:0.6mm 2mm;border-radius:1mm;font-weight:700;">{prod['collection']}</span>
       </div>
     </div>
     <div class="prod-header-right">
@@ -1386,7 +1386,7 @@ def generate_html():
           <div class="scene-tag">EXECUTED ARCHITECTURAL INSTALLATION</div>
           <div class="scene-sub">Stone Tech Atelier Reference · Luxury Commercial & Residential Application</div>
         </div>
-        <div style="background:rgba(217,119,6,0.3);border:1px solid #f59e0b;color:#fef3c7;padding:0.8mm 2.2mm;border-radius:1mm;font-size:6pt;font-weight:700;">LIVE APPLICATION</div>
+        <div style="background:rgba(217,119,6,0.3);border:1px solid #22d3ee;color:#cffafe;padding:0.8mm 2.2mm;border-radius:1mm;font-size:6pt;font-weight:700;">LIVE APPLICATION</div>
       </div>
     </div>
   </div>
@@ -1501,7 +1501,7 @@ def generate_html():
           <div class="scene-tag">EXECUTED ARCHITECTURAL INSTALLATION</div>
           <div class="scene-sub">Stone Tech Atelier Reference · Luxury Commercial & Residential Application</div>
         </div>
-        <div style="background:rgba(217,119,6,0.3);border:1px solid #f59e0b;color:#fef3c7;padding:0.8mm 2.2mm;border-radius:1mm;font-size:6pt;font-weight:700;">LIVE APPLICATION</div>
+        <div style="background:rgba(217,119,6,0.3);border:1px solid #22d3ee;color:#cffafe;padding:0.8mm 2.2mm;border-radius:1mm;font-size:6pt;font-weight:700;">LIVE APPLICATION</div>
       </div>
     </div>
   </div>
@@ -1616,7 +1616,7 @@ def generate_html():
           <div class="scene-tag">EXECUTED ARCHITECTURAL INSTALLATION</div>
           <div class="scene-sub">Stone Tech Atelier Reference · Luxury Commercial & Residential Application</div>
         </div>
-        <div style="background:rgba(217,119,6,0.3);border:1px solid #f59e0b;color:#fef3c7;padding:0.8mm 2.2mm;border-radius:1mm;font-size:6pt;font-weight:700;">LIVE APPLICATION</div>
+        <div style="background:rgba(217,119,6,0.3);border:1px solid #22d3ee;color:#cffafe;padding:0.8mm 2.2mm;border-radius:1mm;font-size:6pt;font-weight:700;">LIVE APPLICATION</div>
       </div>
     </div>
   </div>
@@ -1700,10 +1700,10 @@ def generate_html():
     </div>
     
     <div class="install-steps-wrap">
-      <div style="font-size:13pt;font-weight:800;color:#0f172a;margin-bottom:1mm;">
+      <div style="font-size:13pt;font-weight:800;color:#011f2c;margin-bottom:1mm;">
         SOLID OPTICAL CRYSTAL MASONRY & UV BONDING PROTOCOL
       </div>
-      <div style="font-size:6.8pt;color:#64748b;margin-bottom:2mm;">
+      <div style="font-size:6.8pt;color:#99d6e4;margin-bottom:2mm;">
         Precision architectural installation methodology utilizing structural UV-curing acrylic adhesives and stainless steel through-rod reinforcement.
       </div>
       
@@ -1781,24 +1781,24 @@ def generate_html():
   <div class="back-border">
     <div class="cover-inner-border"></div>
     
-    <div class="prod-header" style="border-bottom:1px solid #334155;padding-bottom:1.5mm;">
+    <div class="prod-header" style="border-bottom:1px solid #006788;padding-bottom:1.5mm;">
       <div class="prod-header-left">
         <img src="file://{EMBLEM_PATH}" class="prod-emblem">
         <div class="prod-brand-lockup">
           <span class="prod-brand-name" style="color:#ffffff;">STONE TECH ATELIER</span>
-          <span class="prod-division-tag" style="background:#1e293b;border-color:#334155;color:#38bdf8;">ENGINEERING MATRIX</span>
+          <span class="prod-division-tag" style="background:#012b3c;border-color:#006788;color:#67e8f9;">ENGINEERING MATRIX</span>
         </div>
       </div>
-      <div class="prod-header-right" style="color:#94a3b8;">
-        DIRECT FACTORY ORDERS: <strong style="color:#fbbf24;">+91 77420 90866</strong> · <strong style="color:#ffffff;">WWW.STONETECH.IN</strong>
+      <div class="prod-header-right" style="color:#bae6fd;">
+        DIRECT FACTORY ORDERS: <strong style="color:#67e8f9;">+91 77420 90866</strong> · <strong style="color:#ffffff;">WWW.STONETECH.IN</strong>
       </div>
     </div>
     
     <div>
-      <div style="font-size:11pt;font-weight:800;color:#fbbf24;margin-top:1.5mm;">
+      <div style="font-size:11pt;font-weight:800;color:#67e8f9;margin-top:1.5mm;">
         ARCHITECTURAL SOLID OPTICAL GLASS BRICKS · TECHNICAL PERFORMANCE MATRIX
       </div>
-      <div style="font-size:6.8pt;color:#94a3b8;margin-top:0.5mm;">
+      <div style="font-size:6.8pt;color:#bae6fd;margin-top:0.5mm;">
         Standard Testing Compliance: ASTM C158 (Flexural/Compressive), ASTM C1036 (Flat Glass Quality), DIN 52303 & ISO 9001:2015.
       </div>
       
@@ -1875,8 +1875,8 @@ def generate_html():
     </div>
     
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm;">
-      <div style="background:#1e293b;border:1px solid #334155;border-radius:2mm;padding:2.5mm 3.5mm;">
-        <div style="color:#fbbf24;font-size:7.5pt;font-weight:700;">SPECIFICATION & SAMPLE PROTOCOL</div>
+      <div style="background:#012b3c;border:1px solid #006788;border-radius:2mm;padding:2.5mm 3.5mm;">
+        <div style="color:#67e8f9;font-size:7.5pt;font-weight:700;">SPECIFICATION & SAMPLE PROTOCOL</div>
         <div style="font-size:6.3pt;color:#cbd5e1;line-height:1.4;margin-top:1mm;">
           1. <strong>Product Code Selection:</strong> Specify codes (e.g. ST-SGB-001 Super Clear, ST-SGB-003 Rebar Core, ST-SGB-010 Ocean Blue).<br>
           2. <strong>CAD Detailing Review:</strong> Share wall elevation drawings for structural anchoring calculation and UV adhesive volume estimation.<br>
@@ -1884,20 +1884,20 @@ def generate_html():
         </div>
       </div>
       
-      <div style="background:#1e293b;border:1px solid #334155;border-radius:2mm;padding:2.5mm 3.5mm;">
-        <div style="color:#fbbf24;font-size:7.5pt;font-weight:700;">VISIT OUR ATELIER & EXPERIENCE CENTER</div>
+      <div style="background:#012b3c;border:1px solid #006788;border-radius:2mm;padding:2.5mm 3.5mm;">
+        <div style="color:#67e8f9;font-size:7.5pt;font-weight:700;">VISIT OUR ATELIER & EXPERIENCE CENTER</div>
         <div style="font-size:6.3pt;color:#cbd5e1;line-height:1.4;margin-top:1mm;">
-          <strong>Ahmedabad Experience Center:</strong> D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060.<br>
+          <strong>Ahmedabad Experience Center:</strong> A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470.<br>
           <strong>Direct WhatsApp & Helpline:</strong> +91 77420 90866 / +91 97844 52998<br>
           <strong>Port of Dispatch:</strong> Mundra Port / JNPT Port, India · Fully Insured Door-to-Door Worldwide Logistics.
         </div>
       </div>
     </div>
     
-    <div class="prod-footer" style="border-top:1px solid #334155;color:#94a3b8;padding-top:1.5mm;">
+    <div class="prod-footer" style="border-top:1px solid #006788;color:#bae6fd;padding-top:1.5mm;">
       <div>© 2026 STONE TECH ATELIER · SOLID GLASS BRICK DIVISION. ALL RIGHTS RESERVED.</div>
       <div>WWW.STONETECH.IN · INFO@STONETECH.IN</div>
-      <div style="color:#fbbf24;">Page 36 / {total_pages}</div>
+      <div style="color:#67e8f9;">Page 36 / {total_pages}</div>
     </div>
   </div>
 </div>

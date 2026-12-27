@@ -84,8 +84,8 @@ COMMON_TERMINOLOGY = {
     },
     "contact_phone": "+91 9784452998",
     "factory_address": {
-        "en": "Stone Tech Experience Center, D-003, Ground Floor, SG Business Hub, Gota, Ahmedabad, Gujarat, India - 380060",
-        "hi": "स्टोन टेक एक्सपीरियंस सेंटर, डी-००३, ग्राउंड फ्लोर, एसजी बिजनेस हब, गोटा, अहमदाबाद, गुजरात, भारत - ३८००६०",
-        "gu": "સ્ટોન ટેક એક્સપિરિયન્સ સેન્ટર, ડી-૦૦૩, ગ્રાઉન્ડ ફ્લોર, એસજી બિઝનેસ હબ, ગોટા, અમદાવાદ, ગુજરાત, ભારત - ૩૮૦૦૬૦"
+        "en": "Stone Tech Experience Center, A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470",
+        "hi": "स्टोन टेक एक्सपीरियंस सेंटर, A-222, दूसरा मंजिल, मनी प्लांट हाई स्ट्रीट, जगतपुर रोड, गोता, अहमदाबाद, गुजरात, भारत, 382470",
+        "gu": "સ્ટોન ટેક એક્સપિરિયન્સ સેન્ટર, A-222, બીજો માળ, મની પ્લાન્ટ હાઈ સ્ટ્રીટ, જગતપુર રોડ, ગોતા, અમદાવાદ, ગુજરાત, ભારત, 382470"
     }
 }

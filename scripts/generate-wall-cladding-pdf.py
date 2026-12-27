@@ -137,7 +137,7 @@ PDF_I18N = {
             ("04.", "HEAVY-DUTY SEAWORTHY EXPORT CRATING", "ISPM-15 heat-treated fumigated wooden crates with EPE foam interleaving and corner protectors for damage-free transit."),
         ],
         "exp_title": "STONE TECH EXPERIENCE CENTER · AHMEDABAD",
-        "exp_addr": "D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060",
+        "exp_addr": "A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470",
         "exp_contact": "Direct WhatsApp Lines: +91 97844 52998 / +91 77420 90866",
         "exp_email": "Email: info@stonetech.in · Website: www.stonetech.in",
         "cover_meta": "Softcopy Edition · StoneTech_NaturalStone_WallCl_Options_English.pdf",
@@ -145,7 +145,7 @@ PDF_I18N = {
         "header_brand": "STONE TECH ATELIER",
         "header_sub": "·  WALL CLADDING OPTIONS 2026-27",
         "header_badge_default": "ARCHITECTURAL COLLECTION",
-        "footer_addr": "Experience Center: D-003, SG Business Hub, Gota, Ahmedabad · WhatsApp: +91 97844 52998 / +91 77420 90866 · www.stonetech.in",
+        "footer_addr": "Experience Center: A-222, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad · WhatsApp: +91 97844 52998 / +91 77420 90866 · www.stonetech.in",
         "page_x_of_y": "Page {page} of {total}",
 
         "card_code_label": "CODE:",
@@ -191,7 +191,7 @@ PDF_I18N = {
             ("०४.", "हेवी-ड्यूटी सुरक्षित निर्यात क्रेटिंग", "सुरक्षित पारगमन हेतु EPE फोम और कॉर्नर प्रोटेक्टर युक्त ISPM-15 हीट-ट्रीटेड लकड़ी के मजबूत क्रेट।"),
         ],
         "exp_title": "स्टोन टेक एक्सपीरियंस सेंटर · अहमदाबाद",
-        "exp_addr": "डी-००३, ग्राउंड फ्लोर, एसजी बिजनेस हब, वसंत नगर, गोता, अहमदाबाद, गुजरात ३८००६०",
+        "exp_addr": "A-222, दूसरा मंजिल, मनी प्लांट हाई स्ट्रीट, जगतपुर रोड, गोता, अहमदाबाद, गुजरात, भारत, 382470",
         "exp_contact": "सीधी व्हाट्सएप हेल्पलाइन: +९१ ९७८४४ ५२९९८ / +९१ ७७४२० ९०८६६",
         "exp_email": "ईमेल: info@stonetech.in · वेबसाइट: www.stonetech.in",
         "cover_meta": "सॉफ्टकॉपी संस्करण · StoneTech_NaturalStone_WallCl_Options_Hindi.pdf",
@@ -199,7 +199,7 @@ PDF_I18N = {
         "header_brand": "स्टोन टेक अटेलियर",
         "header_sub": "·  वॉल क्लैडिंग विकल्प २०२६-२७",
         "header_badge_default": "वास्तुशिल्पीय संग्रह",
-        "footer_addr": "एक्सपीरियंस सेंटर: डी-००३, एसजी बिजनेस हब, गोता, अहमदाबाद · व्हाट्सएप: +९१ ९७८४४ ५२९९८ · www.stonetech.in",
+        "footer_addr": "एक्सपीरियंस सेंटर: A-222, मनी प्लांट हाई स्ट्रीट, गोता, अहमदाबाद · व्हाट्सएप: +९१ ९७८४४ ५२९९८ · www.stonetech.in",
         "page_x_of_y": "पेज {page} / {total}",
 
         "card_code_label": "कोड:",
@@ -245,7 +245,7 @@ PDF_I18N = {
             ("૦૪.", "હેવી-ડ્યુટી સુરક્ષિત નિકાસ ક્રેટીંગ", "સુરક્ષિત પરિવહન માટે EPE ફોમ અને કોર્નર પ્રોટેક્ટર સાથે ISPM-15 હીટ-ટ્રીટેડ લાકડાના મજબૂત ક્રેટ."),
         ],
         "exp_title": "સ્ટોન ટેક એક્સપિરિયન્સ સેન્ટર · અમદાવાદ",
-        "exp_addr": "ડી-૦૦૩, ગ્રાઉન્ડ ફ્લોર, એસજી બિઝનેસ હબ, વસંત નગર, ગોતા, અમદાવાદ, ગુજરાત ૩૮૦૦૬૦",
+        "exp_addr": "A-222, બીજો માળ, મની પ્લાન્ટ હાઈ સ્ટ્રીટ, જગતપુર રોડ, ગોતા, અમદાવાદ, ગુજરાત, ભારત, 382470",
         "exp_contact": "સીધી વ્હોટ્સએપ હેલ્પલાઇન: +૯૧ ૯૭૮૪૪ ૫૨૯૯૮ / +૯૧ ૭૭૪૨૦ ૯૦૮૬૬",
         "exp_email": "ઇમેઇલ: info@stonetech.in · વેબસાઇટ: www.stonetech.in",
         "cover_meta": "સોફ્ટકોપી આવૃત્તિ · StoneTech_NaturalStone_WallCl_Options_Gujarati.pdf",
@@ -253,7 +253,7 @@ PDF_I18N = {
         "header_brand": "સ્ટોન ટેક એટેલિયર",
         "header_sub": "·  વોલ ક્લેડિંગ વિકલ્પો ૨૦૨૬-૨૭",
         "header_badge_default": "વાસ્તુશિલ્પીય સંગ્રહ",
-        "footer_addr": "એક્સપિરિયન્સ સેન્ટર: ડી-૦૦૩, એસજી બિઝનેસ હબ, ગોટા, અમદાવાદ · વ્હોટ્સએપ: +૯૧ ૯૭૮૪૪ ૫૨૯૯૮ · www.stonetech.in",
+        "footer_addr": "એક્સપિરિયન્સ સેન્ટર: A-222, મની પ્લાન્ટ હાઈ સ્ટ્રીટ, ગોતા, અમદાવાદ · વ્હોટ્સએપ: +૯૧ ૯૭૮૪૪ ૫૨૯૯૮ · www.stonetech.in",
         "page_x_of_y": "પેજ {page} / {total}",
 
         "card_code_label": "કોડ:",
@@ -673,34 +673,34 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
 }}
 
 /* Cover */
-.cover {{ background: #0f172a; color: white; padding: 10mm; display: flex; flex-direction: column; justify-content: space-between; }}
-.cover-border {{ border: 2px solid #d97706; height: 100%; position: relative; padding: 8mm 12mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }}
-.inner-border {{ position: absolute; inset: 2mm; border: 1px solid #f59e0b; pointer-events: none; }}
-.medallion {{ width: 35mm; height: 30mm; background: white; border: 2px solid #d97706; border-radius: 6mm; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 3mm; }}
+.cover {{ background: radial-gradient(circle at 50% 25%, #015474 0%, #012b3c 55%, #011822 100%); color: white; padding: 10mm; display: flex; flex-direction: column; justify-content: space-between; }}
+.cover-border {{ border: 2px solid #0891b2; height: 100%; position: relative; padding: 8mm 12mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }}
+.inner-border {{ position: absolute; inset: 2mm; border: 1px solid #22d3ee; pointer-events: none; }}
+.medallion {{ width: 35mm; height: 30mm; background: white; border: 2px solid #0891b2; border-radius: 6mm; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 3mm; }}
 .medallion img {{ max-width: 100%; max-height: 100%; object-fit: contain; }}
-.brand {{ color: #f59e0b; font-size: 20pt; font-weight: 700; margin-top: 3mm; letter-spacing: 0.5px; }}
-.sub {{ color: #94a3b8; font-size: 9pt; letter-spacing: 0.5px; margin-top: 1mm; }}
-.line {{ width: 80mm; height: 1.5px; background: #d97706; margin: 2.5mm auto; }}
+.brand {{ color: #22d3ee; font-size: 20pt; font-weight: 700; margin-top: 3mm; letter-spacing: 0.5px; }}
+.sub {{ color: #bae6fd; font-size: 9pt; letter-spacing: 0.5px; margin-top: 1mm; }}
+.line {{ width: 80mm; height: 1.5px; background: #0891b2; margin: 2.5mm auto; }}
 .title1 {{ font-size: 24pt; font-weight: 800; color: #ffffff; margin-top: 2mm; }}
-.title2 {{ font-size: 20pt; font-weight: 700; color: #fbbf24; margin-top: 1mm; }}
+.title2 {{ font-size: 20pt; font-weight: 700; color: #67e8f9; margin-top: 1mm; }}
 .year {{ font-size: 14pt; font-weight: 700; color: #67e8f9; margin-top: 2mm; }}
 .tag1 {{ font-size: 9.5pt; color: #f1f5f9; margin-top: 3mm; font-weight: 500; }}
-.tag2 {{ font-size: 8pt; color: #94a3b8; margin-top: 1mm; }}
+.tag2 {{ font-size: 8pt; color: #bae6fd; margin-top: 1mm; }}
 
-.cap-box {{ background: #1e293b; border: 1.5px solid #334155; border-radius: 4px; padding: 4mm 6mm; text-align: left; margin-top: 3mm; }}
-.cap-title {{ color: #fbbf24; font-size: 9pt; font-weight: 700; text-align: center; }}
-.cap-line {{ width: 60mm; height: 1px; background: #d97706; margin: 2mm auto 3mm auto; }}
+.cap-box {{ background: #012b3c; border: 1.5px solid #006788; border-radius: 4px; padding: 4mm 6mm; text-align: left; margin-top: 3mm; }}
+.cap-title {{ color: #67e8f9; font-size: 9pt; font-weight: 700; text-align: center; }}
+.cap-line {{ width: 60mm; height: 1px; background: #0891b2; margin: 2mm auto 3mm auto; }}
 .pillar-row {{ display: flex; gap: 8px; margin-bottom: 2mm; }}
-.p-num {{ color: #fbbf24; font-weight: 700; font-size: 8.5pt; min-width: 6mm; }}
+.p-num {{ color: #67e8f9; font-weight: 700; font-size: 8.5pt; min-width: 6mm; }}
 .p-head {{ color: #f1f5f9; font-weight: 700; font-size: 8pt; }}
-.p-desc {{ color: #94a3b8; font-size: 7pt; margin-top: 0.5mm; }}
+.p-desc {{ color: #bae6fd; font-size: 7pt; margin-top: 0.5mm; }}
 
-.exp-box {{ margin-top: 2mm; border-top: 1.5px solid #d97706; padding-top: 3mm; }}
-.exp-title {{ color: #fbbf24; font-size: 12pt; font-weight: 700; }}
+.exp-box {{ margin-top: 2mm; border-top: 1.5px solid #0891b2; padding-top: 3mm; }}
+.exp-title {{ color: #67e8f9; font-size: 12pt; font-weight: 700; }}
 .exp-addr {{ color: #ffffff; font-size: 8pt; margin-top: 1mm; }}
 .exp-contact {{ color: #67e8f9; font-size: 9pt; font-weight: 700; margin-top: 1mm; }}
 .exp-email {{ color: #cbd5e1; font-size: 7.5pt; margin-top: 1mm; }}
-.exp-meta {{ color: #64748b; font-size: 6.5pt; margin-top: 1.5mm; }}
+.exp-meta {{ color: #99d6e4; font-size: 6.5pt; margin-top: 1.5mm; }}
 
 /* Product Pages */
 .prod-page {{
@@ -729,7 +729,7 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
   gap: 8px;
   font-weight: 700;
   font-size: 9.5pt;
-  color: #0f172a;
+  color: #011f2c;
 }}
 .header-left img {{
   height: 16px;
@@ -737,7 +737,7 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
 .header-badge {{
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
-  color: #0e7490;
+  color: #015474;
   font-size: 7.5pt;
   font-weight: 700;
   padding: 1.5px 6px;
@@ -792,8 +792,8 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
   position: absolute;
   top: 3.5mm;
   left: 3.5mm;
-  background: #0f172a;
-  color: #fbbf24;
+  background: #011f2c;
+  color: #67e8f9;
   font-size: 7.5pt;
   font-weight: 700;
   padding: 1.5px 5px;
@@ -814,11 +814,11 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
 }}
 .card-footer .code {{
   font-weight: 700;
-  color: #0f172a;
+  color: #011f2c;
 }}
 .card-footer .phone {{
   font-weight: 700;
-  color: #0d9488;
+  color: #0891b2;
 }}
 .footer {{
   display: flex;
@@ -828,15 +828,15 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
   padding-top: 1.5mm;
   height: 5mm;
   font-size: 7pt;
-  color: #64748b;
+  color: #99d6e4;
   flex-shrink: 0;
   box-sizing: border-box;
 }}
 
 /* Back Cover */
-.back {{ background: #0f172a; color: white; padding: 10mm; display: flex; flex-direction: column; justify-content: space-between; }}
-.back-box {{ background: #1e293b; border: 1.5px solid #334155; border-radius: 6px; padding: 4mm 6mm; text-align: left; margin-bottom: 3mm; }}
-.back-heading {{ color: #fbbf24; font-size: 9.5pt; font-weight: 700; margin-bottom: 2mm; }}
+.back {{ background: #011f2c; color: white; padding: 10mm; display: flex; flex-direction: column; justify-content: space-between; }}
+.back-box {{ background: #012b3c; border: 1.5px solid #006788; border-radius: 6px; padding: 4mm 6mm; text-align: left; margin-bottom: 3mm; }}
+.back-heading {{ color: #67e8f9; font-size: 9.5pt; font-weight: 700; margin-bottom: 2mm; }}
 .back-item {{ color: #f1f5f9; font-size: 7.5pt; margin-bottom: 1.5mm; }}
 </style>
 </head>
@@ -915,7 +915,7 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
           <div class="header">
             <div class="header-left">
               <img src="file://{logo_path}">
-              <span>{t['header_brand']} &middot; <span style="color:#64748b;font-weight:400;">{t['header_sub']}</span></span>
+              <span>{t['header_brand']} &middot; <span style="color:#99d6e4;font-weight:400;">{t['header_sub']}</span></span>
             </div>
             <div class="header-badge">{ch_badge}</div>
           </div>
@@ -960,8 +960,8 @@ body {{ margin: 0; font-family: {font_fam}; background: #fff; -webkit-print-colo
       <div class="exp-addr">{t['exp_addr']}</div>
       <div class="exp-contact">{t['exp_contact']}</div>
       <div class="exp-email">{t['exp_email']}</div>
-      <div class="exp-email" style="color:#94a3b8;">{t['studio_hours']}</div>
-      <div class="exp-meta" style="color:#94a3b8;margin-top:2mm;">{t['copyright']}</div>
+      <div class="exp-email" style="color:#bae6fd;">{t['studio_hours']}</div>
+      <div class="exp-meta" style="color:#bae6fd;margin-top:2mm;">{t['copyright']}</div>
     </div>
   </div>
 </div>

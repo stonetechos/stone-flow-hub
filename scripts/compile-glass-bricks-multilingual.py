@@ -244,16 +244,16 @@ def generate_hollow_html(lang="en"):
 <div class="page about-page">
   <div class="about-border">
     <div class="cover-inner-border"></div>
-    <div class="prod-header" style="border-bottom:1px solid #334155;padding-bottom:1.5mm;">
+    <div class="prod-header" style="border-bottom:1px solid #006788;padding-bottom:1.5mm;">
       <div class="prod-header-left">
         <img src="file://{hgb.EMBLEM_PATH}" class="prod-emblem">
         <div class="prod-brand-lockup">
           <span class="prod-brand-name" style="color:#ffffff;">STONE TECH ATELIER</span>
-          <span class="prod-division-tag" style="background:#1e293b;border-color:#334155;color:#38bdf8;">{T['division']}</span>
+          <span class="prod-division-tag" style="background:#012b3c;border-color:#006788;color:#67e8f9;">{T['division']}</span>
         </div>
       </div>
-      <div class="prod-header-right" style="color:#94a3b8;">
-        DIRECT FACTORY ORDERS: <strong style="color:#fbbf24;">+91 97844 52998 / +91 77420 90866</strong> · <strong style="color:#38bdf8;">WWW.STONETECH.IN</strong>
+      <div class="prod-header-right" style="color:#bae6fd;">
+        DIRECT FACTORY ORDERS: <strong style="color:#67e8f9;">+91 97844 52998 / +91 77420 90866</strong> · <strong style="color:#67e8f9;">WWW.STONETECH.IN</strong>
       </div>
     </div>
 
@@ -281,9 +281,9 @@ def generate_hollow_html(lang="en"):
       </div>
     </div>
 
-    <div class="prod-footer" style="border-color:#334155;color:#94a3b8;">
+    <div class="prod-footer" style="border-color:#006788;color:#bae6fd;">
       <div class="prod-footer-brand"><strong>STONE TECH ATELIER</strong> · ARCHITECTURAL SPECIFICATION CATALOGUE 2026-2027</div>
-      <div class="prod-footer-page" style="color:#fbbf24;">{COMMON_I18N['page_x_of_y'][lang](2, total_pages, lang)}</div>
+      <div class="prod-footer-page" style="color:#67e8f9;">{COMMON_I18N['page_x_of_y'][lang](2, total_pages, lang)}</div>
       <div class="prod-footer-addr">AHMEDABAD EXPERIENCE CENTER · DIRECT ENQUIRIES: +91 97844 52998 / +91 77420 90866</div>
     </div>
   </div>
@@ -387,29 +387,29 @@ def generate_hollow_html(lang="en"):
 <div class="page back-page">
   <div class="back-border">
     <div class="cover-inner-border"></div>
-    <div class="prod-header" style="border-bottom:1px solid #334155;padding-bottom:1.5mm;">
+    <div class="prod-header" style="border-bottom:1px solid #006788;padding-bottom:1.5mm;">
       <div class="prod-header-left">
         <img src="file://{hgb.EMBLEM_PATH}" class="prod-emblem">
         <div class="prod-brand-lockup">
           <span class="prod-brand-name" style="color:#ffffff;">STONE TECH ATELIER</span>
-          <span class="prod-division-tag" style="background:#1e293b;border-color:#334155;color:#38bdf8;">{T['division']}</span>
+          <span class="prod-division-tag" style="background:#012b3c;border-color:#006788;color:#67e8f9;">{T['division']}</span>
         </div>
       </div>
-      <div class="prod-header-right" style="color:#94a3b8;">
+      <div class="prod-header-right" style="color:#bae6fd;">
         TECHNICAL SPECIFICATIONS &amp; ENGINEERING ADVISORY
       </div>
     </div>
 
     <div style="margin:2mm 0;flex:1;">
-      <div style="font-size:12pt;font-weight:800;color:#fbbf24;margin-bottom:1.5mm;">{studio_title}</div>
+      <div style="font-size:12pt;font-weight:800;color:#67e8f9;margin-bottom:1.5mm;">{studio_title}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;font-size:7pt;color:#cbd5e1;line-height:1.45;">
-        <div style="background:#1e293b;border:1px solid #334155;border-radius:2mm;padding:3mm;">
+        <div style="background:#012b3c;border:1px solid #006788;border-radius:2mm;padding:3mm;">
           <strong style="color:#ffffff;">STONE TECH ATELIER · EXPERIENCE CENTER</strong><br>
           {studio_addr}<br>
           <strong>Hotline:</strong> +91 97844 52998 / +91 77420 90866<br>
           <strong>Email:</strong> info@stonetech.in · <strong>Website:</strong> www.stonetech.in
         </div>
-        <div style="background:#1e293b;border:1px solid #334155;border-radius:2mm;padding:3mm;">
+        <div style="background:#012b3c;border:1px solid #006788;border-radius:2mm;padding:3mm;">
           <strong style="color:#ffffff;">GLOBAL EXPORT PACKAGING</strong><br>
           Heavy-duty multi-wall corrugated cartons with styrofoam separator inserts and shrink-wrapped pallet encasement.<br>
           <strong>Primary Ports:</strong> Mundra Port / Hazira / JNPT Mumbai.<br>
@@ -418,9 +418,9 @@ def generate_hollow_html(lang="en"):
       </div>
     </div>
 
-    <div class="prod-footer" style="border-color:#334155;color:#94a3b8;">
+    <div class="prod-footer" style="border-color:#006788;color:#bae6fd;">
       <div class="prod-footer-brand"><strong>{brand_text}</strong> · {"ARCHITECTURAL SPECIFICATION CATALOGUE 2026-2027" if lang == "en" else "वास्तुशिल्पीय विनिर्देश कैटलॉग २०२६-२०२७" if lang == "hi" else "વાસ્તુશિલ્પીય વિશિષ્ટતા કેટલોગ ૨૦૨૬-૨૦૨૭"}</div>
-      <div class="prod-footer-page" style="color:#fbbf24;">{COMMON_I18N['page_x_of_y'][lang](curr_page, total_pages, lang)}</div>
+      <div class="prod-footer-page" style="color:#67e8f9;">{COMMON_I18N['page_x_of_y'][lang](curr_page, total_pages, lang)}</div>
       <div class="prod-footer-addr">{"AHMEDABAD EXPERIENCE CENTER · DIRECT ENQUIRIES: +91 97844 52998 / +91 77420 90866" if lang == "en" else "अहमदाबाद एक्सपीरियंस सेंटर · प्रत्यक्ष फैक्टरी पूछताछ: +91 97844 52998 / +91 77420 90866" if lang == "hi" else "અમદાવાદ એક્સપિરિયન્સ સેન્ટર · સીધી ફેક્ટરી પૂછપરછ: +91 97844 52998 / +91 77420 90866"}</div>
     </div>
   </div>

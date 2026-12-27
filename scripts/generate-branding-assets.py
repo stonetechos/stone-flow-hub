@@ -137,7 +137,7 @@ s_draw.rounded_rectangle([(300, 465), (780, 525)], radius=18, fill="#042f2e", ou
 s_draw.text((340, 477), "WE ARE HIRING!", fill="#2dd4bf", font=s_font_badge)
 
 s_draw.text((100, 560), "Join Our Team at Stone Tech", fill="#ffffff", font=s_font_h1)
-s_draw.text((100, 645), "📍 Location: SG Business Hub, Gota, Ahmedabad", fill="#cbd5e1", font=s_font_sub)
+s_draw.text((100, 645), "📍 Location: Money Plant High Street, Gota, Ahmedabad", fill="#cbd5e1", font=s_font_sub)
 
 # Card 1: Data Entry Executive
 c1_y = 730

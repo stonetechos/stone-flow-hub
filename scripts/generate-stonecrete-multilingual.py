@@ -57,7 +57,7 @@ def generate_css(lang="en"):
 }
 body {
   background: #ffffff;
-  color: #0f172a;
+  color: #011f2c;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
@@ -284,7 +284,7 @@ body {
 .feature-title {
   font-size: 11.5pt;
   font-weight: 800;
-  color: #0f172a;
+  color: #011f2c;
   margin-top: 1.5mm;
 }
 .feature-kicker {
@@ -298,7 +298,7 @@ body {
 .feature-body {
   font-size: 8.6pt;
   line-height: 1.48;
-  color: #334155;
+  color: #006788;
   margin-top: 2.5mm;
 }
 
@@ -365,7 +365,7 @@ body {
 .product-name {
   font-size: 11.5pt;
   font-weight: 800;
-  color: #0f172a;
+  color: #011f2c;
   margin-top: 1.5mm;
   line-height: 1.2;
 }
@@ -384,10 +384,10 @@ body {
 .product-spec-line {
   font-size: 7.6pt;
   line-height: 1.35;
-  color: #334155;
+  color: #006788;
 }
 .product-spec-line strong {
-  color: #0f172a;
+  color: #011f2c;
 }
 
 /* INSTALLATION SHOWCASE: 2x2 */
@@ -410,7 +410,7 @@ body {
 .app-img-wrap {
   flex: 1;
   min-height: 0;
-  background: #0f172a;
+  background: #011f2c;
   overflow: hidden;
 }
 .app-img-wrap img {
@@ -808,7 +808,7 @@ def generate_html(lang="en"):
       <div class="studio-card">
         <div class="studio-card-title">ATELIER EXPERIENCE CENTER &amp; HEADQUARTERS</div>
         <strong>STONE TECH PRIVATE LIMITED</strong><br>
-        D-003, Ground Floor, SG Business Hub, Vasant Nagar, Gota, Ahmedabad, Gujarat 380060<br><br>
+        A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470<br><br>
         <strong>Direct WhatsApp &amp; Sales Hotline:</strong> +91 77420 90866 / +91 97844 52998<br>
         <strong>Email:</strong> info@stonetech.in · sales@stonetech.in<br>
         <strong>Official Website:</strong> www.stonetech.in

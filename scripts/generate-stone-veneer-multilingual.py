@@ -445,7 +445,7 @@ body {{
   margin: 0;
   font-family: {font_family};
   background: #ffffff;
-  color: #0f172a;
+  color: #011f2c;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }}
@@ -462,7 +462,7 @@ body {{
 
 /* COVER PAGE */
 .cover-page {{
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   padding: 10mm 14mm;
   display: flex;
@@ -470,7 +470,7 @@ body {{
   justify-content: space-between;
 }}
 .cover-border {{
-  border: 2px solid #d97706;
+  border: 2px solid #0891b2;
   height: 100%;
   position: relative;
   padding: 8mm 14mm;
@@ -482,7 +482,7 @@ body {{
 .cover-inner-border {{
   position: absolute;
   inset: 2.5mm;
-  border: 1px solid #f59e0b;
+  border: 1px solid #22d3ee;
   pointer-events: none;
 }}
 .cover-header {{
@@ -494,7 +494,7 @@ body {{
   width: 28mm;
   height: 28mm;
   background: #ffffff;
-  border: 2.5px solid #d97706;
+  border: 2.5px solid #0891b2;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -507,14 +507,14 @@ body {{
   object-fit: contain;
 }}
 .cover-brand {{
-  color: #f59e0b;
+  color: #22d3ee;
   font-size: 19pt;
   font-weight: 800;
   margin-top: 3.5mm;
   letter-spacing: 2px;
 }}
 .cover-atelier {{
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 8.5pt;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -523,7 +523,7 @@ body {{
 .cover-line {{
   width: 90mm;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #d97706, #fbbf24, #d97706, transparent);
+  background: linear-gradient(90deg, transparent, #0891b2, #67e8f9, #0891b2, transparent);
   margin: 3mm auto 0 auto;
 }}
 .cover-title-group {{
@@ -539,15 +539,15 @@ body {{
 .cover-title2 {{
   font-size: 19pt;
   font-weight: 800;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 1.2px;
   margin-top: 2mm;
 }}
 .cover-edition {{
   display: inline-block;
   background: rgba(217, 119, 6, 0.2);
-  border: 1px solid #f59e0b;
-  color: #fef3c7;
+  border: 1px solid #22d3ee;
+  color: #cffafe;
   padding: 1.2mm 6mm;
   border-radius: 3mm;
   font-size: 8.5pt;
@@ -562,8 +562,8 @@ body {{
   margin-top: 4mm;
 }}
 .cover-pill {{
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #012b3c;
+  border: 1px solid #006788;
   padding: 1.8mm 4.5mm;
   border-radius: 2mm;
   font-size: 7.5pt;
@@ -571,7 +571,7 @@ body {{
   color: #cbd5e1;
 }}
 .cover-pill strong {{
-  color: #38bdf8;
+  color: #67e8f9;
 }}
 .cover-footer {{
   border-top: 1px solid rgba(245, 158, 11, 0.35);
@@ -580,7 +580,7 @@ body {{
   justify-content: space-between;
   align-items: center;
   font-size: 7.2pt;
-  color: #94a3b8;
+  color: #bae6fd;
 }}
 .cover-footer-left {{
   text-align: left;
@@ -592,7 +592,7 @@ body {{
 .cover-footer-center {{
   text-align: center;
   font-weight: 700;
-  color: #fbbf24;
+  color: #67e8f9;
   letter-spacing: 1px;
 }}
 .cover-footer-right {{
@@ -629,8 +629,8 @@ body {{
 .about-card-title {{
   font-size: 10.5pt;
   font-weight: 800;
-  color: #0f172a;
-  border-bottom: 2px solid #d97706;
+  color: #011f2c;
+  border-bottom: 2px solid #0891b2;
   padding-bottom: 2mm;
   margin-bottom: 1mm;
   letter-spacing: 0.5px;
@@ -639,7 +639,7 @@ body {{
 .about-text {{
   font-size: 7.6pt;
   line-height: 1.6;
-  color: #334155;
+  color: #006788;
   margin-bottom: 2mm;
   text-align: left;
   word-break: normal;
@@ -658,13 +658,13 @@ body {{
   gap: 2mm;
   font-size: 7.4pt;
   line-height: 1.5;
-  color: #334155;
+  color: #006788;
   text-align: left;
   word-break: normal;
   overflow-wrap: break-word;
 }}
 .about-feat-bullet {{
-  color: #d97706;
+  color: #0891b2;
   font-weight: 800;
   flex-shrink: 0;
   margin-top: 0.3mm;
@@ -673,7 +673,7 @@ body {{
 /* DIVIDER PAGES */
 .divider-page {{
   padding: 10mm 14mm 8mm 14mm;
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -682,10 +682,10 @@ body {{
 .divider-render-frame {{
   width: 100%;
   height: 140mm;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   border-radius: 2mm;
   overflow: hidden;
-  background: #020617;
+  background: #011822;
 }}
 .divider-render-img {{
   width: 100%;
@@ -698,12 +698,12 @@ body {{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1.5px solid #d97706;
+  border-top: 1.5px solid #0891b2;
   padding-top: 3.5mm;
   margin-top: 3mm;
 }}
 .divider-tag {{
-  color: #fbbf24;
+  color: #67e8f9;
   font-size: 8pt;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -718,7 +718,7 @@ body {{
   margin-top: 0.5mm;
 }}
 .divider-desc {{
-  color: #94a3b8;
+  color: #bae6fd;
   font-size: 8pt;
   margin-top: 1.5mm;
   text-align: left;
@@ -732,7 +732,7 @@ body {{
   white-space: nowrap;
 }}
 .divider-meta strong {{
-  color: #fbbf24;
+  color: #67e8f9;
 }}
 
 /* PRODUCT PAGE */
@@ -769,12 +769,12 @@ body {{
   font-size: 8.5pt;
   font-weight: 800;
   letter-spacing: 1.2px;
-  color: #0f172a;
+  color: #011f2c;
 }}
 .prod-division-tag {{
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
-  color: #0369a1;
+  color: #015474;
   font-size: 6.5pt;
   font-weight: 700;
   padding: 0.8mm 2.2mm;
@@ -783,11 +783,11 @@ body {{
 }}
 .prod-header-right {{
   font-size: 7.2pt;
-  color: #64748b;
+  color: #99d6e4;
   letter-spacing: 0.3px;
 }}
 .prod-header-right strong {{
-  color: #0f172a;
+  color: #011f2c;
 }}
 .prod-slab-stage {{
   flex: 1;
@@ -800,7 +800,7 @@ body {{
 .prod-slab-card {{
   width: 260mm;
   height: 119mm;
-  background: #0f172a;
+  background: #011f2c;
   border: 1px solid #cbd5e1;
   border-radius: 4px;
   overflow: hidden;
@@ -829,8 +829,8 @@ body {{
 }}
 .prod-family-badge {{
   display: inline-block;
-  background: #0f172a;
-  color: #f59e0b;
+  background: #011f2c;
+  color: #22d3ee;
   font-size: 6.5pt;
   font-weight: 700;
   letter-spacing: 1px;
@@ -842,13 +842,13 @@ body {{
 .prod-name-title {{
   font-size: 13pt;
   font-weight: 800;
-  color: #0f172a;
+  color: #011f2c;
   letter-spacing: -0.2px;
 }}
 .prod-code-line {{
   font-size: 7.8pt;
   font-weight: 700;
-  color: #d97706;
+  color: #0891b2;
   letter-spacing: 1px;
 }}
 .prod-info-right {{
@@ -859,7 +859,7 @@ body {{
   color: #475569;
 }}
 .prod-spec-item strong {{
-  color: #0f172a;
+  color: #011f2c;
   font-weight: 700;
 }}
 .prod-footer {{
@@ -870,18 +870,18 @@ body {{
   padding-top: 1.8mm;
   margin-top: 1.8mm;
   font-size: 6.5pt;
-  color: #94a3b8;
+  color: #bae6fd;
   letter-spacing: 0.3px;
 }}
 .prod-footer-center {{
-  color: #64748b;
+  color: #99d6e4;
   font-weight: 600;
 }}
 
 /* MATRIX & BACK COVER */
 .matrix-page {{
   padding: 10mm 14mm 8mm 14mm;
-  background: #0f172a;
+  background: #011f2c;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -891,7 +891,7 @@ body {{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1.5px solid #d97706;
+  border-bottom: 1.5px solid #0891b2;
   padding-bottom: 2.5mm;
 }}
 .matrix-table {{
@@ -901,17 +901,17 @@ body {{
   font-size: 7.5pt;
 }}
 .matrix-table th {{
-  background: #1e293b;
-  color: #fbbf24;
+  background: #012b3c;
+  color: #67e8f9;
   text-align: left;
   padding: 2.2mm 3.5mm;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   font-weight: 700;
   letter-spacing: 0.5px;
 }}
 .matrix-table td {{
   padding: 2.2mm 3.5mm;
-  border: 1px solid #334155;
+  border: 1px solid #006788;
   color: #cbd5e1;
 }}
 .matrix-table tr:nth-child(even) td {{
@@ -921,8 +921,8 @@ body {{
   color: #ffffff;
 }}
 .back-contact-card {{
-  background: #1e293b;
-  border: 1.5px solid #d97706;
+  background: #012b3c;
+  border: 1.5px solid #0891b2;
   border-radius: 2.5mm;
   padding: 4mm 6mm;
   display: flex;
@@ -946,7 +946,7 @@ body {{
   color: #cbd5e1;
 }}
 .back-contact-details h3 {{
-  color: #fbbf24;
+  color: #67e8f9;
   font-size: 11pt;
   font-weight: 800;
   letter-spacing: 1px;
@@ -956,10 +956,10 @@ body {{
   text-align: right;
   line-height: 1.45;
   font-size: 7.8pt;
-  color: #94a3b8;
+  color: #bae6fd;
 }}
 .back-contact-right strong {{
-  color: #38bdf8;
+  color: #67e8f9;
 }}
 </style>
 </head>
@@ -1385,8 +1385,8 @@ body {{
 
   <div style="display: flex; gap: 6mm; margin-top: 3.5mm; flex: 1;">
     <div style="flex: 1.1; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2mm; overflow: hidden; display: flex; flex-direction: column;">
-      <div style="padding: 3mm 4mm; background: #0f172a; color: #fbbf24; font-size: 8.5pt; font-weight: 800; letter-spacing: 1px;">{inst_box_title}</div>
-      <div style="padding: 4mm 5mm; font-size: 7.5pt; line-height: 1.5; color: #334155;">
+      <div style="padding: 3mm 4mm; background: #011f2c; color: #67e8f9; font-size: 8.5pt; font-weight: 800; letter-spacing: 1px;">{inst_box_title}</div>
+      <div style="padding: 4mm 5mm; font-size: 7.5pt; line-height: 1.5; color: #006788;">
         <p style="margin-bottom: 2.5mm;">{inst_s1}</p>
         <p style="margin-bottom: 2.5mm;">{inst_s2}</p>
         <p style="margin-bottom: 2.5mm;">{inst_s3}</p>
@@ -1426,7 +1426,7 @@ body {{
         m_r7 = ("नमी अवशोषण क्षमता", "रेजिन बैक पर < ०.२०% जल अवशोषण", "पूर्णतः जल-अभेद्य रेजिन परत")
         m_r8 = ("मानक निर्यात पैकेजिंग", "प्रति ISPM-15 धूमीकृत लकड़ी के क्रेट में ५० शीट्स", "सुरक्षात्मक PE फोम शीट के साथ पैक")
         b_dept = "वास्तुशिल्पीय प्राकृतिक पाषाण एवं अत्यंत पतली विनियर निर्माण डिवीजन"
-        b_exp_center = "<strong>एक्सपीरियंस सेंटर:</strong> डी-००३, ग्राउंड फ्लोर, एसजी बिजनेस हब, गोता, अहमदाबाद, गुजरात — ३८००६०, भारत"
+        b_exp_center = "<strong>एक्सपीरियंस सेंटर:</strong> A-222, दूसरा मंजिल, मनी प्लांट हाई स्ट्रीट, जगतपुर रोड, गोता, अहमदाबाद, गुजरात, भारत, 382470"
         b_direct_desk = "<strong>सीधी फैक्ट्री डेस्क:</strong> +९१ ९७८४४ ५२९९८ / +९१ ७७४२० ९०८६६ · <strong>आधिकारिक वेबसाइट:</strong> www.stonetech.in"
         b_port = "सीधा कंटेनर सीपोर्ट डिस्पैच:<br><strong>मुंद्रा पोर्ट (INMUN) एवं जेएनपीटी पोर्ट (INNSA)</strong>"
         b_wa = "त्वरित व्हाट्सएप सीआरएम कोटेशन एवं पूछताछ:"
@@ -1450,7 +1450,7 @@ body {{
         m_r7 = ("ભેજ શોષણ ક્ષમતા", "રેઝિન બેકિંગ પર < ૦.૨૦% જળ શોષણ", "સંપૂર્ણપણે અભેદ્ય રેઝિન સ્તર")
         m_r8 = ("પ્રમાણભૂત નિકાસ પેકેજિંગ", "ISPM-15 હીટ-ટ્રીટેડ લાકડાના ક્રેટ દીઠ ૫૦ શીટ્સ", "રક્ષણાત્મક PE ફોમ શીટ સાથે પેક")
         b_dept = "વાસ્તુશિલ્પીય કુદરતી પથ્થર અને અત્યંત પાતળી વિનિયર ઉત્પાદન ડિવિઝન"
-        b_exp_center = "<strong>એક્સપિરિયન્સ સેન્ટર:</strong> D-003, ગ્રાઉન્ડ ફ્લોર, SG બિઝનેસ હબ, ગોતા, અમદાવાદ, ગુજરાત — 380060, ભારત"
+        b_exp_center = "<strong>એક્સપિરિયન્સ સેન્ટર:</strong> A-222, બીજો માળ, મની પ્લાન્ટ હાઈ સ્ટ્રીટ, જગતપુર રોડ, ગોતા, અમદાવાદ, ગુજરાત, ભારત, 382470"
         b_direct_desk = "<strong>સીધી ફેક્ટરી ડેસ્ક:</strong> +૯૧ ૭૭૪૨૦ ૯૦૮૬૬ / +૯૧ ૯૭૮૪૪ ૫૨૯૯૮ · <strong>સત્તાવાર વેબસાઇટ:</strong> www.stonetech.in"
         b_port = "સીધું કન્ટેનર સીપોર્ટ ડિસ્પેચ:<br><strong>મુંદ્રા પોર્ટ (INMUN) અને JNPT પોર્ટ (INNSA)</strong>"
         b_wa = "ત્વરિત વ્હોટ્સએપ CRM ક્વોટેશન અને પૂછપરછ:"
@@ -1474,7 +1474,7 @@ body {{
         m_r7 = ("Moisture Absorption Substrate", "< 0.20% water absorption on resin backing", "Completely impervious resin backing layer")
         m_r8 = ("Standard Export Packaging", "50 sheets per fumigated ISPM-15 export wooden crate", "Interleaved with protective PE foam sheets")
         b_dept = "Architectural Natural Stone & Ultra-Thin Veneer Manufacturing Division"
-        b_exp_center = "<strong>Experience Center:</strong> D-003, Ground Floor, SG Business Hub, Gota, Ahmedabad, Gujarat — 380060, India"
+        b_exp_center = "<strong>Experience Center:</strong> A-222, 2nd Floor, Money Plant High Street, Jagatpur Road, Gota, Ahmedabad, Gujarat, India, 382470"
         b_direct_desk = "<strong>Direct Factory Desk:</strong> +91 97844 52998 / +91 77420 90866 · <strong>Official Portal:</strong> www.stonetech.in"
         b_port = "DIRECT CONTAINER SEAPORT DISPATCH:<br><strong>Mundra Port (INMUN) & JNPT Port (INNSA)</strong>"
         b_wa = "Instant WhatsApp CRM Quotations & Project Inquiries:"
@@ -1487,10 +1487,10 @@ body {{
 <div class="page matrix-page">
   <div class="matrix-header">
     <div>
-      <div style="color: #fbbf24; font-size: 8.5pt; font-weight: 800; letter-spacing: 2px;">{m_t1}</div>
+      <div style="color: #67e8f9; font-size: 8.5pt; font-weight: 800; letter-spacing: 2px;">{m_t1}</div>
       <div style="color: #ffffff; font-size: 15pt; font-weight: 900; margin-top: 1mm;">{m_t2}</div>
     </div>
-    <div style="text-align: right; font-size: 7.5pt; color: #94a3b8; line-height: 1.5;">
+    <div style="text-align: right; font-size: 7.5pt; color: #bae6fd; line-height: 1.5;">
       {m_std}
     </div>
   </div>
@@ -1560,11 +1560,11 @@ body {{
     <div class="back-contact-right">
       <div>{b_port}</div>
       <div style="margin-top: 1.5mm;">{b_wa}</div>
-      <div style="color: #fbbf24; font-size: 8.5pt; font-weight: 800;">{b_foot_phone}</div>
+      <div style="color: #67e8f9; font-size: 8.5pt; font-weight: 800;">{b_foot_phone}</div>
     </div>
   </div>
 
-  <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(217, 119, 6, 0.4); padding-top: 2mm; font-size: 6.8pt; color: #94a3b8;">
+  <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(217, 119, 6, 0.4); padding-top: 2mm; font-size: 6.8pt; color: #bae6fd;">
     <div>{b_foot_left}</div>
     <div>{b_foot_mid}</div>
     <div>{b_fin}</div>
