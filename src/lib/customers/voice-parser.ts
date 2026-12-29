@@ -121,6 +121,9 @@ const CUSTOMER_TYPE_MAP: Record<string, CustomerCreateInput["customer_type"]> = 
   website: "website",
   "web site": "website",
   online: "website",
+  "field sales": "field_sales",
+  "field-sales": "field_sales",
+  "site visit": "field_sales",
 };
 
 export function parseVoiceCustomer(utterance: string): ParsedVoiceCustomer {

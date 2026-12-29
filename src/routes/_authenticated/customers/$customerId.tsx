@@ -886,6 +886,7 @@ function CustomerHub() {
                           salesperson: getCustomerSalesperson(c),
                           status: getCustomerResponseStatus(c),
                           balanceDue: ledgerSummaryQ.data?.balance,
+                          customerType: getEffectiveCustomerType(c),
                         }),
                         "wa.me",
                       ),

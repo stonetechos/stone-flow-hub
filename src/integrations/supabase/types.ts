@@ -10241,6 +10241,7 @@ export type Database = {
         | "indiamart"
         | "pinterest"
         | "website"
+        | "field_sales"
       dispatch_status: "planned" | "in_transit" | "delivered" | "cancelled"
       material_interest:
         | "natural_stone_cladding_tiles"
@@ -10775,6 +10776,7 @@ export const Constants = {
         "indiamart",
         "pinterest",
         "website",
+        "field_sales",
       ],
       dispatch_status: ["planned", "in_transit", "delivered", "cancelled"],
       material_interest: [

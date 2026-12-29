@@ -96,7 +96,7 @@ export function ContactCenter({ className }: { className?: string }) {
         {/* 3-Column Broad Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Direct WhatsApp Lines */}
-          <div className="p-6 rounded-3xl border border-[#c9d1d4] bg-[#e0f1f5]/40 dark:border-[#00597b]/50 dark:bg-[#015474]/20 space-y-4 shadow-xs">
+          <div className="min-w-0 p-6 rounded-3xl border border-[#c9d1d4] bg-[#e0f1f5]/40 dark:border-[#00597b]/50 dark:bg-[#015474]/20 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-[#015474] dark:text-[#67e8f9]">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#006788] text-white shadow-xs">
                 <MessageCircle className="h-5 w-5 fill-current" />
@@ -157,7 +157,7 @@ export function ContactCenter({ className }: { className?: string }) {
           </div>
 
           {/* Card 2: Showroom & Experience Center */}
-          <div className="p-6 rounded-3xl border border-border/80 bg-card space-y-4 shadow-xs flex flex-col justify-between">
+          <div className="min-w-0 p-6 rounded-3xl border border-border/80 bg-card space-y-4 shadow-xs flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 shadow-2xs">
@@ -194,7 +194,7 @@ export function ContactCenter({ className }: { className?: string }) {
           </div>
 
           {/* Card 3: Email & Studio Timings */}
-          <div className="p-6 rounded-3xl border border-border/80 bg-card space-y-4 shadow-xs flex flex-col justify-between">
+          <div className="min-w-0 p-6 rounded-3xl border border-border/80 bg-card space-y-4 shadow-xs flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-2xs">
@@ -216,10 +216,10 @@ export function ContactCenter({ className }: { className?: string }) {
                 </span>
                 <a
                   href={`mailto:${email}`}
-                  className="text-xs font-bold text-primary hover:underline font-mono inline-flex items-center gap-1.5"
+                  className="text-xs font-bold text-primary hover:underline font-mono inline-flex items-center gap-1.5 max-w-full"
                 >
                   <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>{email}</span>
+                  <span className="break-all">{email}</span>
                 </a>
               </div>
 

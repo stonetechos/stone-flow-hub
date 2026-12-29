@@ -78,4 +78,13 @@ describe("customerCreateSchema optional mobile & email", () => {
     expect(normalizeMobile("265995429998")).toBe("+265995429998");
     expect(normalizeMobile("+1 (415) 555-2671")).toBe("+14155552671");
   });
+
+  it("supports field_sales customer type for site-visit contacts", () => {
+    const parsed = customerCreateSchema.parse({
+      name: "Site Visit Lead",
+      customer_type: "field_sales",
+      mobile: "9876543210",
+    });
+    expect(parsed.customer_type).toBe("field_sales");
+  });
 });

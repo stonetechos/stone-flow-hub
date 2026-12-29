@@ -43,7 +43,7 @@ import {
   type CustomerResponseStatus,
 } from "@/lib/customers/crm-status";
 import { transliterateName } from "@/lib/i18n/transliterate";
-import { buildWhatsappUrl, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
+import { buildWhatsappUrl, openWhatsappToContact, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
 import {
   CUSTOMER_PAYMENT_STATUS_CONFIG,
   getCustomerPaymentStatus,
@@ -951,6 +951,7 @@ function CustomersPage() {
                     orderNo: orderInfo?.urgentOrderNo,
                     status: getCustomerResponseStatus(c),
                     balanceDue: ledgerSummary?.balance,
+                    customerType: getEffectiveCustomerType(c),
                   });
                   const waUrl = buildWhatsappUrl(cleanWaPhone, waFollowupText, "wa.me");
 
@@ -1268,6 +1269,7 @@ function CustomersPage() {
                         orderNo: orderInfo?.urgentOrderNo,
                         status: getCustomerResponseStatus(c),
                         balanceDue: rowLedgerSummary?.balance,
+                        customerType: getEffectiveCustomerType(c),
                       });
                       const waUrl = buildWhatsappUrl(cleanWaPhone, waFollowupText, "wa.me");
 
@@ -1842,7 +1844,25 @@ function CustomerFormDialog({
     mutationFn: (input: CustomerCreateInput) =>
       editing ? updateCustomer(editing.id, input) : createCustomer(input),
     onSuccess: (row) => {
-      toast.success(editing ? "Customer updated" : `Customer ${row.customer_code} created`);
+      const waTarget = pickCustomerWhatsappPhone(row.whatsapp, row.primary_phone);
+      if (!editing && row.customer_type === "field_sales" && waTarget) {
+        const waText = buildCustomerFollowupWhatsappMessage({
+          customerName: row.name,
+          contactPerson: (row as { contact_person?: string | null }).contact_person,
+          companyName: (row as { company_name?: string | null }).company_name,
+          salesperson: selectedSalesperson,
+          customerType: "field_sales",
+        });
+        toast.success(`Customer ${row.customer_code} created`, {
+          duration: 8000,
+          action: {
+            label: "Send Field Sales WhatsApp",
+            onClick: () => openWhatsappToContact(waTarget, waText, null, { mode: "wa.me" }),
+          },
+        });
+      } else {
+        toast.success(editing ? "Customer updated" : `Customer ${row.customer_code} created`);
+      }
       if (!editing) {
         if (selectedSalesperson) {
           void updateCustomerSalesperson({

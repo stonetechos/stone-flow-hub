@@ -371,6 +371,7 @@ export interface BuildCustomerFollowupWhatsappOptions {
   orderNo?: string | null;
   status?: CustomerResponseStatus | null;
   balanceDue?: number | null;
+  customerType?: string | null;
 }
 
 /**
@@ -400,84 +401,102 @@ export function buildCustomerFollowupWhatsappMessage(
     ? `pending payment of ₹${options.balanceDue!.toLocaleString("en-IN")}`
     : "pending payment";
 
+  const isPreOrderFieldSales =
+    options.customerType === "field_sales" &&
+    !options.orderNo &&
+    (!options.status ||
+      options.status === "followup_pending" ||
+      options.status === "awaiting_reply" ||
+      options.status === "active_responsive" ||
+      options.status === "regular_future_requirement");
+
   let bodyParagraphs: string[];
-  switch (options.status) {
-    case "order_completed":
-      bodyParagraphs = [
-        `Hope you are enjoying your completed stone work${orderTag} by Stone Tech!`,
-        "Following up to hear your valuable feedback on our craftsmanship, finishing, and overall installation experience.",
-        `Also, this is a gentle reminder to kindly arrange the settlement of ${remainingAmountPhrase} at your convenience. Please let us know if you need our bank account details or UPI QR code.`,
-        "Thank you once again for choosing Stone Tech!",
-      ];
-      break;
-    case "installation_team_working":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `Following up regarding the ongoing site installation work${orderTag} by our Stone Tech team. Kindly share how the work is progressing on site or let us know if any coordination is needed from our end.`,
-        "Looking forward to hearing from you.",
-      ];
-      break;
-    case "artwork_team_working":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `Following up regarding your stone artwork and fabrication work${orderTag}, which is currently underway with our Stone Tech workshop team. Please let us know if you would like a progress update or have any inputs to share.`,
-        "Looking forward to hearing from you.",
-      ];
-      break;
-    case "order_placed":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `Thank you once again for confirming your order${orderTag} with Stone Tech. We are following up regarding production/dispatch coordination and site readiness — please let us know if there are any schedule updates.`,
-        "Looking forward to hearing from you.",
-      ];
-      break;
-    case "payment_pending":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `Following up gently regarding the ${pendingAmountPhrase}${orderTag} with Stone Tech as discussed. Kindly arrange the transfer or share confirmation once processed.`,
-        "Please let us know if you need our bank account details or UPI QR code again.",
-      ];
-      break;
-    case "order_cancelled_delay":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `Checking in regarding your stone project${orderTag} which was paused due to delays. Whenever your site schedule is ready to resume, please let us know and our team will be glad to assist.`,
-        "Looking forward to hearing from you.",
-      ];
-      break;
-    case "order_cancelled_change_of_plans":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        "Just checking in from Stone Tech — whenever your stone requirements or project plans realign for current or upcoming spaces, we would be happy to assist.",
-        "Looking forward to staying connected.",
-      ];
-      break;
-    case "regular_future_requirement":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        "Checking in from Stone Tech to see if you have any upcoming natural stone, cladding, or architectural carving requirements we can assist you with.",
-        "Looking forward to collaborating with you.",
-      ];
-      break;
-    case "inactive_no_response":
-    case "dormant":
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `Checking back in regarding your natural stone requirement${orderTag} with Stone Tech. Whenever convenient, please let us know if you would like us to revisit or assist with anything.`,
-        "Looking forward to hearing from you.",
-      ];
-      break;
-    case "awaiting_reply":
-    case "followup_pending":
-    case "active_responsive":
-    case "do_not_contact":
-    default:
-      bodyParagraphs = [
-        "Hope you are doing well.",
-        `${contextLine} Kindly update us on the status, or please let us know if you need any assistance or are unable to finalise so we can assist you.`,
-        "Looking forward to hearing from you.",
-      ];
-      break;
+  if (isPreOrderFieldSales) {
+    bodyParagraphs = [
+      "Hope you are doing well.",
+      "We visited your site recently and are involved in stone work. We had a conversation at your site and shared our Stone Tech catalogue with you.",
+      "Kindly update us if you have any requirement or would like samples, pricing, or a detailed estimate for your project.",
+      "Looking forward to hearing from you.",
+    ];
+  } else {
+    switch (options.status) {
+      case "order_completed":
+        bodyParagraphs = [
+          `Hope you are enjoying your completed stone work${orderTag} by Stone Tech!`,
+          "Following up to hear your valuable feedback on our craftsmanship, finishing, and overall installation experience.",
+          `Also, this is a gentle reminder to kindly arrange the settlement of ${remainingAmountPhrase} at your convenience. Please let us know if you need our bank account details or UPI QR code.`,
+          "Thank you once again for choosing Stone Tech!",
+        ];
+        break;
+      case "installation_team_working":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `Following up regarding the ongoing site installation work${orderTag} by our Stone Tech team. Kindly share how the work is progressing on site or let us know if any coordination is needed from our end.`,
+          "Looking forward to hearing from you.",
+        ];
+        break;
+      case "artwork_team_working":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `Following up regarding your stone artwork and fabrication work${orderTag}, which is currently underway with our Stone Tech workshop team. Please let us know if you would like a progress update or have any inputs to share.`,
+          "Looking forward to hearing from you.",
+        ];
+        break;
+      case "order_placed":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `Thank you once again for confirming your order${orderTag} with Stone Tech. We are following up regarding production/dispatch coordination and site readiness — please let us know if there are any schedule updates.`,
+          "Looking forward to hearing from you.",
+        ];
+        break;
+      case "payment_pending":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `Following up gently regarding the ${pendingAmountPhrase}${orderTag} with Stone Tech as discussed. Kindly arrange the transfer or share confirmation once processed.`,
+          "Please let us know if you need our bank account details or UPI QR code again.",
+        ];
+        break;
+      case "order_cancelled_delay":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `Checking in regarding your stone project${orderTag} which was paused due to delays. Whenever your site schedule is ready to resume, please let us know and our team will be glad to assist.`,
+          "Looking forward to hearing from you.",
+        ];
+        break;
+      case "order_cancelled_change_of_plans":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          "Just checking in from Stone Tech — whenever your stone requirements or project plans realign for current or upcoming spaces, we would be happy to assist.",
+          "Looking forward to staying connected.",
+        ];
+        break;
+      case "regular_future_requirement":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          "Checking in from Stone Tech to see if you have any upcoming natural stone, cladding, or architectural carving requirements we can assist you with.",
+          "Looking forward to collaborating with you.",
+        ];
+        break;
+      case "inactive_no_response":
+      case "dormant":
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `Checking back in regarding your natural stone requirement${orderTag} with Stone Tech. Whenever convenient, please let us know if you would like us to revisit or assist with anything.`,
+          "Looking forward to hearing from you.",
+        ];
+        break;
+      case "awaiting_reply":
+      case "followup_pending":
+      case "active_responsive":
+      case "do_not_contact":
+      default:
+        bodyParagraphs = [
+          "Hope you are doing well.",
+          `${contextLine} Kindly update us on the status, or please let us know if you need any assistance or are unable to finalise so we can assist you.`,
+          "Looking forward to hearing from you.",
+        ];
+        break;
+    }
   }
 
   const salespersonKey =

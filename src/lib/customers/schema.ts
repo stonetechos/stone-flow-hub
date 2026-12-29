@@ -9,6 +9,7 @@ import type { DbEnum } from "@/lib/types";
  *  displaying correctly — they just aren't offered for new customers. */
 export const CUSTOMER_TYPES: ReadonlyArray<{ value: DbEnum<"customer_type">; label: string }> = [
   { value: "walk_in", label: "Walk-in" },
+  { value: "field_sales", label: "Field Sales" },
   { value: "website", label: "Website" },
   { value: "b2b", label: "B2B" },
   { value: "architect", label: "Architect" },
@@ -23,6 +24,7 @@ export const CUSTOMER_TYPES: ReadonlyArray<{ value: DbEnum<"customer_type">; lab
 
 const CUSTOMER_TYPE_LOCALIZED: Record<string, { hi: string; gu: string }> = {
   walk_in: { hi: "वॉक-इन", gu: "વૉક-ઇન" },
+  field_sales: { hi: "फील्ड सेल्स", gu: "ફીલ્ડ સેલ્સ" },
   website: { hi: "वेबसाइट", gu: "વેબસાઇટ" },
   b2b: { hi: "B2B", gu: "B2B" },
   architect: { hi: "आर्किटेक्ट", gu: "આર્કિટેક્ટ" },
@@ -57,6 +59,8 @@ export function getCustomerTypeBadgeTone(type?: string | null): string {
   switch (type) {
     case "walk_in":
       return "border-sky-200 bg-sky-50 text-sky-800";
+    case "field_sales":
+      return "border-orange-200 bg-orange-50 text-orange-800";
     case "architect":
       return "border-purple-200 bg-purple-50 text-purple-800";
     case "interior_designer":
@@ -190,6 +194,7 @@ export const customerCreateSchema = z
     customer_type: z
       .enum([
         "walk_in",
+        "field_sales",
         "website",
         "b2b",
         "architect",

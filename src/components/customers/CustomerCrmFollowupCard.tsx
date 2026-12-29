@@ -58,6 +58,7 @@ import {
   type CustomerResponseStatus,
 } from "@/lib/customers/crm-status";
 import { buildWhatsappUrl, pickCustomerWhatsappPhone } from "@/lib/whatsapp";
+import { getEffectiveCustomerType } from "@/lib/customers/schema";
 import { updateCustomerCrmStatus, type CustomerRow } from "@/lib/customers/api";
 import { listFollowups, completeFollowup, type FollowupWithEnquiry } from "@/lib/followups/api";
 import { FOLLOWUP_CHANNELS } from "@/lib/followups/schema";
@@ -621,6 +622,7 @@ export function CustomerCrmFollowupCard({ customer, balanceDue }: CustomerCrmFol
                           salesperson: getCustomerSalesperson(customer),
                           status: getCustomerResponseStatus(customer),
                           balanceDue: balanceDue ?? paymentReminder.promisedAmount,
+                          customerType: getEffectiveCustomerType(customer),
                         }),
                         "wa.me",
                       )}

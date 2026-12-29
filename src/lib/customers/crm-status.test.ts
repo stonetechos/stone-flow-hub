@@ -296,6 +296,20 @@ describe("Customer CRM Status", () => {
       expect(payMsg).toContain("₹1,20,000");
       expect(payMsg.toLowerCase()).toContain("pending payment");
     });
+
+    it("builds the site-visit & catalogue follow-up message for field_sales customers", () => {
+      const msg = buildCustomerFollowupWhatsappMessage({
+        customerName: "Ramesh Patel",
+        customerType: "field_sales",
+        salesperson: "rishi",
+      });
+      expect(msg).toContain("Hi Ramesh Patel,");
+      expect(msg).toContain("visited your site");
+      expect(msg).toContain("stone work");
+      expect(msg).toContain("catalogue");
+      expect(msg).toContain("Kindly update us if you have any requirement");
+      expect(msg).toContain("Rishi");
+    });
   });
 
   describe("Customer Payment Promise & 2-Day Reminder Flag", () => {
