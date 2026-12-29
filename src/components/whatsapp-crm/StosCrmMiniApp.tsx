@@ -44,7 +44,8 @@ interface StosCrmMiniAppProps {
       | "glass_bricks"
       | "hollow_glass_bricks"
       | "pebbles"
-      | "stonecrete",
+      | "stonecrete"
+      | "semi_precious_inlay",
   ) => void;
 }
 

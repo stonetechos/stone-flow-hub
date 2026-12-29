@@ -658,7 +658,8 @@ export function WhatsappCrmWorkspace() {
       | "glass_bricks"
       | "hollow_glass_bricks"
       | "pebbles"
-      | "stonecrete" = "stone",
+      | "stonecrete"
+      | "semi_precious_inlay" = "stone",
   ) => {
     const brandName = isDemo ? DEMO_COMPANY_NAME : "Stone Tech";
     if (type === "glass_bricks") {
@@ -687,6 +688,9 @@ export function WhatsappCrmWorkspace() {
       handleInsertToChat(text);
     } else if (type === "stonecrete") {
       const text = `Namaste! Here is our verified *${brandName} 2026 Stonecrete Exposed Aggregate Renders Catalog* (32 Finishes & Live Installations):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Stonecrete_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Stonecrete_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Stonecrete_Catalogue_Gujarati.pdf\n\nWashed natural stone aggregate render for facades, pathways, boundary walls, and plazas.`;
+      handleInsertToChat(text);
+    } else if (type === "semi_precious_inlay") {
+      const text = `Namaste! Here is our verified *${brandName} 2026 Semi-Precious Inlay & Pietra Dura Catalog* (85 Master Creations):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_Semi_Precious_Inlay_Catalogue_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_Semi_Precious_Inlay_Catalogue_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_Semi_Precious_Inlay_Catalogue_Gujarati.pdf\n\nBespoke hand-inlaid Mother-of-Pearl, Lapis Lazuli, Malachite, Carnelian & Abalone artistry for mandirs, floors, walls, and furniture.`;
       handleInsertToChat(text);
     } else {
       const text = `Namaste! Here is our verified *${brandName} 2026 Architectural Wall Cladding & Natural Stone Catalog* (71 Pages, 275 Patterns):\n\n📄 *English Edition:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_English.pdf\n📄 *हिंदी संस्करण:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_Hindi.pdf\n📄 *ગુજરાતી આવૃત્તિ:* https://stonetech.in/catalogues/StoneTech_NaturalStone_WallCl_Options_Gujarati.pdf\n\nIt features our complete range of Agra Red, Gwalior Mint, Dholpur Sandstone, Travertine, and bespoke CNC reliefs.`;
