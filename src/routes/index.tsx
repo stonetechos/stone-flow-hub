@@ -158,7 +158,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Stone Tech - Architectural Stone Atelier & Catalogues" },
+      { title: "Stone Tech — Architectural Stone Atelier" },
       {
         name: "description",
         content:

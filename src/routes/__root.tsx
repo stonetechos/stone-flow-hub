@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content",
       },
-      { title: "Stone Tech - Architectural Natural Stone Atelier & Wall Cladding" },
+      { title: "Stone Tech — Architectural Stone Atelier" },
       {
         name: "description",
         content:
@@ -183,8 +183,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Canonical URL & PWA manifest
       { rel: "canonical", href: "https://stonetech.in" },
       { rel: "manifest", href: "/manifest.json" },
-      { rel: "icon", href: "/icons/icon-192.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
+      { rel: "icon", href: "/favicon.png?v=6", type: "image/png" },
+      { rel: "icon", href: "/icons/icon-192.png?v=6", sizes: "192x192", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png?v=6" },
     ],
     scripts: [
       {
@@ -308,7 +309,7 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    document.title = t("brand.fullTitle", "Stone Tech-Architectural Stone Atelier");
+    document.title = t("brand.fullTitle", "Stone Tech — Architectural Stone Atelier");
     document.documentElement.lang = i18n.language || "en";
   }, [t, i18n.language]);
 
