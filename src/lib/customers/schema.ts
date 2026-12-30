@@ -167,6 +167,7 @@ export const MATERIAL_OPTIONS: ReadonlyArray<{
   { value: "grc_jali_blocks", label: "GRC Jali Blocks" },
   { value: "grc_bricks", label: "GRC Bricks" },
   { value: "agate_slabs", label: "Agate Slabs" },
+  { value: "job_work", label: "Job Work" },
 ];
 
 export const customerContactInputSchema = z.object({

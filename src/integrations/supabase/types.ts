@@ -10278,6 +10278,7 @@ export type Database = {
         | "terracotta_bricks"
         | "grc_jali_blocks"
         | "grc_bricks"
+        | "job_work"
       space_type:
         | "bungalow"
         | "apartment"
@@ -10814,6 +10815,7 @@ export const Constants = {
         "terracotta_bricks",
         "grc_jali_blocks",
         "grc_bricks",
+        "job_work",
       ],
       space_type: [
         "bungalow",
