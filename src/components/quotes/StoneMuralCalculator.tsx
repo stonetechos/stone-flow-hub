@@ -35,6 +35,8 @@ import {
   ShieldAlert,
   PenTool,
   Palette,
+  Plus,
+  Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -136,9 +138,33 @@ export function StoneMuralCalculator({
   // Mural Scene & Artwork Subject Description
   const [sceneDescription, setSceneDescription] = useState<string>("");
 
-  // 1) Wall Size
-  const [wallHeight, setWallHeight] = useState<string>("");
-  const [wallLength, setWallLength] = useState<string>("");
+  // 1) Wall Size (supports Wall 1, Wall 2, ...)
+  const [walls, setWalls] = useState<
+    Array<{ id: string; label: string; height: string; length: string }>
+  >([{ id: "wall-1", label: "Wall 1", height: "", length: "" }]);
+
+  const addWall = () => {
+    setWalls((prev) => [
+      ...prev,
+      {
+        id: `wall-${Date.now()}-${prev.length + 1}`,
+        label: `Wall ${prev.length + 1}`,
+        height: "",
+        length: "",
+      },
+    ]);
+  };
+
+  const updateWall = (id: string, field: "height" | "length", value: string) => {
+    setWalls((prev) => prev.map((w) => (w.id === id ? { ...w, [field]: value } : w)));
+  };
+
+  const removeWall = (id: string) => {
+    setWalls((prev) => {
+      if (prev.length <= 1) return prev;
+      return prev.filter((w) => w.id !== id).map((w, idx) => ({ ...w, label: `Wall ${idx + 1}` }));
+    });
+  };
 
   // 2) Base Stone Slab Size & Thickness
   const [baseStoneSourcing, setBaseStoneSourcing] = useState<StoneSourcing>("stone_tech");
@@ -284,23 +310,44 @@ export function StoneMuralCalculator({
   }, [projectId]);
 
   // Calculations
-  const wallH = Number(wallHeight) || 0;
-  const wallL = Number(wallLength) || 0;
+  const wallH = Number(walls[0]?.height) || 0;
+  const wallL = Number(walls[0]?.length) || 0;
   const slabH = Number(slabHeight) || 0;
   const slabL = Number(slabLength) || 0;
   const slabThk = Number(slabThickness) || 50;
   const userOverrideCount = slabsOverride !== "" ? Number(slabsOverride) : null;
 
+  const perWallCalcs = useMemo(() => {
+    return walls.map((w) =>
+      calculateMuralSlabs({
+        wallHeight: Number(w.height) || 0,
+        wallLength: Number(w.length) || 0,
+        slabHeight: slabH,
+        slabLength: slabL,
+        unit,
+        slabsCountOverride: null,
+      }),
+    );
+  }, [walls, slabH, slabL, unit]);
+
   const slabCalc = useMemo(() => {
-    return calculateMuralSlabs({
-      wallHeight: wallH,
-      wallLength: wallL,
-      slabHeight: slabH,
-      slabLength: slabL,
-      unit,
-      slabsCountOverride: userOverrideCount,
-    });
-  }, [wallH, wallL, slabH, slabL, unit, userOverrideCount]);
+    const totalWallSqft = perWallCalcs.reduce((sum, c) => sum + c.wallSqft, 0);
+    const first = perWallCalcs.find((c) => c.wallSqft > 0) ?? perWallCalcs[0];
+    const slabSqft = first?.slabSqft ?? 0;
+    const rawSlabs = perWallCalcs.reduce((sum, c) => sum + c.slabsRequired, 0);
+    const slabsRequired =
+      userOverrideCount !== null && userOverrideCount > 0 ? userOverrideCount : rawSlabs;
+    return {
+      wallSqft: totalWallSqft,
+      slabSqft,
+      slabsRequired,
+      slabsGrid: first?.slabsGrid ?? { cols: 0, rows: 0, total: 0 },
+      slabsByArea: perWallCalcs.reduce((sum, c) => sum + c.slabsByArea, 0),
+      totalSlabSqft: slabSqft > 0 && slabsRequired > 0 ? slabsRequired * slabSqft : 0,
+      usedOffcutReuse: perWallCalcs.some((c) => c.usedOffcutReuse),
+      layoutNote: first?.layoutNote,
+    };
+  }, [perWallCalcs, userOverrideCount]);
 
   const wallAreaSqft = slabCalc.wallSqft;
   const slabAreaSqft = slabCalc.slabSqft;
@@ -1060,7 +1107,18 @@ export function StoneMuralCalculator({
     }
     setSending(true);
     try {
-      const wallSizeSummary = `${wallH}${unit} x ${wallL}${unit}`;
+      const activeWalls = walls.filter(
+        (w) => (Number(w.height) || 0) > 0 && (Number(w.length) || 0) > 0,
+      );
+      const wallSizeSummary =
+        activeWalls.length > 1
+          ? activeWalls
+              .map(
+                (w) =>
+                  `${w.label}: ${Number(w.height) || 0}${unit} x ${Number(w.length) || 0}${unit}`,
+              )
+              .join(" · ")
+          : `${wallH}${unit} x ${wallL}${unit}`;
       const slabDetails = hasSpecificSlabs
         ? `${slabL}${unit} x ${slabH}${unit} (${slabThk}mm ${effectiveStoneType})`
         : `${slabThk}mm ${effectiveStoneType} (${totalSlabSqft.toFixed(1)} sq ft coverage)`;
@@ -1234,60 +1292,108 @@ export function StoneMuralCalculator({
         {/* Card 1: Wall Size */}
         <Card className="shadow-sm border-border">
           <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-primary" />
                 <CardTitle className="text-sm font-semibold">Wall Size (Mural Area)</CardTitle>
               </div>
-              <Select value={unit} onValueChange={(v) => setUnit(v as LengthUnit)}>
-                <SelectTrigger className="h-7 w-28 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {LENGTH_UNITS.map((u) => (
-                    <SelectItem key={u} value={u}>
-                      {LENGTH_UNIT_LABELS[u]} ({u})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={addWall}
+                  className="h-7 px-2 text-xs gap-1"
+                >
+                  <Plus className="h-3 w-3" />
+                  Add Wall
+                </Button>
+                <Select value={unit} onValueChange={(v) => setUnit(v as LengthUnit)}>
+                  <SelectTrigger className="h-7 w-28 text-xs">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {LENGTH_UNITS.map((u) => (
+                      <SelectItem key={u} value={u}>
+                        {LENGTH_UNIT_LABELS[u]} ({u})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
           </CardHeader>
           <CardContent className="p-4 pt-2 space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs font-medium text-muted-foreground">
-                  Wall Height ({unit})
-                </label>
-                <Input
-                  type="number"
-                  step="any"
-                  inputMode="decimal"
-                  min="0"
-                  value={wallHeight}
-                  onChange={(e) => setWallHeight(e.target.value)}
-                  className="mt-1 h-8 text-sm"
-                  placeholder="e.g. 10"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-medium text-muted-foreground">
-                  Wall Length / Width ({unit})
-                </label>
-                <Input
-                  type="number"
-                  step="any"
-                  inputMode="decimal"
-                  min="0"
-                  value={wallLength}
-                  onChange={(e) => setWallLength(e.target.value)}
-                  className="mt-1 h-8 text-sm"
-                  placeholder="e.g. 12"
-                />
-              </div>
+            <div className="space-y-2.5">
+              {walls.map((w, idx) => {
+                const wSqft = perWallCalcs[idx]?.wallSqft ?? 0;
+                return (
+                  <div
+                    key={w.id}
+                    className="rounded-md border border-border/70 bg-muted/15 p-2.5 space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-foreground">{w.label}</span>
+                      <div className="flex items-center gap-2">
+                        {wSqft > 0 && (
+                          <span className="text-[11px] font-mono text-muted-foreground">
+                            {wSqft.toFixed(2)} sq ft
+                          </span>
+                        )}
+                        {walls.length > 1 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => removeWall(w.id)}
+                            className="h-6 w-6 text-muted-foreground hover:text-destructive"
+                            aria-label={`Remove ${w.label}`}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-xs font-medium text-muted-foreground">
+                          Wall Height ({unit})
+                        </label>
+                        <Input
+                          type="number"
+                          step="any"
+                          inputMode="decimal"
+                          min="0"
+                          value={w.height}
+                          onChange={(e) => updateWall(w.id, "height", e.target.value)}
+                          className="mt-1 h-8 text-sm"
+                          placeholder="e.g. 10"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-medium text-muted-foreground">
+                          Wall Length / Width ({unit})
+                        </label>
+                        <Input
+                          type="number"
+                          step="any"
+                          inputMode="decimal"
+                          min="0"
+                          value={w.length}
+                          onChange={(e) => updateWall(w.id, "length", e.target.value)}
+                          className="mt-1 h-8 text-sm"
+                          placeholder="e.g. 12"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
             <div className="rounded-md bg-muted/40 p-2.5 flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Calculated Wall Area:</span>
+              <span className="text-muted-foreground">
+                Calculated Wall Area{walls.length > 1 ? ` (${walls.length} walls)` : ""}:
+              </span>
               <span className="font-mono font-semibold text-foreground text-sm">
                 {wallAreaSqft > 0 ? `${wallAreaSqft.toFixed(2)} sq ft` : "—"}
               </span>
