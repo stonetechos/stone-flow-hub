@@ -755,7 +755,7 @@ function NewInvoicePage() {
                           </Select>
                         </TableCell>
                         <TableCell className="text-right font-mono font-semibold text-xs pt-3">
-                          ₹{formatInr(lineAmt)}
+                          {formatInr(lineAmt)}
                         </TableCell>
                         <TableCell className="text-center pt-2">
                           <Button
@@ -822,18 +822,18 @@ function NewInvoicePage() {
                 <div className="flex justify-between items-center text-muted-foreground">
                   <span>Subtotal:</span>
                   <span className="font-mono font-medium text-foreground">
-                    ₹{formatInr(subtotal)}
+                    {formatInr(subtotal)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-muted-foreground">
                   <span>Total GST:</span>
                   <span className="font-mono font-medium text-foreground">
-                    ₹{formatInr(taxAmount)}
+                    {formatInr(taxAmount)}
                   </span>
                 </div>
                 <div className="pt-2 border-t border-border flex justify-between items-baseline font-bold text-sm text-foreground">
                   <span>Grand Total:</span>
-                  <span className="font-mono text-base text-primary">₹{formatInr(grandTotal)}</span>
+                  <span className="font-mono text-base text-primary">{formatInr(grandTotal)}</span>
                 </div>
               </div>
 

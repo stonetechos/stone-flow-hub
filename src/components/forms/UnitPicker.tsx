@@ -17,6 +17,7 @@ export const STANDARD_UNITS = [
   { value: "mtr", label: "mtr (Meters)" },
   { value: "nos", label: "nos (Count)" },
   { value: "pcs", label: "pcs (Pieces)" },
+  { value: "sheets", label: "sheets (Sheets)" },
   { value: "box", label: "box (Boxes)" },
   { value: "bag", label: "bag (Bags)" },
   { value: "ton", label: "ton (Tons)" },
