@@ -80,9 +80,6 @@ async function loadCatalogJsonForTab(tab: ProductTab): Promise<RawCatalogRecord>
       return (await import("@/data/stone-pebbles-catalog.json")).default as RawCatalogRecord;
     case "stonecrete":
       return (await import("@/data/stonecrete-catalog.json")).default.items as RawCatalogRecord;
-    case "semi-precious-inlay":
-      return (await import("@/data/semi-precious-inlay-catalog.json")).default
-        .items as RawCatalogRecord;
     case "sculptures":
       return (await import("@/data/stone-sculptures-catalog.json")).default as RawCatalogRecord;
     case "stone-basins":
@@ -104,7 +101,6 @@ export type ProductTab =
   | "clay-veneers"
   | "pebbles"
   | "stonecrete"
-  | "semi-precious-inlay"
   | "sculptures"
   | "stone-basins"
   | "stone-murals"
@@ -140,7 +136,6 @@ const LOCALIZED_CATALOG_STRINGS: Record<string, { hi: string; gu: string }> = {
   "Clay Veneers": { hi: "फ्लेक्सिबल क्ले विनियर्स", gu: "ક્લે વિનિયર્સ" },
   "Stone Pebbles": { hi: "स्टोन पेबल्स एवं कंकड़", gu: "સ્ટોન પેબલ્સ" },
   Stonecrete: { hi: "स्टोनक्रीट", gu: "સ્ટોનક્રીટ" },
-  "Semi-Precious Inlay": { hi: "अर्ध-कीमती इनले वर्क", gu: "સેમી-પ્રેશિયસ ઇનલે વર્ક" },
   "Few of Our Works": { hi: "हमारे कुछ कार्य", gu: "અમારા કેટલાક કાર્યો" },
   "few of our works": { hi: "हमारे कुछ कार्य", gu: "અમારા કેટલાક કાર્યો" },
   "A few of more works": { hi: "हमारे कुछ और कार्य", gu: "અમારા કેટલાક વધુ કાર્યો" },
@@ -459,7 +454,6 @@ export function MasterProductCatalog({
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
   const [stonecreteI18n, setStonecreteI18n] = useState<CatalogI18nMap | null>(null);
-  const [inlayI18n, setInlayI18n] = useState<CatalogI18nMap | null>(null);
   const [agateI18n, setAgateI18n] = useState<{
     items?: Record<string, { hi?: Record<string, string>; gu?: Record<string, string> }>;
   } | null>(null);
@@ -524,19 +518,6 @@ export function MasterProductCatalog({
       cancelled = true;
     };
   }, [lang, currentTab, stonecreteI18n]);
-
-  useEffect(() => {
-    if (lang === "en" || currentTab !== "semi-precious-inlay" || inlayI18n) return;
-    let cancelled = false;
-    void import("@/data/semi-precious-inlay-i18n.json").then((mod) => {
-      if (!cancelled) {
-        setInlayI18n(mod.default as CatalogI18nMap);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [lang, currentTab, inlayI18n]);
 
   useEffect(() => {
     if (lang === "en" || currentTab !== "sculptures" || sculptureI18n) return;
@@ -793,37 +774,6 @@ export function MasterProductCatalog({
                 label: "Curing & Application",
                 val: `${String(p.curing || "")} · ${String(p.application || "")}`,
               },
-            ],
-          };
-        });
-      case "semi-precious-inlay":
-        return activeRawRows.map((p) => {
-          const code = String(p.code || p.id);
-          const category = String(p.category || "Semi-Precious Inlay");
-          const loc = lang !== "en" && inlayI18n ? inlayI18n[code] : undefined;
-          const finish = String(p.finish || "Mirror Hand-Polished Pietra Dura");
-          return {
-            id: code,
-            code,
-            name: getLoc(loc?.name, lang) || String(p.name || ""),
-            category: getLoc(loc?.category, lang) || category,
-            subCategory: String(p.shape || finish),
-            image: String(p.image || ""),
-            price: null,
-            unit: "pc",
-            sizes: toIndicDigits(String(p.sizes || "Custom Architectural Sizing"), lang),
-            details: getLoc(loc?.details, lang) || String(p.details || ""),
-            desc: String(
-              p.details ||
-                "Bespoke hand-inlaid Pietra Dura, mother-of-pearl, lapis lazuli, and semi-precious stone artistry.",
-            ),
-            specs: [
-              { label: "Category", val: getLoc(loc?.category, lang) || category },
-              { label: "Shape Profile", val: String(p.shape || "Custom Cut") },
-              { label: "Base Surface", val: String(p.baseMaterial || "Makrana White Marble") },
-              { label: "Inlaid Stones", val: String(p.inlayMaterial || "") },
-              { label: "Finish", val: finish },
-              { label: "Application", val: String(p.application || "") },
             ],
           };
         });
@@ -1236,41 +1186,6 @@ export function MasterProductCatalog({
                 "~2.2 kg/mm/m² Coverage · ~24h Curing",
               ],
     },
-    "semi-precious-inlay": {
-      subtitle:
-        lang === "gu"
-          ? "પિએત્રા ડ્યુરા, મધર-ઓફ-પર્લ, લાપિસ લાઝુલી, કાર્નેલિયન અને મલાકાઇટ ઇનલે વર્ક"
-          : lang === "hi"
-            ? "पिएत्रा ड्यूरा, मदर-ऑफ-पर्ल, लापिस लाजुली, कार्नेलियन और मैलाकाइट इनले कलाकृतियां"
-            : "Hand-Crafted Pietra Dura · Mother-of-Pearl, Lapis Lazuli, Malachite, Abalone & Brass Inlay",
-      summary:
-        lang === "gu"
-          ? "મંદિરો, ફોયર, ડાઇનિંગ ટેબલ, મંડલા મેડેલિયન અને લક્ઝરી ફીચર વોલ્સ માટે ૮૫ હાથથી જડેલી સેમી-પ્રેશિયસ ઇનલે કૃતિઓ."
-          : lang === "hi"
-            ? "मंदिरों, फ़ोयर, डाइनिंग टेबल, मंडला मेडेलियन और लक्ज़री फीचर वॉल्स के लिए ८५ हस्त-निर्मित अर्ध-कीमती इनले कृतियां।"
-            : "85 bespoke Pietra Dura creations inlaid in Makrana marble, Nero Marquina, and seasoned walnut — circles, octagons, fans, mandalas, murals, and furniture.",
-      highlights:
-        lang === "gu"
-          ? [
-              "૮૫ ક્યુરેટેડ માસ્ટર ડિઝાઇન",
-              "નેચરલ અર્ધ-કિંમતી રત્નો અને મોતી",
-              "સીમલેસ મિરર પોલિશ ફિનિશ",
-              "કસ્ટમ આર્કિટેક્ચરલ સાઇઝિંગ",
-            ]
-          : lang === "hi"
-            ? [
-                "८५ क्यूरेटेड मास्टर डिज़ाइन",
-                "प्राकृतिक अर्ध-कीमती रत्न व सीप",
-                "सीमलेस मिरर पॉलिश फ़िनिश",
-                "कस्टम आर्किटेक्चरल साइज़िंग",
-              ]
-            : [
-                "85 Curated Artisan Masterpieces",
-                "Lapis, Malachite, Carnelian & Pearl",
-                "Zero-Joint Mirror Polish Precision",
-                "Bespoke Tabletops, Arches & Floors",
-              ],
-    },
     "stone-basins": {
       subtitle:
         lang === "gu"
@@ -1505,9 +1420,6 @@ export function MasterProductCatalog({
     stonecrete: {
       countLabel: lang === "gu" ? "ફિનિશ" : lang === "hi" ? "फ़िनिश" : "Finishes",
     },
-    "semi-precious-inlay": {
-      countLabel: lang === "gu" ? "કૃતિઓ" : lang === "hi" ? "कृतियां" : "Creations",
-    },
     "stone-basins": {
       subtitle:
         lang === "gu"
@@ -1710,25 +1622,6 @@ export function MasterProductCatalog({
               : lang === "hi"
                 ? "स्टोनक्रीट (३२)"
                 : "STONECRETE (32)"}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleTabChange("semi-precious-inlay")}
-          className={cn(
-            "shrink-0 flex items-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all whitespace-nowrap cursor-pointer",
-            currentTab === "semi-precious-inlay"
-              ? "bg-[#015474] text-white shadow-xs"
-              : "text-[#015474]/75 dark:text-[#67e8f9]/75 hover:text-[#015474] dark:hover:text-[#67e8f9]",
-          )}
-        >
-          <span>
-            {lang === "gu"
-              ? "સેમી-પ્રેશિયસ ઇનલે (૮૫)"
-              : lang === "hi"
-                ? "सेमी-प्रेशियस इनले (८५)"
-                : "SEMI-PRECIOUS INLAY (85)"}
           </span>
         </button>
 

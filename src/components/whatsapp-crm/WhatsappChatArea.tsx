@@ -40,8 +40,7 @@ interface WhatsappChatAreaProps {
       | "glass_bricks"
       | "hollow_glass_bricks"
       | "pebbles"
-      | "stonecrete"
-      | "semi_precious_inlay",
+      | "stonecrete",
   ) => void;
   insertedText?: string;
 }
@@ -337,14 +336,6 @@ export function WhatsappChatArea({
                   <span className="font-medium text-xs">🪨 Stonecrete Architectural Renders</span>
                   <span className="text-[10px] text-muted-foreground">
                     Exposed Aggregate Finishes &amp; Applications (EN / HI / GU)
-                  </span>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onAttachCatalogPdf("semi_precious_inlay")}>
-                <div className="flex flex-col">
-                  <span className="font-medium text-xs">💎 Semi-Precious Inlay Work</span>
-                  <span className="text-[10px] text-muted-foreground">
-                    85 Pietra Dura, Pearl &amp; Gem Designs (EN / HI / GU)
                   </span>
                 </div>
               </DropdownMenuItem>
