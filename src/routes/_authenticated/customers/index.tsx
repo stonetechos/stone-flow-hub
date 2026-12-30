@@ -208,6 +208,7 @@ function CustomersPage() {
   const ledgerQuery = useQuery({
     queryKey: ["customer-ledger-summaries"],
     queryFn: () => listCustomerLedgerSummaries(),
+    enabled: query.isSuccess,
     staleTime: 5 * 60_000,
     gcTime: 10 * 60_000,
   });

@@ -150,7 +150,8 @@ export const Route = createFileRoute("/")({
         // Bound SSR cold-edge wait so HTML streams fast even on cold Cloudflare Workers
         await Promise.race([fetchPromise, new Promise<void>((r) => setTimeout(r, 350))]);
       } else {
-        await fetchPromise;
+        // Non-blocking prefetch on client navigation so the landing page renders in 0ms
+        void fetchPromise;
       }
     } catch {
       /* ignore */

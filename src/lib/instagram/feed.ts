@@ -44,15 +44,18 @@ export interface CategoryTab {
   label: string;
   count: number;
 }
-import seededPosts from "@/data/instagram-posts.json";
-
 /**
  * Authentic Live Instagram Posts directly synced from @stonetech.ahmedabad
  * via GitHub Actions and Meta Instagram Graph API (src/data/instagram-posts.json).
+ * Loaded lazily on demand so the 1.1 MB feed is never bundled into the main chunk.
  */
-export const INSTAGRAM_POSTS: InstagramPost[] = seededPosts as InstagramPost[];
-export const INSTAGRAM_POSTS_300: InstagramPost[] = INSTAGRAM_POSTS;
+let cachedPostsPromise: Promise<InstagramPost[]> | null = null;
 
-export const CATEGORY_TABS: CategoryTab[] = [
-  { key: "all", label: "All Works", count: INSTAGRAM_POSTS.length },
-];
+export function loadInstagramPosts(): Promise<InstagramPost[]> {
+  if (!cachedPostsPromise) {
+    cachedPostsPromise = import("@/data/instagram-posts.json").then(
+      (mod) => mod.default as InstagramPost[],
+    );
+  }
+  return cachedPostsPromise;
+}

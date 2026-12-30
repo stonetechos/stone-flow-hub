@@ -50,9 +50,22 @@ export function useInsights(options?: UseInsightsOptions): UseInsightsResult {
       setIsDeferredReady(false);
       return;
     }
-    // Stagger background insight queries 2s after mount so primary page data loads without network contention
-    const t = setTimeout(() => setIsDeferredReady(true), 2000);
-    return () => clearTimeout(t);
+    // Stagger background insight queries 5s after mount (and wait for browser idle)
+    // so primary ERP page data loads with zero network or main-thread contention.
+    let idleId: number | undefined;
+    const t = setTimeout(() => {
+      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(() => setIsDeferredReady(true), { timeout: 2000 });
+      } else {
+        setIsDeferredReady(true);
+      }
+    }, 5000);
+    return () => {
+      clearTimeout(t);
+      if (idleId !== undefined && typeof window !== "undefined" && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+    };
   }, [isEnabled]);
 
   const results = useQueries({
@@ -60,6 +73,8 @@ export function useInsights(options?: UseInsightsOptions): UseInsightsResult {
       queryKey: qk.insights.provider(provider.id),
       queryFn: provider.fetch,
       staleTime: INSIGHTS_STALE_TIME_MS,
+      refetchOnWindowFocus: false,
+      retry: false,
       enabled: isEnabled && isDeferredReady,
     })),
   });

@@ -23,7 +23,7 @@ import {
   ChevronRight,
   Play,
 } from "lucide-react";
-import { INSTAGRAM_POSTS, type InstagramPost } from "@/lib/instagram/feed";
+import { loadInstagramPosts, type InstagramPost } from "@/lib/instagram/feed";
 import {
   Dialog,
   DialogContent,
@@ -51,9 +51,31 @@ export function StoneGalleryFeed({ onSelectProduct, className }: StoneGalleryFee
   const texts = getLandingTexts(currentLang);
 
   // Directly powered by authentic posts synced via GitHub Actions into src/data/instagram-posts.json
-  const [allPosts] = useState<InstagramPost[]>(() => INSTAGRAM_POSTS);
+  const [allPosts, setAllPosts] = useState<InstagramPost[]>([]);
   // Start with 18 items (6 rows) for instant, lightweight 60fps render
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH);
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    let cancelled = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          observer.disconnect();
+          void loadInstagramPosts().then((posts) => {
+            if (!cancelled) setAllPosts(posts);
+          });
+        }
+      },
+      { rootMargin: "500px 0px" },
+    );
+    observer.observe(container);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, []);
   const [activeModalPost, setActiveModalPost] = useState<InstagramPost | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
   const { activeItem: dwellZoomItem, cancelZoom, getImageHoverProps } = useDwellHoverZoom();
