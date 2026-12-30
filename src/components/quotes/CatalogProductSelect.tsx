@@ -179,7 +179,7 @@ export const CatalogProductSelect = memo(function CatalogProductSelect({
                       <div className="flex items-center gap-1.5 truncate">
                         <Globe className="h-3 w-3 text-cyan-600 shrink-0" />
                         <span className="font-medium truncate">{item.name}</span>
-                        {item.defaultPrice && (
+                        {Boolean(item.defaultPrice) && (
                           <span className="text-[11px] font-semibold text-emerald-700 shrink-0">
                             (₹{item.defaultPrice}/{item.defaultUnit})
                           </span>
@@ -225,7 +225,7 @@ export const CatalogProductSelect = memo(function CatalogProductSelect({
                   >
                     <div>
                       <span className="font-medium">{item.name}</span>
-                      {item.defaultPrice && (
+                      {Boolean(item.defaultPrice) && (
                         <span className="ml-1 text-[11px] text-emerald-700">
                           (₹{item.defaultPrice}/{item.defaultUnit})
                         </span>
@@ -251,7 +251,7 @@ export const CatalogProductSelect = memo(function CatalogProductSelect({
                   >
                     <div>
                       <span className="font-medium">{item.name}</span>
-                      {item.defaultPrice && (
+                      {Boolean(item.defaultPrice) && (
                         <span className="ml-1 text-[11px] text-emerald-700">
                           (₹{item.defaultPrice}/{item.defaultUnit})
                         </span>
@@ -277,7 +277,7 @@ export const CatalogProductSelect = memo(function CatalogProductSelect({
                   >
                     <div>
                       <span className="font-medium">{item.name}</span>
-                      {item.defaultPrice && (
+                      {Boolean(item.defaultPrice) && (
                         <span className="ml-1 text-[11px] text-emerald-700">
                           (₹{item.defaultPrice}/{item.defaultUnit})
                         </span>
@@ -303,7 +303,7 @@ export const CatalogProductSelect = memo(function CatalogProductSelect({
                   >
                     <div>
                       <span className="font-medium">{item.name}</span>
-                      {item.defaultPrice && (
+                      {Boolean(item.defaultPrice) && (
                         <span className="ml-1 text-[11px] text-emerald-700">
                           (₹{item.defaultPrice}/{item.defaultUnit})
                         </span>
