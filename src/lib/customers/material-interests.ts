@@ -24,6 +24,7 @@ export const PENDING_MATERIAL_INTERESTS: readonly (MaterialInterest | string)[] 
   "grc_jali_blocks",
   "grc_bricks",
   "job_work",
+  "stone_dining_table",
 ];
 
 export const PENDING_NOTE_TAGS: Record<string, string> = {
@@ -48,6 +49,7 @@ export const PENDING_NOTE_TAGS: Record<string, string> = {
   grc_jali_blocks: "[Products of Interest: GRC Jali Blocks]",
   grc_bricks: "[Products of Interest: GRC Bricks]",
   job_work: "[Products of Interest: Job Work]",
+  stone_dining_table: "[Products of Interest: Stone Dining Table]",
 };
 
 export const PENDING_MATERIAL_NOTE_TAG = PENDING_NOTE_TAGS.natural_stone_cladding_tiles;

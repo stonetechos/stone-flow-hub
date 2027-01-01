@@ -346,6 +346,18 @@ export const DEFAULT_NATURAL_STONE_PRODUCTS: readonly DefaultProductDef[] = [
     description: "Solid natural stone and marble dining, console, and center tabletops",
   },
   {
+    name: "Stone Dining Table",
+    categorySlug: "art-articles",
+    categoryName: "Art & Articles",
+    categorySort: 30,
+    stoneType: "marble",
+    finish: "polished",
+    thicknessMm: 20,
+    defaultUnit: "piece",
+    hsnCode: "68022190",
+    description: "Bespoke handcrafted natural stone and marble dining tables",
+  },
+  {
     name: "Stone Murals",
     categorySlug: "art-articles",
     categoryName: "Art & Articles",

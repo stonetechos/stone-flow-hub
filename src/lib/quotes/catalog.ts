@@ -31,6 +31,13 @@ export const STONE_PRODUCTS_CATALOG: CatalogItem[] = [
     hsnCode: "6802",
   },
   {
+    id: "sp_stone_dining_table",
+    name: "Stone Dining Table",
+    category: "stone_product",
+    defaultUnit: "pcs",
+    hsnCode: "6802",
+  },
+  {
     id: "sp_crazy_pattern",
     name: "Crazy Pattern in Stone",
     category: "stone_product",

@@ -153,6 +153,7 @@ export const MATERIAL_OPTIONS: ReadonlyArray<{
   { value: "stone_murals", label: "Stone Murals" },
   { value: "inlay_work", label: "Inlay Work" },
   { value: "table_top", label: "Table Top" },
+  { value: "stone_dining_table", label: "Stone Dining Table" },
   { value: "custom_stone_cladding", label: "Custom Stone Cladding" },
   { value: "crazy_pattern_in_stone", label: "Crazy Pattern in Stone" },
   { value: "general_flooring", label: "General Flooring" },

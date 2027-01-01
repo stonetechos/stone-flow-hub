@@ -23,7 +23,12 @@ import {
   ChevronDown,
   ExternalLink,
   Tag,
+  ImagePlus,
+  X as XIcon,
 } from "lucide-react";
+import { compressImageToDataUrl } from "@/lib/images/compress";
+import { supabase } from "@/integrations/supabase/client";
+import { FILES_BUCKET } from "@/lib/constants";
 import { parseQuoteVendorAssignment, assignVendorToQuote } from "@/lib/quotes/vendor-assignment";
 import { AssignQuoteVendorDialog } from "@/components/quotes/AssignQuoteVendorDialog";
 import { QuoteSendRfqDialog } from "@/components/rfqs/QuoteSendRfqDialog";
@@ -1385,6 +1390,7 @@ type FormItem = {
   tax_pct: string;
   hsn_sac: string;
   fulfilment: QuoteCategory | "";
+  images: string[];
 };
 
 function emptyItem(defaultFulfilment: QuoteCategory | "" = "", isCash = false): FormItem {
@@ -1399,6 +1405,7 @@ function emptyItem(defaultFulfilment: QuoteCategory | "" = "", isCash = false): 
     tax_pct: isCash ? "0" : "18",
     hsn_sac: "",
     fulfilment: defaultFulfilment,
+    images: [],
   };
 }
 
@@ -1414,6 +1421,7 @@ function emptyCartingItem(isCash = false): FormItem {
     tax_pct: isCash ? "0" : "5",
     hsn_sac: "9965",
     fulfilment: "",
+    images: [],
   };
 }
 
@@ -1450,6 +1458,7 @@ function CreateQuoteDialog({
   const [deliveryDate, setDeliveryDate] = useState<string>("");
   const [includePrepaymentOffer, setIncludePrepaymentOffer] = useState<boolean>(true);
   const [items, setItems] = useState<FormItem[]>([emptyItem("", false)]);
+  const [uploadingItemKey, setUploadingItemKey] = useState<string | null>(null);
   const [mode, setMode] = useState<"manual" | "wall_cladding" | "stone_mural" | "calculator">(
     initialStudio === "mural"
       ? "stone_mural"
@@ -1553,6 +1562,84 @@ function CreateQuoteDialog({
     setItems((prev) => (prev.length === 1 ? prev : prev.filter((it) => it.key !== key)));
   }
 
+  async function handleItemImageUpload(itemKey: string, files: File[]) {
+    const validFiles = files.filter(
+      (f) => f.type.startsWith("image/") && f.size <= 15 * 1024 * 1024,
+    );
+    if (validFiles.length === 0) {
+      toast.error("Please upload valid image file(s) under 15MB");
+      return;
+    }
+
+    setUploadingItemKey(itemKey);
+    const toastId = toast.loading(
+      `Attaching ${validFiles.length} photo${validFiles.length > 1 ? "s" : ""}…`,
+    );
+
+    try {
+      const processedUrls: string[] = [];
+      for (const file of validFiles) {
+        const compressedDataUrl = await compressImageToDataUrl(file, 2400, 0.92);
+        let finalUrl = compressedDataUrl;
+
+        try {
+          const res = await fetch(compressedDataUrl);
+          const blob = await res.blob();
+          const safeExt = (file.name.split(".").pop()?.toLowerCase() || "jpg").replace(
+            /[^a-z0-9]/g,
+            "",
+          );
+          const ext = ["png", "jpg", "jpeg", "webp"].includes(safeExt) ? safeExt : "jpg";
+          const storagePath = `quotes/drafts/line_items/${itemKey}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+
+          const { data: upData, error: upErr } = await supabase.storage
+            .from(FILES_BUCKET)
+            .upload(storagePath, blob, {
+              contentType: "image/jpeg",
+              upsert: true,
+            });
+
+          if (!upErr && upData) {
+            const { data: pubData } = supabase.storage.from(FILES_BUCKET).getPublicUrl(storagePath);
+            if (pubData?.publicUrl) {
+              finalUrl = pubData.publicUrl;
+            }
+          }
+        } catch (storageErr) {
+          console.warn(
+            "[CreateQuoteDialog] Storage upload fallback to compressed dataUrl:",
+            storageErr,
+          );
+        }
+        processedUrls.push(finalUrl);
+      }
+
+      setItems((prev) =>
+        prev.map((it) =>
+          it.key === itemKey
+            ? { ...it, images: Array.from(new Set([...it.images, ...processedUrls])) }
+            : it,
+        ),
+      );
+      toast.success(
+        `Attached ${validFiles.length} photo${validFiles.length > 1 ? "s" : ""} to line item`,
+        { id: toastId },
+      );
+    } catch (err) {
+      toast.error(toUserMessage(err), { id: toastId });
+    } finally {
+      setUploadingItemKey(null);
+    }
+  }
+
+  function removeItemImage(itemKey: string, imgIdx: number) {
+    setItems((prev) =>
+      prev.map((it) =>
+        it.key === itemKey ? { ...it, images: it.images.filter((_, idx) => idx !== imgIdx) } : it,
+      ),
+    );
+  }
+
   const handleTransferToManual = () => {
     if (!calcResult || calcResult.items.length === 0) {
       toast.error("Please add dimensions and products to calculate items first");
@@ -1576,6 +1663,7 @@ function CreateQuoteDialog({
       notes: it.notes || "",
       hsn_sac: it.hsn_sac || "",
       fulfilment: it.fulfilment || "",
+      images: it.images?.length ? it.images : it.image_url ? [it.image_url] : [],
     }));
     setItems(newItems);
     const muralScene =
@@ -1675,7 +1763,8 @@ function CreateQuoteDialog({
       const hasQty = Number(it.quantity) > 0;
       const hasPrice = Number(it.unit_price) > 0;
       const hasNotes = it.notes.trim().length > 0;
-      return hasDesc || hasQty || hasPrice || hasNotes;
+      const hasImages = it.images.length > 0;
+      return hasDesc || hasQty || hasPrice || hasNotes || hasImages;
     });
 
     if (nonBlankItems.length === 0) {
@@ -1702,6 +1791,8 @@ function CreateQuoteDialog({
         tax_pct: saleMode === "cash" ? 0 : it.tax_pct === "" ? 0 : it.tax_pct,
         hsn_sac: it.hsn_sac || null,
         fulfilment: it.fulfilment || null,
+        image_url: it.images[0] ?? null,
+        images: it.images.length > 0 ? it.images : undefined,
       });
       if (!r.success) {
         return toast.error(`Line ${lineNum}: ${r.error.issues[0]?.message ?? "Invalid line item"}`);
@@ -2009,6 +2100,8 @@ function CreateQuoteDialog({
                                     : cat.defaultTaxPct !== undefined
                                       ? String(cat.defaultTaxPct)
                                       : it.tax_pct,
+                                images:
+                                  cat.image && it.images.length === 0 ? [cat.image] : it.images,
                               });
                             }}
                           />
@@ -2088,6 +2181,67 @@ function CreateQuoteDialog({
                             value={it.notes}
                             onChange={(e) => updateItem(it.key, { notes: e.target.value })}
                           />
+                        </LineField>
+                        <LineField
+                          label="Product Image (Optional)"
+                          hint="Attach reference photo(s) for this product — shown on the estimate PDF"
+                          className="col-span-12"
+                        >
+                          <div className="flex flex-wrap items-center gap-2">
+                            <input
+                              id={`new-quote-file-${it.key}`}
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="hidden"
+                              onChange={(e) => {
+                                const files = Array.from(e.target.files ?? []);
+                                if (files.length > 0) void handleItemImageUpload(it.key, files);
+                                e.target.value = "";
+                              }}
+                            />
+                            {it.images.map((imgUrl, imgIdx) => (
+                              <div
+                                key={`${it.key}-img-${imgIdx}`}
+                                className="group relative h-12 w-14 overflow-hidden rounded-md border border-border bg-slate-50"
+                              >
+                                <img
+                                  src={imgUrl}
+                                  alt={`${it.description || "Product"} ${imgIdx + 1}`}
+                                  className="h-full w-full object-cover"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => removeItemImage(it.key, imgIdx)}
+                                  className="absolute right-0.5 top-0.5 rounded-full bg-black/65 p-0.5 text-white opacity-90 hover:bg-destructive cursor-pointer"
+                                  title="Remove image"
+                                >
+                                  <XIcon className="h-3 w-3" />
+                                </button>
+                              </div>
+                            ))}
+                            <label
+                              htmlFor={`new-quote-file-${it.key}`}
+                              className={cn(
+                                "inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-md border border-dashed border-border bg-muted/20 px-3 text-xs font-medium text-muted-foreground transition hover:border-primary/50 hover:bg-muted/40 hover:text-primary",
+                                uploadingItemKey === it.key && "pointer-events-none opacity-60",
+                              )}
+                            >
+                              {uploadingItemKey === it.key ? (
+                                <>
+                                  <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                                  <span>Uploading…</span>
+                                </>
+                              ) : (
+                                <>
+                                  <ImagePlus className="h-4 w-4" />
+                                  <span>
+                                    {it.images.length > 0 ? "Add more photos" : "Add product photo"}
+                                  </span>
+                                </>
+                              )}
+                            </label>
+                          </div>
                         </LineField>
                       </div>
                     ))}

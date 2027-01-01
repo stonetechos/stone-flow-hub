@@ -172,6 +172,9 @@ export const matchMasterProduct = (rawName: string): string => {
   if (trimmed.includes("floor") || trimmed.includes("marble") || trimmed.includes("granite")) {
     return "Custom Flooring";
   }
+  if (trimmed.includes("dining")) {
+    return "Stone Dining Table";
+  }
   if (
     trimmed.includes("table") ||
     trimmed.includes("counter") ||

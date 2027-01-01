@@ -102,4 +102,18 @@ describe("material-interests fallback helpers", () => {
     expect(hydrated).toContain("italian_marble_slabs");
     expect(hydrated).toContain("waterfall");
   });
+
+  it("sanitizes and hydrates stone_dining_table without enum error", () => {
+    const sanitized = sanitizeForPendingDbEnum(
+      ["stone_dining_table", "table_top"],
+      "Custom 8-seater marble dining table",
+    );
+    expect(sanitized.filteredInterests).toEqual(["table_top"]);
+    expect(sanitized.hasPending).toBe(true);
+    expect(sanitized.sanitizedNotes).toContain("[Products of Interest: Stone Dining Table]");
+
+    const hydrated = hydrateMaterialInterests(["table_top"], sanitized.sanitizedNotes);
+    expect(hydrated).toContain("table_top");
+    expect(hydrated).toContain("stone_dining_table");
+  });
 });
