@@ -541,6 +541,17 @@ export function StoneMuralCalculator({
         length: wallL,
         sqft: wallAreaSqft,
       },
+      walls: walls
+        .map((w, idx) => ({
+          id: w.id,
+          name: w.label,
+          surfaceType: "wall" as const,
+          height: Number(w.height) || 0,
+          length: Number(w.length) || 0,
+          unit,
+          sqft: perWallCalcs[idx]?.wallSqft ?? 0,
+        }))
+        .filter((w) => w.sqft > 0),
       slab: {
         height: slabH,
         length: slabL,
@@ -763,12 +774,27 @@ export function StoneMuralCalculator({
     if (wallAreaSqft <= 0) return [];
     const out: QuoteItemInput[] = [];
 
+    const activeWallSummary = walls
+      .map((w, idx) => ({
+        label: w.label,
+        h: Number(w.height) || 0,
+        l: Number(w.length) || 0,
+        sqft: perWallCalcs[idx]?.wallSqft ?? 0,
+      }))
+      .filter((w) => w.sqft > 0);
+    const wallSizeTag =
+      activeWallSummary.length > 1
+        ? ` | ${activeWallSummary.map((w) => `${w.label}: ${w.l}x${w.h}${unit}`).join(" · ")}`
+        : activeWallSummary.length === 1
+          ? ` | Wall: ${activeWallSummary[0].l}x${activeWallSummary[0].h}${unit}`
+          : "";
+
     // 1. Stone Slab (Base Stone Slabs)
     if (baseStoneSourcing === "stone_tech") {
       if (stoneSlabsAmount > 0) {
         const desc = hasSpecificSlabs
-          ? `Base Stone Slabs — ${effectiveStoneType} (${slabThk}mm) [${slabsCount} slab(s) of ${slabL}x${slabH}${unit}]`
-          : `Base Stone Slabs — ${effectiveStoneType} (${slabThk}mm) [${totalSlabSqft.toFixed(1)} sq ft coverage]`;
+          ? `Base Stone Slabs — ${effectiveStoneType} (${slabThk}mm) [${slabsCount} slab(s) of ${slabL}x${slabH}${unit}${wallSizeTag}]`
+          : `Base Stone Slabs — ${effectiveStoneType} (${slabThk}mm) [${totalSlabSqft.toFixed(1)} sq ft coverage${wallSizeTag}]`;
         out.push({
           product_id: null,
           description: desc,
@@ -782,8 +808,8 @@ export function StoneMuralCalculator({
       }
     } else {
       const desc = hasSpecificSlabs
-        ? `Base Stone Slabs — Provided by Client (${effectiveStoneType} ${slabThk}mm) [${slabsCount} slab(s) of ${slabL}x${slabH}${unit}, Client Scope]`
-        : `Base Stone Slabs — Provided by Client (${effectiveStoneType} ${slabThk}mm) [${totalSlabSqft.toFixed(1)} sq ft, Client Scope]`;
+        ? `Base Stone Slabs — Provided by Client (${effectiveStoneType} ${slabThk}mm) [${slabsCount} slab(s) of ${slabL}x${slabH}${unit}${wallSizeTag}, Client Scope]`
+        : `Base Stone Slabs — Provided by Client (${effectiveStoneType} ${slabThk}mm) [${totalSlabSqft.toFixed(1)} sq ft${wallSizeTag}, Client Scope]`;
       out.push({
         product_id: null,
         description: desc,

@@ -109,6 +109,19 @@ export const estimateMuralWorksheetSchema = z.object({
     length: z.number().nonnegative(),
     sqft: z.number().nonnegative(),
   }),
+  walls: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        surfaceType: z.enum(["wall", "floor"]).optional(),
+        height: z.number().nonnegative(),
+        length: z.number().nonnegative(),
+        unit: z.string(),
+        sqft: z.number().nonnegative(),
+      }),
+    )
+    .optional(),
   slab: z.object({
     height: z.number().nonnegative(),
     length: z.number().nonnegative(),

@@ -1064,23 +1064,12 @@ function QuoteDetailPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="space-y-4 md:col-span-2">
-          {/* Wall & Floor Specifications Summary Card if quote has wall_estimate with surfaces */}
+          {/* Wall & Floor Specifications Summary Card if quote has wall_estimate with surfaces (or mural wall) */}
           {quote.wall_estimate &&
             typeof quote.wall_estimate === "object" &&
-            Array.isArray((quote.wall_estimate as Record<string, unknown>).walls) &&
-            (
-              (quote.wall_estimate as Record<string, unknown>).walls as Array<{
-                id: string;
-                name: string;
-                surfaceType?: "wall" | "floor";
-                height: number;
-                length: number;
-                unit: string;
-                sqft: number;
-              }>
-            ).length > 0 &&
             (() => {
-              const surfacesList = (quote.wall_estimate as Record<string, unknown>).walls as Array<{
+              const we = quote.wall_estimate as Record<string, unknown>;
+              type SurfaceItem = {
                 id: string;
                 name: string;
                 surfaceType?: "wall" | "floor";
@@ -1088,7 +1077,30 @@ function QuoteDetailPage() {
                 length: number;
                 unit: string;
                 sqft: number;
-              }>;
+              };
+              const explicitWalls = Array.isArray(we.walls) ? (we.walls as SurfaceItem[]) : [];
+              const singularWall =
+                explicitWalls.length === 0 && we.wall && typeof we.wall === "object"
+                  ? (we.wall as { height?: number; length?: number; sqft?: number })
+                  : null;
+              const surfacesList: SurfaceItem[] =
+                explicitWalls.length > 0
+                  ? explicitWalls
+                  : singularWall && Number(singularWall.sqft || 0) > 0
+                    ? [
+                        {
+                          id: "mural-wall-1",
+                          name: "Mural Wall 1",
+                          surfaceType: "wall",
+                          height: Number(singularWall.height || 0),
+                          length: Number(singularWall.length || 0),
+                          unit: typeof we.unit === "string" ? we.unit : "ft",
+                          sqft: Number(singularWall.sqft || 0),
+                        },
+                      ]
+                    : [];
+              if (surfacesList.length === 0) return null;
+
               const floorCount = surfacesList.filter(
                 (w) => w.surfaceType === "floor" || w.name.toLowerCase().includes("floor"),
               ).length;
